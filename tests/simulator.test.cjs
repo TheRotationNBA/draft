@@ -43,3 +43,23 @@ for(const [t,level] of Object.entries(existingCaps)){
  b.salary=old
 }
 `))
+test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(`
+const player=name=>s.roster.find(p=>p.name===name)
+for(const name of eligibility.keys())assert(player(name),name)
+assert.equal([...eligibility.values()].filter(r=>r.b).length,41)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,128)
+for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
+assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
+assert.equal(bonus(player('Jayson Tatum')),15)
+assert.equal(conditions(player('Johni Broome')).length,0)
+assert.equal(conditions(player('Bradley Beal')).length,2)
+assert.equal(conditions(player('Jalen Green'),false).length,0)
+assert.equal(conditions(player('Jalen Green'),true).length,1)
+s.tradeDate='2026-12-15'
+assert.equal(conditions(player('Bradley Beal')).length,1)
+assert.equal(conditions(player('DeMar DeRozan')).length,0)
+s.tradeDate='2027-02-03'
+assert.equal(conditions(player('Jalen Green')).length,0)
+s.snapshot=false
+assert.equal(conditions(player('Victor Wembanyama')).length,0)
+`))
