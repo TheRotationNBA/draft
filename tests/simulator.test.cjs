@@ -1,0 +1,45 @@
+// From the repository root run node --test tests/simulator.test.cjs
+const assert=require('node:assert/strict')
+const test=require('node:test')
+const vm=require('node:vm')
+function run(checks){
+const elements={},storage={}
+const document={getElementById:id=>elements[id]??={value:'',style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},setAttribute(){},scrollIntoView(){},querySelectorAll:()=>[],addEventListener(){}},querySelectorAll:()=>[],addEventListener(){}}
+const localStorage={getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}
+const alert=console.log
+const src=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
+
+vm.runInNewContext(src+'\n'+checks,{document,localStorage,alert,assert,console,clearInterval,setInterval})
+}
+test('Projected lottery, pick protections and rollover obligations',()=>run(`
+assert.equal(Object.keys(existingCaps).length,23)
+assert.equal(hardCap('BOS'),1);assert.equal(hardCap('HOU'),2);assert.equal(hardCap('NYK'),0)
+assert.equal(s.future.find(p=>p.id==='28-MIA-R1').owner,'CHA')
+let rng=2027
+for(let k=0;k<10000;k++){
+ let a=draw16(()=>((rng=Math.imul(rng,1664525)+1013904223)>>>0)/4294967296)
+ assert.equal(new Set(a.map(p=>p[1])).size,16)
+ let pos=t=>a.findIndex(p=>p[1]===t)+1
+ assert(pos('UTA')>5&&pos('WAS')>1)
+ assert(seed.slice(0,3).every(p=>pos(p[1])<=12))
+ for(let [t,n,other] of [['DAL',2,'CHA'],['DEN',5,'OKC'],['MIA',14,'CHA']])assert.equal(a[pos(t)-1][0],pos(t)<=n?t:other)
+ let [lo,hi]=[pos('MIL'),pos('NOP')].sort((a,b)=>a-b)
+ assert.equal(a[lo-1][0],'NOP');assert.equal(a[hi-1][0],hi<=4?'NOP':'ATL')
+ base=a.concat(projection.slice(16))
+ let pool=new Map(futurePool().map(p=>[p.id,p.owner]))
+ assert.equal(pool.get('28-MIA-R1'),pos('MIA')<=14?'CHA':'MIA')
+ assert.equal(pool.get('28-MIA-R2'),pos('DAL')<=2?'CHA':'DET')
+ assert.equal(pool.has('28-DEN-R1'),pos('DEN')>5)
+}
+`))
+test('Each team hard cap blocks a one dollar excess',()=>run(`
+$('mode').value='screen';$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
+for(const [t,level] of Object.entries(existingCaps)){
+ const other=t==='BOS'?'SAS':'BOS'
+ const a=s.roster.find(p=>p.owner===t&&p.salary>0),b=s.roster.find(p=>p.owner===other&&p.salary>0)
+ const old=b.salary;b.salary=a.salary+apronValue(level)-teamTotal(t)+1
+ evaluateDeal(true,[t,other],new Map([[a.id,other],[b.id,t]]),false,[t,other])
+ assert($('msg').textContent.includes(t+' · Existing apron '+level+' hard cap exceeded by $1.'),$('msg').textContent)
+ b.salary=old
+}
+`))
