@@ -63,3 +63,28 @@ assert.equal(conditions(player('Jalen Green')).length,0)
 s.snapshot=false
 assert.equal(conditions(player('Victor Wembanyama')).length,0)
 `))
+test('Exception balances and expiry, whole salaries, preview, acceptance and undo',()=>run(`
+assert.equal(exceptionBook.length,38)
+assert.equal(new Set(exceptionBook.map(r=>r[0])).size,22)
+s.tradeDate='2027-02-05'
+assert.equal(credits('BOS').length,2)
+assert.equal(matchCredit('BOS',[{salary:2628871}],2628871),null)
+assert.equal(matchCredit('BOS',[{salary:2628870}],2628870).total,2628870)
+assert.equal(matchCredit('BOS',[{salary:1300000},{salary:1300000}],2600000).total,2600000)
+s.tradeDate='2027-02-06'
+assert.equal(credits('BOS').length,0)
+s.tradeDate='2027-01-15'
+s.control=['BOS','DET']
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('mode').value='screen'
+const p=s.roster.find(p=>p.name==='Chaz Lanier'),assetPick=s.future.find(p=>p.owner==='BOS'&&p.id.endsWith('R2'))
+const m=new Map([[p.id,'BOS'],[assetPick.id,'DET']])
+evaluateDeal(true,s.control,m,false)
+assert.equal(s.creditUsed,undefined)
+evaluateDeal(false,s.control,m,false)
+assert.equal(credits('BOS')[0].left,145357)
+assert.equal(p.owner,'BOS')
+undo()
+assert.equal(credits('BOS')[0].left,2296274)
+s.snapshot=false
+assert.equal(credits('BOS').length,0)
+`))
