@@ -36,7 +36,7 @@ test('Each team hard cap blocks a one dollar excess',()=>run(`
 $('mode').value='screen';$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
 for(const [t,level] of Object.entries(existingCaps)){
  const other=t==='BOS'?'SAS':'BOS'
- const a=s.roster.find(p=>p.owner===t&&p.salary>0),b=s.roster.find(p=>p.owner===other&&p.salary>0)
+ const a=s.roster.find(p=>p.owner===t&&p.salary>0),b=s.roster.find(p=>p.owner===other&&p.salary>0&&!bonus(p))
  const old=b.salary;b.salary=a.salary+apronValue(level)-teamTotal(t)+1
  evaluateDeal(true,[t,other],new Map([[a.id,other],[b.id,t]]),false,[t,other])
  assert($('msg').textContent.includes(t+' · Existing apron '+level+' hard cap exceeded by $1.'),$('msg').textContent)
@@ -87,4 +87,38 @@ undo()
 assert.equal(credits('BOS')[0].left,2296274)
 s.snapshot=false
 assert.equal(credits('BOS').length,0)
+`))
+test('Bonus allocation, cap boundary, waiver, settlement and undo',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('mode').value='screen'
+assert.equal(bonusContracts.size,41)
+for(const [name] of bonusContracts){
+ const x=s.roster.find(p=>p.name===name)
+ assert(bonus(x))
+ const b=bonusModel(x)
+ assert(Number.isSafeInteger(b.add)&&b.add>=0&&b.add<=b.gross)
+}
+const white=s.roster.find(p=>p.name==='Derrick White')
+const b=bonusModel(white)
+assert.equal(b.add,Math.round(b.gross/2))
+s.tradeDate='2027-02-11'
+assert(bonusModel(white).gross<b.gross)
+const other=s.roster.find(p=>p.owner==='PHI'&&!bonus(p)&&p.salary>0)
+const teams=['PHI','BOS'],deal=new Map([[white.id,'PHI'],[other.id,'BOS']])
+s.control=teams
+$('ap1').value=(teamTotal('PHI')-other.salary+white.salary)/1e6
+$('cap').value=100;$('ap2').value=300
+white.bonusOverride=1
+evaluateDeal(true,teams,deal,false)
+assert($('msg').textContent.includes('PHI · Existing apron 1 hard cap exceeded by $1.'))
+white.bonusOverride=0
+assert.equal(bonusModel(white).add,0)
+white.bonusOverride=12345
+const original=white.salary
+$('mode').value='sandbox'
+evaluateDeal(false,teams,deal,false)
+assert.equal(white.salary,original+12345)
+assert.equal(bonusModel(white).add,0)
+assert.equal(+sheet(white)[4],white.salary)
+undo()
+assert.equal(s.roster.find(p=>p.id===white.id).salary,original)
 `))
