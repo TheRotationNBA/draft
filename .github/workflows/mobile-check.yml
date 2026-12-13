@@ -39,3 +39,21 @@ jobs:
           if-no-files-found: error
       - if: runner.os == 'macOS'
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - if: runner.os == 'macOS'
+        name: Launch The Rotation on a simulated iPhone
+        run: |
+          set -e
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(x['udid'] for devices in json.load(sys.stdin)['devices'].values() for x in devices if x['name'].startswith('iPhone')))")
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$DEVICE" io.github.therotationnba.draft
+          sleep 14
+          xcrun simctl io "$DEVICE" screenshot rotation-ios.png
+          xcrun simctl spawn "$DEVICE" launchctl list | grep 'io.github.therotationnba.draft'
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotation-iphone-preview
+          path: mobile/rotation-ios.png
+          if-no-files-found: error
