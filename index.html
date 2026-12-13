@@ -1514,8 +1514,9 @@ function evaluateDeal(preview,seats,routes,probe,managers=s.control){
  const button=$('decision')
  button.style.display=status?'inline-block':'none'
  button.style.background=status==='Approved'?'#087443':'#b61932'
- $('ruleLabel').textContent=playerCheck?' NBA rules estimate · '+response:''
- button.textContent=status
+ const declined=playerCheck&&rulesPass&&response.startsWith('CPU declined')
+ $('ruleLabel').textContent=declined?(response.includes('Sandbox override')?' Sandbox override':''):playerCheck?' NBA rules estimate · '+response:''
+ button.textContent=declined?'Approved by NBA rules check · Declined by CPU':status
  button.title=playerCheck?'Modeled NBA rules · View details':'View trade details'
  return $('msg').textContent=x
 }
