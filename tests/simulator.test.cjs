@@ -253,3 +253,39 @@ assert.equal(current().n,1)
 saved.years[2029].results[0].owner='???'
 assert(!validLab(saved.years[2029],2029))
 `))
+test('Sim to team opens all earlier selections in reverse order and undo clears them',()=>run(`
+$('targetTeam').value='SAS'
+$('recap').open=false
+simTo()
+assert.equal(current().owner,'SAS')
+assert($('recap').open&&!$('recap').hidden)
+const selections=s.picks.slice(0,current().n-1).reverse()
+assert(selections.length>0)
+const lines=$('priorRows').innerHTML.split('<div class="pickLine">').slice(1)
+assert.equal(lines.length,selections.length)
+selections.forEach((p,i)=>{
+ assert(lines[i].includes('#'+p.n+'</strong>'))
+ assert(lines[i].includes(clubs[p.owner][0]))
+ assert(lines[i].includes(esc(p.player)))
+ if(p.original!==p.owner)assert(lines[i].includes('via '+p.original))
+})
+undo()
+assert($('recap').hidden)
+assert.equal($('priorRows').innerHTML,'')
+`))
+test('Memphis protects Boozer in CPU deals and rejects salary filler even with picks',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
+$('mode').value='screen'
+const cam=s.roster.find(p=>p.name==='Cameron Boozer')
+const filler=s.roster.find(x=>x.owner==='SAS'&&!corePrice(x)&&x.salary>0)
+assert.equal(cam.owner,'MEM')
+assert(refusal([cam],[filler,...s.picks.slice(0,5)]))
+const peer=s.roster.find(p=>p.name==='AJ Dybantsa')
+assert(refusal([cam],[peer]))
+assert.equal(refusal([cam],[peer,s.picks[0]]),'')
+const proposal=new Map([[cam.id,'SAS'],[filler.id,'MEM']])
+assert.equal(evaluateDeal(true,['SAS','MEM'],proposal,true,['SAS']),false)
+evaluateDeal(false,['SAS','MEM'],proposal,false,['SAS'])
+assert($('msg').textContent.includes('MEM · Cameron Boozer is a cornerstone'))
+assert.equal(cam.owner,'MEM')
+`))
