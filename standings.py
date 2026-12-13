@@ -70,6 +70,8 @@ def forecast(rows,week):
  def assign(ts,owners):one.update(zip(sorted(ts.split(),key=pos),owners.split()))
  for t,k,o in [('DAL',2,'CHA'),('DEN',5,'OKC'),('MIA',14,'CHA'),('LAL',4,'MEM'),('NYK',16,'NOP')]:
   one[t]=t if pos(t)<=k else o
+ if pos('SAS')<=16:
+  one['SAS']='SAC';two['SAC']=two['CHA']='OKC'
  assign('CLE MIN UTA','MEM UTA PHX')
  assign('MIL NOP','NOP ATL' if max(pos('MIL'),pos('NOP'))>4 else 'NOP MIL')
  assign('BKN HOU PHX','HOU HOU BKN')
@@ -85,7 +87,11 @@ def update():
  path=Path('standings.json')
  old=json.loads(path.read_text()) if path.exists() else {}
  if date>'2027-06-30':return
- rows=extract(json.loads(Path(sys.argv[1]).read_text() if len(sys.argv)>1 else get(url)))
+ try:rows=extract(json.loads(Path(sys.argv[1]).read_text() if len(sys.argv)>1 else get(url)))
+ except Exception:
+  if date<'2027-05-01' or not old:raise
+  rows=old['teams']
+  print('::warning::Using last complete standings for lottery verification')
  if any(rows[t]['w']+rows[t]['l']<r['w']+r['l'] for t,r in old.get('teams',{}).items()):raise ValueError('Older than saved records')
  projection,seed=forecast(rows,now.strftime('%G-%V'))
  verified=old.get('official')
@@ -95,6 +101,6 @@ def update():
   except Exception as e:
    print('::warning::No complete verified NBA order yet',str(e))
    if date>='2027-06-01':raise
- data=dict(date=date,teams=rows,projected=projection,seed=seed,official=verified,source=official if verified else None)
+ data=dict(date=old['date'] if rows is old.get('teams') else date,teams=rows,projected=projection,seed=seed,official=verified,source=official if verified else None)
  path.write_text(json.dumps(data,indent=1,ensure_ascii=False)+'\n')
 if __name__=='__main__':update()
