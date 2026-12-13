@@ -289,3 +289,18 @@ evaluateDeal(false,['SAS','MEM'],proposal,false,['SAS'])
 assert($('msg').textContent.includes('MEM · Cameron Boozer is a cornerstone'))
 assert.equal(cam.owner,'MEM')
 `))
+test('Spurs at 20 cannot get Cameron Boozer and 21 for Luke Kornet and 20',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
+$('targetTeam').value='SAS'
+simTo()
+const twenty=current(),nextPick=s.picks[20]
+assert.equal(twenty.n,20)
+assert.equal(nextPick.owner,'MEM')
+const offer={team:'MEM',send:s.roster.find(p=>p.name==='Luke Kornet'),pack:[s.roster.find(p=>p.name==='Cameron Boozer'),nextPick]}
+assert.equal(offer.send.owner,'SAS')
+assert(refusal(offer.pack,[offer.send,twenty]).includes('Cameron Boozer'))
+assert.equal(passesOffer(twenty,offer),false)
+const bids=offersFor(twenty)
+assert(bids.length)
+assert(!bids.some(d=>d.pack.some(p=>p.name==='Cameron Boozer')))
+`))
