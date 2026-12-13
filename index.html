@@ -41,7 +41,7 @@
 <div id="finder"><small class="eyebrow">FRONT OFFICE</small><h2>Trade finder</h2>
 <div class="finderInputs"><label>Team<select id="finderTeam" onchange="finderPlayers()"></select></label><label>Player to trade<select id="finderPlayer" onchange="resetFinder()"></select></label><label>Priority<select id="finderFocus" onchange="resetFinder()"><option value="balanced">Balanced return</option><option value="picks">Include a draft pick</option><option value="room">Reduce cap hit</option></select></label><button class="primary" onclick="findOffers()">Find offers</button></div>
 <details><summary>Acquire a specific player</summary><p>Choose your team above. Search another roster and compare one- or two-asset offers that pass the trade screen.</p><label>Player name <input id="targetFilter" type="search" oninput="targetList()"></label><select id="acquirePlayer" aria-label="Acquisition target" onchange="$('packageList').innerHTML=''"></select><button onclick="proposeFor()">Find packages</button><div id="packageList" aria-live="polite"></div></details><p id="finderStatus" role="status"></p><div id="finderResults"></div>
-<details><summary>How offers are chosen</summary><p>These are simulated proposals, not reported team interest. Each sends your player for one standard contract and optionally a pick. The simulator checks both sides using the loaded salary, apron, roster and pick rules. Balanced returns use cap-based model value and positional depth. Individual eligibility, exceptions and conditional rights still need review. No trade happens until you submit it.</p></details></div>
+<details><summary>How offers are chosen</summary><p>These are simulated proposals, not reported team interest. Each sends your player for one standard contract and optionally a pick. The simulator checks both sides using the loaded salary, apron, roster and pick rules. Both sides must clear value thresholds. The model uses editorial player tiers, contract options, salary estimates, positional depth and team strategy. Featured players need an impact player or a projected top-ten pick. Two protected teams can both demand a premium, leaving no automatic match. Individual eligibility, exceptions and conditional rights still need review. No trade happens until you submit it.</p></details></div>
 <details id="rights"><summary>Future draft picks · All 30 teams</summary>
 <label>Pick portfolio <select id="rightsTeam" onchange="drawRights()"></select></label>
 <p id="dealInfo"></p><h3 id="pickTitle"></h3><p>December 2026 snapshot · Nets–Pelicans update Dec 11. Swaps and protections can change where a pick lands. An original pick and its swap are not two selections.</p>
@@ -230,7 +230,7 @@ function proposeFor(){
  for(const a of players)for(const b of [null,...picks,...players.filter(x=>x.id>a.id)]){
   const items=b?[a,b]:[a]
   const value=packageValue(items)/marketValue(p)
-  if(value<.95||value>1.5)continue
+  if(value<.95||value>1/.95||refusal(items,[p]))continue
   const fit=need(d,sheet(a)?.[2])
   const save=p.salary-items.reduce((n,x)=>n+(x.salary||0)+bonusModel(x).add,0)
   const benefit=plan==='Rebuild'&&b&&!b.name?0.1:plan==='Manage payroll'?save/1e8:plan==='Contend'?fit*.12:0
@@ -245,7 +245,7 @@ function proposeFor(){
 }
 function openPackage(i){
  const o=packages[i]
- if(!o||!evaluateDeal(true,[o.t,o.u],o.map,true,[o.t]))return proposeFor()
+ if(!o||refusal(o.items,[o.p])||!evaluateDeal(true,[o.t,o.u],o.map,true,[o.t]))return proposeFor()
  if(routes.size&&!confirm('Replace this proposal?'))return
  seats=[o.t,o.u];routes=new Map(o.map);finderOwner=o.t;$('mode').value='screen';resetTalk();assets();trade(true)
  location.hash='desk';$('desk').scrollIntoView()
@@ -664,7 +664,7 @@ async function shareResults(lotto=false){
  return shareText(result)
 }
 async function shareText(result){
- let link=location.href.split('#')[0]+'#result='+encodeURIComponent(result)
+ let link=(window.Capacitor?.isNativePlatform()?'https://therotationnba.github.io/draft/':location.href.split('#')[0])+'#result='+encodeURIComponent(result)
  $('shareBox').hidden=false;$('shareUrl').value=link;$('shareBox').scrollIntoView()
  try{await navigator.clipboard.writeText(link);$('linkStatus').textContent='Link copied · Results only'}catch{$('linkStatus').textContent='Copy your results link';$('shareUrl').select()}
 }
@@ -760,16 +760,21 @@ function takeOver(allTeams=false){
 function canOffer(p){return !p.player&&!(p.original==='NYK'&&p.n<=30)}
 // Editorial simulation tiers. Keep these independent of payroll and saved CSV values.
 const corePrices=new Map([
- [1100,['Victor Wembanyama','Shai Gilgeous-Alexander','Nikola Jokić','Luka Dončić','Anthony Edwards','Cooper Flagg']],
- [900,['Cade Cunningham','Jayson Tatum','Chet Holmgren','Paolo Banchero','Cameron Boozer','AJ Dybantsa','Darryn Peterson']],
- [740,['Dylan Harper','Stephon Castle','Kon Knueppel','Ace Bailey']]
+ [1100,['Giannis Antetokounmpo','Victor Wembanyama','Shai Gilgeous-Alexander','Nikola Jokić','Luka Dončić','Anthony Edwards','Cooper Flagg']],
+ [900,['Jalen Brunson','Tyrese Haliburton','Jalen Williams','Evan Mobley','Donovan Mitchell','Devin Booker','Tyrese Maxey','Cade Cunningham','Jayson Tatum','Chet Holmgren','Paolo Banchero','Cameron Boozer','AJ Dybantsa','Darryn Peterson']],
+ [740,['Jalen Johnson','Scottie Barnes','Franz Wagner','Alperen Sengun','VJ Edgecombe','Jaylen Brown','Stephen Curry','Bam Adebayo','Dylan Harper','Stephon Castle','Kon Knueppel','Ace Bailey']]
 ].flatMap(([price,names])=>names.map(name=>[name,price])))
 $('coreNames').textContent='Protected core · '+[...corePrices.keys()].join(', ')
 function corePrice(p){return p.name?corePrices.get(p.name)||0:0}
+const featuredPrices=new Map([
+ [600,["De'Aaron Fox",'Kevin Durant','Jaren Jackson Jr.','Ja Morant','Trae Young','LaMelo Ball','Jalen Duren','Jamal Murray','Brandon Miller','Austin Reaves','Joel Embiid','Anthony Davis','Karl-Anthony Towns']],
+ [480,['Derrick White','OG Anunoby','Jaden McDaniels','Trey Murphy III','Lauri Markkanen','Domantas Sabonis','Pascal Siakam','Darius Garland','Kawhi Leonard','Alex Sarr','Josh Giddey','Jalen Suggs','Dyson Daniels','Zion Williamson']]
+].flatMap(([price,names])=>names.map(name=>[name,price])))
 function marketValue(p){
  if(!p.name)return pickValue(p)
  if(corePrice(p))return corePrice(p)
  if(!s.snapshot)return p.value
+ if(featuredPrices.has(p.name))return featuredPrices.get(p.name)
  const years=sheet(p)?.slice(5,8)||[]
  const development=years.filter(x=>/^T[0-9]/.test(x)).length
  return Math.min(340,p.value)+development*55
@@ -791,6 +796,11 @@ function refusal(sent,received){
   const lottery=received.some(p=>!p.name&&!p.year&&p.n<=10)&&!sent.some(p=>!p.name&&!p.year&&p.n<=10)
   if(peers.length+Math.max(0,firsts)+Number(lottery)<prospects.length)
    return prospects[0].name+' has multiple team options. Offer a young player with team control, an extra first or a move into the top ten.'
+ }
+ if(s.snapshot){
+  const featured=sent.filter(p=>featuredPrices.has(p.name))
+  const anchors=received.filter(p=>p.name?marketValue(p)>=380:!p.year&&p.n<=10)
+  if(featured.length>anchors.length)return featured[0].name+' requires an impact player or a projected top-ten pick.'
  }
  const minimum=stars.length?1.1:prospects.length?1:.95
  if(packageValue(received)<minimum*packageValue(sent))return stars.length?stars[0].name+' requires a premium of at least 10% over the outgoing package.':'Insufficient return.'
@@ -1239,7 +1249,7 @@ function proposalMap(d){
  return new Map([[d.send.id,d.team],...d.pack.map(q=>[q.id,d.send.owner])])
 }
 function finderPass(d){
- return evaluateDeal(true,[d.send.owner,d.team],proposalMap(d),true,[d.send.owner])
+ return !refusal([d.send],d.pack)&&evaluateDeal(true,[d.send.owner,d.team],proposalMap(d),true,[d.send.owner])
 }
 function findOffers(){
  pauseDraft();resetFinder()
@@ -1251,6 +1261,7 @@ function findOffers(){
  const options=[]
  for(const team of T){
  if(team===send.owner)continue
+ const plan=planFor(team),theirDepth=depth(team)
  const players=s.roster.filter(q=>q.owner===team&&eligible(q))
  const picks=[...s.picks.filter(canOffer),...openRights()].filter(q=>q.owner===team)
  const pool=[]
@@ -1260,20 +1271,22 @@ function findOffers(){
  for(const pick of [null,...picks]){
  if(!pick&&focus==='picks')continue
  const ratio=(marketValue(player)+(pick?pickValue(pick):0))/marketValue(send)
- if(ratio<.85||ratio>1/.95)continue
+ if(ratio<.95||ratio>1/.95||refusal([send],pick?[player,pick]:[player]))continue
  const fit=need(ourDepth,sheet(player)[2])
- const score=focus==='room'?saving/1e6+ratio:focus==='picks'?pickValue(pick)+ratio:ratio+.05*fit
- pool.push({send,team,pack:pick?[player,pick]:[player],score,saving,ratio})
+ const positional=need(theirDepth,sheet(send)[2])-need(theirDepth,sheet(player)[2])
+ const priority=plan==='Manage payroll'?-saving/1e8:plan==='Rebuild'?(hasDevelopmentYears(send)?.08:0)-(pick?.n<=30?.08:0):plan==='Contend'?positional*.1:positional*.04
+ const score=priority+(focus==='room'?saving/1e6+ratio:focus==='picks'?pickValue(pick)+ratio:ratio+.05*fit)
+ pool.push({send,team,pack:pick?[player,pick]:[player],score,saving,ratio,plan})
  }
  }
  const best=pool.sort((a,b)=>b.score-a.score).find(finderPass)
  if(best)options.push(best)
  }
  finderResults=options.sort((a,b)=>b.score-a.score).slice(0,6)
- $('finderStatus').textContent=options.length?'Checked 29 teams · Showing '+finderResults.length+' of '+options.length+' matching teams for '+send.name:'No matching offers passed this filter. Try another priority or build a custom deal.'
+ $('finderStatus').textContent=options.length?'Checked 29 teams · Showing '+finderResults.length+' of '+options.length+' matching teams for '+send.name :send.name+' · No offer cleared both teams’ requirements under this filter. '+(corePrice(send)?'Both teams require a comparable cornerstone and a 10% premium. Try a manually negotiated deal.':hasDevelopmentYears(send)?'Multiple team options increase the required return.':'Try a different priority or a custom trade.')
  $('finderResults').innerHTML=finderResults.map((d,j)=>{
  const [p,q]=d.pack
- return '<article class="bid"><div><h3>'+teamLogo(d.team)+esc(clubs[d.team][0])+'</h3><small>YOU RECEIVE</small><p>'+nameBtn(p,true)+' · '+esc(sheet(p)[2])+'<br>'+cash(p.salary)+(q?'<br>+ '+esc(labelAsset(q)):'')+'</p><small>YOU SEND</small><p>'+esc(send.name)+' · '+cash(send.salary)+'</p><b>'+(d.saving===0?'Cap hit unchanged':cash(Math.abs(d.saving))+(d.saving>0?' saved':' added'))+'</b><p>'+send.owner+' team cap hit<br>'+cash(teamTotal(send.owner))+' → '+cash(teamTotal(send.owner)-d.saving)+'</p></div><div><button onclick="compareFinder('+j+')">Compare contracts</button><button onclick="reviewFinder('+j+')">Review trade</button></div></article>'
+ return '<article class="bid"><div><h3>'+teamLogo(d.team)+esc(clubs[d.team][0])+'</h3><p>'+d.team+' strategy · '+d.plan+'<br>Your return · '+Math.round(d.ratio*100)+'% of model value</p><small>YOU RECEIVE</small><p>'+nameBtn(p,true)+' · '+esc(sheet(p)[2])+'<br>'+cash(p.salary)+(q?'<br>+ '+esc(labelAsset(q)):'')+'</p><small>YOU SEND</small><p>'+esc(send.name)+' · '+cash(send.salary)+'</p><b>'+(d.saving===0?'Cap hit unchanged':cash(Math.abs(d.saving))+(d.saving>0?' saved':' added'))+'</b><p>'+send.owner+' team cap hit<br>'+cash(teamTotal(send.owner))+' → '+cash(teamTotal(send.owner)-d.saving)+'</p></div><div><button onclick="compareFinder('+j+')">Compare contracts</button><button onclick="reviewFinder('+j+')">Review trade</button></div></article>'
  }).join('')
 }
 function compareFinder(j){
@@ -1526,7 +1539,7 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
  }
  function signal(){document.getElementById('connection').textContent=navigator.onLine?'':'Offline · Local draft only'}
  signal();window.addEventListener('online',signal);window.addEventListener('offline',signal)
- if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ if(window.Capacitor?.isNativePlatform()){install.hidden=true}else if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.register('./rotation-worker.js').then(()=>navigator.serviceWorker.ready).then(()=>{
    document.getElementById('offlineInfo').textContent='Offline draft room ready. Online features and team logos require internet. Saves stay local to this browser or app.'
   }).catch(()=>{document.getElementById('offlineInfo').textContent='Offline setup unavailable. Reconnect and reload to try again.'})
