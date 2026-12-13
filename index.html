@@ -18,7 +18,7 @@
 <label>CPU strategy <select id="strategy"><option value="rank">Best available</option><option value="gm">Front office</option><option value="fit">Roster needs</option></select></label>
 <label>Draft board <select id="rankMode" onchange="changeBoard()"><option value="default">Five-board average</option><option value="guards">Guards first</option><option value="front">Frontcourt first</option><option value="saved">My saved board</option></select></label></div>
 <details><summary>How Front office works</summary><p>Best available follows the selected board. Front office models team direction from projected order and room under the first apron. It weighs depth, expiring deals and board rank. These are simulated priorities. Select the strategy before starting.</p></details><details><summary>2028 &amp; 2029 · Two-round draft room</summary><p>Early projections from NBA Draft Room · <a href="https://nbadraftroom.com/2028-nba-mock-draft/">2028</a> · <a href="https://nbadraftroom.com/2028-2nd-round/">Round two</a> · <a href="https://nbadraftroom.com/2029-nba-mock-draft/">2029</a>. Each standalone simulation uses a random order and your current team depth. Unresolved picks stay with their original teams. Your 2027 draft stays intact.</p>
-<label>Class <select id="labYear"><option>2028</option><option>2029</option></select></label><button onclick="futureStart()">Start new class</button><h3 id="labClock"></h3>
+<label>Class <select id="labYear" onchange="futureStart()"><option>2028</option><option>2029</option></select></label><button onclick="futureStart()">Start new class</button><h3 id="labClock"></h3>
 <div id="labActions" hidden><label>Target team <select id="labTeam"></select></label><button onclick="labRun('team')">Sim to team</button><label>Prospect <select id="labPlayer"></select></label><button onclick="labRun('manual')">Draft player</button><button onclick="labRun('next')">Next pick</button><button onclick="labRun('all')">Finish both rounds</button></div>
 <button id="labExport" hidden onclick="draftPicture('future')">Export draft graphic</button><div class="scroll" id="preview28"></div></details><details ontoggle="if(this.open)editRanks()"><summary>Personal board editor</summary><p id="authorStatus">Start from the five-board consensus. This private working copy is not Carson’s published ranking.</p><div class="scroll" id="editorRows"></div><button onclick="$('pool').value=editor.join('\n');localStorage.setItem('my-board',$('pool').value);$('rankMode').value='saved';this.textContent='Saved · start a draft to apply'">Use my order</button><button onclick="boardFile()">Export rankings</button><p>Carson can publish by replacing carson.json in <a href="https://github.com/TheRotationNBA/draft/upload/main" target="_blank" rel="noopener">the repository</a> with this export. Only repository editors can publish.</p></details><details id="lotto"><summary>2027 NBA Draft Lottery Simulator · 16 teams</summary>
 <p>Simulated seeds use the projected first 16 original teams. The first three get two balls and cannot fall past 12. Seeds 4–10 get three balls, 11–14 get two and 15–16 get one. Washington cannot win and Utah cannot land in the top five. The draw updates Dallas, Miami and Denver protections and the Milwaukee–New Orleans split. Other positions follow the projection. A protected Denver first locks its next conditional first until the obligation resolves.</p>
@@ -37,8 +37,8 @@
 <p>The table shows the starting rights. The list below updates after trades. The 2027 mock uses projected slots. For 2028–33, unresolved rights are excluded from trade menus. Other restrictions may still apply.</p><p id="usable"></p></details><p>Trades with 2–10 teams: players, 2027 picks and future picks through 2033.</p><p><a href="https://www.nba.com/news/nba-salary-cap-2026-27-season">2026–27 NBA limits</a> Cap $164.961M · First apron $209.015M · Second apron $221.686M</p><p>NBA.com rosters · SalarySwish contract cap hits · Checked Dec 12, 2026. Picks are simulated. The screen uses loaded salaries only and cannot verify NBA trade eligibility.</p><details id="contracts"><summary>Team salaries &amp; contracts · 30 teams</summary>
 <label>Franchise <select id="club" onchange="payroll()"></select></label>
 <label>Player <input type="search" id="findPlayer" placeholder="Search by name" oninput="payroll()"></label>
-<details><summary>Contract data · December 12, 2026</summary><p>525 players checked against 30 SalarySwish team sheets for 2026–27 through 2031–32. Two-way contracts count as zero against the team cap. Options and free agency markers describe possible future seasons. Trades change this simulation only.</p><a href="https://www.salaryswish.com/hard-cap-tracker" target="_blank" rel="noopener">Hard cap tracker</a></details><div id="teamCap"></div><p id="totals" aria-live="polite"></p><div style="overflow:auto"><table><thead><tr><th>Player</th><th>Team</th><th>2026–27</th><th>2027–28</th><th>2028–29</th><th>2029–30</th><th>2030–31</th><th>2031–32</th></tr></thead><tbody id="contractsBody"></tbody></table></div>
-<p>Cap hits can differ from cash salary. PO and TO indicate player and team options. UFA and RFA indicate unrestricted and restricted free agency. Two-way deals carry no standard cap hit. Negative room means over the threshold. Team totals include other cap charges held fixed during trades. Future amounts are projections.</p></details><details><summary>Editable roster and salary assumptions</summary><p>CSV: team,name,cap hit in dollars,years,simulated value. Editing disables the multi-year breakdown and team adjustments.</p><textarea aria-label="Roster CSV" id="roster" rows="8"></textarea><p>Cap / first apron / second apron ($M)</p><input id="cap" type="number" value="164.961"><input id="ap1" type="number" value="209.015"><input id="ap2" type="number" value="221.686"><button onclick="start()">Apply and restart</button></details><details><summary>How trade checks work</summary><p>Sandbox lets you experiment. The trade screen estimates matching room using the 2026–27 bands. It applies existing hard caps to the default roster, tracks simulated apron limits and checks for consecutive missing firsts. When protected rights are unresolved, the screen may flag a deal for review. Only checked deals spend exception balances. See each team’s cap sheet for coverage. Other swap rights, additional exceptions, unlisted player restrictions and changes since December 12 require separate verification. CPU teams can decline on value.</p></details><p id="dealPrompt" hidden></p><button onclick="backToBoard()">Cancel proposal &amp; return to draft</button><label>Trade date <input type="date" id="tradeDate" min="2026-12-12" max="2027-02-11" onchange="setTradeDate(this.value)"></label><details><summary>Eligibility and trade bonuses</summary><p>Choose a date through deadline day before 3 p.m. ET. The roster stays fixed. Checked trades stop for active restrictions, veto rights and poison-pill contracts requiring manual review. Trade bonuses use remaining base pay, excluding future option years. The estimate allocates the payout by guaranteed percentage and uses a simplified service-based maximum. Prior salary exceptions, special extension terms, incentives and waivers can change the result. Enter a known 2026–27 cap increase in dollars on the player’s trade row, or zero for a full waiver. Blank restores the estimate. Future columns keep the original projections. <a href="https://www.nbpa.com/cba">NBA CBA</a> · Articles II, VII and XXIV. Use sandbox to explore overrides.</p><p>Adapted from Jeremiah Thomas, JJNBA · Dec 11, 2026 · <a href="https://jjnba.com/cba/trade-restrictions/">Restrictions</a> · <a href="https://jjnba.com/cba/trade-kickers/">Bonuses</a> · <a href="https://jjnba.com/frozen-picks/">Frozen picks</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details><select id="mode" onchange="trade(true)"><option value="screen" selected>Salary + pick checks</option><option value="sandbox">Sandbox · allow overrides</option></select><span class="chip" id="seatCount"></span><button onclick="$('negotiation').scrollIntoView({block:'center'})">Go to counters ↓</button><button id="addTeam" onclick="addTeam()">+ Add team</button><button onclick="routes.clear();resetTalk();assets()">Clear deal</button><p>Change Keep to a destination team. Each franchise must send and receive at least one asset.</p><div id="tradeAssets" onchange="routeAsset(event.target)"></div><div id="negotiation"><h3>Negotiate</h3><p>Edit any player or pick above, then send your terms. CPU teams can agree, counter or decline. Keep negotiating as long as you like. Only Submit trade moves assets.</p><button class="primary" onclick="negotiate()">Send counteroffer</button><button onclick="negotiate(true)">Ask CPU for another offer</button><p id="replyText" role="status"></p><details><summary id="roundCount">Negotiation history</summary><div id="roundList"></div></details></div><button onclick="trade(true)">Check trade</button><button class="primary" onclick="trade(false)">Submit trade</button><button onclick="backToBoard()">Back to draft / clear proposal</button><button onclick="action('Trade','save')">Save trade</button><button onclick="action('Trade','share')">Share trade</button><button onclick="action('Trade','post')">Post trade</button><p class="accountNote">Save in this browser without an account. To post or comment, sign in to GitHub or <a class="joinGH" target="_blank" rel="noopener noreferrer" href="https://github.com/signup">Register free on GitHub ↗</a>.</p><p>Save, share or post the current proposal. With no assets selected, these buttons use your last completed trade.</p><p id="msg" aria-live="polite"></p><details><summary>How trade grades work</summary><p>Incoming versus outgoing simulator value. Default player points reflect cap hit, picks reflect slot and time. A+ at +25%, A at +10%, B at −5%, C at −20%, D below. These grades do not measure real player performance or determine trade legality. The screen conservatively flags rosters outside 14–15 standard contracts.</p></details><h3>Trade history</h3><button id="copyDeal" onclick="shareText('The Rotation · Simulated trade\n'+s.history.at(-1))">Share last trade</button><button onclick="draftPicture('trade')">Trade graphic</button><div id="history" style="white-space:pre-line;overflow-wrap:anywhere"></div></section></div><section id="saved"><h2>My saves</h2><details><summary>Usage statistics</summary><p>We count daily browser visits, completed drafts and trades. No player choices, email addresses or browser IDs go into the counters. Hosting providers may log requests. Do Not Track and Global Privacy Control are honored.</p><button onclick="localStorage.setItem('rotation-no-count','yes');this.textContent='Counting disabled on this device'">Opt out on this device</button><button onclick="localStorage.removeItem('rotation-no-count');this.textContent='Counting enabled'">Enable counts</button></details><p>Named saves stay in this browser. Use a private code to transfer a simulation. Resume restores your simulation and replaces unsaved progress. Quick saves are separate.</p><details id="locker"><summary>Cloud accounts · play across devices</summary><p>Create an account with a unique passphrase, then keep the generated ID. To sign in elsewhere, enter both. Each account stores one simulation. Update manually after playing. No email or password reset.</p>
+<details><summary>Contract data · 2026–27</summary><p>525 players matched across NBA.com and SalarySwish. The import checks 30 sheets for 2026–27 through 2031–32. When a player or contract needs review the prior snapshot stays in place. Two-way contracts count as zero against the team cap. Options and free agency markers describe possible future seasons. Trades change this simulation only.</p><a href="https://www.salaryswish.com/hard-cap-tracker" target="_blank" rel="noopener">Hard cap tracker</a></details><div id="teamCap"></div><p id="totals" aria-live="polite"></p><div style="overflow:auto"><table><thead><tr><th>Player</th><th>Team</th><th>2026–27</th><th>2027–28</th><th>2028–29</th><th>2029–30</th><th>2030–31</th><th>2031–32</th></tr></thead><tbody id="contractsBody"></tbody></table></div>
+<p>Cap hits can differ from cash salary. PO and TO indicate player and team options. UFA and RFA indicate unrestricted and restricted free agency. Two-way deals carry no standard cap hit. Negative room means over the threshold. Team totals include other cap charges held fixed during trades. Future amounts are projections.</p></details><details><summary>Editable roster and salary assumptions</summary><p>CSV: team,name,cap hit in dollars,years,simulated value. Editing disables the multi-year breakdown and team adjustments.</p><textarea aria-label="Roster CSV" id="roster" rows="8"></textarea><p>Cap / first apron / second apron ($M)</p><input id="cap" type="number" value="164.961"><input id="ap1" type="number" value="209.015"><input id="ap2" type="number" value="221.686"><button onclick="start()">Apply and restart</button></details><details><summary>How trade checks work</summary><p>Sandbox lets you experiment. The trade screen uses the $250,000 cap-room allowance and estimates matching room using the 2026–27 bands. It applies existing hard caps to the default roster, tracks simulated apron limits and checks for consecutive missing firsts. When protected rights are unresolved, the screen may flag a deal for review. Only checked deals spend exception balances. See each team’s cap sheet for coverage. Other swap rights, additional exceptions, unlisted player restrictions and changes since December 12 require separate verification. CPU teams can decline on value.</p></details><p id="dealPrompt" hidden></p><button onclick="backToBoard()">Cancel proposal &amp; return to draft</button><label>Trade date <input type="date" id="tradeDate" min="2026-12-12" max="2027-02-11" onchange="setTradeDate(this.value)"></label><details><summary>Eligibility and trade bonuses</summary><p>Choose a date through deadline day before 3 p.m. ET. The roster stays fixed. Checked trades stop for active restrictions and veto rights. Seven rookie extensions use estimated average incoming salaries. Payroll still uses current-year cap hits. Partially guaranteed outgoing contracts use estimated earned pay through Jan 7. Acquiring contracts by exception can restrict salary aggregation for two months. Trade bonuses use remaining base pay, excluding future option years. The estimate allocates the payout by guaranteed percentage and uses a simplified service-based maximum. Prior salary exceptions, special extension terms, incentives and waivers can change the result. Enter a known 2026–27 cap increase in dollars on the player’s trade row, or zero for a full waiver. Blank restores the estimate. Future columns keep the original projections. <a href="https://www.nbpa.com/cba">NBA CBA</a> · Articles II, VII and XXIV. Use sandbox to explore overrides.</p><p>Adapted from Jeremiah Thomas, JJNBA · Dec 11, 2026 · <a href="https://jjnba.com/cba/trade-restrictions/">Restrictions</a> · <a href="https://jjnba.com/cba/trade-kickers/">Bonuses</a> · <a href="https://jjnba.com/frozen-picks/">Frozen picks</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details><select id="mode" onchange="trade(true)"><option value="screen" selected>Salary + pick checks</option><option value="sandbox">Sandbox · allow overrides</option></select><span class="chip" id="seatCount"></span><button onclick="$('negotiation').scrollIntoView({block:'center'})">Go to counters ↓</button><button id="addTeam" onclick="addTeam()">+ Add team</button><button onclick="routes.clear();resetTalk();assets()">Clear deal</button><p>Change Keep to a destination team. Each franchise must send and receive at least one asset.</p><div id="tradeAssets" onchange="routeAsset(event.target)"></div><div id="negotiation"><h3>Negotiate</h3><p>Edit any player or pick above, then send your terms. CPU teams can agree, counter or decline. Keep negotiating as long as you like. Only Submit trade moves assets.</p><button class="primary" onclick="negotiate()">Send counteroffer</button><button onclick="negotiate(true)">Ask CPU for another offer</button><p id="replyText" role="status"></p><details><summary id="roundCount">Negotiation history</summary><div id="roundList"></div></details></div><button onclick="trade(true)">Check trade</button><button class="primary" onclick="trade(false)">Submit trade</button><button onclick="backToBoard()">Back to draft / clear proposal</button><button onclick="action('Trade','save')">Save trade</button><button onclick="action('Trade','share')">Share trade</button><button onclick="action('Trade','post')">Post trade</button><p class="accountNote">Save in this browser without an account. To post or comment, sign in to GitHub or <a class="joinGH" target="_blank" rel="noopener noreferrer" href="https://github.com/signup">Register free on GitHub ↗</a>.</p><p>Save, share or post the current proposal. With no assets selected, these buttons use your last completed trade.</p><p id="msg" aria-live="polite"></p><details><summary>How trade grades work</summary><p>Incoming versus outgoing simulator value. Default player points reflect cap hit, picks reflect slot and time. A+ at +25%, A at +10%, B at −5%, C at −20%, D below. These grades do not measure real player performance or determine trade legality. The screen conservatively flags rosters outside 14–15 standard contracts.</p></details><h3>Trade history</h3><button id="copyDeal" onclick="shareText('The Rotation · Simulated trade\n'+s.history.at(-1))">Share last trade</button><button onclick="draftPicture('trade')">Trade graphic</button><div id="history" style="white-space:pre-line;overflow-wrap:anywhere"></div></section></div><section id="saved"><h2>My saves</h2><details><summary>Usage statistics</summary><p>We count daily browser visits, completed drafts and trades. No player choices, email addresses or browser IDs go into the counters. Hosting providers may log requests. Do Not Track and Global Privacy Control are honored.</p><button onclick="localStorage.setItem('rotation-no-count','yes');this.textContent='Counting disabled on this device'">Opt out on this device</button><button onclick="localStorage.removeItem('rotation-no-count');this.textContent='Counting enabled'">Enable counts</button></details><p>Named saves stay in this browser. Use a private code to transfer a simulation. Resume restores your simulation and replaces unsaved progress. Quick saves are separate.</p><details id="locker"><summary>Cloud accounts · play across devices</summary><p>Create an account with a unique passphrase, then keep the generated ID. To sign in elsewhere, enter both. Each account stores one simulation. Update manually after playing. No email or password reset.</p>
 <label>Account ID <input id="profileId" autocomplete="username" placeholder="Generated when you register"></label>
 <label>Passphrase <input id="passphrase" type="password" autocomplete="current-password" minlength="14" placeholder="14+ characters"></label>
 <button onclick="profile(true)">Create account</button><button onclick="profile(false)">Sign in</button>
@@ -209,9 +209,9 @@ function proposeFor(){
  const t=$('finderTeam').value,p=s.roster.find(x=>x.id===$('acquirePlayer').value),box=$('packageList')
  packages=[]
  if(!p||p.owner===t||!s.snapshot){box.textContent='Choose a player on another team using the default roster.';return}
- const u=p.owner,flags=conditions(p,false)
+ const u=p.owner,flags=conditions(p,false,false)
  if(flags.length){box.textContent=p.name+' · '+flags.join(' · ');return}
- const players=list(t).filter(x=>x.name&&x.salary&&!conditions(x,false).length)
+ const players=list(t).filter(x=>x.name&&x.salary&&!conditions(x,false,false).length)
  const picks=list(t).filter(x=>!x.name&&!frozenPicks.has(x.id))
  const plan=planFor(u),d=depth(u),pool=[]
  for(const a of players)for(const b of [null,...picks,...players.filter(x=>x.id>a.id)]){
@@ -805,13 +805,43 @@ function pending(d){
  const [m,n,y]=d.split('/')
  return tradeDay()<'20'+y+'-'+m.padStart(2,'0')+'-'+n.padStart(2,'0')
 }
-function conditions(p,combined=true){
+const partialBase=new Map(Object.entries({"Mike Conley":[2449421,0],"Neemias Queta":[2667944,0],"Mikel Brown Jr.":[8787000,8687000],"Joshua Jefferson":[2969520,2869520],"James Wiseman":[2449421,0],"Labaron Philon Jr.":[3597120,3497120],"Jabari Walker":[2584539,250000],"Trayce Jackson-Davis":[2406205,0],"Craig Porter Jr.":[2406205,0],"Mario Hezonja":[2449421,0],"Paul Reed":[5602689,0],"John Collins":[17000000,15740741],"Ebuka Okorie":[4481280,4381280],"Tolu Smith":[2411090,0],"Duncan Robinson":[15992957,2000000],"Quenton Jackson":[2584539,275000],"Brayden Burries":[6417360,5775624],"Mouhamed Gueye":[2406205,0],"Moussa Diabaté":[2461462,0],"Tidjane Salaün":[8237880,0],"Nick Richards":[2449421,0],"Pelle Larsson":[2296271,0],"Myron Gardner":[2150917,500000],"Kevin Porter Jr.":[2431769,350000],"Jamal Cain":[2584539,0],"Justin Champagnie":[2667944,0],"Marvin Bagley III":[2449421,0],"Trey Lyles":[2449421,1500000],"Micah Potter":[2801346,0],"Vít Krejčí":[2667944,250000],"Mo Bamba":[3506659,200000],"Brandon Williams":[2449421,0],"Charles Bassey":[2449421,1400000],"Georges Niang":[2449421,1838009],"Keaton Wagler":[9674760,9624760],"Ziaire Williams":[2449421,0],"Cameron Carr":[3315360,3215360],"Jamaree Bouyea":[2584539,0],"Gabe Vincent":[1970799,0],"Ben Simmons":[2449421,0],"Jae'Sean Tate":[2449421,1039669],"Isaiah Crawford":[2449421,0],"Jaylen Wells":[2296271,300000],"Olivier-Maxence Prosper":[2497812,0],"GG Jackson":[2406205,0],"Zion Williamson":[42166510,0],"Trendon Watford":[2449421,250000]}))
+const extendedRookies=new Set(['Cason Wallace','Keyonte George','Victor Wembanyama','Amen Thompson','Ausar Thompson','Brandon Miller','Brandin Podziemski'])
+function outgoingMatch(p){
+ const pay=s.snapshot&&partialBase.get(p.name)
+ if(!pay||tradeDay()>='2027-01-08')return p.salary||0
+ const [basePay,protectedPay]=pay
+ const portion=Math.max(0,Math.min(1,(Date.parse('2027-04-12')-Date.parse(tradeDay()))/(Date.parse('2027-04-12')-Date.parse('2026-10-20'))))
+ return Math.max(0,p.salary-Math.round(Math.min(basePay*portion,Math.max(0,basePay-protectedPay))))
+}
+function rookieMatch(p){
+ if(!s.snapshot||!extendedRookies.has(p.name))return 0
+ const row=sheet(p),future=row.slice(5).map(amount).filter(v=>v>0)
+ if(!future.length)return 0
+ const projectedMax=(+$('cap').value||164.961)*1e6*1.045*.25
+ if(future[0]>projectedMax){
+  const scale=projectedMax/future[0]
+  for(let i=0;i<future.length;i++)future[i]*=scale
+ }
+ return Math.round((p.salary+future.reduce((v,x)=>v+x,0))/(future.length+1))
+}
+function lockEnd(day){
+ if(day<='2026-12-16')return '2027-02-10'
+ const d=new Date(day+'T00:00:00Z')
+ const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+3,0)).getUTCDate()
+ d.setUTCMonth(d.getUTCMonth()+2,Math.min(last,d.getUTCDate()))
+ return d.toISOString().slice(0,10)
+}
+function conditions(p,combined=true,describe=true){
  if(frozenPicks.has(p.id))return ['Frozen first-round pick']
  const r=s.snapshot&&p.name&&eligibility.get(p.name)
- if(!r)return []
  const flags=[]
+ if(s.snapshot&&p.name&&combined&&p.lockUntil&&tradeDay()<p.lockUntil)flags.push('No aggregation until '+p.lockUntil)
+ if(describe&&rookieMatch(p))flags.push('Poison pill · estimated incoming match '+cash(rookieMatch(p)))
+ if(describe&&p.name&&outgoingMatch(p)<p.salary)flags.push('Estimated outgoing match '+cash(outgoingMatch(p)))
+ if(!r)return flags
  if(pending(r.d))flags.push('Eligible '+r.d)
- if(r.c)flags.push(r.c==='Poison Pill'?'Poison pill · verify incoming salary':r.c+' · consent required')
+ if(r.c&&r.c!=='Poison Pill')flags.push(r.c+' · consent required')
  if(combined&&pending(r.g))flags.push('No aggregation until '+r.g)
  return flags
 }
@@ -906,9 +936,9 @@ function matchCredit(t,incoming,deficit){
  return null
 }
 function salaryLimit(before,out,cap,first){
- const extra=Math.round(9100000*cap/164961000)
+ const extra=Math.floor(7500000*cap/136021000)
  const match=out===0?0:Math.max(Math.min(out*2+250000,out+extra),Math.floor(out*1.25)+250000)
- return Math.max(out,Math.min(out+first-before,Math.max(match,cap-before+out+100000)))
+ return Math.max(out,Math.min(out+first-before,Math.max(match,before-out<cap?cap-before+out+250000:0)))
 }
 function separateMatches(outgoing,incoming){
  const bins=outgoing.filter(x=>x>0).sort((a,b)=>b-a),targets=incoming.filter(x=>x>0).sort((a,b)=>b-a)
@@ -976,7 +1006,7 @@ function findOffers(){
  pauseDraft();resetFinder()
  const send=s.roster.find(p=>p.id===$('finderPlayer').value&&p.owner===$('finderTeam').value)
  const eligible=p=>p&&sheet(p)?.[4]&&p.salary>0&&p.salary===amount(sheet(p)[4])
- if(send&&conditions(send,false).length){$('finderStatus').textContent=send.name+' · '+conditions(send,false).join(' · ');return}
+ if(send&&conditions(send,false,false).length){$('finderStatus').textContent=send.name+' · '+conditions(send,false,false).join(' · ');return}
  if(!eligible(send)){ $('finderStatus').textContent='Select a standard contract with a verified cap hit. Two-way, custom and unverified contracts are excluded.';return }
  const focus=$('finderFocus').value,ourDepth=depth(send.owner)
  const options=[]
@@ -1033,12 +1063,13 @@ function evaluateDeal(preview,seats,routes,probe,managers=s.control){
  if(probe&&!preview)return false
  const say=x=>probe?false:($('msg').textContent=x)
  const moves=seats.flatMap(t=>list(t).filter(p=>routes.has(p.id)).map(p=>({p,from:t,to:routes.get(p.id)})))
+ if(s.lastTradeDate&&tradeDay()<s.lastTradeDate)return say('Choose a date on or after '+s.lastTradeDate+' or undo your previous trade.')
  if(!moves.length||moves.length!==routes.size||moves.some(m=>m.from===m.to||!seats.includes(m.to)))return say('Choose a destination for each asset you want to trade.')
  const money=n=>'$'+n.toLocaleString('en-US'),salary=z=>z.reduce((n,p)=>n+(p.salary||0),0)
  const [cap,ap1,ap2]=['cap','ap1','ap2'].map(k=>Math.round(+$(k).value*1e6))
  if(!(cap>0&&ap1>cap&&ap2>ap1))return say('Check the cap and apron amounts. Each must exceed the previous amount.')
  const val=z=>z.reduce((n,p)=>n+(p.name?p.value:pickValue(p)),0)
- const missing=[],issues=[],cpu=[],limits={...s.limits},used={...s.creditUsed}
+ const missing=[],issues=[],cpu=[],limits={...s.limits},used={...s.creditUsed},viaException=new Set()
  const report=seats.map(t=>{
  let o=moves.filter(m=>m.from===t).map(m=>m.p),i=moves.filter(m=>m.to===t).map(({p})=>bonus(p)?{...p,salary:p.salary+bonusModel(p).add}:p)
  if(!o.length||!i.length)missing.push(t)
@@ -1047,31 +1078,36 @@ function evaluateDeal(preview,seats,routes,probe,managers=s.control){
  const count=s.roster.filter(p=>p.owner===t&&sheet(p)?.[4]!=='0').length+ i.filter(p=>p.name&&sheet(p)?.[4]!=='0').length-o.filter(p=>p.name&&sheet(p)?.[4]!=='0').length
  if(s.snapshot&&count>15)issues.push(t+' · '+count+' standard contracts. Clear a roster spot or adjust the deal.')
  if(s.snapshot&&count<14)issues.push(t+' · Below 14 standard contracts. Review roster minimum and timing in sandbox.')
- let before=teamTotal(t),out=salary(o),inc=salary(i),after=before-out+inc
+ const before=teamTotal(t),out=o.reduce((n,p)=>n+outgoingMatch(p),0)
+ const payrollOut=salary(o),payrollIn=salary(i),after=before-payrollOut+payrollIn
+ const matching=i.map(p=>rookieMatch(p)?{...p,salary:rookieMatch(p)}:p)
+ const inc=salary(matching)
+ const exceptionNeeded=before-payrollOut+inc>cap+250000
+ if(exceptionNeeded)i.filter(p=>p.name).forEach(p=>viaException.add(p.id))
  if(o.some(p=>p.original==='NYK'&&p.n<=16&&p.owner==='NOP'))issues.push(t+' · New Orleans receives the Knicks first only at 17–30.')
  if(o.some(p=>sheet(p)?.[4]==='0'))issues.push(t+' includes a two-way deal. Use sandbox for this scenario.')
  const prior=hardCap(t)
  const room=prior?apronValue(prior)-before:Infinity
- const max=Math.min(salaryLimit(before,out,cap,ap1),Math.max(0,out+room))
- const credit=inc>max&&after<=ap1&&before>=cap&&(!prior||after<=apronValue(prior))?matchCredit(t,i,inc-max):null
- const regular=credit?i.filter(p=>!credit.group.includes(p)):i
+ const max=Math.min(salaryLimit(before,out,cap,ap1),Math.max(0,payrollOut+room+inc-payrollIn))
+ const credit=inc>max&&after<=ap1&&before>=cap&&(!prior||after<=apronValue(prior))?matchCredit(t,matching,inc-max):null
+ const regular=credit?matching.filter(p=>!credit.group.includes(p)):matching
  if(credit)used[credit.id]=(used[credit.id]||0)+Math.min(credit.left,credit.total)
  if(prior&&after>apronValue(prior))issues.push(t+' · '+(s.snapshot&&existingCaps[t]===prior?'Existing':'Simulated')+' apron '+prior+' hard cap exceeded by '+money(after-apronValue(prior))+'.')
  else if(!credit&&inc>max)issues.push(t+' · '+(after>ap1?'First apron':'Salary match')+' · Reduce incoming by '+money(inc-max)+'.')
- const combined=o.filter(p=>p.salary>0).length>1&&after>cap+100000&&!separateMatches(o.map(p=>p.salary),regular.map(p=>p.salary))
+ const combined=o.filter(p=>p.salary>0).length>1&&exceptionNeeded&&!separateMatches(o.map(outgoingMatch),regular.map(p=>p.salary))
  for(const p of o){
-  const flags=conditions(p,combined)
+  const flags=conditions(p,combined,false)
   if(flags.length)issues.push(t+' · '+labelAsset(p)+' · '+flags.join(' · '))
  }
  if(combined&&after>ap2)issues.push(t+' · Second apron: incoming salaries require combining outgoing contracts.')
- if(credit||(after>cap+100000&&inc>out))limits[t]=1
+ if(credit||(exceptionNeeded&&inc>out))limits[t]=1
  else if(combined&&!limits[t])limits[t]=2
  if(limits[t]&&(!prior||limits[t]<prior)&&after>(limits[t]===1?ap1:ap2))issues.push(t+' · Above simulated apron '+limits[t]+' hard cap.')
  issues.push(...pickWarnings(t,moves))
  if(!managers.includes(t)&&val(i)<val(o)*.95)cpu.push(t)
- return t+' · Model grade '+rating+' ('+(delta>0?'+':'')+delta.toFixed(1)+'%) · Out '+money(out)+' · In '+money(inc)+' · Standard limit '+money(max)+(credit?' · '+credit.name+' exception for '+credit.group.map(p=>p.name).join(', ')+' · '+money(credit.total)+' absorbed · '+money(Math.max(0,credit.left-credit.total))+' left · first apron enforced':'')+(prior?' · Apron '+prior+' hard cap room after trade '+money(apronValue(prior)-after):'')+' · Cap estimate '+money(before)+' → '+money(after)
+ return t+' · Model grade '+rating+' ('+(delta>0?'+':'')+delta.toFixed(1)+'%) · Out '+money(out)+' · In '+money(inc)+(out!==payrollOut||inc!==payrollIn?' · Actual payroll out '+money(payrollOut)+' / in '+money(payrollIn):'')+' · Standard limit '+money(max)+(credit?' · '+credit.name+' exception for '+credit.group.map(p=>p.name).join(', ')+' · '+money(credit.total)+' absorbed · '+money(Math.max(0,credit.left-credit.total))+' left · first apron enforced':'')+(prior?' · Apron '+prior+' hard cap room after trade '+money(apronValue(prior)-after):'')+' · Cap estimate '+money(before)+' → '+money(after)
  }).join('\n')
- const summary=moves.map(m=>m.from+' → '+m.to+' · '+labelAsset(m.p)).join('\n')
+ const summary=moves.map(m=>m.from+' → '+m.to+' · '+labelAsset(m.p)+(rookieMatch(m.p)?' · rookie extension estimate '+money(rookieMatch(m.p)):'')).join('\n')
  const bonuses=moves.filter(m=>bonus(m.p)).map(({p,to})=>{const b=bonusModel(p);return p.name+' · '+bonus(p)+'% · before limits '+money(b.gross)+' · '+to+' cap increase '+money(b.add)+(b.manual?' (entered)':' (estimated)')+' · incoming salary '+money(p.salary+b.add)})
  const info=tradeDay()+' · '+summary+'\n\n'+report+'\n'+(bonuses.length?bonuses.join('\n')+'\n':'')
  if(missing.length)return say(info+'Each team must send and receive an asset. Check '+missing.join(', ')+'.')
@@ -1080,7 +1116,7 @@ function evaluateDeal(preview,seats,routes,probe,managers=s.control){
  if(screen&&cpu.length)issues.push('CPU declined for insufficient return: '+cpu.join(', '))
  if(probe)return issues.length===0
  if(preview||(screen&&issues.length))return say(info+(issues.join('\n')||'Trade screen passed on loaded data.')+(screen?'':' Sandbox allows overrides.'))
- snap();if(screen){s.limits=limits;s.creditUsed=used;}moves.forEach(({p,to})=>{if(bonus(p)){p.salary+=bonusModel(p).add;p.bonusSettled=true;delete p.bonusOverride}p.owner=to});measure('trade');s.history.push((screen?"Trade screen":"Sandbox")+" · "+info+issues.join("\n"));render();say('Trade accepted · '+(screen?'Trade screen':'Sandbox')+'\n'+info)
+ snap();s.lastTradeDate=tradeDay();if(screen){s.limits=limits;s.creditUsed=used;}moves.forEach(({p,to})=>{if(bonus(p)){p.salary+=bonusModel(p).add;p.bonusSettled=true;delete p.bonusOverride}if(p.name){if(screen&&viaException.has(p.id))p.lockUntil=lockEnd(tradeDay());else delete p.lockUntil}p.owner=to});measure('trade');s.history.push((screen?"Trade screen":"Sandbox")+" · "+info+issues.join("\n"));render();say('Trade accepted · '+(screen?'Trade screen':'Sandbox')+'\n'+info)
 }
 function syncControl(){
  if(!s)return
