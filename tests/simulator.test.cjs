@@ -230,3 +230,26 @@ for(let i=0;i<1200;i++){
  if(order.indexOf('LAC')<3)assert.equal(owner(q,'LAC'),'LAC')
 }
 `))
+test('Future drafts resume independently, support undo and reject corrupted saves',()=>run(`
+$('labYear').value='2028'
+futureStart()
+labRun('next')
+const selected=lab.results[0].player
+$('labYear').value='2029'
+switchClass()
+labRun('all')
+assert.equal(lab.results.length,59)
+const saved=JSON.parse(localStorage.getItem(labStore))
+assert(validLab(saved.years[2029],2029))
+futureSaves={};lab=null;loadClasses()
+assert.equal(lab.results.length,59)
+undoFuture()
+assert.equal(lab.results.length,58)
+$('labYear').value='2028';switchClass()
+assert.equal(lab.results[0].player,selected)
+undoFuture()
+assert.equal(lab.pool.length,classes[2028].length)
+assert.equal(current().n,1)
+saved.years[2029].results[0].owner='???'
+assert(!validLab(saved.years[2029],2029))
+`))
