@@ -177,3 +177,23 @@ assert(packages.length>0)
 for(const o of packages)assert(evaluateDeal(true,[o.t,o.u],o.map,true,[o.t]))
 assert.equal(JSON.stringify(s),original)
 `))
+test('Cap-room allowance, indexed band, extension matching and aggregation dates',()=>run(`
+const cap=164961000,first=209015000
+$('cap').value=cap/1e6
+assert.equal(salaryLimit(cap-1000000,0,cap,first),1250000)
+assert.equal(salaryLimit(cap+10000000,12000000,cap,first),12000000+Math.floor(7500000*cap/136021000))
+assert.equal(salaryLimit(first+1,10000000,cap,first),10000000)
+assert.equal(lockEnd('2026-12-16'),'2027-02-10')
+assert.equal(lockEnd('2026-12-31'),'2027-02-28')
+const c=s.roster.find(p=>p.name==='Cason Wallace')
+assert.equal(rookieMatch(c),Math.round((7420806+135000000)/6))
+assert.equal(c.salary,7420806)
+assert.equal(s.roster.filter(p=>rookieMatch(p)>0).length,7)
+const m=s.roster.find(p=>p.name==='Mike Conley')
+assert(outgoingMatch(m)<m.salary)
+s.tradeDate='2027-01-08'
+assert.equal(outgoingMatch(m),m.salary)
+m.lockUntil='2027-02-10'
+assert(conditions(m,true,false).some(v=>v.includes('aggregation')))
+assert(!conditions(m,false,false).some(v=>v.includes('aggregation')))
+`))
