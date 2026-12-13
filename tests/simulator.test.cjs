@@ -350,3 +350,15 @@ assert.equal(scoutFor(stokes)[2],'Larry Johnson')
 assert.equal(scoutFor(stokes)[5],'SAS')
 assert.equal(scoutFor('Unknown — PG'),null)
 `))
+test('Every prospect has two distinct era comparisons and a current roster match',()=>run(`
+const activeNames=new Set(s.roster.map(p=>p.name))
+for(const x of s.players){
+ const r=scoutFor(x)
+ assert(activeNames.has(r[7]),x)
+ assert(!activeNames.has(r[2]),x)
+ assert(r[8].length>30)
+ const report=scoutingReport(x)
+ assert(report.includes(esc(r[7]))&&report.includes(esc(r[8])))
+ assert(scoutSummary(x).includes(esc(r[7])))
+}
+`))
