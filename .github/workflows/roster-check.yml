@@ -1,0 +1,17 @@
+name: Check simulator and NBA rosters
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 13 * * *"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test tests/simulator.test.cjs
+      - run: python3 tools/check_rosters.py
