@@ -362,3 +362,25 @@ for(const x of s.players){
  assert(scoutSummary(x).includes(esc(r[7])))
 }
 `))
+test('Official order can be restored after a custom draw and never overwrites a live pick',()=>run(`
+const saved=projection.map(p=>p.slice())
+const actual=saved.slice()
+;[actual[0],actual[1]]=[actual[1],actual[0]]
+const release={date:'2027-05-20',official:actual,seed:seed.map(p=>p[1])}
+assert(!useSeason({...release,official:actual.slice(1)}))
+assert(useSeason(release))
+usePublished()
+assert.equal(current().original,actual[0][1])
+lastDraw=draw16()
+applyDraw()
+assert.equal(s.picks[30].original,lastDraw[15][1])
+assert.equal(s.picks[45].original,lastDraw[0][1])
+assert(customOrder)
+usePublished()
+assert(!customOrder)
+assert.deepEqual(s.picks.map(p=>p.original),actual.map(p=>p[1]))
+s.picks[0].player=s.players[0]
+refreshSeason({...release,official:saved},s)
+assert.equal(s.picks[0].original,actual[0][1])
+assert.equal(s.picks[0].player,s.players[0])
+`))
