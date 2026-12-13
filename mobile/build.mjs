@@ -4,7 +4,7 @@ import sharp from 'sharp'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 mkdirSync('www',{recursive:true})
-for(const name of ['index.html','rotation.svg','rotation.webmanifest','full-scope.svg','carson.json'])copyFileSync('../'+name,'www/'+name)
+for(const name of ['index.html','standings.html','standings.json','rotation.svg','rotation.webmanifest','full-scope.svg','carson.json'])copyFileSync('../'+name,'www/'+name)
 const cap=(...args)=>execFileSync(process.execPath,['node_modules/@capacitor/cli/bin/capacitor',...args],{stdio:'inherit'})
 for(const platform of ['android','ios'])if(!existsSync(platform))cap('add',platform)
 cap('sync')
