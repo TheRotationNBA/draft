@@ -54,6 +54,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, help="Read local NBA team pages named by team code")
     parser.add_argument("--apply", action="store_true", help="Refresh reconciled rosters and salaries")
+    parser.add_argument('--espn',action='store_true',help='Use ESPN for membership and retain verified player metadata')
     args = parser.parse_args()
     page = Path("index.html")
     html = page.read_text(encoding="utf-8")
@@ -80,8 +81,33 @@ def main():
             raise ValueError(f"{code} wrong team, season or roster size")
         return [(r["PLAYER"], (code, r["POSITION"], str(r["NUM"] or ""))) for r in rows]
 
+    def alternate(code):
+        abbr={'GSW':'GS','NOP':'NO','WAS':'WSH','UTA':'UTAH','SAS':'SA','NYK':'NY'}.get(code,code)
+        url='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/'+abbr.lower()+'/roster'
+        data=json.loads((args.cache.parent/'espn'/code).read_text() if args.cache else download(url))
+        if data['team']['abbreviation']!=abbr or data['season']['year']!=2027 or not 10<=len(data['athletes'])<=25:
+            raise ValueError(f'{code} invalid ESPN team or season')
+        names={canonical(p[1]):p for p in book}
+        matched=[]
+        for player in data['athletes']:
+            old=names.get(canonical(player['displayName']))
+            if old is None:
+                print(f'::warning::{code} has an additional ESPN listing. No addition without a matching NBA record and salary sheet.')
+                continue
+            matched.append((old[1],(code,old[2],old[3])))
+        return matched
+
+    import subprocess
+    reader=alternate if args.espn else read_team
+    try:
+        initial=reader('BOS')
+    except (subprocess.SubprocessError,ValueError,KeyError):
+        if args.espn or args.cache:raise
+        print('NBA roster unavailable. Using ESPN team membership with existing numbers and positions.')
+        reader=alternate
+        initial=reader('BOS')
     with ThreadPoolExecutor(max_workers=4) as pool:
-        pairs = [p for group in pool.map(read_team, clubs) for p in group]
+        pairs = initial+[p for group in pool.map(reader,[code for code in clubs if code!='BOS']) for p in group]
     current = dict(pairs)
     saved = {row[1]:row[0] for row in book}
     if len(current) != len(pairs) or len(saved) != len(book):
