@@ -333,3 +333,20 @@ for(const name of ['Cameron Boozer','Victor Wembanyama','Luke Kornet','Keldon Jo
 assert(count>0)
 assert.equal(JSON.stringify(s),state)
 `))
+test('Every 2027 prospect has a named style, comparison, scouting question and franchise fit',()=>run(`
+assert.equal(Object.keys(scouting2027).length,98)
+for(const x of s.players){
+ const r=scoutFor(x)
+ assert(r,x)
+ assert(r[0][0]&&r[0][1]&&r[0][3])
+ assert(r.slice(1).every(v=>v.length))
+ assert(clubs[r[5]])
+ assert(scoringCheck(x,r))
+}
+function scoringCheck(x,r){return scoutingReport(x).includes(esc(r[2]))&&scoutingReport(x).includes(clubs[r[5]][0])}
+s.players.reverse()
+const stokes=s.players.find(x=>x.startsWith('Tyran Stokes'))
+assert.equal(scoutFor(stokes)[2],'Larry Johnson')
+assert.equal(scoutFor(stokes)[5],'SAS')
+assert.equal(scoutFor('Unknown — PG'),null)
+`))
