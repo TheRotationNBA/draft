@@ -1,0 +1,13 @@
+<svg viewBox="4 -50 360 360" role="img" aria-label="The Rotation basketball logo" class="emblem" xmlns="http://www.w3.org/2000/svg">
+<rect x="4" y="-50" width="360" height="360" fill="#08090d"/><defs>
+<radialGradient id="ball" cx="38%" cy="24%" r="80%"><stop stop-color="#ff9380"/><stop offset=".26" stop-color="#ff393b"/><stop offset=".65" stop-color="#dc001e"/><stop offset=".9" stop-color="#640014"/><stop offset="1" stop-color="#ff1737"/></radialGradient>
+<linearGradient id="metal" x2=".15" y2="1"><stop stop-color="white"/><stop offset=".45" stop-color="#a6b1c2"/><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="#747886"/></linearGradient>
+<pattern id="pebble" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#09040a"/><circle cx="3.5" cy="3.5" r=".9" fill="#09040a"/></pattern>
+<clipPath id="disk"><circle r="85"/></clipPath></defs>
+<g transform="translate(184 130)">
+<g class="orbit" fill="none"><circle r="118" stroke="#ff394f" stroke-width="3" stroke-dasharray="1 7" opacity=".65"/><circle r="109" stroke="#eee" stroke-width="2" stroke-dasharray="34 12 3 8 60 200"/><circle r="105" stroke="#f20e2d" stroke-width="5" stroke-dasharray="93 57 6 173"/></g>
+<g transform="rotate(-19)"><ellipse rx="176" ry="39" fill="none" stroke="#fb1238" stroke-width="5"/>
+<circle r="93" fill="#08080c" stroke="url(#metal)" stroke-width="5"/><circle r="85" fill="url(#ball)"/><circle r="85" opacity=".25" fill="url(#pebble)"/>
+<g clip-path="url(#disk)" transform="rotate(-14)" fill="none" stroke="#0e090e" stroke-width="7"><path d="M-89 0Q-4 -21 89 0M-16 -88Q17 0 -16 88M-67 -70C-2 -45 -8 34 -68 67M57 -74C6 -48 4 40 58 78"/></g>
+<path d="M-142 19Q-68 43 54 26Q156 12 174 -6Q165 19 62 39Q-52 60 -142 19" fill="url(#metal)" stroke="#100b10" stroke-width="3"/>
+<path d="M-165 15Q-105 60 30 49Q-96 77 -165 15" fill="#ff143a"/></g></g></svg>
