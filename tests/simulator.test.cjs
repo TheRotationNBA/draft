@@ -311,3 +311,25 @@ assert(hasDevelopmentYears(prospect))
 assert(refusal([prospect,s.picks[21]],[role,s.picks[19]]).includes('multiple team options'))
 assert.equal(refusal([prospect],[role,s.picks[0]]),'')
 `))
+test('Active player searches screen both front offices in all priorities',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
+const state=JSON.stringify(s)
+let count=0
+for(const name of ['Cameron Boozer','Victor Wembanyama','Luke Kornet','Keldon Johnson','Khaman Maluach',"De'Aaron Fox"]){
+ const p=s.roster.find(x=>x.name===name)
+ $('finderTeam').value=p.owner;$('finderPlayer').value=p.id
+ for(const f of ['room','picks','balanced']){
+  $('finderFocus').value=f;findOffers()
+  for(const d of finderResults){
+   count++
+   assert.equal(refusal([p],d.pack),'')
+   assert.equal(refusal(d.pack,[p]),'')
+   assert(finderPass(d))
+   if(f==='room')assert(d.saving>0)
+   if(f==='picks')assert(d.pack.length>1)
+  }
+ }
+}
+assert(count>0)
+assert.equal(JSON.stringify(s),state)
+`))
