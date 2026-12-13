@@ -14,6 +14,28 @@
 #installGuide{width:min(440px,92vw);border:1px solid #484854;border-top:4px solid #ff2946;border-radius:14px;padding:22px;background:#121219;color:white}#installGuide::backdrop{background:#000b}
 @media(max-width:650px){input,select,textarea{font-size:16px}nav a,button:not(.inspect){min-height:44px}#installApp{width:auto}body{padding-bottom:env(safe-area-inset-bottom)}}
 @media(display-mode:standalone){#installApp{display:none}header{padding-top:env(safe-area-inset-top)}}
+
+.scopeCard{color:white;line-height:1.4;border-radius:16px;border:1px solid #54303d;background:radial-gradient(ellipse at 0 0,#4b1020,transparent 60%),#111219;border-top:3px solid #ff2946}
+.scopeCard img{width:76px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.scopeCard h2{font:900 clamp(23px,3vw,32px)/1.1 Arial,sans-serif;letter-spacing:-1px;text-transform:none;margin:5px 0;color:white}
+.scopeCard p{font:15px/1.45 Arial,sans-serif;color:#dde0e8;margin:7px 0 13px;max-width:58ch}
+.scopeCard small{color:#ff96a4;font:700 12px var(--mono);letter-spacing:1px}
+.scopeCard .scopeLink{display:inline-block;padding:13px 16px;border-radius:8px;background:#c70e30;color:white;text-decoration:none;font-weight:bold;text-align:center;min-height:44px}
+.scopeCard .scopeLink:hover{background:#ac0826}
+#newsletter{margin:28px 0 0;padding:clamp(16px,3vw,32px)}
+.scopeIntro{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.scopeIntro>div{flex:1 1 330px}
+#scopeForm{margin-top:16px}
+#scopeForm summary{cursor:pointer;color:#ffb5bf;font-weight:bold}
+#scopeForm iframe{display:block;border:0;background:white;color-scheme:light;margin:14px auto;width:min(100%,480px);height:330px;border-radius:10px}
+#scopePopup{position:fixed;z-index:1001;inset:auto 16px max(16px,env(safe-area-inset-bottom)) auto;width:min(390px,calc(100vw - 32px));max-height:80dvh;overflow:auto;padding:22px;box-shadow:0 14px 50px #000a}
+#scopePopup[hidden]{display:none}
+#scopePopup img{width:52px;display:block;margin-bottom:10px}
+#scopePopup h2{font-size:26px}
+#scopeClose{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;font-size:24px;background:transparent;border:0}
+#scopeLater{background:transparent;border:0;text-decoration:underline;color:#ddd;min-height:44px}
+@media(max-width:600px){.scopeIntro{gap:12px}.scopeCard img{width:58px}#scopePopup{padding:17px}.scopeCard .scopeLink{width:100%}#scopeLater{width:100%}}
+@media print{#scopePopup,#newsletter{display:none!important}}
 </style><header><div class="hero"><div><small class="eyebrow">THE FULL SCOPE <i></i> BASKETBALL</small><div class="brand">THE <span>ROTATION</span></div><h1>2027 NBA Draft &amp; Trade Machine</h1><button id="installApp" class="primary">Install app</button><span id="connection" role="status"></span></div><svg viewBox="0 0 360 260" role="img" aria-label="The Rotation basketball logo" class="emblem" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="ball" cx="38%" cy="24%" r="80%"><stop stop-color="#ff9380"/><stop offset=".26" stop-color="#ff393b"/><stop offset=".65" stop-color="#dc001e"/><stop offset=".9" stop-color="#640014"/><stop offset="1" stop-color="#ff1737"/></radialGradient>
@@ -57,7 +79,14 @@
 <button onclick="profile(true)">Create account</button><button onclick="profile(false)">Sign in</button>
 <details><summary>Alternative · private save code</summary><p>Create a private code to save the current simulation. Use the same code on another device to open or update it. Updates are manual. Anyone with the code can read or replace this save. Lost codes cannot be recovered. Keep a separate local save.</p><label>Private code <input id="cloudKey" type="password" autocomplete="off" spellcheck="false"></label><button onclick="$('cloudKey').type=$('cloudKey').type==='password'?'text':'password'">Show / hide</button><button onclick="navigator.clipboard.writeText($('cloudKey').value).then(()=>$('syncStatus').textContent='Code copied.').catch(()=>$('syncStatus').textContent='Reveal and copy the code manually.')">Copy</button><button onclick="cloud('new')">Create cloud save</button><button onclick="cloud('open')">Open save</button></details><button disabled id="cloudUpdate" onclick="cloud('update')">Update save</button><button onclick="closeLocker()">Sign out</button><button onclick="removeLocker()">Delete cloud save</button><p role="status" id="syncStatus"></p><small>Encrypted in this browser before upload. Includes the main draft, current trade and working board. Includes 2028 and 2029 progress when saved. Restoring a class replaces its local copy.</small></details><button onclick="load()">Load quick save</button><div class="posts" id="savedList"></div></section>
 <section id="community"><small class="eyebrow">THE ROTATION / FAN FORUM</small><h2>Community</h2><p>Anyone can read posts. To publish a draft, share a trade with the community or comment, sign in with a free GitHub account. Posts and comments are public.</p><p><a class="joinGH" target="_blank" rel="noopener noreferrer" href="https://github.com/signup">Register free on GitHub ↗</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/login">Sign in to GitHub ↗</a></p>
-<button class="primary" onclick="action('Talk','post')">New discussion</button><button onclick="action('Draft','post')">Post draft</button><button onclick="action('Trade','post')">Post trade</button><button onclick="refreshFeed()">Refresh posts</button><div class="posts" aria-live="polite" id="publicPosts"><p>Select Refresh posts to load the community.</p></div><a href="https://github.com/TheRotationNBA/draft/issues" target="_blank" rel="noopener">Open threads ↗</a></section></main>
+<button class="primary" onclick="action('Talk','post')">New discussion</button><button onclick="action('Draft','post')">Post draft</button><button onclick="action('Trade','post')">Post trade</button><button onclick="refreshFeed()">Refresh posts</button><div class="posts" aria-live="polite" id="publicPosts"><p>Select Refresh posts to load the community.</p></div><a href="https://github.com/TheRotationNBA/draft/issues" target="_blank" rel="noopener">Open threads ↗</a></section><div id="newsletter" class="scopeCard" role="region" aria-labelledby="scopeTitle">
+<div class="scopeIntro"><img src="./full-scope.svg" loading="lazy" alt=""><div><small>FROM NICK TORREY</small><h2 id="scopeTitle">The Full Scope</h2><p>Get NBA and NFL analysis in your inbox, plus access to The Rotation, our monthly sports magazine.</p></div>
+<a class="scopeLink" href="https://thefullscope.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack ↗</a></div>
+<details id="scopeForm"><summary>Sign up here with email</summary><p>Substack hosts the signup form. If it doesn’t load, <a href="https://thefullscope.substack.com/about" target="_blank" rel="noopener noreferrer">visit The Full Scope</a> to subscribe.</p></details></div></main>
+<div id="scopePopup" class="scopeCard" role="dialog" aria-labelledby="scopeInvitation" aria-describedby="scopePitch" hidden>
+<button id="scopeClose" aria-label="Close newsletter invitation">×</button><img src="./full-scope.svg" alt=""><small>THE FULL SCOPE · NICK TORREY</small>
+<h2 id="scopeInvitation">Who won the draft?</h2><p id="scopePitch">Get Nick’s take on the picks, trades and stories shaping the NBA and NFL. Subscribers also get The Rotation every month.</p>
+<a class="scopeLink" href="https://thefullscope.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack ↗</a><button id="scopeLater">Maybe later</button></div>
 <dialog id="composer" aria-label="Community post"><form method="dialog"><button>Close ×</button></form><h2>Community post</h2><p>New to GitHub? <a class="joinGH" target="_blank" rel="noopener noreferrer" href="https://github.com/signup">Register free on GitHub ↗</a> Then return here to review your post.</p><form onsubmit="preparePost(event)"><label>Title<input id="postTitle" required maxlength="80" placeholder="What’s your take?"></label><label>Message<textarea rows="4" id="postNote" maxlength="900" placeholder="Explain your picks or ask a question"></textarea></label><pre id="postPreview"></pre><p>Review on GitHub, then select Create to publish publicly. Keep the title prefix so your post appears here. Return and refresh the feed to see replies.</p><button class="primary">Review on GitHub ↗</button></form></dialog><footer>THE ROTATION &nbsp; / &nbsp; NICK TORREY &nbsp; / &nbsp; THE FULL SCOPE · Independent fan simulator</footer><dialog id="stopPanel" aria-labelledby="stopHeading"><h2 id="stopHeading">Draft stopped</h2><p id="stopInfo"></p><p>Your progress stays in this tab. Save before leaving to resume later.</p><button class="primary" onclick="resumeGame()">Resume draft</button><button onclick="this.closest('dialog').close()">Return to board</button><button onclick="$('stopPanel').close();action('Draft','save')">Save draft</button><button onclick="restartGame()">Restart draft</button></dialog><dialog id="artDialog"><form method="dialog"><button>Close ×</button> <a id="artLink" download>Download PNG</a></form><canvas id="shareCanvas" style="display:block;width:min(100%,540px)"></canvas></dialog><dialog id="card" aria-label="Player details"><form method="dialog"><button>Close ×</button></form><div id="cardData"></div></dialog><script>
 const T='ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split(' '),$=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const projection=[["NOP","MIL"],["OKC","LAC"],["IND","IND"],["CHI","CHI"],["ATL","NOP"],["HOU","BKN"],["MEM","UTA"],["SAC","SAC"],["CHA","CHA"],["HOU","PHX"],["CHA","DAL"],["ORL","ORL"],["OKC","DEN"],["MIA","MIA"],["WAS","WAS"],["GSW","GSW"],["UTA","CLE"],["LAC","TOR"],["NOP","NYK"],["SAS","ATL"],["MEM","MEM"],["PHX","MIN"],["POR","POR"],["DET","DET"],["BKN","HOU"],["BOS","BOS"],["OKC","SAS"],["PHI","PHI"],["MEM","LAL"],["TOR","OKC"],["PHI","MIA"],["NYK","WAS"],["WAS","DAL"],["UTA","DEN"],["UTA","ORL"],["WAS","PHX"],["WAS","GSW"],["SAC","CHA"],["SAC","SAC"],["IND","UTA"],["MIL","BKN"],["CHA","POR"],["OKC","CHI"],["NOP","IND"],["UTA","LAC"],["MIL","MIL"],["CHI","CLE"],["TOR","TOR"],["NYK","NYK"],["ATL","ATL"],["CHA","MEM"],["POR","NOP"],["POR","MIN"],["DET","DET"],["NYK","HOU"],["PHX","BOS"],["SAS","SAS"],["PHI","PHI"],["NOP","LAL"],["MIA","OKC"]];let base=projection.slice(),s,past=[];const boardSources=[["Tankathon","https://www.tankathon.com/big-board"],["No Ceilings V.3","https://www.noceilingsnba.com/p/2027-nba-draft-big-board-v3"],["CBS Sports","https://www.cbssports.com/nba/draft/prospect-rankings/"],["NBA Draft Room 2.0","https://nbadraftroom.com/2027-nba-draft-big-board-2-0/"],["FanSided via Yahoo Sports","https://sports.yahoo.com/nba/articles/2027-nba-draft-big-board-171513904.html"]]
 const rankRows=[["Tyran Stokes — SF",[1,1,1,2,2]],["Quentin Coleman — SG",[2,2,4,1,1]],["Caleb Holt — SG",[3,4,3,7,4]],["Jordan Smith Jr. — SG/PG",[4,5,5,8,7]],["Stefan Joksimović — PG/SG",[5,11,2,3,8]],["Ivan Kharchenkov — SF",[7,6,8,6,9]],["Bruce Branch III — SF",[6,3,6,4,20]],["Motiejus Krivas — C",[9,7,9,14,3]],["Amari Allen — SF",[8,9,7,10,11]],["Alijah Arenas — SG",[11,12,12,5,10]],["Colben Landrew — SF",[12,8,19,13,16]],["Patrick Ngongba II — C",[10,10,13,48,6]],["Thomas Haugh — PF",[14,14,11,9,40]],["Braylon Mullins — SG",[17,15,10,15,42]],["Davis Fogle — SG",[20,25,16,16,22]],["Tounde Yessoufou — SG/SF",[19,17,18,32,19]],["Billy Richmond III — SG/SF",[29,13,17,43,18]],["Malachi Moreno — C",[22,45,26,22,12]],["Obinna Ekezie Jr. — C",[25,21,15,12,61]],["David Mirkovic — PF",[30,40,14,19,33]],["Jason Crowe Jr. — PG",[15,28,28,20,47]],["Tyler Tanner — PG",[21,31,27,61,5]],["Luigi Suigo — C",[13,20,56,31,26]],["Dylan Mingo — PG",[26,23,61,21,17]],["Hugo Yimga-Moukouri — SF",[18,48,34,11,39]],["Andrej Stojakovic — SG",[27,32,33,17,43]],["Michael Ruzic — C",[23,61,20,46,14]],["Brandon McCoy Jr. — SG/PG",[61,16,24,41,23]],["Trey McKenney — SG",[34,22,42,25,61]],["Jeremy Fears Jr. — PG",[38,34,35,49,31]],["Daniel Jacobsen — C",[55,33,53,18,30]],["Miles Sadler — PG",[61,29,43,42,15]],["Christian Collins — SF/PF",[33,18,47,33,61]],["Matas Vokietaitis — C",[49,52,40,28,24]],["Jordan Scott — SF",[61,43,25,54,13]],["Austin Goosby — SG",[28,38,49,37,45]],["Cameron Williams — PF",[16,61,21,40,61]],["Dash Daniels — SG",[37,44,32,26,61]],["Adonis Ratliff — PF",[61,59,23,24,34]],["Pryce Sandfort — SF",[48,30,50,53,21]],["Dame Sarr — SG/SF",[39,19,31,61,61]],["Shelton Henderson — SF",[31,37,61,35,51]],["Alex Condon — PF/C",[36,39,29,55,61]],["Caleb Gaskins — PF",[61,24,30,51,55]],["Abdou Toure — SF",[61,26,48,29,61]],["Anthony Thompson — SF",[24,57,46,38,61]],["Brady Koehler — PF",[61,61,36,27,50]],["Na’jai Hines — C",[61,27,61,61,25]],["JJ Andrews — SF",[35,42,39,61,61]],["Miikka Muurinen — PF",[32,58,37,61,61]],["Milan Momcilovic — SF/PF",[44,54,51,39,61]],["Rueben Chinyelu — C",[46,47,45,56,59]],["Baba Oladotun — SF/PF",[40,56,38,61,61]],["Stefan Vaaks — G",[43,35,61,61,61]],["Cheickh Niang — SF",[61,61,61,30,52]],["Amare Bynum — PF",[61,61,22,61,61]],["Cameron Houindo — PF",[50,61,61,34,61]],["Isaiah Johnson — G",[61,49,61,61,35]],["Thijs De Ridder — PF",[61,61,61,23,61]],["Sayon Keita — C",[42,61,61,45,61]],["Ethan Brown — G",[61,61,61,61,27]],["Flory Bidunga — C",[52,46,55,61,57]],["Silas Demary Jr. — PG",[61,60,57,61,32]],["Arafan Diane — C",[61,36,61,61,53]],["Maximo Adams — F",[61,61,61,61,28]],["Trevin Jirak — F/C",[61,61,61,61,29]],["Juke Harris — SG",[41,50,61,61,61]],["Matt Able — SG/SF",[45,51,61,61,61]],["Tim Ibukunoluwa — PF",[61,61,61,36,60]],["Davion Thompson — G",[61,61,61,61,36]],["Klark Riethauser — SG",[47,61,61,50,61]],["Robert Wright III — PG",[61,61,41,61,56]],["Joe Philon III — SF",[61,61,61,44,54]],["Mercy Miller — G",[61,61,61,61,37]],["Jake Hall — G",[61,61,61,61,38]],["Kayden Mingo — G",[61,53,61,61,48]],["Toni Bryant — PF",[61,61,52,61,49]],["Darius Ratliff — C",[61,61,61,61,41]],["Deron Rippey Jr. — G",[61,41,61,61,61]],["Paul McNeil Jr. — SG",[58,61,61,61,44]],["Cayden Boozer — PG",[57,61,61,61,46]],["Amani Hansberry — PF",[61,61,44,61,61]],["Hamad Mousa — SF",[61,61,61,47,61]],["JoJo Tugler — PF",[51,61,61,61,61]],["Moustapha Thiam — C",[54,61,61,58,61]],["Ian Jackson — SG",[61,61,61,52,61]],["Nikolas Khamenia — SF/PF",[53,61,61,61,61]],["Kanon Catchings — SF",[61,61,54,61,61]],["Neoklis Avdalas — SG/SF",[56,61,61,59,61]],["John Mobley Jr. — G",[61,55,61,61,61]],["Marcus Ponder — C",[61,61,61,57,61]],["Blue Cain — SG",[61,61,58,61,61]],["Kashie Natt — G",[61,61,61,61,58]],["Miles Byrd — SG",[59,61,61,61,61]],["Sam Lewis — SF",[61,61,59,61,61]],["Collin Chandler — SG",[61,61,60,61,61]],["Pavle Backo — C",[61,61,61,60,61]],["Tomislav Ivisic — C",[60,61,61,61,61]]]
@@ -1545,4 +1574,41 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
   }).catch(()=>{document.getElementById('offlineInfo').textContent='Offline setup unavailable. Reconnect and reload to try again.'})
  }
 }
+</script><script>
+(()=>{
+ const popup=document.getElementById('scopePopup'),form=document.getElementById('scopeForm')
+ const key='rotation-scope-next',day=86400000
+ let timer
+ function dismiss(days=7){
+  clearTimeout(timer)
+  popup.hidden=true
+  try{localStorage.setItem(key,String(Date.now()+days*day))}catch{}
+ }
+ function invite(){
+  try{if(Number(localStorage.getItem(key))>Date.now())return}catch{}
+  if(!navigator.onLine||document.hidden||location.hash||document.querySelector('dialog[open]')||document.activeElement!==document.body||playback!==null||s.picks.some(p=>p.player)||window.scrollY>160||document.getElementById('newsletter').getBoundingClientRect().top<innerHeight)return
+  popup.hidden=false
+  try{localStorage.setItem(key,String(Date.now()+day))}catch{}
+ }
+ document.getElementById('scopeClose').onclick=document.getElementById('scopeLater').onclick=()=>dismiss()
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)dismiss()})
+ document.addEventListener('pointerdown',e=>{
+  if(popup.contains(e.target))return
+  clearTimeout(timer)
+  if(!popup.hidden)dismiss()
+ })
+ window.addEventListener('hashchange',()=>{clearTimeout(timer);if(!popup.hidden)dismiss()})
+ window.addEventListener('scroll',()=>{if(window.scrollY>160&&!popup.hidden)dismiss()},{passive:true})
+ document.querySelectorAll('.scopeCard a').forEach(a=>a.addEventListener('click',()=>dismiss(90)))
+ form.addEventListener('toggle',()=>{
+  if(!form.open||form.querySelector('iframe'))return
+  dismiss(7)
+  const frame=document.createElement('iframe')
+  frame.title='Subscribe to The Full Scope by email'
+  frame.referrerPolicy='no-referrer'
+  frame.src='https://thefullscope.substack.com/embed'
+  form.append(frame)
+ })
+ timer=setTimeout(invite,7000)
+})()
 </script></html>
