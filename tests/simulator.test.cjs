@@ -130,11 +130,50 @@ for(let j=0;j<5;j++){
  assert.equal(ranks.join(','),Array.from({length:60},(_,i)=>i+1).join(','))
 }
 for(let i=1;i<rankRows.length;i++)assert(meanRank(rankRows[i-1][1])<=meanRank(rankRows[i][1]))
-assert.equal(rankIndex.get('Tyran Stokes — SF').avg,'1.4')
-assert.equal(rankIndex.get('Quentin Coleman — SG').avg,'2.0')
+for(const [player,ranks] of rankRows)assert.equal(rankIndex.get(player).avg,(ranks.reduce((a,b)=>a+b,0)/5).toFixed(1))
 assert.equal(s.players.length,98)
 s.strategy='rank'
 assert.equal(autoChoice(),s.players[0])
 s.picks[0].player=s.players[0]
 assert.equal(autoChoice(),s.players[1])
+`))
+test('Front office and both future classes preserve the main draft',()=>run(`
+s.strategy='gm'
+assert(s.players.includes(autoChoice()))
+assert(['Contend','Balanced','Rebuild','Manage payroll'].includes(planFor('BOS')))
+for(const year of [2028,2029]){
+ $('labYear').value=String(year)
+ futureStart()
+ assert.equal(lab.picks.length,60)
+ $('labPlayer').value='1'
+ const choice=lab.pool[1]
+ labRun('manual')
+ assert.equal(lab.results[0].player,choice)
+ labRun('all')
+ assert.equal(new Set(lab.results.map(p=>p.player)).size,60)
+ assert.equal(current().n,1)
+}
+`))
+test('Personal editor preserves consensus and requires a full unique board',()=>run(`
+editRanks()
+const original=s.players[0]
+moveRank(0,4)
+assert.equal(editor[3],original)
+assert(validBoard(editor))
+assert(!validBoard([...editor,editor[0]]))
+assert.equal(s.players[0],original)
+assert.equal(rankRows[0][0],original)
+`))
+test('Proposed acquisition packages pass without spending assets',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
+$('finderTeam').value='SAS'
+const original=JSON.stringify(s)
+for(const p of s.roster.filter(p=>p.owner!=='SAS'&&p.salary>0)){
+ $('acquirePlayer').value=p.id
+ proposeFor()
+ if(packages.length)break
+}
+assert(packages.length>0)
+for(const o of packages)assert(evaluateDeal(true,[o.t,o.u],o.map,true,[o.t]))
+assert.equal(JSON.stringify(s),original)
 `))
