@@ -6,10 +6,10 @@ with sync_playwright() as w:
   p=b.new_page(viewport={'width':width,'height':760})
   p.set_default_timeout(4000)
   p.route('https://**',lambda r:r.abort())
-  p.add_init_script("const nativeTimeout=window.setTimeout;window.setTimeout=(f,t,...a)=>nativeTimeout(f,t===7000?350:t,...a)")
   url=pathlib.Path('index.html').resolve().as_uri()
   p.goto(url)
-  p.locator('#scopePopup').wait_for()
+  assert p.locator('#scopePopup').is_visible()
+  assert p.locator('#scopePopup iframe').get_attribute('src')=='https://thefullscope.substack.com/embed'
   assert p.locator('.scopeCard .scopeLink').count()==2
   for a in p.locator('.scopeCard .scopeLink').all():
    assert a.get_attribute('href')=='https://thefullscope.substack.com/subscribe'
