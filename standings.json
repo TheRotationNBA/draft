@@ -51,6 +51,16 @@
    "last": "4-6",
    "streak": "L1"
   },
+  "CLE": {
+   "name": "Cleveland Cavaliers",
+   "conference": "East",
+   "rank": 9,
+   "w": 10,
+   "l": 15,
+   "gb": "7.5",
+   "last": "2-8",
+   "streak": "L3"
+  },
   "CHI": {
    "name": "Chicago Bulls",
    "conference": "East",
@@ -60,16 +70,6 @@
    "gb": "7.5",
    "last": "6-4",
    "streak": "W1"
-  },
-  "CLE": {
-   "name": "Cleveland Cavaliers",
-   "conference": "East",
-   "rank": 9,
-   "w": 10,
-   "l": 14,
-   "gb": "7",
-   "last": "3-7",
-   "streak": "L2"
   },
   "TOR": {
    "name": "Toronto Raptors",
@@ -224,7 +224,7 @@
   "DAL": {
    "name": "Dallas Mavericks",
    "conference": "West",
-   "rank": 7,
+   "rank": 8,
    "w": 13,
    "l": 10,
    "gb": "6",
@@ -234,12 +234,12 @@
   "GSW": {
    "name": "Golden State Warriors",
    "conference": "West",
-   "rank": 8,
-   "w": 13,
+   "rank": 7,
+   "w": 14,
    "l": 10,
-   "gb": "6",
-   "last": "5-5",
-   "streak": "W2"
+   "gb": "5.5",
+   "last": "6-4",
+   "streak": "W3"
   },
   "POR": {
    "name": "Portland Trail Blazers",
@@ -356,8 +356,8 @@
    "IND"
   ],
   [
-   "GSW",
-   "GSW"
+   "CHA",
+   "DAL"
   ],
   [
    "LAC",
@@ -376,8 +376,8 @@
    "NYK"
   ],
   [
-   "CHA",
-   "DAL"
+   "GSW",
+   "GSW"
   ],
   [
    "SAS",
@@ -433,7 +433,7 @@
   ],
   [
    "WAS",
-   "GSW"
+   "DAL"
   ],
   [
    "NOP",
@@ -497,7 +497,7 @@
   ],
   [
    "WAS",
-   "DAL"
+   "GSW"
   ],
   [
    "ATL",
@@ -560,7 +560,7 @@
   "OKC",
   "DEN",
   "TOR",
-  "GSW"
+  "DAL"
  ],
  "official": null,
  "source": null
