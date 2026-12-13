@@ -406,3 +406,43 @@ proposeFor()
 assert(packages.some(o=>o.items[0]===wing))
 assert.equal(JSON.stringify(s),original)
 `))
+
+
+test('Trade comparisons distinguish package shape, pick range and partial matches',()=>run(`
+function comp(a,b,n=23){
+ const side=(str,from)=>Array.from(str,k=>({from,p:k==='P'?{name:'Player'}:{n:k==='S'?45:n,year:k==='F'?28:undefined}}))
+ return historicalMatch([...side(a,'A'),...side(b,'B')],['A','B'])
+}
+assert.match(comp('P','RP'),/Melton/)
+assert.match(comp('PR','P',4),/No close/)
+assert.match(comp('PPS','PPP'),/Anunoby/)
+assert.match(comp('PSS','PPF'),/Washington/)
+assert.match(comp('SSSSS','R'),/Oklahoma/)
+assert.match(comp('R','F',8),/Partial match/)
+assert.match(comp('P','P'),/Caruso/)
+`))
+test('Team plans affect borderline returns without changing the NBA check',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('length').value='60';start(false)
+const team=T.find(t=>planFor(t)==='Rebuild')
+const first={n:30,owner:team},second={n:31,owner:'ZZZ'}
+assert.equal(teamContext([first],[second]).points,-3)
+assert.equal(refusal([first],[second],{points:0}),'')
+assert.match(refusal([first],[second]),/offset the fit/)
+const a=s.picks[19],b=s.picks[24],pair=[a.owner,b.owner]
+$('mode').value='screen'
+evaluateDeal(false,pair,new Map([[a.id,pair[1]],[b.id,pair[0]]]),false,[pair[1]])
+assert.match($('decision').textContent,/Approved.*Declined by CPU/)
+assert.equal(a.owner,pair[0])
+`))
+
+test('A player swap can pass matching while the CPU protects its star',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('mode').value='screen'
+const star=s.roster.find(p=>p.name==='Cameron Boozer')
+for(const player of s.roster){
+ if(player.owner===star.owner||corePrice(player)||Math.abs(star.salary-player.salary)>3000000)continue
+ evaluateDeal(true,[star.owner,player.owner],new Map([[star.id,player.owner],[player.id,star.owner]]),false,[player.owner])
+ if($('decision').textContent.includes('Declined by CPU'))break
+}
+assert.match($('decision').textContent,/Approved.*Declined by CPU/)
+assert.equal(star.owner,'MEM')
+`))
