@@ -122,3 +122,19 @@ assert.equal(+sheet(white)[4],white.salary)
 undo()
 assert.equal(s.roster.find(p=>p.id===white.id).salary,original)
 `))
+test('Five-source average is complete, sorted and drives CPU best available',()=>run(`
+assert.equal(boardSources.length,5)
+assert.equal(rankIndex.size,98)
+for(let j=0;j<5;j++){
+ const ranks=rankRows.map(x=>x[1][j]).filter(n=>n!==61).sort((a,b)=>a-b)
+ assert.equal(ranks.join(','),Array.from({length:60},(_,i)=>i+1).join(','))
+}
+for(let i=1;i<rankRows.length;i++)assert(meanRank(rankRows[i-1][1])<=meanRank(rankRows[i][1]))
+assert.equal(rankIndex.get('Tyran Stokes — SF').avg,'1.4')
+assert.equal(rankIndex.get('Quentin Coleman — SG').avg,'2.0')
+assert.equal(s.players.length,98)
+s.strategy='rank'
+assert.equal(autoChoice(),s.players[0])
+s.picks[0].player=s.players[0]
+assert.equal(autoChoice(),s.players[1])
+`))
