@@ -144,13 +144,13 @@ assert(['Contend','Balanced','Rebuild','Manage payroll'].includes(planFor('BOS')
 for(const year of [2028,2029]){
  $('labYear').value=String(year)
  futureStart()
- assert.equal(lab.picks.length,60)
+ assert.equal(lab.picks.length,year===2029?59:60)
  $('labPlayer').value='1'
  const choice=lab.pool[1]
  labRun('manual')
  assert.equal(lab.results[0].player,choice)
  labRun('all')
- assert.equal(new Set(lab.results.map(p=>p.player)).size,60)
+ assert.equal(new Set(lab.results.map(p=>p.player)).size,lab.picks.length)
  assert.equal(current().n,1)
 }
 `))
@@ -196,4 +196,37 @@ assert.equal(outgoingMatch(m),m.salary)
 m.lockUntil='2027-02-10'
 assert(conditions(m,true,false).some(v=>v.includes('aggregation')))
 assert(!conditions(m,false,false).some(v=>v.includes('aggregation')))
+`))
+test('2028 and 2029 protections assign every slot once and preserve nonconditional trades',()=>run(`
+const owner=(a,t,r=1)=>a.find(p=>p.original===t&&p.round===r)?.owner
+const changed=s.future.find(p=>p.id==='28-ORL-R1')
+changed.owner='BOS'
+assert(!s.future.some(p=>reservedRights.has(p.id)))
+for(let i=0;i<1200;i++){
+ const a=labOrder(),b=labOrder(),p=resolveFuture(2028,a,a),q=resolveFuture(2029,b,a)
+ assert.equal(p.length,60)
+ assert.equal(q.length,59)
+ for(const rows of [p,q]){
+  assert.equal(new Set(rows.map(z=>z.round+z.original)).size,rows.length)
+  assert(rows.every(z=>T.includes(z.owner)))
+ }
+ assert.equal(owner(p,'ORL'),'BOS')
+ assert.equal(owner(p,a.find(t=>['GSW','MIL','OKC'].includes(t)),2),'BOS')
+ assert.equal(owner(p,'DEN',2),a.indexOf('DEN')<3?'DEN':'WAS')
+ assert.equal(owner(q,b.filter(t=>['DET','MIL','NYK'].includes(t))[2],2),'CHI')
+ assert.equal(owner(q,'LAC',2),'SAS')
+ assert.equal(owner(q,'LAL',2),'MEM')
+ assert.equal(owner(p,a.find(t=>['OKC','DAL'].includes(t))),'OKC')
+ assert.equal(owner(p,a.find(t=>['CHA','MIN'].includes(t))),'CHA')
+ if(a[0]==='BOS')assert.equal(owner(p,'BOS'),'BOS')
+ if(a.indexOf('LAC')>=16)assert.equal(owner(p,'LAC'),'BOS')
+ assert.equal(owner(q,'IND'),undefined)
+ assert.equal(owner(q,'LAL'),'DAL')
+ const order=b.filter(t=>t!=='IND')
+ const trio=order.filter(t=>['DAL','PHX','HOU'].includes(t))
+ assert.equal(owner(q,trio[2]),'NOP')
+ assert.equal(owner(q,order.filter(t=>['BOS','MIL','POR'].includes(t))[1]),'WAS')
+ if(order.indexOf('ORL')<2){assert.equal(owner(q,'ORL'),'ORL');assert.equal(owner(q,'ORL',2),'MEM')}
+ if(order.indexOf('LAC')<3)assert.equal(owner(q,'LAC'),'LAC')
+}
 `))
