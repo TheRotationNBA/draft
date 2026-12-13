@@ -1,5 +1,8 @@
 name: Refresh simulator data
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roster-check.yml', 'tools/refresh_board.py', 'tools/check_rosters.py']
   workflow_dispatch:
   schedule:
     - cron: "23 13 * * *"
@@ -21,12 +24,13 @@ jobs:
         id: rankings
         continue-on-error: true
         run: python3 tools/refresh_board.py --apply
-      - name: Check all rosters and update verified metadata
+      - name: Check NBA team rosters and salary sheets
         id: rosters
         continue-on-error: true
         run: python3 tools/check_rosters.py --apply
       - run: node --test tests/simulator.test.cjs
       - name: Publish validated data changes
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
