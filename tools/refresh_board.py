@@ -48,6 +48,10 @@ def norm(s):
     k=re.sub('(iii|ii|jr|sr)$','',re.sub('[^a-z]','',unicodedata.normalize('NFD',s.lower())))
     return {'matthewable':'mattable','milonmomcilovic':'milanmomcilovic','junimobley':'johnmobley','nikkhamenia':'nikolaskhamenia'}.get(k,k)
 
+def download(url):
+    import subprocess
+    return subprocess.check_output(['curl','--fail','--silent','--show-error','--location','--proto','=https','--retry','1','--max-time','35',url],timeout=85).decode()
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--cache',type=Path)
@@ -66,7 +70,7 @@ def main():
         if args.cache:
             data=(args.cache/(['tank','nc','cbs','room','yahoo'][j]+'.html')).read_text()
         else:
-            with urlopen(url,timeout=35) as response: data=response.read().decode()
+            data=download(url)
         if '2027' not in data: raise ValueError('Unexpected draft year')
         rows=names(Page(data),j)[:60]
         if [k for k,p in rows]!=list(range(1,61)): raise ValueError(f'{label} incomplete or out of order')
