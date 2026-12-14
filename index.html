@@ -1745,7 +1745,7 @@ function preparePost(e){
  window.open(link,'_blank','noopener,noreferrer')
 }
 async function getPublic(path){
- let r=await fetch(apiURL+path,{credentials:'omit',referrerPolicy:'no-referrer'})
+ let r=await fetch(apiURL+path,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
  if(!r.ok)throw Error()
  return await r.json()
 }
