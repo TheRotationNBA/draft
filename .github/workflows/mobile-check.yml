@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","macos-26"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     defaults:
@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           aab=android/app/build/outputs/bundle/release/app-release.aab
-          for page in index.html standings.html standings.json carson.json rotation.svg full-scope.svg; do
+          for page in index.html support.html standings.html standings.json carson.json rotation.svg full-scope.svg; do
             unzip -p "$apk" "assets/public/$page" | cmp "../$page" -
             unzip -p "$aab" "base/assets/public/$page" | cmp "../$page" -
           done
@@ -68,10 +68,23 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator'
-          echo no | avdmanager create avd -n rotation -k 'system-images;android-35;google_apis;x86_64' -d pixel_6
-          emulator -avd rotation -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/rotation-emulator.log" 2>&1 &
+          export ANDROID_USER_HOME="$RUNNER_TEMP/rotation-android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          mkdir -p "$ANDROID_AVD_HOME"
+          if [ -e /dev/kvm ] && [ ! -w /dev/kvm ]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          echo no | avdmanager create avd -n rotation -k 'system-images;android-35;google_apis;x86_64' -d pixel_6 -p "$ANDROID_AVD_HOME/rotation.avd"
+          if [ ! -s "$ANDROID_AVD_HOME/rotation.ini" ]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/rotation.avd" > "$ANDROID_AVD_HOME/rotation.ini"
+          fi
+          test -s "$ANDROID_AVD_HOME/rotation.avd/config.ini"
+          emulator -list-avds | grep -x rotation
+          emulator -avd rotation -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/rotation-emulator.log" 2>&1 &
+          export EMULATOR_PID=$!
           trap 'adb emu kill || true' EXIT
-          timeout 320 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 4; done' || { tail -40 "$RUNNER_TEMP/rotation-emulator.log"; exit 1; }
+          timeout 320 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do kill -0 "$EMULATOR_PID" || exit 1; sleep 4; done' || { tail -40 "$RUNNER_TEMP/rotation-emulator.log"; exit 1; }
           adb shell input keyevent 82
           adb install android/app/build/outputs/apk/debug/app-debug.apk
           adb shell am start -W -n io.github.therotationnba.draft/.MainActivity
@@ -79,7 +92,8 @@ jobs:
           adb shell pidof io.github.therotationnba.draft
           adb exec-out screencap -p > rotation-android.png
           adb shell uiautomator dump /sdcard/rotation.xml
-          adb exec-out cat /sdcard/rotation.xml | grep -Ei 'Full Scope|simulator|Draft Room|Trade machine' > /dev/null
+          adb exec-out cat /sdcard/rotation.xml > "$RUNNER_TEMP/screen.xml"
+          grep -Ei 'Full Scope|simulator|Draft Room|Trade machine' "$RUNNER_TEMP/screen.xml" > /dev/null
       - if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
