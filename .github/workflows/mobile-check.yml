@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15-intel]
+        os: [ubuntu-latest, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     defaults:
@@ -61,6 +61,31 @@ jobs:
           name: rotation-unsigned-android-bundle
           path: mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+      - name: Check app launch on an Android emulator
+        if: runner.os == 'Linux'
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator'
+          echo no | avdmanager create avd -n rotation -k 'system-images;android-35;google_apis;x86_64' -d pixel_6
+          emulator -avd rotation -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/rotation-emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 320 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 4; done' || { tail -40 "$RUNNER_TEMP/rotation-emulator.log"; exit 1; }
+          adb shell input keyevent 82
+          adb install android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell am start -W -n io.github.therotationnba.draft/.MainActivity
+          sleep 12
+          adb shell pidof io.github.therotationnba.draft
+          adb exec-out screencap -p > rotation-android.png
+          adb shell uiautomator dump /sdcard/rotation.xml
+          adb exec-out cat /sdcard/rotation.xml | grep -Ei 'Full Scope|simulator|Draft Room|Trade machine' > /dev/null
+      - if: always() && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotation-android-preview
+          path: mobile/rotation-android.png
+          if-no-files-found: warn
       - if: runner.os == 'macOS'
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
 
