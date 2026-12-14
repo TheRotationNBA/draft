@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     defaults:
@@ -55,10 +55,12 @@ jobs:
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
 
       - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/App.app Rotation-Simulator.zip
+      - if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
           name: rotation-ios-simulator
-          path: mobile/build/Build/Products/Debug-iphonesimulator/App.app
+          path: mobile/Rotation-Simulator.zip
           if-no-files-found: error
       - if: runner.os == 'macOS'
         name: Launch The Rotation on a simulated iPhone
