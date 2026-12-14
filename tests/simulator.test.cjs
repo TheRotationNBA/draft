@@ -4,7 +4,7 @@ const test=require('node:test')
 const vm=require('node:vm')
 function run(checks){
 const elements={},storage={}
-const document={getElementById:id=>elements[id]??={value:'',style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},setAttribute(){},scrollIntoView(){},querySelectorAll:()=>[],addEventListener(){}},querySelectorAll:()=>[],addEventListener(){}}
+const document={createElement:()=>({}),getElementById:id=>elements[id]??={value:'',replaceChildren(){},append(){},style:{},dataset:{},classList:{toggle(){},add(){},remove(){}},setAttribute(){},scrollIntoView(){},querySelectorAll:()=>[],addEventListener(){}},querySelectorAll:()=>[],addEventListener(){}}
 const localStorage={getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}
 const alert=console.log
 const src=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
@@ -445,4 +445,36 @@ for(const player of s.roster){
 }
 assert.match($('decision').textContent,/Approved.*Declined by CPU/)
 assert.equal(star.owner,'MEM')
+`))
+
+test('Recover mid-draft negotiations, apply sandbox once and resume all 60 picks',()=>run(`
+$('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('length').value='60';start(false)
+next();next()
+seats=T.slice(0,10);s.control=[seats[0]]
+const players=seats.map(t=>list(t).find(p=>p.name))
+players.forEach((p,i)=>routes.set(p.id,seats[(i+1)%10]))
+$('mode').value='screen'
+recordRound('You');save();routes.clear();load()
+assert.equal(routes.size,10)
+assert.equal(rounds.length,1)
+assert.equal(current().n,3)
+$('mode').value='sandbox';trade(false)
+assert.equal($('decision').textContent,'Completed in Sandbox')
+assert.equal(s.history.length,1)
+players.forEach((p,i)=>assert.equal(s.roster.find(x=>x.id===p.id).owner,seats[(i+1)%10]))
+assert.equal(routes.size,0)
+trade(false)
+assert.equal(s.history.length,1)
+s.strategy='gm';sim(true);save();undo();load()
+assert.equal(new Set(s.picks.map(p=>p.player)).size,60)
+assert.ok(s.picks.every(p=>p.player))
+`))
+
+test('Chicago includes Peterson once and respects his signing window',()=>run(`
+const players=s.roster.filter(p=>p.name==='Drew Peterson')
+assert.equal(players.length,1)
+assert.equal(players[0].salary,1750000)
+assert.equal(players[0].years,1)
+assert.equal(teamTotal('CHI'),167731340)
+assert.match(conditions(players[0]).join(' '),/Mar 13/)
 `))
