@@ -478,3 +478,13 @@ assert.equal(players[0].years,1)
 assert.equal(teamTotal('CHI'),167731340)
 assert.match(conditions(players[0]).join(' '),/Mar 13/)
 `))
+
+test('Roster and consensus board portraits supply HTTPS images with initials fallback',()=>run(`
+for(const name of [...s.roster.map(p=>p.name),...rankRows.map(row=>row[0])]){
+ const html=portrait(name)
+ assert.match(html,/src="https:\\/\\//,name)
+ assert.match(html,/data-initials="[A-Z]+"/,name)
+ assert.ok(html.includes('onerror="this.remove()"'))
+}
+assert.ok(!portrait('Custom Prospect — PG').includes('<img'))
+`))
