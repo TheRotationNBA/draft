@@ -1,0 +1,41 @@
+name: Weekly prospect board
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 14 * * 1'
+  push:
+    paths: ['.github/workflows/consensus.yml']
+permissions:
+  contents: write
+concurrency:
+  group: rotation-consensus
+  cancel-in-progress: false
+jobs:
+  consensus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source coverage and player identity
+        run: |
+          if ! python3 tools/refresh_consensus.py --apply; then
+            echo "Board unchanged. Check source availability and names before updating." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - run: node --test tests/simulator.test.cjs
+      - name: Publish only validated changes
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "All 300 rankings checked. No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Refresh consensus from five complete 2027 boards"
+          git push origin HEAD:main
