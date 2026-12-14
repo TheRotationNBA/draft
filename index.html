@@ -1763,7 +1763,7 @@ async function refreshFeed(){
  const rows=(await getPublic('?state=open&sort=updated&per_page=100')).filter(r=>!r.pull_request&&/^\[Rotation (Draft|Trade|Talk)\] /i.test(r.title)&&Number.isSafeInteger(r.number))
  el.innerHTML=rows.map(r=>{
  const n=r.number
- return '<article><small>'+esc(r.title.split(']')[0].slice(10))+' · @'+esc(r.user?.login)+' · '+new Date(r.created_at).toLocaleDateString()+'</small><h3>'+esc(r.title.slice(r.title.indexOf(']')+1))+'</h3><pre>'+plainBody(r.body)+'</pre><button onclick="readReplies('+n+')">'+Number(r.comments)+' comments</button> <a target="_blank" rel="noopener noreferrer" href="'+boardURL+'/'+n+'">Comment on GitHub ↗</a><div id="replies'+n+'"></div></article>'
+ return '<article><small>'+esc(r.title.split(']')[0].slice(10))+' · @'+esc(r.user?.login)+' · '+new Date(r.created_at).toLocaleDateString()+'</small><h3>'+esc(r.title.slice(r.title.indexOf(']')+1))+'</h3><pre>'+plainBody(r.body)+'</pre><button onclick="readReplies('+n+')">'+(Number.isInteger(r.comments)?r.comments+(r.comments===1?' comment':' comments'):'Read comments')+'</button> <a target="_blank" rel="noopener noreferrer" href="'+boardURL+'/'+n+'">Comment on GitHub ↗</a><div id="replies'+n+'"></div></article>'
  }).join('')||'<p>No community posts yet. Start a discussion or post your first mock draft.</p>'
  feedReady=true
  }catch{el.textContent='The feed could not load. Use Open threads below to view posts and comment on GitHub.'}
