@@ -9,7 +9,8 @@ const localStorage={getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v}
 const alert=console.log
 const src=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 
-vm.runInNewContext(src+'\n'+checks,{document,localStorage,alert,assert,console,clearInterval,setInterval})
+const fixedDate=class extends Date{constructor(...args){super(...(args.length?args:['2026-12-12T17:00:00Z']))}}
+vm.runInNewContext(src+'\n'+checks,{Date:fixedDate,document,localStorage,alert,assert,console,clearInterval,setInterval})
 }
 test('Projected lottery, pick protections and rollover obligations',()=>run(`
 assert.equal(Object.keys(existingCaps).length,23)
@@ -487,4 +488,15 @@ for(const name of [...s.roster.map(p=>p.name),...rankRows.map(row=>row[0])]){
  assert.ok(html.includes('onerror="this.remove()"'))
 }
 assert.ok(!portrait('Custom Prospect — PG').includes('<img'))
+`))
+
+test('New trade date follows Eastern time and respects the deadline',()=>run(`
+assert.equal(initialTradeDay(new Date('2026-12-15T04:59:59Z')),'2026-12-14')
+assert.equal(initialTradeDay(new Date('2026-12-15T05:00:00Z')),'2026-12-15')
+assert.equal(initialTradeDay(new Date('2027-04-01')),'2027-02-11')
+assert.equal(initialTradeDay(new Date('2026-11-30')),'2026-12-12')
+setTradeDate('2027-01-09')
+assert.equal(tradeDay(),'2027-01-09')
+setTradeDate('2027-02-12')
+assert.equal(tradeDay(),'2027-01-09')
 `))
