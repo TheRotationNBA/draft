@@ -500,3 +500,19 @@ assert.equal(tradeDay(),'2027-01-09')
 setTradeDate('2027-02-12')
 assert.equal(tradeDay(),'2027-01-09')
 `))
+
+test('Elite draft slots require a strong return and compensation to move down',()=>run(`
+assert(s.snapshot)
+const [one,two]=s.picks
+const neutral={points:0}
+assert.match(refusal([one],[two],neutral),/Moving down/)
+assert.equal(refusal([two],[one],neutral),'')
+assert.equal(refusal([one],[two,s.picks[29]],neutral),'')
+assert.match(refusal([one],s.picks.slice(18,23),neutral),/top-ten/)
+`))
+test('One extra top-ten pick cannot cover two developing players',()=>run(`
+const pair=s.roster.filter(p=>!corePrice(p)&&hasDevelopmentYears(p)).slice(0,2)
+assert.equal(pair.length,2)
+assert.match(refusal(pair,[s.picks[0]]),/multiple team options/)
+assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/)
+`))
