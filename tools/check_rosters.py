@@ -142,6 +142,17 @@ def main():
         total=sum(int(v[0].lstrip('PT')) for v in players.values())
         if amounts[0]+amounts[1]!=164961000 or total>amounts[0]+5000000 or not 60000000<amounts[0]<450000000:
             raise ValueError(f'{team} cap reconciliation failed')
+        # The simulator models Peterson separately from Chicago's listed cap hit.
+        # Exclude his listed hit from both totals so teamTotal adds the model once.
+        if team == 'CHI':
+            listed = players.get(canonical('Drew Peterson'))
+            if listed != ['1689256', 'RFA', '', '', '', '']:
+                raise SystemExit('Review Drew Peterson contract and Chicago payroll estimate.')
+            amounts = amounts.copy()
+            amounts[0] -= int(listed[0])
+            for i in range(1, len(amounts)):
+                amounts[i] += int(listed[0])
+            total -= int(listed[0])
         clubs[team][3:5]=[amounts,total]
         if flag:hard[team]=flag
         else:hard.pop(team,None)
@@ -150,6 +161,8 @@ def main():
         if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
             raise ValueError('Invalid roster metadata')
         years=sheets[team][2][canonical(row[1])]
+        if row[1] == 'Drew Peterson':
+            years = ['1750000', *years[1:]]
         if row[1] in special and (years!=row[4:] or team!=row[0]):
             raise SystemExit('Special salary terms need a new allocation check for '+row[1])
         row[0]=team
