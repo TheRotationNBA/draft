@@ -1,0 +1,20 @@
+name: Verify disposable cloud save recovery
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/cloud-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - run: python tests/live_recovery.py
