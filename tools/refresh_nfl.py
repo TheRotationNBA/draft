@@ -124,7 +124,7 @@ for a,t in teams.items():
   for p in group['items']:
    if p['id'] in seen:continue
    seen.add(p['id']);name=p['fullName'];k=norm(name);sh=sheets.get(k,{})
-   players.append([a,name,p['position']['abbreviation'],int(p['id']),p.get('age',0),sh.get(2026,[0])[0],*sh.get(2027,[0,0,0])[:3],max(sh,default=0),group['position']=='injuredReserveOrOut', *sh.get(2027,[0,0,0,None,None,None])[3:],[sh.get(y,[0])[0] for y in range(2028,2033)]])
+   players.append([a,name,p['position']['abbreviation'],int(p['id']),p.get('age',0),sh.get(2026,[0])[0],*sh.get(2027,[0,0,0])[:3],max(sh,default=0),group['position']=='injuredReserveOrOut', *sh.get(2027,[0,0,0,None,None,None])[3:],[sh.get(y,[0])[0] for y in range(2028,2033)],sh.get(2026,[None]*5)[4],[sh.get(y,[None]*5)[4] for y in range(2028,2033)]])
 assert len(players)>1600
 board={}
 for e in doc('tank').xpath('//*[@class="mock-row-player"]/..'):
