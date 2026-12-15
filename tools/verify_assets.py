@@ -55,7 +55,7 @@ book=field(',book=')
 clubs=field('const clubs=')
 codes=field('const faceCodes=')
 names=[r[1] for r in book]+[r[0].split(' — ')[0] for r in field('const rankRows=')]
-allowed={'cdn-img.zerozero.pt','www.lequipe.fr','cdn.prod.website-files.com','lba-media.s3.eu-south-1.amazonaws.com','www.aba-liga.com','images2.minutemediacdn.com'}
+allowed={'cdn-img.zerozero.pt','www.nanterre92.com','cdn.prod.website-files.com','lba-media.s3.eu-south-1.amazonaws.com','www.aba-liga.com','images2.minutemediacdn.com'}
 def image(name):
     try:
         c=codes[name]
