@@ -119,12 +119,23 @@ for a,t in teams.items():
    if not hit or not dead:continue
    sheets.setdefault(n,{})[yr]=[hit,money(clean(dead[0])),max(0,hit-money(clean(cells[2]))-money(clean(cells[3]))),money(clean(late[0])) if late else None,money(clean(cells[1])),money(clean(cells[9]))]
  assert sum(2027 in v for v in sheets.values())>10,a
+ reserves={}
+ for table in d.xpath('//*[@id="y2026"]//table[contains(@class,"non-active")]'):
+  if table.getprevious() is None or clean(table.getprevious()) not in ('Injured Reserve','Physically Unable to Perform','Non-Football Injury'):continue
+  for row in table.xpath('./tbody/tr[td]|./tr[td]'):
+   if len(row)!=2 or not row[0].xpath('.//a'):continue
+   key=norm(clean(row[0]))
+   reserves[key]=money(clean(row[1])) if key not in reserves else 0
  for group in read('r/'+a)['athletes']:
   if group['position'] in ['practiceSquad','suspended']:continue
   for p in group['items']:
    if p['id'] in seen:continue
    seen.add(p['id']);name=p['fullName'];k=norm(name);sh=sheets.get(k,{})
-   players.append([a,name,p['position']['abbreviation'],int(p['id']),p.get('age',0),sh.get(2026,[0])[0],*sh.get(2027,[0,0,0])[:3],max(sh,default=0),group['position']=='injuredReserveOrOut', *sh.get(2027,[0,0,0,None,None,None])[3:],[sh.get(y,[0])[0] for y in range(2028,2033)],sh.get(2026,[None]*5)[4],[sh.get(y,[None]*5)[4] for y in range(2028,2033)]])
+   players.append([a,name,p['position']['abbreviation'],int(p['id']),p.get('age',0),sh.get(2026,[reserves.get(k,0) if group['position']=='injuredReserveOrOut' else 0])[0],*sh.get(2027,[0,0,0])[:3],max(sh,default=0),group['position']=='injuredReserveOrOut', *sh.get(2027,[0,0,0,None,None,None])[3:],[sh.get(y,[0])[0] for y in range(2028,2033)],sh.get(2026,[None]*5)[4],[sh.get(y,[None]*5)[4] for y in range(2028,2033)]])
+   contract=p.get('contract') or {}
+   amount=contract.get('salary')
+   if players[-1][15] is None and (contract.get('season') or {}).get('year')==2026 and isinstance(amount,int) and 0<amount<200000000:
+    players[-1].append(amount)
 assert len(players)>1600
 board={}
 for e in doc('tank').xpath('//*[@class="mock-row-player"]/..'):
@@ -132,9 +143,11 @@ for e in doc('tank').xpath('//*[@class="mock-row-player"]/..'):
  if rank!='NR' and (not rank.isdigit() or int(rank)>500):continue
  n=clean(e.xpath('.//*[@class="mock-row-name"]')[0]);pos=e.get('data-pos');school=e.xpath('.//img/@alt')[0];dims=e.xpath('.//*[@class="section height-weight"]/div')
  stats=[clean(x[0])+' '+clean(x[1]) for x in e.xpath('.//*[@class="stat"]')if len(x)>1][:4]
+ if school=="Notre Dame" and n=="Tae Johnson":n="Brauntae Johnson"
  board.setdefault(norm(n),[n,pos,school,' '.join(map(clean,dims)),int(rank) if rank!='NR' else 0,0,stats,0])
 for cell in doc('cbs').xpath('//td[contains(@class,"cell-rank")]'):
  r=cell.getparent();rank,n,school,yr,pos,pr,ht,wt=map(clean,r[:8])
+ if school=="Notre Dame" and n=="Tae Johnson":n="Brauntae Johnson"
  x=board.setdefault(norm(n),[n,pos,school,ht+' · '+wt+' lbs',0,0,[],0]);x[5]=int(rank)
  if not x[6]:
   stats=r.getnext().xpath('.//table//tr')
