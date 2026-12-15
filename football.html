@@ -288,11 +288,32 @@ function franchise(){
 function cashCell(p){
  return '<div class=salaryCell><b>'+money(salary(p)??(season===2026?p[17]:null))+'</b><small>'+(season===2026&&salary(p)==null&&p[17]?'ESPN SALARY':'BASE SALARY')+'</small></div><div class=salaryCell><b>'+money(hit(p))+'</b><small>CAP HIT</small></div>'
 }
+const transactionNotes={
+4686338:['ARI','Waived with an injury settlement in 2026','www.azcardinals.com/team/transactions/2026'],
+4034959:['CAR','Released from the practice squad on Oct 6, 2026','www.panthers.com/news/panthers-make-a-series-of-roster-moves-during-bye-week'],
+3116136:['DET','Retired in 2023','www.cbssports.com/nfl/news/lions-justin-jackson-retires-from-nfl-at-age-27-becomes-second-rb-over-past-month-to-abruptly-call-it-quits/'],
+5083287:['JAX','Waived from injured reserve with a settlement in 2026','www.rotowire.com/football/player/devon-marshall-19963'],
+4045161:['LAR','Released from injured reserve with a settlement in 2026','www.rotowire.com/football/player/zech-mcphearson-15558'],
+4429891:['NYG','Waived from injured reserve in 2026','www.rotowire.com/football/player/dj-james-17751'],
+4430185:['NYJ','Waived from injured reserve with a settlement in 2026','www.cbssports.com/fantasy/football/news/caullin-lacy-let-go-with-injury-settlement/']
+}
+function priorDeal(p){
+ const note=transactionNotes[p[3]]
+ return note&&note[0]===p[0]&&!p.moved&&!p[9]&&!p[17]&&!p[5]&&!p[6]&&p[15]==null&&p[12]==null&&!p[14].some(Boolean)&&!spotRows.has(p[3]+'-'+season)
+}
 function drawPay(){
  let get=p=>metric==='hit'?hit(p):salary(p)
  let rows=R.filter(p=>(allClubs||p[0]===team)&&(p[1]+' '+p[2]+' '+p[0]).toLowerCase().includes(salaryQuery.trim().toLowerCase())).sort((a,b)=>(get(b)??-1)-(get(a)??-1)||a[1].localeCompare(b[1]))
+ const past=rows.filter(priorDeal),panel=$('transactions')
+ rows=rows.filter(p=>!priorDeal(p))
+ panel.hidden=!past.length
+ panel.open=!!salaryQuery.trim()&&past.length>0
+ panel.innerHTML='<summary>Transaction history · '+past.length+'</summary><p>These roster records have no confirmed current contract in this snapshot. Settlement amounts and past earnings are excluded.</p>'+past.map(p=>{
+ const [,reason,url]=transactionNotes[p[3]]
+ return '<p><strong>'+p[1]+' · '+p[0]+' · '+p[2]+'</strong><br>'+reason+' · <a href="https://'+url+'" target="_blank" rel="noopener">Source ↗</a></p>'
+ }).join('')
  $('countSalary').textContent=rows.length+' players · '+rows.filter(p=>salary(p)!=null).length+' with listed base salary · '+rows.filter(p=>hit(p)!=null).length+' with cap hit'+(season===2026?' · '+rows.filter(p=>p[17]&&salary(p)==null).length+' with ESPN salary only · '+rows.filter(p=>salary(p)==null&&!p[17]).length+' unavailable':'')
- $('salaryRows').innerHTML=rows.map(p=>'<div class=payrow><div class=playerName>'+face(p[3],"nfl")+'<div><b>'+p[1]+'</b><br>'+p[0]+' · '+p[2]+(p[10]?' · IR/out':'')+source2026(p)+'</div></div>'+cashCell(p)+externalPay(p)+'<details><summary>Contract details</summary>'+terms(p)+'<p>Last active contract year listed by OTC '+(p[9]||'—')+'</p></details></div>').join('')||'<p>No players match this search.</p>'
+ $('salaryRows').innerHTML=rows.map(p=>'<div class=payrow><div class=playerName>'+face(p[3],"nfl")+'<div><b>'+p[1]+'</b><br>'+p[0]+' · '+p[2]+(p[10]?' · IR/out':'')+source2026(p)+'</div></div>'+cashCell(p)+externalPay(p)+'<details><summary>Contract details</summary>'+terms(p)+'<p>Last active contract year listed by OTC '+(p[9]||'—')+'</p></details></div>').join('')||(past.length?'<p>See transaction history above.</p>':'<p>No players match this search.</p>')
  $('salaryRows').scrollTop=0
 }
 function payRoom(){
@@ -301,7 +322,7 @@ function payRoom(){
  <div class=bar><select aria-label="Contract year" onchange="season=+this.value;render()">${[2026,2027,2028,2029,2030,2031,2032].map(y=>'<option '+(y===season?'selected':'')+'>'+y+'</option>').join('')}</select>
  <select aria-label="Salary sort" onchange="metric=this.value;drawPay()"><option value=hit>Highest cap hit</option><option value=base ${metric==='base'?'selected':''}>Highest base salary</option></select>
  <input type=search id=salarySearch aria-label="Find a player" placeholder="Player, position or team" oninput="salaryQuery=this.value;drawPay()"></div>
- <p id=countSalary></p><p>Figures from <a href="https://overthecap.com/salary-cap/${allClubs?'':T[team].slug}" target="_blank" rel="noopener">Over The Cap</a>. Compare on <a target="_blank" rel="noopener" href="https://www.spotrac.com/nfl${allClubs?'':'/'+T[team].slug+'/cap/_/year/'+season}">Spotrac ↗</a>. A dash means unavailable. Simulated moves change 2027 cap estimates only.</p>
+ <details id=transactions class=rights hidden></details><p id=countSalary></p><p>Figures from <a href="https://overthecap.com/salary-cap/${allClubs?'':T[team].slug}" target="_blank" rel="noopener">Over The Cap</a>. Compare on <a target="_blank" rel="noopener" href="https://www.spotrac.com/nfl${allClubs?'':'/'+T[team].slug+'/cap/_/year/'+season}">Spotrac ↗</a>. A dash means unavailable. Simulated moves change 2027 cap estimates only.</p>
  <p>Base salaries and cap hits come from Over the Cap. Dated links mark individual contract checks. Where SalaryLeaks disagreed, the simulator uses the Over the Cap base salary. Practice squad pay can cover part of the season. Unconfirmed or terminated deals may have no current salary. Where a 2026 base is missing, ESPN salary may include bonuses. These figures are excluded from base salary sorting, CSV comparisons and trade calculations. A dash means unavailable.</p><details class=rights><summary>Compare a Spotrac CSV</summary><p>Use a CSV you have permission to use. Include Player and Base Salary, with optional Team, Year and Cap Hit. Without Year, the selected season applies. Values stay in this tab and do not change simulation totals.</p><input aria-label="Spotrac CSV" type=file accept=".csv,.tsv" onchange="importPay(this)"><button onclick="spotRows.clear();spotNote='';render()">Clear comparison</button><p role=status id=spotNote>${spotNote}</p></details><div class=list id=salaryRows></div>`
 }
 
