@@ -200,8 +200,17 @@ function reportCard(){
  return scores.length?'<h2>'+badge(mine)+mine+' · Class grade '+grade(scores.reduce((a,b)=>a+b,0)/scores.length)+'</h2><p>Average pick value, capped at 1.6 per selection.</p>':'No picks for this team.'
 }
 function pickGrade(i,n){return grade((i+16)/(n+16))}
-const transfers={"2028-7-BAL": "ARI", "2028-7-JAX": "ARI", "2028-7-NE": "ARI", "2028-5-JAX": "ATL", "2028-6-BAL": "ATL", "2028-6-KC": "BAL", "2028-7-NYG": "BAL", "2028-5-TEN": "CHI", "2028-2-LAR": "CLE", "2029-3-LAR": "CLE", "2028-6-NO": "DAL", "2028-6-JAX": "GB", "2028-5-SEA": "IND", "2028-6-CAR": "LAC", "2028-7-NYJ": "LAC", "2028-7-CLE": "LAR", "2028-7-GB": "LAR", "2028-6-MIA": "NE", "2028-7-NO": "NE", "2028-6-ARI": "NO", "2028-6-HOU": "NO", "2028-7-DAL": "NO", "2028-7-KC": "NYG", "2028-6-DET": "NYJ", "2028-7-SEA": "NYJ", "2028-1-NE": "PHI", "2028-2-BAL": "PHI", "2028-2-DAL": "PIT", "2028-6-GB": "PIT", "2028-1-CHI": "TEN", "2028-7-HOU": "NE"}
-const protectedRights=new Set(['2028-6-JAX','2028-6-KC','2028-7-NYJ','2028-7-SEA','2029-1-LAR','2029-3-LAR','2028-7-NE','2028-7-NO','2028-6-GB','2028-6-MIA','2028-6-HOU','2028-6-ARI','2028-7-NYG','2028-7-GB','2028-7-KC','2028-7-JAX'])
+const transfers={"2028-7-BAL": "ARI", "2028-7-JAX": "ARI", "2028-7-NE": "NO", "2028-5-JAX": "ATL", "2028-6-BAL": "ATL", "2028-6-KC": "BAL", "2028-7-NYG": "BAL", "2028-5-TEN": "CHI", "2028-2-LAR": "CLE", "2029-3-LAR": "CLE", "2028-6-NO": "DAL", "2028-6-JAX": "GB", "2028-5-SEA": "IND", "2028-6-CAR": "LAC", "2028-7-NYJ": "LAC", "2028-7-CLE": "LAR", "2028-7-GB": "LAR", "2028-6-MIA": "NE", "2028-7-NO": "ARI", "2028-6-ARI": "NO", "2028-6-HOU": "NO", "2028-7-DAL": "NO", "2028-7-KC": "NYG", "2028-6-DET": "NYJ", "2028-7-SEA": "NYJ", "2028-1-NE": "PHI", "2028-2-BAL": "PHI", "2028-2-DAL": "PIT", "2028-6-GB": "PIT", "2028-1-CHI": "TEN", "2029-7-NE": "MIA"}
+const protectedRights=new Set(["2028-6-JAX","2028-6-GB","2028-6-KC","2028-6-BAL","2028-6-ARI","2028-7-NYJ","2028-7-SEA","2029-1-LAR","2029-3-LAR"])
+const reviewedPicks={"2028-6-JAX":["gb","McCord and Johnson trades · Green Bay and public pick trackers disagree on which sixth went to Pittsburgh."],"2028-6-GB":["gb","Johnson trade · The original sixth-round slot is disputed."],"2028-6-KC":["p9","Pounds trade · Baltimore reports a conditional pick."],"2028-6-BAL":["rr","Neuzil trade · The condition and original slot are unresolved."],"2028-6-ARI":["p6","Godchaux trade · New Orleans could receive a 2027 pick instead."],"2028-7-NYJ":["se","Taylor trade · Conditional pick for the Chargers."],"2028-7-SEA":["p2","Charles trade · Conditional pick for the Jets."],"2029-1-LAR":["gar","Garrett trade · Cleveland could receive this first instead of the third if he is traded to the AFC North."],"2029-3-LAR":["gar","Garrett trade · This third could become a first."],"2028-6-MIA":["mi","Wallace trade · Miami to New England."],"2029-7-NE":["mi","Wallace trade · New England to Miami."],"2028-6-HOU":["ho","Kroeger trade · Houston to New Orleans."],"2028-7-NE":["p3","Polk trade · New England to New Orleans."],"2028-7-NO":["kin","Projected path via Houston and New England to Arizona in the Kiner trade."],"2028-7-JAX":["p7","Long trade · Jacksonville to Arizona."],"2028-7-KC":["kc","Ezeudu trade · Kansas City to New York."],"2028-7-NYG":["ny","Okoye trade · Giants to Baltimore."],"2028-7-GB":["p5","Redman trade · Green Bay to Los Angeles."]}
+const reviewedPlayers={"4428811":["ARI","ARI","Injury settlement in September"],"4687513":["CAR","CAR","Placed on injured reserve in October. Updated base pay unconfirmed"],"3124058":["CHI","CHI","Practice squad release on Oct 5"],"4034861":["DET","dt","Practice squad release on Nov 17"],"3138744":["LV","LV","Practice squad release in October"],"4038843":["LAR","LAR","Injury settlement in October"],"4429128":["MIN","MIN","Injury settlement in August"],"4367775":["NO","NO","Practice squad signing on Nov 18. Weekly pay unconfirmed"],"3129116":["SF","SF","Injury settlement in October"],"4240657":["TEN","tt","Multiple roster and practice squad moves. Full-season base unconfirmed"]}
+const reviewLinks={"ARI":"https://www.cbssports.com/fantasy/football/news/xavier-weaver-let-go-with-injury-settlement/","CAR":"https://www.panthers.com/news/panthers-placed-defensive-tackle-cam-jackson-on-ir-among-other-moves-taylor-moton-turk-wharton-trevor-etienne","CHI":"https://www.chicagobears.com/team/transactions/2026","dt":"https://www.prideofdetroit.com/detroit-lions-news/181599/detroit-lions-create-practice-squad-spot-wednesday-roster-moves","LV":"https://www.cbssports.com/fantasy/football/news/chris-myarick-released-from-practice-squad-643358/","LAR":"https://www.cbssports.com/fantasy/football/news/keir-thomas-parts-ways-with-rams/","MIN":"https://www.cbssports.com/fantasy/football/news/dwight-mcglothern-reaches-injury-settlement/","NO":"https://www.neworleanssaints.com/news/colby-sorsdal-new-orleans-saints-roster-moves-transactions-11-18-2026","SF":"https://www.cbssports.com/fantasy/football/news/brett-toth-gets-released-with-injury-settlement/","tt":"https://www.tennesseetitans.com/team/transactions/","gb":"https://www.packers.com/news/5-things-to-know-about-new-packers-rb-kaleb-johnson-aug-30-2026","mi":"https://www.patriots.com/news/patriots-trade-ol-caedan-wallace-to-the-miami-dolphins-re-sign-ls-niko-lalos","kc":"https://www.giants.com/news/joshua-ezeudu-trade-details-kansas-city-chiefs-nfl-draft-picks","ny":"https://www.giants.com/news/giants-trade-2028-draft-pick-for-defensive-lineman-c-j-okoye-baltimore-ravens-international-pathway-player-program","p7":"https://www.jaguars.com/news/trade-jaguars-acquire-sixth-round-selection-in-2028-nfl-draft-from-arizona-cardinals","p5":"https://www.packers.com/news/packers-agree-to-terms-on-trade-with-rams-aug-30-2026","p6":"https://www.nfl.com/news/jessie-bates-jaguars-falcons-trade","p9":"https://www.baltimoreravens.com/news/diego-pounds-traded-ravens-to-chiefs-53-man-roster-cut-deadline-deal-2026","p2":"https://www.newyorkjets.com/news/jets-trade-irv-charles-to-seahawks-05-27-2026","ho":"https://www.neworleanssaints.com/team/transactions/2026","rr":"https://www.baltimoreravens.com/news/ravens-trade-ryan-neuzil-andrew-vorhees-offensive-lineman-atlanta-falcons","se":"https://www.chargers.com/news/acquire-trevor-penning-saints-conditional-pick-jets-jasir-taylor-2025","gar":"https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-browns-conditional-third-round-pick-becomes-first-round-pick-if-rams-trade-garrett-to-afc-north","p3":"https://www.nfl.com/news/patriots-trading-second-year-wr-ja-lynn-polk-to-saints-for-draft-picks","kin":"https://www.patriots.com/news/patriots-acquire-rb-corey-kiner-in-a-trade-with-arizona-release-rb-hassan-haskins"}
+function reviewLink(item){return '<br><small>'+item.at(-1)+' <a target="_blank" rel="noopener" href="'+reviewLinks[item.at(-2)]+'">Source ↗</a></small>'}
+function statusNote(p){
+ const a=reviewedPlayers[p[3]]
+ if(!a||a[0]!==p[0]||p.moved||p[15]!=null||!p[17]||activeDate!=='2026-12-15')return ''
+ return reviewLink(a)
+}
 function buildRights(){
  const list=[]
  for(const year of [2028,2029])for(let round=1;round<=7;round++)for(const original of Object.keys(T).sort()){
@@ -211,11 +220,7 @@ function buildRights(){
  return list
 }
 let rights=buildRights(),lastTrade=null,season=2027,metric='hit',salaryQuery='',allClubs=false
-function pickHold(x){
- if(x.year===2029&&x.original==='LAR')return 'Locked · The Garrett trade can send Cleveland a first or a third depending on a subsequent AFC North trade.'
- if(x.key==='2028-6-KC')return 'Locked · Reports differ on the conditions of the Diego Pounds trade.'
- return 'Locked · Final ownership unconfirmed'
-}
+function pickHold(x){return 'Locked · '+reviewedPicks[x.key][1]}
 function rightsName(x){return x.year+' R'+x.round+' · '+x.original}
 function rightValue(x){
  let slot=15+32*(x.round-1)
@@ -228,7 +233,7 @@ function rightBoxes(k,box){
  }).join('')
 }
 function pickLedger(){
- return '<details class=rights><summary>Future draft capital · '+team+'</summary>'+[2028,2029].map(y=>'<h3>'+y+'</h3>'+rights.filter(x=>x.year===y&&(x.k===team||x.original===team)).map(x=>'<div class=row>'+badge(x.original)+'<div>'+rightsName(x)+'</div>'+(x.locked?pickHold(x):x.k===team?'Owned':'Sent to '+x.k)+'</div>').join('')).join('')+rightsNote+'</details>'
+ return '<details class=rights><summary>Future draft capital · '+team+'</summary>'+[2028,2029].map(y=>'<h3>'+y+'</h3>'+rights.filter(x=>x.year===y&&(x.k===team||x.original===team)).map(x=>'<div class=row>'+badge(x.original)+'<div>'+rightsName(x)+(reviewedPicks[x.key]?reviewLink(reviewedPicks[x.key]):'')+'</div>'+(x.locked?'Locked':x.k===team?'Owned':'Sent to '+x.k)+'</div>').join('')).join('')+rightsNote+'</details>'
 }
 const rightsNote='<p>Dec 15, 2026 projection from <a href="https://www.profootballnetwork.com/nfl-draft-hq/draft-capital-rankings" target="_blank" rel="noopener">PFN</a> with transaction checks. The team code identifies the original selection. Picks under review are locked. Future compensatory picks are excluded. This projection is separate from daily roster updates.</p>'
 function revertDeal(){
@@ -291,7 +296,7 @@ function franchise(){
 }
 
 function cashCell(p){
- return '<div class=salaryCell><b>'+money(salary(p)??(season===2026?p[17]:null))+'</b><small>'+(season===2026&&salary(p)==null&&p[17]?'ESPN SALARY':'BASE SALARY')+'</small></div><div class=salaryCell><b>'+money(hit(p))+'</b><small>CAP HIT</small></div>'
+ return '<div class=salaryCell><b>'+money(salary(p)??(season===2026?p[17]:null))+'</b><small>'+(season===2026&&salary(p)==null&&p[17]?'ESPN SALARY · UNVERIFIED':'BASE SALARY')+'</small></div><div class=salaryCell><b>'+money(hit(p))+'</b><small>CAP HIT</small></div>'
 }
 const transactionNotes={
 4686338:['ARI','Waived with an injury settlement in 2026','www.azcardinals.com/team/transactions/2026'],
@@ -318,7 +323,7 @@ function drawPay(){
  return '<p><strong>'+p[1]+' · '+p[0]+' · '+p[2]+'</strong><br>'+reason+' · <a href="https://'+url+'" target="_blank" rel="noopener">Source ↗</a></p>'
  }).join('')
  $('countSalary').textContent=rows.length+' players · '+rows.filter(p=>salary(p)!=null).length+' with listed base salary · '+rows.filter(p=>hit(p)!=null).length+' with cap hit'+(season===2026?' · '+rows.filter(p=>p[17]&&salary(p)==null).length+' with ESPN salary only · '+rows.filter(p=>salary(p)==null&&!p[17]).length+' unavailable':'')
- $('salaryRows').innerHTML=rows.map(p=>'<div class=payrow><div class=playerName>'+face(p[3],"nfl")+'<div><b>'+p[1]+'</b><br>'+p[0]+' · '+p[2]+(p[10]?' · IR/out':'')+source2026(p)+'</div></div>'+cashCell(p)+externalPay(p)+'<details><summary>Contract details</summary>'+terms(p)+(season===2026&&p[17]&&salary(p)!=null?'<p>ESPN reports '+money(p[17])+'. That figure may include bonuses. Base salary uses the linked contract.</p>':'')+'<p>Last active contract year listed by OTC '+(p[9]||'—')+'</p></details></div>').join('')||(past.length?'<p>See transaction history above.</p>':'<p>No players match this search.</p>')
+ $('salaryRows').innerHTML=rows.map(p=>'<div class=payrow><div class=playerName>'+face(p[3],"nfl")+'<div><b>'+p[1]+'</b><br>'+p[0]+' · '+p[2]+(statusNote(p)||(p[10]?' · IR/out':''))+source2026(p)+'</div></div>'+cashCell(p)+externalPay(p)+'<details><summary>Contract details</summary>'+terms(p)+(season===2026&&p[17]&&salary(p)!=null?'<p>ESPN reports '+money(p[17])+'. That figure may include bonuses. Base salary uses the linked contract.</p>':'')+'<p>Last active contract year listed by OTC '+(p[9]||'—')+'</p></details></div>').join('')||(past.length?'<p>See transaction history above.</p>':'<p>No players match this search.</p>')
  $('salaryRows').scrollTop=0
 }
 function payRoom(){
@@ -421,7 +426,7 @@ function keeper(){
 }
 function bounds(){return Object.fromEntries(rights.map(x=>[x.key,x.k]))}
 function storeGame(){
- try{localStorage.setItem(saveKey,JSON.stringify({date:activeDate,boardIds:B.map(x=>x[7]),pins:[...pins],strategy,future:bounds(),mine,team,limit,owners,historyP,space,late,moves:R.filter(p=>p.moved).map(p=>[p[3],p[0]]),notes:log.map(x=>x.replaceAll('<br>',' · ').replace(/<[^>]*>/g,' '))}));$('resumeStatus').textContent='Saved on this device · '+historyP.length+' picks';$('resumeBtn').hidden=false}
+ try{localStorage.setItem(saveKey,JSON.stringify({date:activeDate,boardIds:B.map(x=>x[7]),pins:[...pins],strategy,pickVersion:2,future:bounds(),mine,team,limit,owners,historyP,space,late,moves:R.filter(p=>p.moved).map(p=>[p[3],p[0]]),notes:log.map(x=>x.replaceAll('<br>',' · ').replace(/<[^>]*>/g,' '))}));$('resumeStatus').textContent='Saved on this device · '+historyP.length+' picks';$('resumeBtn').hidden=false}
  catch{$('resumeStatus').textContent='Storage unavailable. Export your picks instead.'}
 }
 function recall(){
@@ -434,7 +439,7 @@ function recall(){
   if(d.historyP.includes(-1)||new Set(d.historyP).size!==d.historyP.length){$('resumeStatus').textContent='This save contains a duplicate or missing prospect. Your original save is unchanged.';return}
  }
  if(!confirm('Load the saved draft and replace this session?'))return
- stop();loadSnapshot(active);for(const x of rights)if(!x.locked&&Object.hasOwn(T,d.future?.[x.key]))x.k=d.future[x.key]
+ stop();loadSnapshot(active);for(const x of rights)if(!x.locked&&(d.pickVersion===2||!["2028-7-NE","2028-7-NO","2028-7-HOU","2029-7-NE"].includes(x.key)||d.future?.[x.key]!==({"2028-7-NE":"ARI","2028-7-NO":"NE","2028-7-HOU":"NE","2029-7-NE":"NE"})[x.key])&&Object.hasOwn(T,d.future?.[x.key]))x.k=d.future[x.key]
  pins=new Set(d.pins||[]);strategy=d.strategy||'balanced';mine=d.mine;team=d.team;limit=d.limit;owners=d.owners;historyP=d.historyP;space=d.space;late=d.late;extra=[];sandbox=false;chosen.clear();dest={};queued=null;dismissed=-1
  for(let [id,k] of d.moves){let p=R.find(p=>p[3]===id);if(p){p[0]=k;p.moved=true;p[6]=p[8]}}
  log=d.notes.map(n=>{let div=document.createElement('article');div.textContent=n;return div.outerHTML})
