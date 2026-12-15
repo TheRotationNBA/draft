@@ -432,7 +432,7 @@ assert.match(refusal([first],[second]),/offset the fit/)
 const a=s.picks[19],b=s.picks[24],pair=[a.owner,b.owner]
 $('mode').value='screen'
 evaluateDeal(false,pair,new Map([[a.id,pair[1]],[b.id,pair[0]]]),false,[pair[1]])
-assert.match($('decision').textContent,/Approved.*Declined by CPU/)
+assert.match($('decision').textContent,/Approved.*Declined by our GM/)
 assert.equal(a.owner,pair[0])
 `))
 
@@ -442,9 +442,9 @@ const star=s.roster.find(p=>p.name==='Cameron Boozer')
 for(const player of s.roster){
  if(player.owner===star.owner||corePrice(player)||Math.abs(star.salary-player.salary)>3000000)continue
  evaluateDeal(true,[star.owner,player.owner],new Map([[star.id,player.owner],[player.id,star.owner]]),false,[player.owner])
- if($('decision').textContent.includes('Declined by CPU'))break
+ if($('decision').textContent.includes('Declined by our GM'))break
 }
-assert.match($('decision').textContent,/Approved.*Declined by CPU/)
+assert.match($('decision').textContent,/Approved.*Declined by our GM/)
 assert.equal(star.owner,'MEM')
 `))
 
