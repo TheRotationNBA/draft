@@ -83,6 +83,33 @@ def test_session(browser, root, width):
     read("setBlocked('sam',false)")
     assert not read("mutedAuthors.has('sam')")
     page.wait_for_function('navigator.serviceWorker.controller!==null')
+    # Resume a ten-team ring of second-round picks without overriding the rules.
+    page.goto(root)
+    read("""document.querySelectorAll('dialog[open]').forEach(d=>d.close())
+        next(); next()
+        const seconds=s.picks.filter(p=>p.n>30)
+        seats=[...new Set(seconds.map(p=>p.owner))].filter(t=>{
+          const count=s.roster.filter(p=>p.owner===t&&sheet(p)?.[4]!=='0').length
+          return count===14||count===15
+        }).slice(0,10)
+        s.control=seats.slice()
+        routes=new Map(seats.map((t,i)=>[seconds.find(p=>p.owner===t).id,seats[(i+1)%seats.length]]))
+        assets();trade(true)""")
+    assert read("routes.size") == 10
+    before = read("[...routes]")
+    page.context.set_offline(True)
+    page.reload()
+    page.locator('#returnGame button.primary').click(timeout=6000)
+    assert read("[...routes]") == before
+    assert read("current().n===3 && $('mode').value==='screen'")
+    page.get_by_role('button', name='Submit trade', exact=True).click(timeout=6000)
+    assert read("s.history.length===1 && routes.size===0"), read("$('msg').textContent.slice(0,220)")
+    assert read("pairs=>pairs.every(([id,t])=>s.picks.find(p=>p.id===id).owner===t)", before)
+    page.reload()
+    page.locator('#returnGame button.primary').click(timeout=6000)
+    assert read("current().n===3 && !routes.size && s.history.length===1")
+    assert read("document.documentElement.scrollWidth") <= width
+    page.context.set_offline(False)
     page.context.set_offline(True)
     page.goto(root + 'support.html')
     page.get_by_text('Open cloud accounts').click()
