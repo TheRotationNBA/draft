@@ -127,10 +127,13 @@ function render(){
  clubs:payRoom,
  trade:tradeUI})[page()]()
  if($('salaryRows')){$('salarySearch').value=salaryQuery;drawPay()}
- if($('q')){$('q').value=query;list()}
+ if($('q')){
+ const options=[...new Set(B.flatMap(([name,pos,school])=>[school,pos,name]))].sort()
+ $('nflChoices').replaceChildren(...options.map(v=>new Option(v,v)))
+ $('q').value=query;list()}
 }
 function results(only){return historyP.map((n,i)=>only&&owners[i]!=mine?'':'<div class=row>'+badge(owners[i])+'<strong>#'+(i+1)+' '+owners[i]+'</strong><div>'+B[n][0]+' · '+B[n][1]+'</div><strong>'+pickGrade(i,n)+'</strong><button class=getcard onclick="makeCard('+i+')">Card</button></div>').reverse().join('')}
-function search(){return '<button id=onlyPins onclick="pinsOnly=!pinsOnly;list()">Shortlist</button> <select aria-label="Filter position" onchange="matchPosition=this.value;list()"><option value="">All positions</option>'+[...new Set(B.map(x=>x[1]))].sort().map(x=>'<option '+(x===matchPosition?'selected':'')+'>'+x+'</option>').join('')+'</select> <input id=q placeholder="Name, position or school" oninput="query=this.value;list()"><div class=list id=pool></div>'}
+function search(){return '<button id=onlyPins onclick="pinsOnly=!pinsOnly;list()">Shortlist</button> <select aria-label="Filter position" onchange="matchPosition=this.value;list()"><option value="">All positions</option>'+[...new Set(B.map(x=>x[1]))].sort().map(x=>'<option '+(x===matchPosition?'selected':'')+'>'+x+'</option>').join('')+'</select> <input id=q name=nflProspectLookup autocomplete=off type=search aria-label="Name, position or school" list=nflChoices placeholder="Name, position or school" oninput="query=this.value;window.list()"><datalist id=nflChoices></datalist><div class=list id=pool></div>'}
 const goals={QB:2,RB:3,WR:5,TE:3,OT:4,IOL:5,EDGE:4,DL:4,LB:4,CB:5,S:4}
 const questions={QB:'Watch the first throw after the defense takes away the primary read. Does the quarterback see the outlet before pressure arrives?',RB:'Separate yards created after contact from open running lanes. Check blitz pickup on third down.',WR:'Compare separation against press and off coverage. Look at the route before judging the catch.',TE:'Compare in-line blocking with production from the slot. Which role earns early snaps?',OT:'Watch the outside foot against speed, then check the anchor when a rusher converts speed to power.',IOL:'Track how quickly the blocker passes off stunts and reaches the second level on zone runs.',EDGE:'Look for a counter when the first rush stalls. Check contain discipline against option runs.',DL:'Look for leverage through double teams and the ability to collapse the pocket on passing downs.',LB:'Compare first steps against play action with recovery speed in underneath coverage.',CB:'Check transitions at the break and whether the corner can locate the ball without grabbing.',S:'Watch open-field angles and communication when receivers cross between zones.'}
 const groupOf=x=>({C:'IOL',G:'IOL',OL:'IOL',DT:'DL',DE:'EDGE',DB:'CB',FB:'RB'}[x]||x)
@@ -185,7 +188,7 @@ function adjustedValue(k,m,a){
  return Math.round(m.val*multiplier)
 }
 
-function list(){let fitMap=needsFor(mine);$('onlyPins').textContent=(pinsOnly?'Show all':'Shortlist')+' · '+pins.size;$('pool').innerHTML=B.map(([n,p,s,h,a,b,stats],j)=>{let taken=historyP.includes(j);return (pinsOnly&&!pins.has(j))||(matchPosition&&matchPosition!=p)||(taken&&page()=='draft')||![n,p,s].join(' ').toLowerCase().includes(query.toLowerCase())?'':`<div class=row><strong>${j+1}</strong>${face(B[j][7],"college-football")}<div><details><summary><b>${n}</b> · ${p}<br>${s}</summary>${scoutPanel(j,fitMap)}</details></div>${taken?'Picked':page()=='draft'&&!timer?'<button onclick="pick('+j+')">Draft</button>':''}</div>`}).join('')||'No matches'}
+function list(){let isSchool=B.some(row=>row[2]===query),isPosition=B.some(row=>row[1]===query);let fitMap=needsFor(mine);$('onlyPins').textContent=(pinsOnly?'Show all':'Shortlist')+' · '+pins.size;$('pool').innerHTML=B.map(([n,p,s,h,a,b,stats],j)=>{let taken=historyP.includes(j);return (pinsOnly&&!pins.has(j))||(matchPosition&&matchPosition!=p)||(taken&&page()=='draft')||!(isSchool?s===query:isPosition?p===query:[n,p,s].join(' ').toLowerCase().includes(query.trim().toLowerCase()))?'':`<div class=row><strong>${j+1}</strong>${face(B[j][7],"college-football")}<div><details><summary><b>${n}</b> · ${p}<br>${s}</summary>${scoutPanel(j,fitMap)}</details></div>${taken?'Picked':page()=='draft'&&!timer?'<button onclick="pick('+j+')">Draft</button>':''}</div>`}).join('')||'No matches'}
 function pick(n,quiet=false){if(historyP.length>=limit)return;let k=owners[historyP.length];if(n==null)n=coachPick(k);lastTrade=null;historyP.push(n);if(historyP.length===limit)measure('draft');dismissed=-1;matchPosition='';query='';if(!quiet)render()}
 function play(until){stop();if(until&&owners[historyP.length]==mine)return;timer=setInterval(()=>{pick(null,true);if(historyP.length>=limit||until&&owners[historyP.length]==mine)stop();render()},550);render()}
 function finish(){stop();while(historyP.length<limit)pick(null,true);render()}
@@ -342,7 +345,7 @@ function payRoom(){
  ${allClubs?'':`<h2>${badge(team)} ${money(space[team])}</h2><p>Projected 2027 cap space · Record ${T[team].record}</p>${pickLedger()}`}
  <div class=bar><select aria-label="Contract year" onchange="season=+this.value;espnOnly=false;render()">${[2026,2027,2028,2029,2030,2031,2032].map(y=>'<option '+(y===season?'selected':'')+'>'+y+'</option>').join('')}</select>
  <select aria-label="Salary sort" onchange="metric=this.value;drawPay()"><option value=hit>Highest cap hit</option><option value=base ${metric==='base'?'selected':''}>Highest base salary</option></select>
- <input type=search id=salarySearch aria-label="Find a player" placeholder="Player, position or team" oninput="salaryQuery=this.value;drawPay()"></div>
+ <input autocomplete=off type=search id=salarySearch aria-label="Find a player" placeholder="Player, position or team" oninput="salaryQuery=this.value;drawPay()"></div>
  <details id=transactions class=rights hidden></details>
  ${season===2026?'<label><input id="espnOnly" type="checkbox" '+(espnOnly?'checked':'')+' onchange="espnOnly=this.checked;drawPay()"> Show ESPN-only records, including past contracts</label>':''}
  <p id=countSalary></p><p>Figures from <a href="https://overthecap.com/salary-cap/${allClubs?'':T[team].slug}" target="_blank" rel="noopener">Over The Cap</a>. Compare on <a target="_blank" rel="noopener" href="https://www.spotrac.com/nfl${allClubs?'':'/'+T[team].slug+'/cap/_/year/'+season}">Spotrac ↗</a>. A dash means unavailable. Simulated moves change 2027 cap estimates only.</p>
