@@ -6,36 +6,31 @@
 html:has(#home:not([hidden])){background:#050811}
 body:has(#home:not([hidden])){background:radial-gradient(ellipse at 2% 0%,#007d7b,transparent 48%),radial-gradient(ellipse at 97% 12%,#9c0a51,transparent 46%),radial-gradient(ellipse at 15% 108%,#a13b06,transparent 44%),linear-gradient(130deg,#03131b,#100a18 58%,#00383d);min-height:100vh}
 body:has(#home:not([hidden])) main{max-width:1310px}
-#home:not([hidden]){display:grid;grid-template-columns:1.16fr 1fr;gap:24px 5%;padding:0 2% 32px;align-items:center;text-align:left}
-#home .mast{display:flex;grid-column:1/-1;align-items:center;gap:22px;padding:5px 0 16px;border-bottom:3px solid;border-image:linear-gradient(90deg,#00fff1,#ff138a,#ff861a) 1}
-#home .mast img{width:clamp(105px,12vw,154px);border-radius:16px;box-shadow:0 0 22px #00ffe644}
-#home .mast b{font:1000 italic clamp(24px,4vw,54px)/1 Arial;letter-spacing:-.06em;color:white;text-shadow:0 3px 8px #0006}
-#home .mast span{display:block;font:900 13px system-ui;letter-spacing:.34em;color:#32fff1;margin-top:6px}
-#home .mast small,#home .intro small{display:inline-block;background:#ff872e;color:#160813;padding:6px 14px;font-weight:950;letter-spacing:.12em;transform:skew(-9deg);box-shadow:4px 4px #040918}
-#home .mast small{margin-left:auto;background:#ff1983;color:white}
-#home h1{font-size:clamp(50px,6vw,87px);line-height:.94;letter-spacing:-.065em;margin:21px 0 27px;font-weight:1000;filter:drop-shadow(3px 4px #030811)}
-#home h1 em{background:linear-gradient(104deg,#19fff0 22%,#ff369c 53%,#ff963a 84%);background-clip:text;color:transparent}
-#home nav{display:grid;grid-template-columns:1fr;gap:20px;margin:0}
-#home nav a{width:100%;aspect-ratio:3.5;border:2px solid #ff8135;box-shadow:4px 5px #ff1480;background-image:linear-gradient(105deg,#72042f,#9c113a66 45%,transparent 67%),var(--court);border-radius:16px;font-size:clamp(26px,3.2vw,44px);font-weight:1000;background-size:cover}
-#home nav a+a{border-color:#12fff0;box-shadow:4px 5px #008e91;background-image:linear-gradient(105deg,#003a43,#00696399 48%,#00ebc118),var(--field)}
-#home nav a:after,#home nav a+a:after{color:white;font-size:13px}
-#home nav a:hover{border-color:white;transform:translateY(-3px)}
-#home .intro p{color:white;margin:20px 0 0}
-#home .poster{width:97%;max-width:508px;justify-self:center;text-decoration:none}
-#home .poster img{display:block;width:100%;border:2px solid #1affee;border-radius:18px;box-shadow:5px 5px #ff137f,10px 10px #ff881b}
-#home .poster:after{content:'VIEW FULL TEASER  ↗';display:block;text-align:center;margin-top:24px;font-size:12px;font-weight:800;letter-spacing:.17em;color:white}
-@media(max-width:740px){
-#home:not([hidden]){grid-template-columns:1fr;gap:20px}
-#home .mast{gap:12px;padding-bottom:12px}
-#home .mast small{display:none}
-#home .mast img{width:28vw}
-#home .mast b{font-size:6vw}
-#home .mast span{font-size:10px}
-#home h1{font-size:12vw;margin:16px 0 18px}
-#home nav a{font-size:7vw;padding:12px 14px}
-#home .intro p{font-size:14px}
-#home .poster{width:94%;margin-left:-10px}
-}
+
+#home:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px 4%;padding:8px 2% 36px;text-align:left}
+#home .mast{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:10px 0 17px;border-bottom:2px solid;border-image:linear-gradient(90deg,#11f4e8,#ff1781,#ff8e32) 1}
+#home .mast,#home .credits,#magazines{grid-column:1/-1}
+#home .mast b{font:1000 italic clamp(24px,3vw,45px) Arial;letter-spacing:-.05em}
+#home .mast b span{color:#4dfff4}
+#home .mast a,#home .join{display:inline-block;padding:10px 16px;background:#66fff0;color:#031424;border-radius:8px;font-weight:900;text-decoration:none}
+#home .identity img{display:block;width:100%;border-radius:20px;box-shadow:0 14px 60px #0009;border:1px solid #63fff877}
+#home h1,#magazines h2{font:1000 italic clamp(38px,4.6vw,74px)/.99 Arial;letter-spacing:-.052em;margin:10px 0 16px;color:white}
+#home h1 em{color:#ff539c}
+#home .intro p,#magazines p{color:#e7eeff;max-width:60ch;font-size:16px;line-height:1.55}
+#home .intro small,#magazines small{font-weight:950;letter-spacing:.17em;color:#64ffec}
+#home nav{display:grid;grid-template-columns:100%;gap:14px;margin:18px 0 14px}
+#home nav a,#home .read{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;aspect-ratio:auto;padding:17px 22px;min-height:100px;border:2px solid #ff8847;border-radius:14px;background:linear-gradient(105deg,#631133 5%,#a5164966 49%,transparent 78%),var(--court) center/cover;color:white;text-align:left;font:1000 italic clamp(26px,3vw,43px)/1 Arial;text-decoration:none;letter-spacing:-.035em;text-shadow:1px 2px 5px #000}
+#home nav a:last-child{border-color:#12fff0;background:linear-gradient(105deg,#003a43,#00696399 48%,#00ebc118),var(--field) center/cover}
+#home .read{border-color:#ff3891;background:repeating-linear-gradient(120deg,transparent 0 22px,#ff59ab27 23px 25px),linear-gradient(110deg,#1b0a32,#b10460)}
+#home .read:after,#home nav a:after,#home nav a:last-child:after{color:white;letter-spacing:.13em;font:800 12px system-ui;margin-top:7px}
+#home .read:after{content:"MONTHLY MAGAZINE   ↓"}
+#magazines{padding:28px 0 12px;border-top:1px solid #ff4d92;scroll-margin-top:12px}
+#home .issues{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}
+#home .issues a{background:linear-gradient(100deg,#040a20 5%,#111429cc 55%,#18213720),var(--court) right center/cover;color:white;padding:24px 18px;border:1px solid #697586;border-top:4px solid var(--ink);border-radius:12px;text-decoration:none;font-weight:750}
+#home .issues a:nth-child(2){background-image:linear-gradient(100deg,#040a20 5%,#111429cc 55%,#18213720),var(--field)}
+#home .issues b{display:block;font:1000 italic 34px Arial;color:var(--ink);margin:14px 0}
+#home .issues a:focus-visible,#home a:hover{outline:2px solid white;outline-offset:3px}
+@media(max-width:740px){#home:not([hidden]),#home .issues{grid-template-columns:1fr;gap:14px}#home .mast{padding:0 0 12px}#home .mast b{font-size:5.3vw}#home .mast a{font-size:12px;padding:8px}#home .identity img{height:clamp(145px,49vw,250px);object-fit:cover}#home h1{font-size:35px}#home .intro p{font-size:14px;margin:8px 0}#home nav a,#home .read{min-height:80px;padding:12px 16px}#home .issues b{margin:5px 0}}
 #app #tabs .on{background:linear-gradient(115deg,#33ffe1,#67caff);border-color:#50f6ff;box-shadow:0 3px 16px #337cff55}
 #app .clock small{color:#ecff5e}
 #app .clock button.primary{background:#ecff5e;border-color:#ecff5e}
@@ -99,22 +94,28 @@ function source2026(p){
 supplement2026(baseline)
 let {teams:T,picks:P,board:B}=baseline,R=structuredClone(baseline.players),$=id=>document.getElementById(id),money=n=>n==null?'—':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),opts=t=>Object.keys(T).map(k=>'<option value="'+k+'" '+(k==t?'selected':'')+'>'+T[k].name+'</option>').join(''),tabs={draft:'Draft',board:'Big board',clubs:'Rosters & cap',trade:'Trade machine'}
 let mine='DAL',team=mine,other='ARI',limit=P.length,historyP=[],timer,query='',owners=P.map(p=>p[1]),chosen=new Set(),space=Object.fromEntries(Object.keys(T).map(k=>[k,T[k].space])),log=[]
-$('home').innerHTML=`<div class=mast><b>THE FULL SCOPE<span>SPORTS TALK</span></b><small>2027 DRAFT SEASON</small></div>
-<div class=intro><small>YOUR TEAM &nbsp; / &nbsp; YOUR CALL</small><h1>WHAT’S YOUR <br><em>FIRST MOVE?</em></h1>
+$('home').innerHTML=`<div class=mast><b>THE FULL <span>SCOPE</span></b><a href="https://substack.com/@thefullscope" target="_blank" rel="noopener">Substack →</a></div>
+<div class=identity><img src="./fullscope-fiesta.svg" alt="The Full Scope Sports Talk"></div>
+<div class=intro><small>THE FULL SCOPE &nbsp; / &nbsp; SPORTS TALK</small>
+<h1>READ THE GAME.<br><em>RUN YOUR TEAM.</em></h1>
+<p>NBA and NFL stories, debates and analysis from The Full Scope. Read our monthly magazine or take a turn as GM in the draft and trade simulators.</p>
 <nav aria-label="Choose your sport"><a href="./?sport=basketball">BASKETBALL</a><a href="#draft">FOOTBALL</a></nav>
-<p>Choose your sport. Take over a franchise. Make your first pick.</p></div>
-<a class=poster href="./rotation-teaser.svg" target="_blank" rel="noopener"><img alt="The Rotation teaser. I could run this team better! What’s your first move?" src="./rotation-teaser.svg"></a><details class=credits><summary>Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Basketball_on_a_court_in_a_gym_(34294599150).jpg">Basketball on a court</a> by franchise opportunities · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Wilson_American_football.jpg">Wilson American football</a> by Torsten Bolten · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Resized, converted to WebP and displayed with gradients under the respective licenses. <a href="https://commons.wikimedia.org/wiki/File:NatHolmanGoudeycard.jpg">1933 Nat Holman card</a> by Goudey and <a href="https://commons.wikimedia.org/wiki/File:Active_and_Future_service_members_attend_2023_NFL_Draft_(7773761).jpg">2023 NFL Draft crowd</a> by Cpl. Alexis Moradian · Public domain.</details>`
-const mark=new Image();mark.alt='The FullScope Sports Talk';mark.src='./fullscope-fiesta.svg';$('home').firstChild.prepend(mark)
+<a class=read href="#magazines">THE ROTATION</a></div>
+<div id=magazines><small>THE FULL SCOPE &nbsp; / &nbsp; MAGAZINES</small><h2>THE ROTATION</h2><p>Choose an issue to read on Substack. Subscribe for free to unlock subscriber editions.</p>
+<div class=issues>${['November','October','September'].map((month,i)=>'<a style="--ink:'+['#58ffeb','#ff70af','#ffaa58'][i]+'" href="https://thefullscope.substack.com/p/the-rotation-vol-'+(3-i)+'" target="_blank" rel="noopener">'+month+' 2026<b>VOL. 0'+(3-i)+'</b>Read issue →</a>').join('')}</div>
+<a class=join href="https://thefullscope.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free →</a> &nbsp; <a href="https://thefullscope.substack.com/archive" target="_blank" rel="noopener">All posts →</a> &nbsp; <a href="https://thefullscope.substack.com/about" target="_blank" rel="noopener">About us →</a></div><details class=credits><summary>Photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Basketball_on_a_court_in_a_gym_(34294599150).jpg">Basketball on a court</a> by franchise opportunities · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Wilson_American_football.jpg">Wilson American football</a> by Torsten Bolten · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Resized, converted to WebP and displayed with gradients under the respective licenses. <a href="https://commons.wikimedia.org/wiki/File:NatHolmanGoudeycard.jpg">1933 Nat Holman card</a> by Goudey and <a href="https://commons.wikimedia.org/wiki/File:Active_and_Future_service_members_attend_2023_NFL_Draft_(7773761).jpg">2023 NFL Draft crowd</a> by Cpl. Alexis Moradian · Public domain.</details>`
 const page=()=>Object.hasOwn(tabs,location.hash.slice(1))?location.hash.slice(1):'draft'
 function badge(k){return '<img class=badge loading=lazy alt="" onerror="this.remove()" src="https://a.espncdn.com/i/teamlogos/nfl/500/'+(k=='WSH'?'wsh':k.toLowerCase())+'.png">'}
 function face(id,sport){return id?'<img class=face loading=lazy alt="" onerror="this.remove()" src="https://a.espncdn.com/i/headshots/'+sport+'/players/full/'+id+'.png">':''}
 function stop(){clearInterval(timer);timer=null}
 function route(){pinsOnly=false;matchPosition='';dest={};window.scrollTo(0,0);stop();query='';chosen.clear();render();if(queued&&page()=='trade'){chosen=new Set(queued.map(j=>'d'+j));queued=null;review(false)}}
 onhashchange=route
+function scrollIssue(){if(location.hash==='#magazines')requestAnimationFrame(()=>$('magazines').scrollIntoView())}
+addEventListener('hashchange',scrollIssue);addEventListener('load',scrollIssue)
 function render(){
  const count=historyP.length
  window.pickBroadcast?.(count,count?owners[count-1]+' · '+B[historyP[count-1]][0]:'',count===limit)
- $('home').hidden=location.hash!='#home';$('app').hidden=!$('home').hidden
+ $('home').hidden=!['#home','#magazines'].includes(location.hash);document.title=$('home').hidden?'Football | The Full Scope':'The Full Scope | Sports Talk';$('app').hidden=!$('home').hidden
  $('tabs').innerHTML=Object.keys(tabs).map(k=>'<a class="'+(page()==k?'on':'')+'" href="#'+k+'">'+tabs[k]+'</a>').join('')
  let i=historyP.length,t=owners[i],done=i>=limit
  $('panel').innerHTML=({draft:()=>`${franchise()}<div class=bar><select aria-label="Your team" onchange="stop();mine=this.value;render()">${opts(mine)}</select><select aria-label="Rounds" onchange="stop();limit=+this.value;render()"><option value="${P.length}">7 rounds</option><option value="32" ${limit==32?'selected':''} ${i>32?'disabled':''}>First round</option></select></div>
@@ -551,7 +552,6 @@ route()
  bar.innerHTML=`<a href="./football.html#home">Sports home</a><button id="soundMode" aria-pressed="false">Sound off</button><button id="fanBoard">Fan rankings</button><a href="https://thefullscope.substack.com/subscribe" target="_blank" rel="noopener">Substack</a>`
  const host=nfl?el('tabs'):el('ribbon')
  host.insertAdjacentElement('afterend',bar)
- if(nfl)document.querySelector('#home .intro').insertAdjacentHTML('beforeend','<a class="scopeJoin" href="https://thefullscope.substack.com/subscribe" target="_blank" rel="noopener">Get The Full Scope on Substack ↗</a>')
  let audio=null,enabled=false
  function chime(final=false){
   if(!enabled||!audio||document.hidden)return
