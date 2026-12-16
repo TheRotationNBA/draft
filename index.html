@@ -401,21 +401,27 @@ function autoChoice(){
  const d=depth(team)
  return pool.slice(0,7).map((x,i)=>[x,i-5*need(d,x.split(' — ')[1])]).sort((a,b)=>a[1]-b[1])[0][0]
 }
+function nbaPickScore(p){
+ const delta=p.n-s.players.indexOf(p.player)-1
+ const role=p.player.split(' — ')[1]?.split('/')[0]
+ const repeats=role?s.picks.filter(a=>a.n<p.n&&a.owner===p.owner&&a.player?.split(' — ')[1]?.split('/')[0]===role).length:0
+ return Math.max(-12,Math.min(12,delta))-Math.min(3,Math.max(0,repeats-1)*1.5)
+}
 function pickNote(p){
  const n=s.players.indexOf(p.player)+1,delta=p.n-n,r=rankIndex.get(p.player)
  const note=delta===0?'Matched the board':Math.abs(delta)+' spot'+(Math.abs(delta)===1?'':'s')+(delta>0?' later than projected':' earlier than projected')
- return '<p><b>#'+p.n+' · '+esc(p.player)+' · '+grade(delta)+'</b><br>'+note+' · Board #'+n+(r?' · Five-board average '+r.avg:'')+'</p>'
+ return '<p><b>#'+p.n+' · '+esc(p.player)+' · '+grade(nbaPickScore(p))+'</b><br>'+note+' · Board #'+n+(r?' · Five-board average '+r.avg:'')+'</p>'
 }
 function reportDraft(){
  const rows=T.map(t=>{
   const picks=s.picks.filter(p=>p.owner===t&&p.player&&s.players.includes(p.player))
-  return {t,picks,diff:picks.reduce((n,p)=>n+p.n-s.players.indexOf(p.player)-1,0)/Math.max(1,picks.length)}
+  return {t,picks,diff:picks.reduce((n,p)=>n+nbaPickScore(p),0)/Math.max(1,picks.length)}
  }).filter(r=>r.picks.length).sort((a,b)=>b.diff-a.diff)
  const done=!current(), mine=rows.filter(r=>s.control.includes(r.t))
  const latest=s.picks.filter(p=>p.player&&s.control.includes(p.owner)).at(-1)
  $('draftVerdict').innerHTML=!rows.length?'':'<b>The Rotation · '+(done?'Final':'Live')+' draft grades</b><p>'+mine.map(r=>r.t+' '+grade(r.diff)+' ('+r.picks.length+' selected)').join(' · ' )+'</p>'+(done?'Highest board value · '+rows[0].t+' '+grade(rows[0].diff):latest?latest.owner+' · Latest selection'+pickNote(latest):'')+' <a href="#gradePanel" onclick="document.getElementById(\'gradePanel\').open=true">All grades</a>'
  if(done)$('gradePanel').open=true
- $('grades').innerHTML=rows.length?rows.map(r=>'<details><summary>'+teamLogo(r.t)+r.t+' · '+grade(r.diff)+' · '+(r.diff>0?'+':'')+r.diff.toFixed(1)+' avg. spots</summary><small>Model priority · '+planFor(r.t)+'</small>'+r.picks.map(pickNote).join('')+'</details>').join(''):'Make a pick to see grades.'
+ $('grades').innerHTML=rows.length?rows.map(r=>'<details><summary>'+teamLogo(r.t)+r.t+' · '+grade(r.diff)+' · '+(r.diff>0?'+':'')+r.diff.toFixed(1)+' avg. points</summary><small>Board difference capped at ±12 points. A third pick at one position costs 1.5 points, up to 3. Model priority · '+planFor(r.t)+'</small>'+r.picks.map(pickNote).join('')+'</details>').join(''):'Make a pick to see grades.'
 }
 let packages=[]
 function targetList(){
@@ -1059,6 +1065,7 @@ function teamContext(sent,received){
   for(const k of roles)d[k]+=sign/roles.length
  }
  adjust(Math.round(3*Math.max(-1,Math.min(1,before-shortage()))),'position depth')
+ if(received.length>=sent.length+2&&received.length>=3&&sent.some(p=>p.name&&marketValue(p)>=200)&&Math.max(...received.map(p=>marketValue(p)))<.65*Math.max(...sent.map(p=>marketValue(p))))adjust(-6,'fragmented return')
  const change=fn=>received.filter(fn).length-sent.filter(fn).length
  if(plan==='Rebuild')adjust(3*Math.sign(change(p=>p.name?hasDevelopmentYears(p):p.n<=30)),'firsts and young contracts')
  if(plan==='Contend')adjust(3*Math.sign(change(p=>p.name&&marketValue(p)>=200)),'immediate help (player value ≥200)')
@@ -2196,4 +2203,4 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script></html>
+</script><script src="./clubhouse.js"></script></html>
