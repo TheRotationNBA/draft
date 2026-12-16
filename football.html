@@ -94,11 +94,12 @@ function source2026(p){
 supplement2026(baseline)
 let {teams:T,picks:P,board:B}=baseline,R=structuredClone(baseline.players),$=id=>document.getElementById(id),money=n=>n==null?'—':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),opts=t=>Object.keys(T).map(k=>'<option value="'+k+'" '+(k==t?'selected':'')+'>'+T[k].name+'</option>').join(''),tabs={draft:'Draft',board:'Big board',clubs:'Rosters & cap',trade:'Trade machine'}
 let mine='DAL',team=mine,other='ARI',limit=P.length,historyP=[],timer,query='',owners=P.map(p=>p[1]),chosen=new Set(),space=Object.fromEntries(Object.keys(T).map(k=>[k,T[k].space])),log=[]
-$('home').innerHTML=`<div class=mast><b>THE FULL <span>SCOPE</span></b><a href="https://substack.com/@thefullscope" target="_blank" rel="noopener">Substack →</a></div>
+$('home').innerHTML=`<div class=mast><b>THE FULL <span>SCOPE</span></b><div class="profiles"><a href="https://www.linkedin.com/in/nick-torrey-749277439/" target="_blank" rel="noopener noreferrer" aria-label="Nick Torrey on LinkedIn" style="background:#1259a7;color:white">Nick Torrey · LinkedIn →</a> <a href="https://substack.com/@thefullscope" target="_blank" rel="noopener">Substack →</a></div></div>
 <div class=identity><img src="./fullscope-fiesta.svg" alt="The Full Scope Sports Talk"></div>
-<div class=intro><small>THE FULL SCOPE &nbsp; / &nbsp; SPORTS TALK</small>
-<h1>READ THE GAME.<br><em>RUN YOUR TEAM.</em></h1>
-<p>NBA and NFL stories, debates and analysis from The Full Scope. Read our monthly magazine or take a turn as GM in the draft and trade simulators.</p>
+<div class=intro><small>WELCOME TO</small>
+<h1>THE FULL <em>SCOPE</em><br>WEBSITE</h1>
+<p>Nick Torrey started The Full Scope to take a deep dive into the NBA and NFL. Here you’ll find analysis, commentary and stories about the San Antonio Spurs, the New England Patriots and much more.</p>
+<p>Read <strong>The Rotation</strong> or take the GM’s seat and make your first move.</p>
 <nav aria-label="Choose your sport"><a href="./?sport=basketball">BASKETBALL</a><a href="#draft">FOOTBALL</a></nav>
 <a class=read href="#magazines">THE ROTATION</a></div>
 <div id=magazines><small>THE FULL SCOPE &nbsp; / &nbsp; MAGAZINES</small><h2>THE ROTATION</h2><p>Choose an issue to read on Substack. Subscribe for free to unlock subscriber editions.</p>
@@ -124,7 +125,7 @@ function render(){
  ${done?'':timer?'<button class=primary onclick="stop();render()">Pause</button>':'<button class=primary onclick="play(true)">Sim to my pick</button><button onclick="play(false)">Run draft</button><button onclick="pick()">Next pick</button><button onclick="finish()">Finish now</button>'}
  <button onclick="stop();lastTrade=null;historyP.pop();dismissed=-1;render()" ${i?'':'disabled'}>Undo pick</button><button onclick="resetAll()">Reset all</button><button onclick="save()">Export picks</button>${i?'<button onclick="shareDraft()">Share team</button>':''}</div></article>${!done?incoming(i):recap()}${i?pickCard(i-1):''}
  <div class=grid><article><h2>${done?'Your class':'Available prospects'}</h2>${done?reportCard()+results(true):search()}</article><article><h2>Draft tracker</h2><details><summary>Pick grades</summary>Grades compare selection number to blended board rank, with a 15-slot adjustment to reduce early volatility. Later selections relative to rank earn higher grades.</details><div class=list>${results(false)}${owners.slice(i,limit).map((k,j)=>'<div class=row>'+badge(k)+'<strong>#'+(i+j+1)+'</strong> '+k+(P[i+j][2]!=k?' via '+P[i+j][2]:'')+'</div>').join('')}</div></article></div>`,
- board:()=>'<h2>2027 big board</h2><p>Open a prospect for measurements, rankings and stats.</p>'+search(),
+ board:()=>'<h2>2027 big board</h2><p>Open a prospect for scouting, modern and historical comparisons, stats and team fits.</p>'+search(),
  clubs:payRoom,
  trade:tradeUI})[page()]()
  if($('salaryRows')){$('salarySearch').value=salaryQuery;drawPay()}
@@ -200,10 +201,15 @@ function clubsInDeal(){return [mine,other,...extra]}
 function resetDeal(){chosen.clear();dest={};render()}
 function grade(r){return r>=1.25?'A+':r>=1.08?'A':r>=.95?'B':r>=.82?'C':r>=.65?'D':'F'}
 function reportCard(){
- const scores=historyP.flatMap((n,i)=>owners[i]==mine?[Math.min(1.6,(i+16)/(n+16))]:[])
- return scores.length?'<h2>'+badge(mine)+mine+' · Class grade '+grade(scores.reduce((a,b)=>a+b,0)/scores.length)+'</h2><p>Average pick value, capped at 1.6 per selection.</p>':'No picks for this team.'
+ const scores=historyP.flatMap((n,i)=>owners[i]==mine?[pickScore(i,n)]:[])
+ return scores.length?'<h2>'+badge(mine)+mine+' · Class grade '+grade(scores.reduce((a,b)=>a+b,0)/scores.length)+'</h2><p>Board value capped at 1.6 per pick. Repeating QB or drafting a third player at one position reduces the grade by up to 0.15 per pick.</p>':'No picks for this team.'
 }
-function pickGrade(i,n){return grade((i+16)/(n+16))}
+function pickScore(i,n){
+ const g=groupOf(B[n][1].split('/')[0]),k=owners[i]
+ const repeats=historyP.slice(0,i).filter((v,j)=>owners[j]===k&&groupOf(B[v][1].split('/')[0])===g).length
+ return Math.min(1.6,(i+16)/(n+16))-Math.min(.15,Math.max(0,repeats-(g==='QB'?0:1))*.075)
+}
+function pickGrade(i,n){return grade(pickScore(i,n))}
 const transfers={"2028-7-BAL": "ARI", "2028-7-JAX": "ARI", "2028-7-NE": "NO", "2028-5-JAX": "ATL", "2028-6-BAL": "ATL", "2028-6-KC": "BAL", "2028-7-NYG": "BAL", "2028-5-TEN": "CHI", "2028-2-LAR": "CLE", "2029-3-LAR": "CLE", "2028-6-NO": "DAL", "2028-6-JAX": "GB", "2028-5-SEA": "IND", "2028-6-CAR": "LAC", "2028-7-NYJ": "LAC", "2028-7-CLE": "LAR", "2028-7-GB": "LAR", "2028-6-MIA": "NE", "2028-7-NO": "ARI", "2028-6-ARI": "NO", "2028-6-HOU": "NO", "2028-7-DAL": "NO", "2028-7-KC": "NYG", "2028-6-DET": "NYJ", "2028-7-SEA": "NYJ", "2028-1-NE": "PHI", "2028-2-BAL": "PHI", "2028-2-DAL": "PIT", "2028-6-GB": "PIT", "2028-1-CHI": "TEN", "2029-7-NE": "MIA"}
 const protectedRights=new Set(["2028-6-JAX","2028-6-GB","2028-6-KC","2028-6-BAL","2028-6-ARI","2028-7-NYJ","2028-7-SEA","2029-1-LAR","2029-3-LAR"])
 const reviewedPicks={"2028-6-JAX":["gb","McCord and Johnson trades · Green Bay and public pick trackers disagree on which sixth went to Pittsburgh."],"2028-6-GB":["gb","Johnson trade · The original sixth-round slot is disputed."],"2028-6-KC":["p9","Pounds trade · Baltimore reports a conditional pick."],"2028-6-BAL":["rr","Neuzil trade · The condition and original slot are unresolved."],"2028-6-ARI":["p6","Godchaux trade · New Orleans could receive a 2027 pick instead."],"2028-7-NYJ":["se","Taylor trade · Conditional pick for the Chargers."],"2028-7-SEA":["p2","Charles trade · Conditional pick for the Jets."],"2029-1-LAR":["gar","Garrett trade · Cleveland could receive this first instead of the third if he is traded to the AFC North."],"2029-3-LAR":["gar","Garrett trade · This third could become a first."],"2028-6-MIA":["mi","Wallace trade · Miami to New England."],"2029-7-NE":["mi","Wallace trade · New England to Miami."],"2028-6-HOU":["ho","Kroeger trade · Houston to New Orleans."],"2028-7-NE":["p3","Polk trade · New England to New Orleans."],"2028-7-NO":["kin","Projected path via Houston and New England to Arizona in the Kiner trade."],"2028-7-JAX":["p7","Long trade · Jacksonville to Arizona."],"2028-7-KC":["kc","Ezeudu trade · Kansas City to New York."],"2028-7-NYG":["ny","Okoye trade · Giants to Baltimore."],"2028-7-GB":["p5","Redman trade · Green Bay to Los Angeles."]}
@@ -384,7 +390,8 @@ function review(apply){
  if(!v[k]||!v[to]||k==to||locked||(id[0]==='d'&&j<historyP.length)||p&&(p.moved||!p[6]||p[9]<2027||p[8]<=0||dead(p)==null))return resetDeal()
  v[k].out+=adjustedValue(k,m,profiles[k]);v[to].in+=adjustedValue(to,m,profiles[to]);if(p){v[k].cap+=p[6]-dead(p);v[to].cap-=p[8]}}
  let ready=teams.every(k=>v[k].out&&v[k].in),cap=teams.every(k=>v[k].cap>=0),reject=teams.slice(1).find(k=>v[k].in<v[k].out*.9)
- let ok=ready&&cap&&(!reject||sandbox)
+ const qb=teams.slice(1).find(k=>moves.some(m=>m.k===k&&m.p?.[2]==='QB'&&m.p[6]>=25000000)&&!moves.some(m=>m.to===k&&((m.p?.[2]==='QB'&&m.p[6]>=10000000)||(m.id[0]==='d'&&m.j<10))))
+ let ok=ready&&cap&&(!(reject||qb)||sandbox)
  let grades=teams.map(k=>k+' '+(v[k].out&&v[k].in?grade(v[k].in/v[k].out):'—')+' · '+v[k].in+' in / '+v[k].out+' out · '+money(v[k].cap)).join('<br>')
  let names=moves.map(m=>m.name+' → '+m.to).join(' · ')
  if(ok&&apply){
@@ -393,10 +400,10 @@ function review(apply){
  for(let k of teams)space[k]=v[k].cap
  measure('trade');log.unshift('<article><strong>'+(sandbox?'Sandbox':'Accepted')+'</strong> · '+names+'<p>'+grades+'</p>'+nflExample(moves,teams)+'</article>');resetDeal();$('review').innerHTML='<strong>Trade complete</strong><p>'+names+'</p><a href="#draft">Back to draft →</a>';return}
  let offer=''
- if(ready&&reject&&!sandbox){
+ if(ready&&reject&&!sandbox&&!qb){
  let gap=Math.ceil(v[reject].out*.9-v[reject].in),ids=owners.map((k,i)=>k==mine&&i>=historyP.length&&!chosen.has('d'+i)?'d'+i:null).filter(Boolean),id=ids.concat(rights.flatMap((x,i)=>x.k===mine&&!x.locked&&!chosen.has('f'+i)?['f'+i]:[])).sort((a,b)=>asset(a).val-asset(b).val).find(id=>asset(id).val>=gap&&asset(id).val<=gap+v[reject].out*.32)
  offer=id?`<button onclick="counter('${id}','${reject}')">Review counter · Add ${asset(id).name} to ${reject}</button>`:'<p>'+reject+' wants '+gap+' more points. Adjust the package.</p>'}
- $('review').innerHTML='<b class="'+(ok?'ok':'warn')+'">'+(!ready?'Each team must send and receive':!cap?'Over projected cap':sandbox?'Cap check passed · Sandbox':reject?reject+' · Our GM declined':'Our GM agrees')+'</b><p>'+names+'</p><p>'+grades+'</p>'+offer+(ready?nflExample(moves,teams):'')+' <button class=primary '+(ok?'':'disabled')+' onclick="review(true)">Apply trade</button>'
+ $('review').innerHTML='<b class="'+(ok?'ok':'warn')+'">'+(!ready?'Each team must send and receive':!cap?'Over projected cap':sandbox?'Cap check passed · Sandbox':qb?qb+' · Our GM wants a QB with a $10M+ cap hit or a top-ten pick for a $25M+ quarterback':reject?reject+' · Our GM declined':'Our GM agrees')+'</b><p>'+names+'</p><p>'+grades+'</p>'+offer+(ready?nflExample(moves,teams):'')+' <button class=primary '+(ok?'':'disabled')+' onclick="review(true)">Apply trade</button>'
 }
 const remoteBase='https://ttgtgkurnnfimdwaknsb.supabase.co/rest/v1/rpc/',publicToken='sb_publishable_AjIGZqCtPEHAzMN4bxMlQQ_Jm7TIXwh'
 async function requestData(fn,params){
@@ -440,12 +447,13 @@ function keeper(){
  try{return JSON.parse(localStorage.getItem(saveKey))}catch{return null}
 }
 function bounds(){return Object.fromEntries(rights.map(x=>[x.key,x.k]))}
+function footballSnapshot(){return {date:activeDate,boardIds:B.map(x=>x[7]),pins:[...pins],strategy,pickVersion:2,future:bounds(),mine,team,limit,owners,historyP,space,late,moves:R.filter(p=>p.moved).map(p=>[p[3],p[0]]),notes:log.map(x=>x.replaceAll('<br>',' · ').replace(/<[^>]*>/g,' '))}}
 function storeGame(){
- try{localStorage.setItem(saveKey,JSON.stringify({date:activeDate,boardIds:B.map(x=>x[7]),pins:[...pins],strategy,pickVersion:2,future:bounds(),mine,team,limit,owners,historyP,space,late,moves:R.filter(p=>p.moved).map(p=>[p[3],p[0]]),notes:log.map(x=>x.replaceAll('<br>',' · ').replace(/<[^>]*>/g,' '))}));$('resumeStatus').textContent='Saved on this device · '+historyP.length+' picks';$('resumeBtn').hidden=false}
+ try{localStorage.setItem(saveKey,JSON.stringify(footballSnapshot()));$('resumeStatus').textContent='Saved on this device · '+historyP.length+' picks';$('resumeBtn').hidden=false}
  catch{$('resumeStatus').textContent='Storage unavailable. Export your picks instead.'}
 }
-function recall(){
- let d=keeper()
+function recall(remote){
+ let d=remote||keeper()
  if(!d||d.date!==activeDate||d.owners.length!==P.length){$('resumeStatus').textContent='Saved data belongs to a different snapshot.';return}
  const ids=d.boardIds||(activeDate==='2026-12-15'?[5079720, 5079629, 5219834, 5079709, 5146735, 5079689, 5146422, 5079682, 5079369, 5145410, 5127738, 5141684, 4701308, 5079698, 4920139, 4871079, 5218778, 5112633, 5150410, 5090565, 5079322, 5114311, 5079420, 5076950, 5031157, 5077977, 5079600, 4911529, 4905925, 5121169, 5079334, 4702828, 4922989, 5084771, 4918438, 5138451, 4922988, 5079748, 4870970, 5117455, 4685314, 4870779, 4837460, 4899483, 5078165, 5219097, 5112647, 4917971, 4870727, 4918430, 5139001, 4899488, 5079551, 5079678, 5079559, 5148787, 4921117, 5152158, 5232344, 4685454, 4916996, 5079711, 5087950, 4917984, 4685360, 5086388, 5141711, 4871052, 5173431, 5082149, 5079376, 4685244, 5197086, 5079518, 5140260, 5079342, 4870946, 5165110, 5226569, 4918449, 5077060, 5150424, 5084770, 5065596, 5121994, 5081821, 4819239, 4918098, 4922981, 4941011, 4870845, 4870855, 5218931, 5086031, 4910957, 5077638, 4911915, 4833594, 4720942, 5126999, 5294647, 5079345, 5147146, 5067875, 5146712, 5136784, 4867887, 5079344, 5084047, 4870921, 5083747, 4870967, 5112674, 4875126, 5154734, 5079349, 5132218, 5189756, 5218506, 4871039, 4870736, 4869422, 4871005, 5160962, 4918126, 5229444, 5079636, 4871034, 4870906, 4804878, 4857878, 5079471, 5218506, 4870874, 4682999, 4870875, 4923046, 5086180, 5152504, 5391236, 5218633, 4917335, 5223986, 4907786, 5220652, 5154717, 4921108, 5079606, 4918136, 4899479, 5138455, 4870922, 4900754, 5136838, 4869311, 4870850, 5300856, 5079561, 4251322, 5160111, 5075540, 4881031, 5079647, 5080547, 5219991, 4870759, 4832823, 4717429, 5146771, 5079580, 5127935, 5087239, 4858848, 5153074, 4923226, 4807124, 4871089, 5142588, 4870625, 4875127, 4899046, 4896318, 4717430, 4707184, 5294521, 5083142, 5132635, 4691315, 5081886, 5120299, 4685593, 5150370, 5078914, 5088429, 5226976, 4794102, 4921271, 5122018, 4871074, 5119869, 4833626, 5082623, 4870760, 4870944, 4870992, 4912045, 4912342, 5079364, 5078810, 5079314, 5082172, 4870608, 4685507, 4711065, 5193354, 5153819, 4871053, 4870711, 4899475, 4870745, 5150710, 4912358, 4812383, 5079337, 5107875, 5120968, 5220253, 4735845, 5079426, 4870517, 5083312, 4922985, 5078278, 5147239, 4812378, 5086505, 4923268, 5079309, 5079555, 4870753, 5075390, 5218753, 5095360, 4871076, 4685578, 4816098, 4685574, 4917004, 4870721, 4685401, 4699866, 4870609, 5088438, 5218723, 4921154, 5110462, 4603101, 4870972, 5197065, 4832033, 4685519, 4870622, 4870708, 4899359, 5076952, 4870969, 4899363, 4915980, 5114314, 5079572, 4685565, 5173604, 5084891, 4819260, 5157259, 4870799, 4901131, 4685388, 5109537]:null)
  if(ids&&ids.length!==B.length){
@@ -453,7 +461,7 @@ function recall(){
   d.historyP=d.historyP.map(convert);d.pins=(d.pins||[]).map(convert).filter(j=>j>=0)
   if(d.historyP.includes(-1)||new Set(d.historyP).size!==d.historyP.length){$('resumeStatus').textContent='This save contains a duplicate or missing prospect. Your original save is unchanged.';return}
  }
- if(!confirm('Load the saved draft and replace this session?'))return
+ if(!remote&&!confirm('Load the saved draft and replace this session?'))return
  stop();loadSnapshot(active);for(const x of rights)if(!x.locked&&(d.pickVersion===2||!["2028-7-NE","2028-7-NO","2028-7-HOU","2029-7-NE"].includes(x.key)||d.future?.[x.key]!==({"2028-7-NE":"ARI","2028-7-NO":"NE","2028-7-HOU":"NE","2029-7-NE":"NE"})[x.key])&&Object.hasOwn(T,d.future?.[x.key]))x.k=d.future[x.key]
  pins=new Set(d.pins||[]);strategy=d.strategy||'balanced';mine=d.mine;team=d.team;limit=d.limit;owners=d.owners;historyP=d.historyP;space=d.space;late=d.late;extra=[];sandbox=false;chosen.clear();dest={};queued=null;dismissed=-1
  for(let [id,k] of d.moves){let p=R.find(p=>p[3]===id);if(p){p[0]=k;p.moved=true;p[6]=p[8]}}
@@ -494,7 +502,7 @@ function incoming(i){
 }
 function openOffer(i,pkg){other=owners[pkg[0]];extra=[];sandbox=false;queued=[i,...pkg];location.hash='trade'}
 function recap(){
- return '<details><summary>All team grades · '+historyP.length+' picks</summary>'+Object.keys(T).map(k=>{let a=historyP.flatMap((n,i)=>owners[i]==k?[Math.min(1.6,(i+16)/(n+16))]:[]);return a.length?'<div class=row>'+badge(k)+'<div>'+T[k].name+' · '+a.length+' picks</div><strong>'+grade(a.reduce((x,y)=>x+y,0)/a.length)+'</strong></div>':''}).join('')+'</details>'
+ return '<details><summary>All team grades · '+historyP.length+' picks</summary>'+Object.keys(T).map(k=>{let a=historyP.flatMap((n,i)=>owners[i]==k?[pickScore(i,n)]:[]);return a.length?'<div class=row>'+badge(k)+'<div>'+T[k].name+' · '+a.length+' picks</div><strong>'+grade(a.reduce((x,y)=>x+y,0)/a.length)+'</strong></div>':''}).join('')+'</details>'
 }
 async function shareDraft(){
  let picks=historyP.map((n,i)=>owners[i]==mine?'#'+(i+1)+' '+B[n][0]+' ('+pickGrade(i,n)+')':'').filter(Boolean)
@@ -625,4 +633,4 @@ route()
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script></html>
+</script><script src="./profiles.js"></script><script src="./clubhouse.js"></script></html>
