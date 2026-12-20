@@ -15,7 +15,9 @@ vm.runInNewContext(src+'\n'+checks,{Date:fixedDate,document,localStorage,alert,a
 test('Projected lottery, pick protections and rollover obligations',()=>run(`
 assert.equal(Object.keys(existingCaps).length,23)
 assert.equal(hardCap('BOS'),1);assert.equal(hardCap('HOU'),2);assert.equal(hardCap('NYK'),0)
-assert.equal(s.future.find(p=>p.id==='28-MIA-R1').owner,'CHA')
+base=[["NOP","MIL"],["OKC","LAC"],["IND","IND"],["CHI","CHI"],["ATL","NOP"],["HOU","BKN"],["MEM","UTA"],["SAC","SAC"],["CHA","CHA"],["HOU","PHX"],["CHA","DAL"],["ORL","ORL"],["OKC","DEN"],["MIA","MIA"],["WAS","WAS"],["GSW","GSW"],["UTA","CLE"],["LAC","TOR"],["NOP","NYK"],["SAS","ATL"],["MEM","MEM"],["PHX","MIN"],["POR","POR"],["DET","DET"],["BKN","HOU"],["BOS","BOS"],["OKC","SAS"],["PHI","PHI"],["MEM","LAL"],["TOR","OKC"],["PHI","MIA"],["NYK","WAS"],["WAS","DAL"],["UTA","DEN"],["UTA","ORL"],["WAS","PHX"],["WAS","GSW"],["SAC","CHA"],["SAC","SAC"],["IND","UTA"],["MIL","BKN"],["CHA","POR"],["OKC","CHI"],["NOP","IND"],["UTA","LAC"],["MIL","MIL"],["CHI","CLE"],["TOR","TOR"],["NYK","NYK"],["ATL","ATL"],["CHA","MEM"],["POR","NOP"],["POR","MIN"],["DET","DET"],["NYK","HOU"],["PHX","BOS"],["SAS","SAS"],["PHI","PHI"],["NOP","LAL"],["MIA","OKC"]]
+seed.splice(0,16,...base.slice(0,16))
+assert.equal(futurePool().find(p=>p.id==='28-MIA-R1').owner,'CHA')
 let rng=2027
 for(let k=0;k<10000;k++){
  let a=draw16(()=>((rng=Math.imul(rng,1664525)+1013904223)>>>0)/4294967296)
@@ -23,10 +25,10 @@ for(let k=0;k<10000;k++){
  let pos=t=>a.findIndex(p=>p[1]===t)+1
  assert(pos('UTA')>5&&pos('WAS')>1)
  assert(seed.slice(0,3).every(p=>pos(p[1])<=12))
- for(let [t,n,other] of [['DAL',2,'CHA'],['DEN',5,'OKC'],['MIA',14,'CHA']])assert.equal(a[pos(t)-1][0],pos(t)<=n?t:other)
+ for(let [t,n,other] of [['DAL',2,'CHA'],['DEN',5,'OKC'],['MIA',14,'CHA']])if(t==='DEN'&&pos(t)>5){assert.equal(a[pos(t)-1][0],pos('DEN')<pos('LAC')?'OKC':pos('DEN')<pos('TOR')?'LAC':'TOR')}else assert.equal(a[pos(t)-1][0],pos(t)<=n?t:other)
  let [lo,hi]=[pos('MIL'),pos('NOP')].sort((a,b)=>a-b)
  assert.equal(a[lo-1][0],'NOP');assert.equal(a[hi-1][0],hi<=4?'NOP':'ATL')
- base=a.concat(projection.slice(16))
+ base=projectedRights(a.concat(base.slice(16,30)).map(p=>p[1]))
  let pool=new Map(futurePool().map(p=>[p.id,p.owner]))
  assert.equal(pool.get('28-MIA-R1'),pos('MIA')<=14?'CHA':'MIA')
  assert.equal(pool.get('28-MIA-R2'),pos('DAL')<=2?'CHA':'DET')
@@ -290,12 +292,12 @@ evaluateDeal(false,['SAS','MEM'],proposal,false,['SAS'])
 assert($('msg').textContent.includes('MEM · Cameron Boozer is a cornerstone'))
 assert.equal(cam.owner,'MEM')
 `))
-test('Spurs at 20 cannot get Cameron Boozer and 21 for Luke Kornet and 20',()=>run(`
+test('Spurs cannot get Cameron Boozer and the next pick for Luke Kornet and their pick',()=>run(`
 $('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
 $('targetTeam').value='SAS'
 simTo()
-const twenty=current(),nextPick=s.picks[20]
-assert.equal(twenty.n,20)
+const twenty=current(),nextPick=s.picks[twenty.n]
+assert.equal(twenty.owner,'SAS')
 assert.equal(nextPick.owner,'MEM')
 const offer={team:'MEM',send:s.roster.find(p=>p.name==='Luke Kornet'),pack:[s.roster.find(p=>p.name==='Cameron Boozer'),nextPick]}
 assert.equal(offer.send.owner,'SAS')
@@ -474,9 +476,9 @@ assert.ok(s.picks.every(p=>p.player))
 test('Chicago includes Peterson once and respects his signing window',()=>run(`
 const players=s.roster.filter(p=>p.name==='Drew Peterson')
 assert.equal(players.length,1)
-assert.equal(players[0].salary,1750000)
-assert.equal(players[0].years,1)
-assert.equal(teamTotal('CHI'),167731340)
+assert.equal(players[0].salary,1750018)
+assert.equal(players[0].years,2)
+assert.equal(teamTotal('CHI'),167731358)
 assert.match(conditions(players[0]).join(' '),/Mar 13/)
 `))
 
@@ -515,4 +517,21 @@ const pair=s.roster.filter(p=>!corePrice(p)&&hasDevelopmentYears(p)).slice(0,2)
 assert.equal(pair.length,2)
 assert.match(refusal(pair,[s.picks[0]]),/multiple team options/)
 assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/)
+`))
+
+test('Weekly draw reconciles both rounds and current cap sheets',()=>run(`
+const order=projection.slice(0,30).map(p=>p[1])
+assert.deepEqual(projectedRights(order),projection)
+assert.equal(new Set(s.roster.map(p=>p.name)).size,526)
+assert.equal(new Set(s.future.map(p=>p.id)).size,s.future.length)
+for(const t of T)assert.equal(teamTotal(t),clubs[t][3][0])
+for(const p of s.roster){assert.equal(sheet(p)[0],p.owner);assert.equal(amount(sheet(p)[4]),p.salary)}
+for(let i=0;i<100;i++){
+ const picks=projectedRights(draw16().map(p=>p[1]).concat(order.slice(16)))
+ for(const r of [0,30])assert.equal(new Set(picks.slice(r,r+30).map(p=>p[1])).size,30)
+ assert.deepEqual(picks.slice(30,46).map(p=>p[1]),picks.slice(0,16).reverse().map(p=>p[1]))
+ const pair=picks.filter(([o,t],i)=>i<30&&['MIL','NOP'].includes(t))
+ assert.equal(pair[0][0],'NOP')
+ assert.equal(pair[1][0],picks.indexOf(pair[1])<4?'NOP':'ATL')
+}
 `))

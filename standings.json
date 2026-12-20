@@ -1,331 +1,315 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-20",
  "teams": {
   "MIL": {
    "name": "Milwaukee Bucks",
    "conference": "East",
    "rank": 15,
    "w": 5,
-   "l": 21,
-   "gb": "13",
-   "last": "4-6",
-   "streak": "L3"
+   "l": 24,
+   "gb": "15.5",
+   "last": "3-7",
+   "streak": "L6"
   },
   "CHA": {
    "name": "Charlotte Hornets",
    "conference": "East",
    "rank": 14,
-   "w": 6,
-   "l": 17,
+   "w": 9,
+   "l": 18,
    "gb": "10.5",
-   "last": "2-8",
-   "streak": "W1"
+   "last": "5-5",
+   "streak": "L1"
   },
   "BKN": {
    "name": "Brooklyn Nets",
    "conference": "East",
    "rank": 13,
-   "w": 8,
-   "l": 16,
-   "gb": "9",
+   "w": 9,
+   "l": 18,
+   "gb": "10.5",
    "last": "5-5",
-   "streak": "L1"
+   "streak": "L2"
   },
   "WAS": {
    "name": "Washington Wizards",
    "conference": "East",
    "rank": 12,
-   "w": 9,
-   "l": 16,
-   "gb": "8.5",
-   "last": "5-5",
-   "streak": "L1"
+   "w": 10,
+   "l": 18,
+   "gb": "10",
+   "last": "3-7",
+   "streak": "W1"
   },
   "CLE": {
    "name": "Cleveland Cavaliers",
    "conference": "East",
-   "rank": 10,
-   "w": 10,
-   "l": 15,
-   "gb": "7.5",
+   "rank": 11,
+   "w": 11,
+   "l": 17,
+   "gb": "9",
    "last": "2-8",
-   "streak": "L3"
+   "streak": "L1"
   },
   "IND": {
    "name": "Indiana Pacers",
    "conference": "East",
-   "rank": 11,
-   "w": 10,
-   "l": 15,
-   "gb": "7.5",
-   "last": "5-5",
-   "streak": "W1"
+   "rank": 10,
+   "w": 11,
+   "l": 16,
+   "gb": "8.5",
+   "last": "6-4",
+   "streak": "L1"
   },
   "TOR": {
    "name": "Toronto Raptors",
    "conference": "East",
-   "rank": 8,
-   "w": 10,
-   "l": 14,
-   "gb": "7",
+   "rank": 9,
+   "w": 11,
+   "l": 16,
+   "gb": "8.5",
    "last": "5-5",
-   "streak": "L1"
+   "streak": "W1"
   },
   "CHI": {
    "name": "Chicago Bulls",
    "conference": "East",
-   "rank": 9,
-   "w": 10,
-   "l": 14,
-   "gb": "7",
+   "rank": 8,
+   "w": 12,
+   "l": 16,
+   "gb": "8",
    "last": "6-4",
-   "streak": "W2"
+   "streak": "L1"
   },
   "ORL": {
    "name": "Orlando Magic",
    "conference": "East",
-   "rank": 6,
-   "w": 12,
-   "l": 11,
-   "gb": "4.5",
-   "last": "6-4",
-   "streak": "W1"
+   "rank": 7,
+   "w": 14,
+   "l": 13,
+   "gb": "5.5",
+   "last": "7-3",
+   "streak": "L1"
   },
   "NYK": {
    "name": "New York Knicks",
    "conference": "East",
-   "rank": 7,
-   "w": 13,
-   "l": 12,
-   "gb": "4.5",
-   "last": "4-6",
+   "rank": 6,
+   "w": 15,
+   "l": 13,
+   "gb": "5",
+   "last": "3-7",
    "streak": "L1"
   },
   "ATL": {
    "name": "Atlanta Hawks",
    "conference": "East",
    "rank": 4,
-   "w": 15,
-   "l": 9,
-   "gb": "2",
-   "last": "7-3",
-   "streak": "W1"
+   "w": 17,
+   "l": 10,
+   "gb": "2.5",
+   "last": "6-4",
+   "streak": "W2"
   },
   "DET": {
    "name": "Detroit Pistons",
    "conference": "East",
    "rank": 5,
-   "w": 15,
-   "l": 9,
-   "gb": "2",
+   "w": 16,
+   "l": 11,
+   "gb": "3.5",
    "last": "5-5",
-   "streak": "L1"
+   "streak": "W1"
   },
   "MIA": {
    "name": "Miami Heat",
    "conference": "East",
    "rank": 3,
-   "w": 16,
-   "l": 8,
-   "gb": "1",
+   "w": 18,
+   "l": 9,
+   "gb": "1.5",
    "last": "8-2",
-   "streak": "W2"
+   "streak": "W1"
   },
   "BOS": {
    "name": "Boston Celtics",
    "conference": "East",
-   "rank": 2,
-   "w": 17,
+   "rank": 1,
+   "w": 20,
    "l": 8,
-   "gb": "0.5",
-   "last": "6-4",
-   "streak": "W5"
+   "gb": "-",
+   "last": "8-2",
+   "streak": "W8"
   },
   "PHI": {
    "name": "Philadelphia 76ers",
    "conference": "East",
-   "rank": 1,
-   "w": 18,
-   "l": 8,
-   "gb": "-",
+   "rank": 2,
+   "w": 19,
+   "l": 9,
+   "gb": "1",
    "last": "5-5",
-   "streak": "L3"
+   "streak": "W1"
   },
   "SAC": {
    "name": "Sacramento Kings",
    "conference": "West",
    "rank": 15,
-   "w": 3,
-   "l": 21,
-   "gb": "17",
+   "w": 4,
+   "l": 22,
+   "gb": "17.5",
    "last": "2-8",
-   "streak": "L1"
+   "streak": "W1"
   },
   "LAC": {
    "name": "LA Clippers",
    "conference": "West",
    "rank": 14,
    "w": 5,
-   "l": 19,
-   "gb": "15",
+   "l": 21,
+   "gb": "16.5",
    "last": "1-9",
-   "streak": "L4"
+   "streak": "L6"
   },
   "UTA": {
    "name": "Utah Jazz",
    "conference": "West",
    "rank": 13,
    "w": 7,
-   "l": 19,
-   "gb": "14",
+   "l": 22,
+   "gb": "16",
    "last": "4-6",
-   "streak": "L1"
+   "streak": "L4"
   },
   "NOP": {
    "name": "New Orleans Pelicans",
    "conference": "West",
    "rank": 12,
    "w": 8,
-   "l": 18,
-   "gb": "13",
+   "l": 21,
+   "gb": "15",
    "last": "3-7",
-   "streak": "W1"
+   "streak": "L3"
   },
   "PHX": {
    "name": "Phoenix Suns",
    "conference": "West",
    "rank": 11,
-   "w": 10,
+   "w": 13,
    "l": 14,
-   "gb": "10",
-   "last": "3-7",
-   "streak": "L3"
+   "gb": "9",
+   "last": "4-6",
+   "streak": "W3"
   },
   "OKC": {
    "name": "Oklahoma City Thunder",
    "conference": "West",
-   "rank": 10,
-   "w": 13,
-   "l": 12,
-   "gb": "7.5",
+   "rank": 9,
+   "w": 14,
+   "l": 13,
+   "gb": "8",
    "last": "4-6",
-   "streak": "W2"
+   "streak": "L1"
   },
   "DAL": {
    "name": "Dallas Mavericks",
    "conference": "West",
-   "rank": 8,
-   "w": 13,
-   "l": 10,
-   "gb": "6.5",
+   "rank": 7,
+   "w": 16,
+   "l": 11,
+   "gb": "6",
    "last": "6-4",
    "streak": "W1"
   },
   "DEN": {
    "name": "Denver Nuggets",
    "conference": "West",
-   "rank": 9,
-   "w": 13,
-   "l": 10,
-   "gb": "6.5",
-   "last": "5-5",
-   "streak": "W1"
+   "rank": 8,
+   "w": 14,
+   "l": 12,
+   "gb": "7.5",
+   "last": "4-6",
+   "streak": "L2"
   },
   "GSW": {
    "name": "Golden State Warriors",
    "conference": "West",
-   "rank": 7,
+   "rank": 10,
    "w": 14,
-   "l": 10,
-   "gb": "6",
-   "last": "6-4",
-   "streak": "W3"
+   "l": 13,
+   "gb": "8",
+   "last": "5-5",
+   "streak": "L3"
   },
   "POR": {
    "name": "Portland Trail Blazers",
    "conference": "West",
    "rank": 6,
-   "w": 15,
-   "l": 10,
+   "w": 17,
+   "l": 11,
    "gb": "5.5",
    "last": "5-5",
-   "streak": "L3"
+   "streak": "W2"
   },
   "MEM": {
    "name": "Memphis Grizzlies",
    "conference": "West",
    "rank": 5,
-   "w": 17,
-   "l": 9,
+   "w": 19,
+   "l": 10,
    "gb": "4",
    "last": "5-5",
-   "streak": "W1"
+   "streak": "L1"
   },
   "LAL": {
    "name": "Los Angeles Lakers",
    "conference": "West",
-   "rank": 3,
-   "w": 18,
+   "rank": 2,
+   "w": 22,
    "l": 6,
-   "gb": "2",
-   "last": "6-4",
-   "streak": "L1"
+   "gb": "0.5",
+   "last": "7-3",
+   "streak": "W4"
   },
   "MIN": {
    "name": "Minnesota Timberwolves",
    "conference": "West",
    "rank": 4,
-   "w": 19,
-   "l": 7,
-   "gb": "2",
-   "last": "8-2",
-   "streak": "W1"
+   "w": 20,
+   "l": 9,
+   "gb": "3",
+   "last": "6-4",
+   "streak": "L2"
   },
   "HOU": {
    "name": "Houston Rockets",
    "conference": "West",
-   "rank": 2,
-   "w": 19,
-   "l": 6,
+   "rank": 3,
+   "w": 21,
+   "l": 7,
    "gb": "1.5",
    "last": "8-2",
-   "streak": "L1"
+   "streak": "W2"
   },
   "SAS": {
    "name": "San Antonio Spurs",
    "conference": "West",
    "rank": 1,
-   "w": 21,
-   "l": 5,
+   "w": 23,
+   "l": 6,
    "gb": "-",
    "last": "8-2",
-   "streak": "W4"
+   "streak": "L1"
   }
  },
  "projected": [
   [
-   "OKC",
-   "LAC"
+   "MEM",
+   "CLE"
   ],
   [
    "NOP",
-   "MIL"
-  ],
-  [
-   "MIL",
    "NOP"
-  ],
-  [
-   "HOU",
-   "BKN"
-  ],
-  [
-   "IND",
-   "IND"
-  ],
-  [
-   "SAC",
-   "SAC"
   ],
   [
    "LAC",
@@ -333,51 +317,71 @@
   ],
   [
    "CHA",
-   "DAL"
-  ],
-  [
-   "CHI",
-   "CHI"
-  ],
-  [
-   "CHA",
    "CHA"
-  ],
-  [
-   "MEM",
-   "UTA"
   ],
   [
    "OKC",
    "OKC"
   ],
   [
-   "UTA",
-   "CLE"
+   "OKC",
+   "DEN"
   ],
   [
    "HOU",
-   "PHX"
+   "BKN"
+  ],
+  [
+   "UTA",
+   "UTA"
+  ],
+  [
+   "IND",
+   "IND"
+  ],
+  [
+   "SAC",
+   "SAC"
   ],
   [
    "TOR",
-   "DEN"
+   "LAC"
+  ],
+  [
+   "ATL",
+   "MIL"
   ],
   [
    "WAS",
    "WAS"
   ],
   [
-   "NOP",
-   "NYK"
+   "HOU",
+   "PHX"
+  ],
+  [
+   "GSW",
+   "GSW"
+  ],
+  [
+   "CHI",
+   "CHI"
   ],
   [
    "ORL",
    "ORL"
   ],
   [
-   "GSW",
-   "GSW"
+   "NOP",
+   "NYK"
+  ],
+  [
+   "CHA",
+   "DAL"
+  ],
+  [
+   "DET",
+   "DET"
   ],
   [
    "POR",
@@ -388,20 +392,12 @@
    "ATL"
   ],
   [
-   "DET",
-   "DET"
-  ],
-  [
    "MEM",
    "MEM"
   ],
   [
    "CHA",
    "MIA"
-  ],
-  [
-   "BOS",
-   "BOS"
   ],
   [
    "PHI",
@@ -412,72 +408,36 @@
    "MIN"
   ],
   [
-   "MEM",
-   "LAL"
+   "BOS",
+   "BOS"
   ],
   [
    "BKN",
    "HOU"
   ],
   [
+   "MEM",
+   "LAL"
+  ],
+  [
    "OKC",
    "SAS"
-  ],
-  [
-   "NYK",
-   "WAS"
-  ],
-  [
-   "UTA",
-   "DEN"
-  ],
-  [
-   "WAS",
-   "PHX"
-  ],
-  [
-   "CHI",
-   "CLE"
-  ],
-  [
-   "MIA",
-   "OKC"
-  ],
-  [
-   "IND",
-   "UTA"
-  ],
-  [
-   "SAC",
-   "CHA"
   ],
   [
    "OKC",
    "CHI"
   ],
   [
+   "PHI",
+   "GSW"
+  ],
+  [
    "WAS",
-   "DAL"
+   "PHX"
   ],
   [
-   "TOR",
-   "TOR"
-  ],
-  [
-   "SAC",
-   "SAC"
-  ],
-  [
-   "NOP",
-   "IND"
-  ],
-  [
-   "MIL",
-   "BKN"
-  ],
-  [
-   "POR",
-   "NOP"
+   "NYK",
+   "WAS"
   ],
   [
    "MIL",
@@ -488,19 +448,63 @@
    "LAC"
   ],
   [
-   "NYK",
-   "NYK"
+   "SAC",
+   "SAC"
+  ],
+  [
+   "WAS",
+   "IND"
+  ],
+  [
+   "IND",
+   "UTA"
+  ],
+  [
+   "WAS",
+   "BKN"
+  ],
+  [
+   "UTA",
+   "DEN"
+  ],
+  [
+   "NOP",
+   "OKC"
+  ],
+  [
+   "SAC",
+   "CHA"
+  ],
+  [
+   "TOR",
+   "TOR"
+  ],
+  [
+   "CHA",
+   "NOP"
+  ],
+  [
+   "CHI",
+   "CLE"
   ],
   [
    "UTA",
    "ORL"
   ],
   [
-   "WAS",
-   "GSW"
+   "NYK",
+   "NYK"
   ],
   [
-   "CHA",
+   "MIL",
+   "DAL"
+  ],
+  [
+   "DET",
+   "DET"
+  ],
+  [
+   "POR",
    "POR"
   ],
   [
@@ -508,20 +512,12 @@
    "ATL"
   ],
   [
-   "DET",
-   "DET"
-  ],
-  [
    "CHA",
    "MEM"
   ],
   [
-   "PHI",
+   "NYK",
    "MIA"
-  ],
-  [
-   "PHX",
-   "BOS"
   ],
   [
    "PHI",
@@ -532,15 +528,19 @@
    "MIN"
   ],
   [
+   "PHX",
+   "BOS"
+  ],
+  [
+   "SAS",
+   "HOU"
+  ],
+  [
    "NOP",
    "LAL"
   ],
   [
-   "NYK",
-   "HOU"
-  ],
-  [
-   "SAS",
+   "MIA",
    "SAS"
   ]
  ],
@@ -548,20 +548,20 @@
   "SAC",
   "MIL",
   "LAC",
-  "CHA",
   "UTA",
   "NOP",
   "BKN",
+  "CHA",
   "WAS",
-  "IND",
-  "PHX",
   "CLE",
-  "CHI",
-  "OKC",
-  "DEN",
+  "PHX",
+  "IND",
   "TOR",
-  "DAL"
+  "GSW",
+  "OKC",
+  "CHI",
+  "DEN"
  ],
  "official": null,
- "source": null
+ "source": "League standings and final scores through Dec 19, 2026. NBA Cup championship excluded. Simulated 3-2-1 draw."
 }
