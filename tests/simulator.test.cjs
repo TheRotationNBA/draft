@@ -522,7 +522,7 @@ assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/
 test('Weekly draw reconciles both rounds and current cap sheets',()=>run(`
 const order=projection.slice(0,30).map(p=>p[1])
 assert.deepEqual(projectedRights(order),projection)
-assert.equal(new Set(s.roster.map(p=>p.name)).size,526)
+assert.equal(new Set(s.roster.map(p=>p.name)).size,527)
 assert.equal(new Set(s.future.map(p=>p.id)).size,s.future.length)
 for(const t of T)assert.equal(teamTotal(t),clubs[t][3][0])
 for(const p of s.roster){assert.equal(sheet(p)[0],p.owner);assert.equal(amount(sheet(p)[4]),p.salary)}
@@ -534,4 +534,14 @@ for(let i=0;i<100;i++){
  assert.equal(pair[0][0],'NOP')
  assert.equal(pair[1][0],picks.indexOf(pair[1])<4?'NOP':'ATL')
 }
+`))
+
+test('Wesley counts once for Indiana and the previous Clippers charge stays put',()=>run(`
+const wesley=s.roster.filter(p=>p.name==='Blake Wesley')
+assert.equal(wesley.length,1)
+assert.equal(wesley[0].owner,'IND')
+assert.equal(wesley[0].salary,Math.round(2449421*113/174))
+assert.match(conditions(wesley[0]).join(' '),/Mar 20/)
+assert.equal(teamTotal('IND'),207890648)
+assert.equal(clubs.LAC[3][0]-clubs.LAC[4],2291688)
 `))
