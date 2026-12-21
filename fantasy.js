@@ -31,14 +31,43 @@ document.head.append(fc)
 
 const fields=(fb?'Pass yards|Pass TD|Interceptions thrown|Rush yards|Rush TD|Receptions|Receiving yards|Receiving TD|Fumbles lost|Two-point conversions|Completions|Attempts|Carries|Targets|Return TD':'Points|Rebounds|Assists|Steals|Blocks|Turnovers|Threes made|FG made|FG attempts|FT made|FT attempts').split('|')
 const labels=fields.concat(fb?['Passing bonus','Rushing bonus','Receiving bonus']:['Double-double','Triple-double','Points bonus','Rebounds bonus','Assists bonus'])
-const modes=fb?['Full PPR','Half PPR','Standard','6-point pass TD']:['Points','Categories','Efficiency']
+const modes=fb?['Full PPR','Half PPR','Standard','6-point pass TD','Categories']:['Points','Categories','Efficiency']
 const milestones=fb?['Pass yards','Rush yards','Receiving yards']:['Points','Rebounds','Assists']
-const base=i=>({mode:!fb&&i===1?'Categories':'Points',stack:false,thresholds:fb?[300,100,100]:[40,15,12],weights:fb?[.04,i===3?6:4,-2,.1,6,[1,.5,0,1][i],.1,6,-2,2,0,0,0,0,6,0,0,0]:i===1?[1,1,1,1,1,-1,1,0,0,0,0,0,0,0,0,0]:i===2?[1,1,2,4,4,-2,1,2,-1,1,-1,0,0,0,0,0]:[1,1.2,1.5,3,3,-1,0,0,0,0,0,2,5,0,0,0]})
+const extraStats=fb?fields:fields.concat('Double-digit stats')
+const manual=r=>(r.custom||[]).filter(c=>!c.terms.length)
+const namesFor=r=>fields.concat(manual(r).map(c=>c.name))
+const tierName=([i,n])=>!fb&&i===11?['','','Double-double','Triple-double','Quadruple-double','Quintuple-double'][n]:extraStats[i]+' ≥ '+n
+function base(i){
+ const cat=fb?i===4:i===1
+ const w=fb?(cat?[1,1,-1,1,1,1,1,1,-1,0,0,0,0,0,0]:[.04,i===3?6:4,-2,.1,6,[1,.5,0,1][i],.1,6,-2,2,0,0,0,0,6]):cat?[1,1,1,1,1,-1,1,0,0,0,0]:i===2?[1,1,2,4,4,-2,1,2,-1,1,-1]:[1,1.2,1.5,3,3,-1,0,0,0,0,0]
+ return {mode:cat?'Categories':'Points',stack:false,thresholds:fb?[300,100,100]:[40,15,12],weights:w.concat(Array(labels.length-fields.length).fill(0)),custom:[],...(cat?{}:{tiers:fb?[[0,300,2],[0,400,5],[3,100,3],[6,100,3]]:[[11,2,2],[11,3,5],[11,4,10]]})}
+}
+function extraValues(a,r){
+ let j=fields.length
+ return (r.custom||[]).map(c=>{
+ const v=c.terms.length?c.terms.reduce((n,[i,f])=>n+(a[i]||0)*f,0):a[j++]||0
+ return (c.mark>0?+(v>=c.mark):v)*c.weight
+ })
+}
 function score(a,r){
- let line=a.slice()
- if(!fb){let count=a.slice(0,5).filter(x=>x>=10).length;line.push(+(count===2||r.stack&&count>=3),+(count>=3))}
- line.push(...(fb?[0,3,6]:[0,1,2]).map((j,i)=>+(a[j]>=r.thresholds[i])))
- return line.map((x,i)=>x*r.weights[i])
+ const line=a.slice(0,fields.length)
+ const doubles=line.slice(0,5).filter(x=>x>=10).length
+ if(r.tiers){
+ const hits=r.tiers.map(([i,n])=>(i===11&&!fb?doubles:line[i])>=n)
+ const bonuses=r.tiers.map(([i,n,v],j)=>hits[j]&&(r.stack||!r.tiers.some(([k,m],t)=>hits[t]&&i===k&&m>n))?v:0)
+ return line.map((x,i)=>x*r.weights[i]).concat(bonuses,extraValues(a,r))
+ }
+ if(!fb)line.push(+(doubles===2||r.stack&&doubles>=3),+(doubles>=3))
+ line.push(...(fb?[0,3,6]:[0,1,2]).map((j,i)=>+(line[j]>=r.thresholds[i])))
+ return line.map((x,i)=>x*r.weights[i]).concat(extraValues(a,r))
+}
+function playerScore(rec,p){
+ const r=d.rules,lines=rec.splits?.[p]||[rec.stats[p]||fields.map(()=>0)]
+ return lines.map(x=>score(x,r)).reduce((a,b)=>a.map((v,i)=>v+b[i]))
+}
+function summaryRules(r){
+ const custom=(r.custom||[]).map(c=>esc(c.name)+' · '+(c.terms.map(([i,f])=>esc(fields[i])+' × '+f).join(' + ')||'Manual entry')+(c.mark?' ≥ '+c.mark:'')+' · '+(r.mode==='Categories'?(c.weight>0?'higher wins':'lower wins'):c.weight+' pts'))
+ return (r.tiers?'<p>'+r.tiers.map(t=>esc(tierName(t))+' · '+t[2]+' pts').join('<br>')+'</p><p>'+(r.stack?'All reached tiers stack':'Highest reached tier per stat')+' · per game</p>':'')+custom.map(x=>'<p>'+x+'</p>').join('')
 }
 const sum=a=>Math.round(a.reduce((v,n)=>v+n,0)*100)/100
 const btn=(id,label,c='')=>'<button class="'+c+'" id="'+id+'">'+esc(label)+'</button>'
@@ -71,7 +100,7 @@ async function call(act,payload={},id=room){
 function lobby(){
  d=null;me=0;room=''
  const saved=Object.entries(JSON.parse(localStorage.getItem(key)||'{}'))
- frame('Our GM · Fantasy '+(fb?'Football':'Basketball'),'<p>'+(fb?'Weekly head-to-head · 2–12 teams · up to 18 weeks':'New opponent every day · 4–12 teams · daily by default')+'</p><p>Snake draft · customizable flex rosters, scoring and trade rules. ESPN game stats with commissioner corrections and optional automatic finalization. No entry fee.</p><div class=tile>'+btn('newL','Create a league','accent')+' <strong>or</strong> '+input('invite','Invite code',16)+' '+btn('look','View league')+'</div>'+saved.map(([k,v])=>btn('r'+k,v+' · '+k)).join(' ')+'<details><summary>Manager access & recovery</summary><p>Your browser remembers your teams. Save your private key and league codes before changing devices. Anyone with the key can act as you. Only share the league invite.</p>'+btn('backup','Copy private key')+' <input type=password autocomplete=off id="recover" aria-label="Private manager key" placeholder="Private manager key">'+btn('restoreM','Switch manager')+'</details>')
+ frame('Our GM · Fantasy '+(fb?'Football':'Basketball'),'<p>'+(fb?'Weekly head-to-head · 2–12 teams · up to 18 weeks':'New opponent every day · 4–12 teams · daily by default')+'</p><p>Snake draft · customizable flex rosters, scoring and trade rules. Game stats with commissioner corrections and optional automatic finalization. No entry fee.</p><div class=tile>'+btn('newL','Create a league','accent')+' <strong>or</strong> '+input('invite','Invite code',16)+' '+btn('look','View league')+'</div>'+saved.map(([k,v])=>btn('r'+k,v+' · '+k)).join(' ')+'<details><summary>Manager access & recovery</summary><p>Your browser remembers your teams. Save your private key and league codes before changing devices. Anyone with the key can act as you. Only share the league invite.</p>'+btn('backup','Copy private key')+' <input type=password autocomplete=off id="recover" aria-label="Private manager key" placeholder="Private manager key">'+btn('restoreM','Switch manager')+'</details>')
  box.insertAdjacentHTML('beforeend',guide());const spot=document.createElement('div');box.append(spot);leaders(base(0),spot,true)
  on('backup',()=>copy(secret));on('restoreM',()=>{const v=$('recover').value.trim();if(!/^[a-f0-9]{64}$/.test(v))return warn('Check your manager key.');if(confirm('Have you saved your current key? This switches both sports.')){localStorage.setItem('scopeManager',v);init();lobby()}})
  on('newL',()=>editor(false));on('look',()=>call('view',{},$('invite').value.trim().toUpperCase()));saved.forEach(([k])=>on('r'+k,()=>call('view',{},k)))
@@ -96,7 +125,7 @@ function extras(a){
  wire.className='tile'
  const free=poolData.filter(([p])=>!d.picks.includes(p)).sort(([a],[b])=>(values[a]?.rank||9999)-(values[b]?.rank||9999))
  const alerts=holdings.filter(p=>injury[p])
- wire.innerHTML='<summary>Injuries ('+alerts.length+') & waiver wire</summary><p>'+(checked?'ESPN · '+esc(new Date(checked).toLocaleString()):'Injury feed unavailable')+'</p>'+alerts.map(p=>'<div>⚠ '+esc(p)+' · '+esc(injury[p])+'</div>').join('')+'<p>One pending claim per team. Claims run at 3 AM Eastern, beginning in reverse draft order. Winners move to the back. Locked starters change next matchup.</p><p>Order · '+(d.priority||d.names.map((_,i)=>d.size-i)).map(team).join(' → ')+'</p>'+(d.claim?'<p>Pending · '+esc(d.claim.drop)+' → '+esc(d.claim.add)+'</p>'+btn('cancelClaim','Cancel claim'):'')+'<label>Drop <select id="waiveDrop">'+holdings.map(p=>'<option>'+esc(p)+'</option>').join('')+'</select></label><label>Add <select id="waiveAdd">'+free.map(([p,pos])=>'<option value="'+esc(p)+'">'+esc(p)+' · '+esc(pos)+(injury[p]?' · '+esc(injury[p]):'')+'</option>').join('')+'</select></label>'+btn('claimF',d.claim?'Replace claim':'Submit claim')+'<h3>Recent pickups</h3>'+(d.wire||[]).map(c=>'<p>'+team(c.owner)+' · '+esc(c.drop)+' → '+esc(c.add)+'</p>').join('')
+ wire.innerHTML='<summary>Injuries ('+alerts.length+') & waiver wire</summary><p>'+(checked?'Updated · '+esc(new Date(checked).toLocaleString()):'Injury feed unavailable')+'</p>'+alerts.map(p=>'<div>⚠ '+esc(p)+' · '+esc(injury[p])+'</div>').join('')+'<p>One pending claim per team. Claims run at 3 AM Eastern, beginning in reverse draft order. Winners move to the back. Locked starters change next matchup.</p><p>Order · '+(d.priority||d.names.map((_,i)=>d.size-i)).map(team).join(' → ')+'</p>'+(d.claim?'<p>Pending · '+esc(d.claim.drop)+' → '+esc(d.claim.add)+'</p>'+btn('cancelClaim','Cancel claim'):'')+'<label>Drop <select id="waiveDrop">'+holdings.map(p=>'<option>'+esc(p)+'</option>').join('')+'</select></label><label>Add <select id="waiveAdd">'+free.map(([p,pos])=>'<option value="'+esc(p)+'">'+esc(p)+' · '+esc(pos)+(injury[p]?' · '+esc(injury[p]):'')+'</option>').join('')+'</select></label>'+btn('claimF',d.claim?'Replace claim':'Submit claim')+'<h3>Recent pickups</h3>'+(d.wire||[]).map(c=>'<p>'+team(c.owner)+' · '+esc(c.drop)+' → '+esc(c.add)+'</p>').join('')
  a.prepend(wire)
  on('cancelClaim',()=>call('waiver',{cancel:'yes'}))
  on('claimF',()=>call('waiver',{player:$('waiveAdd').value,drop:$('waiveDrop').value}))
@@ -125,7 +154,7 @@ function matchups(j){
  return [results(d.past[cut],cut).map(([u,v,x,y])=>x>=y?u:v).sort((a,b)=>seeds.indexOf(a)-seeds.indexOf(b))]
 }
 function guide(){
- return '<details class=tile><summary>Scoring guide · Commissioner options</summary><p>'+(fb?'Half PPR balances catches and yardage. Full PPR favors volume. Standard rewards yards and touchdowns. Six-point pass TDs raise quarterback value.':'Daily opponents keep the schedule moving. Choose two or three days for a larger sample. Efficiency penalizes missed shots. The default Categories preset includes FG% and FT% from team makes divided by attempts. Zero attempts count as 0%. Categories awards one matchup win for taking more categories, with negative weights favoring lower totals.')+'</p><p>Median scoring gives a second result against the middle score, reducing schedule luck. Playoff seeding uses record, then total points or categories won, then draft order. Higher seeds advance on ties.</p><p>ESPN box scores refresh during active periods. Only games starting at or after the lock on the included Eastern calendar dates count. Use a lock before the earliest game. Automatic finalization checks after 5 AM Eastern the next day after the last date. Unmatched or inactive starters get zero when enabled. Turn it off for manual review. Commissioner corrections take priority. Final scores freeze.</p></details>'
+ return '<details class=tile><summary>Scoring guide · Commissioner options</summary><p>'+(fb?'Half PPR balances catches and yardage. Full PPR favors volume. Standard rewards yards and touchdowns. Six-point pass TDs raise quarterback value.':'Daily opponents keep the schedule moving. Choose two or three days for a larger sample. Efficiency penalizes missed shots. The default Categories preset includes FG% and FT% from team makes divided by attempts. Zero attempts count as 0%. Categories awards one matchup win for taking more categories, with negative weights favoring lower totals.')+'</p><p>Median scoring gives a second result against the middle score, reducing schedule luck. Playoff seeding uses record, then total points or categories won, then draft order. Higher seeds advance on ties.</p><p>Box scores refresh during active periods. Only games starting at or after the lock on the included Eastern calendar dates count. Use a lock before the earliest game. Automatic finalization checks after 5 AM Eastern the next day after the last date. Unmatched or inactive starters get zero when enabled. Turn it off for manual review. Commissioner corrections take priority. Final scores freeze.</p></details>'
 }
 
 function settings(cfg){
@@ -142,30 +171,37 @@ function rankings(r){
  board=Object.entries(data).map(([name,[pos,gp,tot]])=>{
  const a=tot.map(x=>x/gp)
  if(!fb&&r.stack)a[11]+=a[12]
- const vec=a.map((x,i)=>x*r.weights[i])
+ const vec=a.map((x,i)=>x*r.weights[i]);if(!fb&&r.tiers){vec[11]=0;vec[12]=0}
+ vec.push(...extraValues(a.slice(0,fields.length),r).filter((_,i)=>r.custom[i].terms.length&&!r.custom[i].mark))
  if(r.mode==='Categories'&&r.config?.percentages==='yes')vec.push(a[8]?a[7]/a[8]:0,a[10]?a[9]/a[10]:0)
  return {name,pos,gp,vec,v:sum(vec)}
  })
  if(r.mode==='Categories'){
  for(let i=0;i<(board[0]?.vec.length||0);i++){
- if(i<13&&!r.weights[i])continue
+ if(i<(fb?15:13)&&!r.weights[i])continue
  const sorted=[...board].sort((a,b)=>a.vec[i]-b.vec[i])
  let j=0
  while(j<sorted.length){let k=j+1;while(k<sorted.length&&sorted[k].vec[i]===sorted[j].vec[i])k++
  for(let q=j;q<k;q++)sorted[q].vec[i]=100*(j+k-1)/2/(sorted.length-1)
  j=k}
  }
- board.forEach(p=>p.v=+(sum(p.vec)/(r.weights.slice(0,13).filter(Boolean).length+(r.config?.percentages==='yes'?2:0))||0).toFixed(2))
+ board.forEach(p=>p.v=+(sum(p.vec)/(r.weights.slice(0,fb?15:13).filter(Boolean).length+(r.custom||[]).filter(c=>c.terms.length&&!c.mark).length+(r.config?.percentages==='yes'?2:0))||0).toFixed(2))
  }
  board.sort((a,b)=>b.v-a.v||b.gp-a.gp)
  values=Object.fromEntries(board.map((p,i)=>[p.name,{...p,rank:i+1}]))
+}
+function bonusNotes(rec,p){
+ const r=d.rules,z=playerScore(rec,p),notes=[]
+ ;(r.tiers||[]).forEach((t,i)=>{const x=z[fields.length+i];if(x)notes.push(tierName(t)+' · '+x+' pts')})
+ ;(r.custom||[]).forEach((c,i)=>{const x=z[z.length-r.custom.length+i];notes.push(c.name+' · '+(r.mode==='Categories'?sum([x/c.weight]):sum([x])+' pts'))})
+ return notes.length?'<br><small>'+notes.map(esc).join(' / ')+'</small>':''
 }
 const metric=()=>d?.rules?.mode==='Categories'?'category index':'pts/game'
 function leaders(r,where,standalone=false){
  rankings(r)
  const el=document.createElement('details');el.open=standalone;el.className='tile'
  const pos=fb?['QB','RB','WR','TE']:['PG','SG','SF','PF','C']
- el.innerHTML='<summary>Player rankings · Top 20 by position</summary><div class=flex><select aria-label="Position" id="topPos">'+['Overall',...pos].map(x=>'<option>'+x+'</option>').join('')+'</select><input id="rankQ" aria-label="Player name" placeholder="Find a player" autocomplete=off></div><small>Our GM · '+(standalone?modes[0]:r.mode)+' · '+metric()+' · Sleeper 2026 season totals through feed retrieval '+esc(window.scopeFeed?.date||'unavailable')+' UTC. Per-game values include recorded doubles. Custom threshold bonuses count in matchups only. Category index averages enabled stat percentiles. Small samples can move rankings.</small><div id="rankList"></div>'
+ el.innerHTML='<summary>Player rankings · Top 20 by position</summary><div class=flex><select aria-label="Position" id="topPos">'+['Overall',...pos].map(x=>'<option>'+x+'</option>').join('')+'</select><input id="rankQ" aria-label="Player name" placeholder="Find a player" autocomplete=off></div><small>Our GM · '+(standalone?modes[0]:r.mode)+' · '+metric()+' · 2026 season totals updated '+esc(window.scopeFeed?.date||'unavailable')+' UTC. Rankings exclude per-game bonuses, manual categories and threshold formulas. Category index averages enabled stat percentiles. Small samples can move rankings.</small><div id="rankList"></div>'
  if(standalone)where.append(el);else $('actionF').before(el)
  function filter(){
  let list=board.filter(p=>($('topPos').value==='Overall'||p.pos.includes($('topPos').value))).map((p,i)=>({...p,num:i+1})).filter(p=>p.name.toLowerCase().includes($('rankQ').value.trim().toLowerCase())).slice(0,20)
@@ -179,7 +215,7 @@ function gradeTrade(a,b,x,y){
  const give=sum(x.map(val)),get=sum(y.map(val)),delta=+(get-give).toFixed(2),gap=Math.abs(delta),fair=gap<=Math.max(.5,.05*Math.max(Math.abs(give),Math.abs(get)))
  const verdict=fair?'Balanced':team(delta>0?a:b)+' wins · '+team(delta>0?b:a)+' loses'
  const rate=n=>fair?'B':n>0?'A':gap>Math.max(Math.abs(get),Math.abs(give))*.25?'D':'C'
- return {gap,fair,html:'<strong>'+verdict+'</strong><br>'+team(a)+' · '+rate(delta)+' · '+(delta>0?'+':'')+delta+' '+metric()+'<br>'+team(b)+' · '+rate(-delta)+' · '+(delta<0?'+':'')+(-delta)+' '+metric()+'<br><small>Outgoing '+give+' · Incoming '+get+' · Balanced within 5% or 0.5. Based on per-game production, excluding custom threshold bonuses and injuries.</small>'}
+ return {gap,fair,html:'<strong>'+verdict+'</strong><br>'+team(a)+' · '+rate(delta)+' · '+(delta>0?'+':'')+delta+' '+metric()+'<br>'+team(b)+' · '+rate(-delta)+' · '+(delta<0?'+':'')+(-delta)+' '+metric()+'<br><small>Outgoing '+give+' · Incoming '+get+' · Balanced within 5% or 0.5. Based on per-game production, excluding bonuses, manual entries and injuries.</small>'}
 }
 function analyzer(){
  const b=+$('toF').value,x=$('giveF').value,y=$('getF').value
@@ -223,28 +259,100 @@ function trades(a,j){
 }
 
 function editor(edit){
- frame(edit?'Edit scoring':'Start a league',btn('cancelF','Back')+(edit?'':'<div class="tile flex">'+input('leagueTitle','League name',32)+input('teamTitle','Your team',24)+'<label>Teams <select id="sizeF">'+(fb?[2,4,6,8,10,12]:[4,6,8,10,12]).map(x=>'<option '+(x===8?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>')+settings(edit?d.rules.config:defaults)+'<h3>Scoring presets</h3><div class=flex>'+modes.map((v,i)=>btn('preset'+i,v)).join('')+'</div><div id="weights"></div>'+btn('createF',edit?'Save rules':'Create league','accent'))
+ frame(edit?'Edit scoring':'Start a league',btn('cancelF','Back')+(edit?'':'<div class="tile flex">'+input('leagueTitle','League name',32)+input('teamTitle','Your team',24)+'<label>Teams <select id="sizeF">'+(fb?[2,4,6,8,10,12]:[4,6,8,10,12]).map(x=>'<option '+(x===8?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>')+settings(edit?d.rules.config:defaults)+'<h3>Our GM scoring studio</h3><p>Start with a preset or build your own. You can edit the rules until the draft starts.</p><div class=flex>'+modes.map((v,i)=>btn('preset'+i,v)).join('')+'</div><div id="weights"></div>'+btn('createF',edit?'Save rules':'Create league','accent'))
  on('cancelF',edit?render:lobby)
- const rules=()=>({config:configuration(),mode:$('weights').dataset.mode,weights:read('weight',labels.length),thresholds:read('mark',3),stack:!!$('stack')?.checked})
+ const customList=()=>[...box.querySelectorAll('.customF')].map(row=>({
+ name:row.querySelector('.catName').value.trim(),weight:+row.querySelector('.catValue').value,mark:+row.querySelector('.catMark').value,
+ terms:[...row.querySelectorAll('.termF')].map(el=>[+el.querySelector('select').value,+el.querySelector('input').value])
+ }))
+ const rules=()=>{
+ const cat=$('weights').dataset.mode==='Categories'
+ const cfg=configuration(),custom=customList()
+ if(custom.some(c=>!c.terms.length))cfg.automatic='no'
+ if(cat)cfg.median='no'
+ return {config:cfg,mode:cat?'Categories':'Points',weights:read('weight',fields.length).concat(Array(labels.length-fields.length).fill(0)),thresholds:[300,100,100],stack:!!$('stack')?.checked,custom,...(cat?{}:{tiers:[...box.querySelectorAll('.tierF')].map(row=>[+row.querySelector('select').value,...[...row.querySelectorAll('input')].map(x=>+x.value)])})}
+ }
+ const selectStat=(names,i)=>'<select aria-label="Stat">'+names.map((v,k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
  function fill(r){
  const cat=r.mode==='Categories'
  $('weights').dataset.mode=r.mode
- $('weights').innerHTML='<h3>'+r.mode+'</h3><p>'+(cat?'Each enabled category is one contest. Positive values favor higher totals, negative values favor lower totals. Most categories won takes the day.':'Points per stat. Use 0 to ignore a stat or a negative number for a penalty.')+(fb?' For example, 0.04 per passing yard awards 1 point per 25 yards.':'')+'</p>'+nums(r.weights,labels,'weight')+'<h3>Bonus thresholds</h3>Once per player per '+period.toLowerCase()+'.'+nums(r.thresholds,milestones,'mark')+(fb?'':'<label><input id=stack type=checkbox '+(r.stack?'checked':'')+'> Award both bonuses on a triple-double</label><p>Ten or more in two or three of points, rebounds, assists, steals and blocks.</p>')+'<div class=tile><strong id="previewF"></strong><details><summary>Test a stat line</summary>'+nums(fb?[300,2,1,30,0,0,0,0,0,0,23,35,5,0,0]:[25,10,10,2,1,3,3,9,18,4,5],fields,'sample')+'</details></div>'
+ $('weights').innerHTML='<h3>Our GM · '+r.mode+'</h3><p>'+(cat?'Positive means higher wins. Negative means lower wins. Zero turns off a category.':'Enter points per stat. Use negative numbers for penalties and zero to ignore a stat.')+'</p>'+nums(r.weights.slice(0,fields.length),fields,'weight')+
+ (cat?'':'<div class=tile><h3>Game bonuses</h3><p>Choose a stat, minimum and award. Each level applies once per player per game.'+(fb?'':' Double-digit stats count points, rebounds, assists, steals and blocks at 10 or more. Set 4 for a quadruple-double.')+'</p><div id=tiersF></div>'+btn('addTier','+ Add bonus')+'<label><input id=stack type=checkbox '+(r.stack?'checked':'')+'> Stack all reached bonuses for each stat</label><small>Off awards only the highest threshold reached for each stat.</small></div>')+
+ '<div class=tile><h3>Create your own categories</h3><p>Combine up to five stats or record your own number. A minimum of 0 uses the total. A positive minimum counts each game that reaches it.</p><div id=customRows></div><div class=flex>'+btn('formulaF','+ Formula')+btn('manualF','+ Manual stat')+btn('exampleF',fb?'+ Example · Total yards':'+ Example · Stocks')+'</div><p id=manualNote></p></div>'+
+ '<div class=tile><h3>Test your scoring</h3><strong id=previewF></strong><div id=breakF></div><details><summary>Edit sample game</summary>'+nums(fb?[400,2,0,20,0,0,0,0,0,0,25,35,4,0,0]:[25,10,10,10,1,3,3,9,18,4,5],fields,'sample')+'<div id=sampleExtra></div></details></div>'
+ function tier([i,n,value]){
+ if(box.querySelectorAll('.tierF').length>=24)return warn('Maximum 24 bonuses.')
+ const row=document.createElement('div');row.className='tierF flex'
+ row.innerHTML=selectStat(extraStats,i)+'<label>Minimum <input type=number min=1 max=9999 value="'+n+'"></label><label>Points <input type=number step=any value="'+value+'"></label><button>Remove</button><small></small>'
+ row.querySelector('button').onclick=()=>{row.remove();preview()}
+ $('tiersF').append(row)
+ }
+ function custom(c){
+ if(box.querySelectorAll('.customF').length>=12)return warn('Maximum 12 custom categories.')
+ const row=document.createElement('div');row.className='tile customF'
+ row.innerHTML='<label>Category name <input class=catName maxlength=36 placeholder="Name this stat" value="'+esc(c.name)+'"></label><div class=terms></div>'+(c.terms.length?'<button class=addTerm>+ Add stat</button>':'<small>Manual · enter one total per starter per matchup.</small>')+'<div class=flex><label>Minimum <input class=catMark type=number min=0 step=any value="'+c.mark+'"></label><label>'+(cat?'Direction (+1 or −1)':'Points')+' <input class=catValue type=number step=any value="'+c.weight+'"></label><button class=remove>Remove category</button></div>'
+ function term([i,f]){
+ const terms=row.querySelector('.terms')
+ if(terms.children.length>=5)return
+ const line=document.createElement('div');line.className='termF flex'
+ line.innerHTML=selectStat(fields,i)+'<label>× <input aria-label="Multiplier" type=number step=any value="'+f+'"></label><button>Remove stat</button>'
+ line.querySelector('button').onclick=()=>{if(terms.children.length>1){line.remove();preview()}else warn('A formula needs one stat. Remove the category to start over.')}
+ terms.append(line)
+ }
+ c.terms.forEach(term)
+ if(c.terms.length)row.querySelector('.addTerm').onclick=()=>{term([0,1]);preview()}
+ row.querySelector('.remove').onclick=()=>{row.remove();preview()}
+ $('customRows').append(row)
+ }
+ if(!cat){
+ const tiers=r.tiers||[...(fb?[]:[[11,2,r.weights[11]],[11,3,r.weights[12]]]),...r.thresholds.map((n,j)=>[(fb?[0,3,6]:[0,1,2])[j],n,r.weights[labels.length-3+j]])].filter(t=>t[2])
+ tiers.forEach(tier)
+ on('addTier',()=>{tier(fb?[0,500,10]:[0,50,5]);preview()})
+ }
+ ;(r.custom||[]).forEach(custom)
+ on('formulaF',()=>{custom({name:'',mark:0,weight:1,terms:[[0,1]]});preview()})
+ on('manualF',()=>{custom({name:'',mark:0,weight:1,terms:[]});preview()})
+ on('exampleF',()=>{custom({name:fb?'Total yards':'Stocks',mark:fb?150:0,weight:fb?3:1,terms:[[3,1],[fb?6:4,1]]});preview()})
  if(fb){
  $('weights').insertAdjacentHTML('beforeend','<details><summary>Set yards per point</summary><small>Each entry updates the per-yard weight above.</small>'+nums([25,10,10],milestones,'yards')+'</details>')
  ;[0,3,6].forEach((k,i)=>{const y=$('yards'+i),w=$('weight'+k);y.value=w.value>0?1/w.value:'';y.oninput=()=>{w.value=y.value>0?1/y.value:0};w.oninput=()=>{y.value=w.value>0?1/w.value:''}})
  }
- function preview(){const a=score(read('sample',fields.length),rules());$('previewF').textContent=cat?rules().weights.filter(Boolean).length+' active categories':'Sample player · '+sum(a)+' pts'}
- $('weights').oninput=preview;preview()
+ function preview(){
+ const x=rules(),names=namesFor(x)
+ const manualNames=names.slice(fields.length)
+ if($('sampleExtra').dataset.names!==JSON.stringify(manualNames)){
+ $('sampleExtra').dataset.names=JSON.stringify(manualNames)
+ $('sampleExtra').innerHTML=nums(manualNames.map(()=>0),manualNames,'customTest')
  }
- modes.forEach((v,i)=>on('preset'+i,()=>fill(base(i))));fill(edit?d.rules:base(0))
- $('cfduration').onchange=()=>{$('cfdeadline').value=Math.min(+$('cfdeadline').value,+$('cfduration').value)};on('createF',()=>call(edit?'rules':'new',{rules:rules(),...edit?{}:{name:$('teamTitle').value,title:$('leagueTitle').value,cap:+$('sizeF').value}},edit?room:''))
+ const statline=read('sample',fields.length).concat(read('customTest',manualNames.length)),a=score(statline,x)
+ $('manualNote').textContent=manualNames.length?'Manual categories require commissioner review. Automatic finalization is off.':''
+ if(manualNames.length)$('optautomatic').checked=false
+ $('optautomatic').disabled=!!manualNames.length
+ const tiers=x.tiers||[]
+ box.querySelectorAll('.tierF small').forEach((e,i)=>e.textContent=tierName(tiers[i]))
+ $('previewF').textContent=cat?(x.weights.filter(Boolean).length+x.custom.length+(x.config.percentages==='yes'?2:0))+' active categories':'Sample player · '+sum(a)+' pts'
+ const lines=cat?[]:['Base stats · '+sum(a.slice(0,fields.length))+' pts',...tiers.flatMap((t,i)=>a[fields.length+i]?[tierName(t)+' · '+t[2]+' pts']:[])]
+ x.custom.forEach((c,i)=>lines.push((c.name||'Untitled')+' · '+(cat?Math.round(a[a.length-x.custom.length+i]/(c.weight||1)*100)/100:sum([a[a.length-x.custom.length+i]])+' pts')))
+ $('breakF').innerHTML=lines.map(t=>'<p>'+esc(t)+'</p>').join('')
+ }
+ $('weights').oninput=preview
+ if($('optpercentages'))$('optpercentages').onchange=preview
+ preview()
+ }
+ modes.forEach((v,i)=>on('preset'+i,()=>{if(!confirm('Replace stat weights and bonus tiers? Your named categories will stay.'))return;const next=base(i);next.custom=customList();fill(next)}));fill(edit?d.rules:base(0))
+ $('cfduration').onchange=()=>{$('cfdeadline').value=Math.min(+$('cfdeadline').value,+$('cfduration').value)};on('createF',()=>{
+ const x=rules()
+ if(x.custom.some(c=>!c.name||!c.weight||c.mark<0||c.terms.some(t=>!t[1])))return warn('Give each category a name, nonzero weight and valid formula.')
+ if(new Set(x.custom.map(c=>c.name.toLowerCase())).size!==x.custom.length)return warn('Category names must be unique.')
+ if(x.tiers?.some(([i,n,w])=>!Number.isInteger(n)||n<1||!w||(!fb&&i===11&&(n<2||n>5))))return warn('Set each tier to a whole positive minimum and nonzero award. Double-digit counts range from 2 to 5.')
+ if(x.tiers&&new Set(x.tiers.map(([i,n])=>i+'-'+n)).size!==x.tiers.length)return warn('Use different minimums for the same stat.')
+ call(edit?'rules':'new',{rules:rules(),...edit?{}:{name:$('teamTitle').value,title:$('leagueTitle').value,cap:+$('sizeF').value}},edit?room:'')})
 }
 function owner(i){return Math.floor(i/d.size)%2?d.size-i%d.size:i%d.size+1}
 function team(i){return esc(d.names[i-1])}
 function render(){
  const cfg=d.rules.config,r=d.rules,cat=r.mode==='Categories'
- frame(d.title,'<div class=flex>'+btn('backF','My leagues')+' '+btn('reloadF','Refresh')+' '+btn('copyF','Copy invite code')+'</div><strong>'+room+' · '+d.stage.toUpperCase()+'</strong><p>'+d.names.map((x,i)=>team(i+1)+(i===0?' ★':'')+(me===i+1?' (you)':'')).join(' · ')+'</p><details><summary>'+period+' matchups · '+r.mode+' · View rules</summary><p>'+Object.entries({...configFields,...optionsF}).map(([k,v])=>v+' = '+esc(cfg[k]|| (cfg[k]===0?0:'no'))).join('<br>')+'<br>All slots are flex. Trades exchange one or two players per side. Review requires commissioner approval. The commissioner can pick for a team once its timer expires. Limits of four pending offers per team and 200 completed trades per season. ESPN scoring with commissioner overrides. Round robin with ties. '+(fb?'Weekly':'Recurring')+' locks follow Eastern time. Star denotes commissioner. Rules freeze at draft start.</p>'+labels.map((x,i)=>r.weights[i]?esc(x)+' '+(cat?r.weights[i]>0?'↑':'↓':r.weights[i]):'').filter(Boolean).join(' · ')+'<p>'+milestones.map((x,i)=>x+' ≥ '+r.thresholds[i]).join(' · ')+(fb?'':r.stack?' · Bonuses stack':' · Triple-double replaces double-double')+'</p></details><div id="actionF"></div>')
+ frame(d.title,'<div class=flex>'+btn('backF','My leagues')+' '+btn('reloadF','Refresh')+' '+btn('copyF','Copy invite code')+'</div><strong>'+room+' · '+d.stage.toUpperCase()+'</strong><p>'+d.names.map((x,i)=>team(i+1)+(i===0?' ★':'')+(me===i+1?' (you)':'')).join(' · ')+'</p><details><summary>'+period+' matchups · '+r.mode+' · View rules</summary><p>'+Object.entries({...configFields,...optionsF}).map(([k,v])=>v+' = '+esc(cfg[k]|| (cfg[k]===0?0:'no'))).join('<br>')+'<br>All slots are flex. Trades exchange one or two players per side. Review requires commissioner approval. The commissioner can pick for a team once its timer expires. Limits of four pending offers per team and 200 completed trades per season. Our GM scoring with commissioner overrides. Round robin with ties. '+(fb?'Weekly':'Recurring')+' locks follow Eastern time. Star denotes commissioner. Rules freeze at draft start.</p>'+labels.map((x,i)=>r.weights[i]?esc(x)+' '+(cat?r.weights[i]>0?'↑':'↓':r.weights[i]):'').filter(Boolean).join(' · ')+summaryRules(r)+'</p></details><div id="actionF"></div>')
  on('backF',lobby);on('reloadF',()=>call('view'));on('copyF',()=>copy(room))
  const a=$('actionF');leaders(r,box)
  if(!me){a.innerHTML=d.stage==='lobby'?input('nameF','Team name',24)+btn('joinF','Join league','accent'):'Draft already started.';on('joinF',()=>call('join',{name:$('nameF').value}));return}
@@ -270,8 +378,8 @@ function pairs(n,round){
  return a.slice(0,n/2).map((v,i)=>[v,a[n-1-i]])
 }
 function results(rec,j){
- const a=Object.fromEntries(Object.entries(rec.active).map(([i,list])=>[i,list.map(p=>score(rec.stats[p]||fields.map(()=>0),d.rules)).reduce((a,b)=>a.map((x,k)=>x+b[k]))]))
- if(d.rules.mode==='Categories'&&d.rules.config.percentages==='yes')for(const [i,list] of Object.entries(rec.active)){
+ const a=Object.fromEntries(Object.entries(rec.active).map(([i,list])=>[i,list.map(p=>playerScore(rec,p)).reduce((a,b)=>a.map((x,k)=>x+b[k]))]))
+ if(!fb&&d.rules.mode==='Categories'&&d.rules.config.percentages==='yes')for(const [i,list] of Object.entries(rec.active)){
  const total=n=>list.reduce((v,p)=>v+(rec.stats[p]?.[n]||0),0)
  a[i].push(total(8)?total(7)/total(8):0,total(10)?total(9)/total(10):0)
  }
@@ -306,13 +414,13 @@ function season(a){
  }
  if(d.stage!=='season')return
  const players=Object.values(d.active).flat()
- admin.innerHTML='<h3>Starter scores</h3>'+Object.entries(d.active).map(([k,list])=>'<details><summary>'+team(k)+'</summary>'+list.map(p=>'<div>'+esc(p)+(injury[p]?' · '+esc(injury[p]):'')+' · '+(d.stats[p]?d.rules.mode==='Points'?sum(score(d.stats[p],d.rules)): 'Recorded':'Pending')+(d.stats[p]?'<br><small>'+fields.map((x,i)=>x+' '+d.stats[p][i]).join(' · ')+'</small>':'')+'</div>').join('')+'</details>').join('')
+ admin.innerHTML='<h3>Starter scores</h3>'+Object.entries(d.active).map(([k,list])=>'<details><summary>'+team(k)+'</summary>'+list.map(p=>'<div>'+esc(p)+(injury[p]?' · '+esc(injury[p]):'')+' · '+(d.stats[p]?d.rules.mode==='Points'?sum(playerScore(d,p)): 'Recorded':'Pending')+(d.stats[p]?'<br><small>'+namesFor(d.rules).map((x,i)=>esc(x)+' '+(d.stats[p][i]??'Pending')).join(' · ')+'</small>'+bonusNotes(d,p):'')+'</div>').join('')+'</details>').join('')
  if(me!==1||open)return
- admin.insertAdjacentHTML('beforeend','<h3>Commissioner · box scores</h3><select id="playerF">'+players.map((p,i)=>'<option value="'+i+'" '+(d.stats[p]?'':'')+'>'+(d.stats[p]?'✓ ':'')+esc(p)+'</option>').join('')+'</select><div id="boxF"></div>'+btn('submitF','Record stats','accent')+' '+btn('endF','Finalize '+period))
+ admin.insertAdjacentHTML('beforeend','<h3>Commissioner · box scores</h3><p>Saving an override replaces the game feed for this player. A manual line counts as one combined game for bonuses.</p><select id="playerF">'+players.map((p,i)=>'<option value="'+i+'" '+(d.stats[p]?'':'')+'>'+(d.stats[p]?'✓ ':'')+esc(p)+'</option>').join('')+'</select><div id="boxF"></div>'+btn('submitF','Record stats','accent')+' '+btn('endF','Finalize '+period))
  const player=()=>players[+$('playerF').value]
- function draw(){$('boxF').innerHTML=nums(d.stats[player()]||fields.map(()=>0),fields,'lineStat')}
- $('playerF').value=Math.max(0,players.findIndex(p=>!d.stats[p]));$('playerF').onchange=draw;draw()
- on('submitF',()=>call('box',{round:j,player:player(),line:read('lineStat',fields.length)}))
+ function draw(){$('boxF').innerHTML=nums(namesFor(d.rules).map((_,i)=>d.stats[player()]?.[i]??0),namesFor(d.rules),'lineStat')}
+ $('playerF').value=Math.max(0,players.findIndex(p=>!d.stats[p]||d.stats[p].length<namesFor(d.rules).length));$('playerF').onchange=draw;draw()
+ on('submitF',()=>call('box',{round:j,player:player(),line:read('lineStat',namesFor(d.rules).length)}))
  on('endF',()=>{if(confirm('Finalize these results permanently?'))call('finish',{round:j})})
 }
 on('fantasyOpen',async()=>{
