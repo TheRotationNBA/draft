@@ -376,3 +376,42 @@ function cloud(){
 }
 el('gmSave').onclick=cloud
 })()
+
+
+;(()=>{
+const nfl=document.querySelector('#app header')
+const host=nfl||document.querySelector('header .hero')
+if(!host)return
+const css=document.createElement('style')
+css.textContent=`
+html body header:has(.hero),body #app header{background:radial-gradient(ellipse at 78% 65%,#164055a6,transparent 40%),repeating-linear-gradient(115deg,transparent 0 34px,#8efbea08 35px 36px),linear-gradient(105deg,#060e1c 45%,#101b31);position:relative}
+header .hero{position:relative}
+html body header .hero svg.emblem{right:1%;width:18%;top:49%}
+header .scopeLeather{display:block;position:absolute;pointer-events:none;top:50%;transform:translateY(-50%);right:24%;width:min(18vw,254px);aspect-ratio:1;border-radius:50%;background:var(--realcourt) 25% 37%/287% auto no-repeat;box-shadow:0 16px 19px #0009,0 0 42px #ff8b3a38}
+#app header .scopeLeather{right:6%;width:31%;aspect-ratio:4/3;border-radius:0;box-shadow:none;background:var(--realball) center/100% 100% no-repeat;clip-path:polygon(10% 81%,10.5% 71%,13% 59%,17% 47%,22% 37%,29% 27%,37% 18%,46% 11%,55% 7%,64% 5.8%,74% 5.8%,85% 8%,89% 10%,91% 15%,92% 22%,91% 33%,88% 46%,84% 57%,79% 66%,72% 75%,64% 82%,54% 88%,43% 91%,31% 93%,20% 92%,14% 90%,11% 86%);animation:scopeKick 9s linear infinite}
+@keyframes scopeKick{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+#app header .kickControl{position:absolute;right:6px;bottom:5px;font:700 13px system-ui;min-width:30px;min-height:30px;padding:4px;background:#071428db;border:1px solid #84fae766;color:#84fae7}
+#app header .scopeLeather.still{animation-play-state:paused}
+@media(max-width:760px){html body header .hero svg.emblem{width:21%;right:0}header .scopeLeather{right:24%;width:19%}#app header .scopeLeather{right:12%;width:32%}}
+`
+document.head.append(css)
+const ball=document.createElement('span')
+ball.className='scopeLeather'
+ball.setAttribute('aria-hidden','true')
+host.append(ball)
+if(nfl){
+ const btn=document.createElement('button')
+ btn.type='button'
+ btn.className='kickControl'
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ function setPaused(paused){
+  ball.classList.toggle('still',paused)
+  btn.textContent=paused?'▶︎':'Ⅱ'
+  btn.setAttribute('aria-label',paused?'Play football animation':'Pause football animation')
+ }
+ setPaused(motion.matches)
+ motion.addEventListener('change',()=>setPaused(motion.matches))
+ btn.onclick=()=>setPaused(!ball.classList.contains('still'))
+ host.append(btn)
+}
+})()
