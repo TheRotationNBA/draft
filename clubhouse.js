@@ -661,3 +661,31 @@ document.addEventListener('change',()=>requestAnimationFrame(refresh))
 setInterval(refresh,1000)
 visibility()
 })()
+
+;(()=>{
+ const btn=document.getElementById('fanControls')
+ if(!btn)return
+ const src=document.currentScript.src
+ function load(name){
+  return new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   script.src=new URL(name,src).href
+   script.onload=resolve;script.onerror=reject;document.head.append(script)
+  })
+ }
+ let loading=false
+ async function enter(){
+  if(loading||document.getElementById('fantasyOpen')||document.getElementById('app')?.hidden)return
+  loading=true
+  try{await load('fantasy-feed.js')}catch{}
+  try{await load('fantasy.js')}catch{
+   loading=false
+   const retry=document.createElement('button')
+   retry.textContent='Reload fantasy leagues'
+   retry.onclick=()=>{retry.remove();enter()}
+   btn.prepend(retry)
+  }
+ }
+ enter()
+ window.addEventListener('hashchange',enter)
+})()
