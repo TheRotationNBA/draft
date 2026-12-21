@@ -1,3 +1,29 @@
+;(()=>{
+const home=document.getElementById('home')
+const back=document.querySelector('#fanControls a[href="./football.html#home"]')
+if(back){
+ back.id='scopeBack'
+ back.textContent='← Home'
+ document.body.prepend(back)
+}
+const style=document.createElement('style')
+style.textContent=`
+#scopeBack{display:flex;width:max-content;align-items:center;margin:8px 12px;padding:0 17px;min-height:44px;border-radius:10px;background:#88f8ed;color:#041d2e;font:800 16px system-ui;text-decoration:none}
+#scopeBack:hover,#scopeBack:focus-visible{background:white}
+body:has(#home:not([hidden])) #scopeBack{display:none}
+#home nav a:first-child,#home nav a:last-child{min-height:clamp(120px,12vw,176px);background:linear-gradient(98deg,var(--shade) 40%,transparent 68%),var(--shot) right var(--pos)/53% auto no-repeat,var(--shade)}
+#home nav a:first-child{--shade:#400e27;--pos:34%;--shot:url("https://images.unsplash.com/photo-1773161009810-3625731b769f?w=850&auto=format&q=85")}
+#home nav a:last-child{--shade:#05373f;--pos:42%;--shot:url("https://images.unsplash.com/photo-1759022484952-b52cdb701708?w=850&auto=format&q=85")}
+@media(min-width:741px){#home .issues{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){#home .issues{grid-template-columns:repeat(4,1fr)}}
+`
+document.head.append(style)
+const issues=home?.querySelector('.issues')
+if(issues && !issues.querySelector('a[href$="vol-4"]')){
+ issues.insertAdjacentHTML('afterbegin','<a style="--ink:#93edff" href="https://thefullscope.substack.com/p/the-rotation-vol-4" target="_blank" rel="noopener">December 2026<b>VOL. 04</b>Read issue →</a>')
+ home.querySelector('.read').textContent='THE ROTATION · VOL. 04'
+}
+})();
 (()=>{
 'use strict'
 const el=id=>document.getElementById(id),nfl=!!el('app'),sport=nfl?'NFL':'NBA',lg=sport.toLowerCase()
