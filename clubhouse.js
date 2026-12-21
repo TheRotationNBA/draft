@@ -21,7 +21,6 @@ document.head.append(style)
 const issues=home?.querySelector('.issues')
 if(issues && !issues.querySelector('a[href="https://substack.com/redirect/77a6357d-9c21-47f5-86b3-0658d52d3c27"]')){
  issues.insertAdjacentHTML('afterbegin','<a style="--ink:#93edff" href="https://substack.com/redirect/77a6357d-9c21-47f5-86b3-0658d52d3c27" target="_blank" rel="noopener">December 2026<b>VOL. 04</b>Read issue →</a>')
- home.querySelector('.read').textContent='THE ROTATION · VOL. 04'
 }
 })();
 (()=>{
