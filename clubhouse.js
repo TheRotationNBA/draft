@@ -12,17 +12,145 @@ style.textContent=`
 #scopeBack{display:flex;width:max-content;align-items:center;margin:8px 12px;padding:0 17px;min-height:44px;border-radius:10px;background:#88f8ed;color:#041d2e;font:800 16px system-ui;text-decoration:none}
 #scopeBack:hover,#scopeBack:focus-visible{background:white}
 body:has(#home:not([hidden])) #scopeBack{display:none}
-#home nav a:first-child,#home nav a:last-child{min-height:clamp(120px,12vw,176px);background:linear-gradient(98deg,var(--shade) 47%,transparent 68%),var(--shot) right var(--pos)/53% auto no-repeat,var(--shade)}
-#home nav a:first-child{--shade:#400e27;--pos:10%;--shot:url("https://images.unsplash.com/photo-1773161009810-3625731b769f?w=850&auto=format&q=85")}
-#home nav a:last-child{--shade:#05373f;--pos:42%;--shot:url("https://images.unsplash.com/photo-1759022484952-b52cdb701708?w=850&auto=format&q=85")}
-@media(min-width:741px){#home .issues{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:980px){#home .issues{grid-template-columns:repeat(4,1fr)}}
+body:has(#home:not([hidden])){background:radial-gradient(ellipse at 0 10%,#103d42,transparent 38%),radial-gradient(ellipse at 100% 18%,#491432,transparent 40%),#070d19}
+body:has(#home:not([hidden])) main{padding:0 4%;max-width:1500px}
+#home:not([hidden]){display:block;padding:0 0 32px;--mint:#84fae7;--pink:#ff72aa;--gold:#ffad65}
+#home a{padding:0;font-size:inherit;color:inherit;text-decoration:none;transition:color .2s,transform .25s,box-shadow .25s}
+#home a:hover{outline:0;color:var(--mint)}
+#home :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#home .scopeRow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#home .brand{font:1000 italic clamp(20px,2.2vw,34px)/1 Arial;letter-spacing:-.05em}
+#home .brand span,#home small{color:var(--mint)}
+#home .links{display:flex;align-items:center;gap:clamp(12px,2vw,32px);font-weight:750;font-size:14px}
+#home .scopeTop{padding:19px 0}
+#home .pill{display:inline-block;background:var(--mint);color:#061527;border-radius:7px;font-weight:850;padding:12px 18px}
+#home .pill:hover{background:white;color:#101523}
+#home .wire{display:flex;align-items:center;gap:14px;border-block:1px solid #ffffff30;padding:7px 0;margin-bottom:20px}
+#home small{font:850 12px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase}
+#home .wire small{white-space:nowrap;color:var(--gold)}
+#home .wire button{padding:4px 10px;background:transparent;color:white;border-color:#ffffff45;font-size:12px}
+#home .wire a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:14px}
+#home .moving{animation:scopeIn .5s ease-out}
+@keyframes scopeIn{from{transform:translateY(7px);opacity:.2}to{transform:none;opacity:1}}
+#home .arena{position:relative;display:grid;grid-template-columns:1fr 1fr;isolation:isolate;border-radius:18px;overflow:hidden;background:#070e19;border:1px solid #ffffff38}
+#home .lane{min-height:clamp(375px,36vw,550px);position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:3vw;overflow:hidden;--accent:var(--gold);border-bottom:4px solid var(--accent)}
+#home .lane:nth-child(2){align-items:flex-end;--accent:var(--mint)}
+#home .lane:before,#home .lane:after{content:"";position:absolute;inset:0;z-index:-1;transition:transform .5s}
+#home .lane:before{background:url("https://images.unsplash.com/photo-1773161009810-3625731b769f?w=850&auto=format&q=85") center 12%/cover}
+#home .lane:nth-child(2):before{background:url("https://images.unsplash.com/photo-1759022484952-b52cdb701708?w=850&auto=format&q=85") center 30%/cover}
+#home .lane:after{background:linear-gradient(0deg,#080918 0%,transparent 65%),linear-gradient(to left,#070e19,transparent 55%)}
+#home .lane:nth-child(2):after{background:linear-gradient(0deg,#080918 0%,transparent 65%),linear-gradient(to right,#070e19,transparent 55%)}
+#home .lane:hover:before{transform:scale(1.045)}
+#home .lane:focus-visible{outline-offset:-6px}
+#home .lane b{font:1000 italic clamp(30px,4vw,64px)/1 Arial;letter-spacing:-.05em;margin:8px 0;color:white}
+#home .lane small{color:var(--accent)}
+#home .seal{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1;pointer-events:none;mask-image:radial-gradient(ellipse,#000 45%,transparent 71%);object-fit:cover}
+#home .tag{position:absolute;top:73%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+#home .tag h1{font:900 italic clamp(14px,1.5vw,24px)/1 Arial;letter-spacing:-.025em;text-shadow:0 2px 6px #000}
+#home .tag span{display:block;color:var(--pink);font:900 11px system-ui;letter-spacing:.27em;margin-top:6px}
+#home .read{margin:18px 0 0;min-height:0;display:flex;flex-flow:row wrap;justify-content:space-between;align-items:center;padding:18px 24px;gap:6px;font-size:clamp(24px,3vw,44px);background:linear-gradient(115deg,#32142e,#8c2055),#571441}
+#home .read:after{margin:0}
+#home .block,#home #magazines{margin-top:42px;padding:30px 0 0;border-top:1px solid #ffffff30}
+#home h2{font:1000 italic clamp(30px,4vw,60px)/1 Arial;letter-spacing:-.045em;margin:8px 0 16px}
+#home .shelf,#home .stories{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,28px);margin-top:18px}
+#home .stories{grid-template-columns:repeat(3,1fr)}
+#home .tile{display:block;min-width:0}
+#home .tile img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:linear-gradient(130deg,#21385a,#431833);margin-bottom:12px;box-shadow:0 10px 22px #0006;transition:box-shadow .25s}
+#home .tile:hover{transform:translateY(-4px)}
+#home .tile:hover img,#home .read:hover{box-shadow:0 0 22px #6fffe94d}
+#home .stories img{aspect-ratio:16/9}
+#home .stories b{display:block;font-size:clamp(19px,1.7vw,27px);line-height:1.18;letter-spacing:-.02em;margin:6px 0}
+#home .gm{margin-top:44px;padding:clamp(22px,4vw,55px);border-radius:14px;background:repeating-linear-gradient(120deg,transparent 0 27px,#ffffff08 28px 30px),linear-gradient(115deg,#0e4248,#151c32 60%,#591b41);border:1px solid #68efde80}
+#home .gm a+a{background:var(--pink);margin-left:8px}
+#home .bio{max-width:760px;font-size:18px;line-height:1.65}
+#home .bottom{margin:40px 0 16px;border-top:1px solid #ffffff45;padding-top:24px}
+#home .bottom .links{flex-wrap:wrap}
+#home .credits{margin-top:22px;font-size:13px}
+@media(max-width:950px){#home .scopeTop .links{order:3;width:100%;justify-content:space-between}#home .lane{min-height:335px}#home .seal{width:38%}#home .tag{top:67%}}
+@media(max-width:370px){#home .scopeTop .brand{font-size:17px}#home .scopeTop .pill{font-size:12px;padding:10px}#home .scopeTop .links a{font-size:11px}}
+@media(max-width:700px){
+#home .scopeTop .links{gap:8px;font-size:12px}
+#home .wire{gap:8px}#home .wire small{font-size:10px}
+#home .pill{padding:11px 13px;font-size:14px}
+#home .arena{grid-template-columns:1fr;overflow:visible;border:0;background:none;gap:12px;padding-top:62px}
+#home .lane,#home .lane:nth-child(2){align-items:flex-start;padding:18px;border-radius:12px;min-height:210px}
+#home .lane:before{background-position:center 15%}
+#home .lane:nth-child(2):before{background-position:center 34%}
+#home .lane:after,#home .lane:nth-child(2):after{background:linear-gradient(0deg,#060817ee,transparent 70%)}
+#home .seal{top:24px;left:32px;width:76px}
+#home .tag{top:2px;left:80px;transform:none;text-align:left}
+#home .tag h1{font-size:21px}
+#home .read{padding:16px}#home .read:after{font-size:10px}
+#home .shelf{grid-template-columns:repeat(2,1fr)}
+#home .stories{grid-template-columns:1fr;gap:26px}
+#home .shelf small{font-size:10px;letter-spacing:.06em}
+#home .block,#home #magazines{margin-top:26px;padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){#home * ,#home .lane:before{transition:none!important;animation:none!important}}
 `
 document.head.append(style)
-const issues=home?.querySelector('.issues')
-if(issues && !issues.querySelector('a[href="https://substack.com/redirect/77a6357d-9c21-47f5-86b3-0658d52d3c27"]')){
- issues.insertAdjacentHTML('afterbegin','<a style="--ink:#93edff" href="https://substack.com/redirect/77a6357d-9c21-47f5-86b3-0658d52d3c27" target="_blank" rel="noopener">December 2026<b>VOL. 04</b>Read issue →</a>')
+if(!home)return
+const media=["https://substack-post-media.s3.amazonaws.com/public/images/7e0f6fc2-ccf0-49aa-984b-24a3332d42e9_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/fc8e7435-5214-4795-88c6-a047e80145aa_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/2d6f344e-c3ff-43a7-b05d-95b20a674ace_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/d174210b-aa8a-473f-9807-2945c0a755e1_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/721b2f6a-64cf-4b58-be88-bb8cb8e4152c_1672x941.png","https://substack-post-media.s3.amazonaws.com/public/images/e240f47c-994e-4185-a84a-3f3fababf9a3_1254x1254.webp","https://substack-post-media.s3.amazonaws.com/public/images/d09a77ad-d326-4461-bdab-50cbf53dc4ea_1672x941.png"]
+const base='https://thefullscope.substack.com'
+const ext='target="_blank" rel="noopener noreferrer"'
+const posts=[['The Curious Case of Chuba Hubbard','the-curious-case-of-chuba-hubbard','NFL · Dec 3, 2026'],['Guess Who’s Back, Back Again?','guess-whos-back-back-again','NBA · Nov 16, 2026'],['The Spurs Have Another Young Player Worth Watching','the-spurs-have-another-young-player','NBA · Oct 17, 2026']]
+const linkedin=home.querySelector('.profiles a').href
+const credits=home.querySelector('.credits')
+const subscribe='<a class="pill" '+ext+' href="'+base+'/subscribe">Subscribe free →</a>'
+const brand='<a class="brand" href="#home">THE FULL <span>SCOPE</span></a>'
+home.innerHTML=`
+<div class="scopeRow scopeTop">${brand}<div class="links" role="navigation" aria-label="Main"><a href="#home">Home</a><a href="./?sport=basketball">Basketball</a><a href="#draft">Football</a><a href="#magazines">The Rotation</a><a href="#home" data-about>About</a></div>${subscribe}</div>
+<div class="wire"><small>Sports wire</small><a href="https://www.espn.com/nba/" ${ext}>NBA news on ESPN →</a><button type="button">Pause</button></div>
+<div class="arena" role="navigation" aria-label="Choose your sport">
+<a class="lane" href="./?sport=basketball"><small>NBA</small><b>BASKETBALL</b><small>Enter →</small></a>
+<a class="lane" href="#draft"><small>NFL</small><b>FOOTBALL</b><small>Enter →</small></a>
+<img class="seal" src="./fullscope-fiesta.svg" alt="">
+<div class="tag"><h1>THE FULL SCOPE <span>SPORTS TALK</span></h1></div></div>
+<a class="read" href="#magazines">THE ROTATION</a>
+<div id="magazines"><small>The Full Scope &nbsp; / &nbsp; Monthly magazine</small><h2>THE ROTATION</h2>
+<p>Choose an edition to read on Substack. A free subscription unlocks subscriber issues.</p>
+<div class="shelf">${['December','November','October','September'].map((m,i)=>`<a class="tile" ${ext} href="${base}/p/the-rotation-vol-${4-i}"><img src="${media[i]}" alt="The Rotation · ${m} 2026"><small>Vol. 0${4-i} &nbsp; / &nbsp; ${m} →</small></a>`).join('')}</div></div>
+<div class="block"><small>By Nick Torrey</small><div class="scopeRow"><h2>LATEST ARTICLES</h2><a href="${base}/archive" ${ext}>All articles →</a></div>
+<div class="stories">${posts.map(([title,slug,date],i)=>`<a class="tile" href="${base}/p/${slug}" ${ext}><img loading="lazy" src="${media[i+4]}" alt=""><small>${date}</small><b>${title} →</b></a>`).join('')}</div></div>
+<div class="gm scopeRow"><div><small>Draft & trade simulators</small><h2>PLAY OUR GM</h2><p>Pick your team. Make a trade. See who’s still on the board when you’re on the clock.</p></div><div><a class="pill" href="./?sport=basketball">NBA GM →</a><a class="pill" href="#draft">NFL GM →</a></div></div>
+<div class="block" id="scopeAuthor" tabindex="-1"><small>Behind The Full Scope</small><h2>MEET NICK TORREY</h2>
+<p class="bio">Nick Torrey started The Full Scope to take a closer look at the NBA and NFL. He writes about the San Antonio Spurs, the New England Patriots and players across both leagues, from overlooked prospects to veterans finding their game again.</p>
+<div class="links"><a ${ext} href="${linkedin}">Nick on LinkedIn →</a><a ${ext} href="https://substack.com/@thefullscope">Substack →</a></div></div>
+<div class="scopeRow bottom" role="contentinfo">${brand}<div class="links"><a href="#home">Back to top ↑</a><a href="#magazines">The Rotation</a><a ${ext} href="${linkedin}">LinkedIn →</a><a ${ext} href="${base}">Substack →</a></div>${subscribe}</div>`
+const thumbnails=["https://substackcdn.com/image/fetch/$s_!E5qj!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,$fp_!0.26:0.2106!/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e0f6fc2-ccf0-49aa-984b-24a3332d42e9_1024x1536.png","https://substackcdn.com/image/fetch/$s_!Hmwj!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffc8e7435-5214-4795-88c6-a047e80145aa_1024x1536.png","https://substackcdn.com/image/fetch/$s_!50NS!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,$fp_!0.5731:0.0206!/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2d6f344e-c3ff-43a7-b05d-95b20a674ace_1024x1536.png","https://substackcdn.com/image/fetch/$s_!kSHB!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd174210b-aa8a-473f-9807-2945c0a755e1_1024x1536.png","https://substackcdn.com/image/fetch/$s_!JYTq!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,$fp_!0.4221:0.5!/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F721b2f6a-64cf-4b58-be88-bb8cb8e4152c_1672x941.png","https://substackcdn.com/image/fetch/$s_!hGd7!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe240f47c-994e-4185-a84a-3f3fababf9a3_1254x1254.webp","https://substackcdn.com/image/fetch/$s_!X2R2!,w_320,h_213,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https:%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd09a77ad-d326-4461-bdab-50cbf53dc4ea_1672x941.png"]
+home.querySelectorAll('.tile img').forEach((img,i)=>{
+ img.onerror=()=>{
+  img.onerror=()=>{img.hidden=true;img.style.display='none'}
+  img.style.objectFit='contain'
+  img.src=thumbnails[i]
+ }
+})
+if(credits){credits.insertAdjacentHTML('beforeend',' · Action photos via <a href="https://unsplash.com/photos/OMO6uwToK2k">Unsplash (basketball)</a> and <a href="https://unsplash.com/photos/v9PASz_C7o8">Unsplash (football)</a>.');home.append(credits)}
+home.querySelector('[data-about]').onclick=e=>{e.preventDefault();const bio=home.querySelector('#scopeAuthor');bio.focus({preventScroll:true});bio.scrollIntoView()}
+home.querySelectorAll('a[href="#home"]:not([data-about])').forEach(a=>a.addEventListener('click',()=>window.scrollTo(0,0)))
+const wire=home.querySelector('.wire'),headline=wire.querySelector('a'),toggle=wire.querySelector('button')
+let items=['nba','nfl'].map(k=>[k.toUpperCase()+' news on ESPN →','https://www.espn.com/'+k+'/']),pos=0
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function label(){toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('aria-label',toggle.textContent+' headlines')}
+function show(){const [title,url]=items[pos];headline.textContent=title;headline.href=url;headline.classList.remove('moving');void headline.offsetWidth;headline.classList.add('moving')}
+toggle.onclick=()=>{paused=!paused;label();if(!paused){pos=(pos+1)%items.length;show()}}
+label()
+setInterval(()=>{if(paused||document.hidden||home.hidden||headline.matches(':hover,:focus'))return;pos=(pos+1)%items.length;show()},6500)
+async function news(){
+ if(home.hidden||document.hidden)return
+ const feeds=await Promise.all(['basketball/nba','football/nfl'].map(async (path,i)=>{
+ try{
+ const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=5',{credentials:'omit',signal:AbortSignal.timeout(8000)})
+ const json=await r.json()
+ const articles=json.articles.filter(a=>a.headline&&Date.now()-Date.parse(a.published)<172800000&&/^https:\/\/([\w-]+\.)*espn\.com\//i.test(a.links?.web?.href)).map(a=>[path.slice(-3).toUpperCase()+'  /  '+a.headline,a.links.web.href])
+ if(articles.length)return articles
+ }catch{}
+ return [[i?'NFL news on ESPN →':'NBA news on ESPN →','https://www.espn.com/'+path.slice(-3)+'/']]
+ }))
+ if(headline.matches(':hover,:focus'))return
+ items=Array.from({length:5},(_,i)=>feeds.map(f=>f[i])).flat().filter(Boolean);pos=0;show()
 }
+news();setInterval(news,900000)
 })();
 (()=>{
 'use strict'
