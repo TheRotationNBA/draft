@@ -415,3 +415,182 @@ if(nfl){
  host.append(btn)
 }
 })()
+
+;(()=>{
+'use strict'
+const id=x=>document.getElementById(x),football=!!id('app'),root=football?id('app'):document.body
+const anchor=football?id('tabs'):document.querySelector('nav[aria-label="Simulator"]')
+if(!anchor||!id('fanControls'))return
+const h=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const clubsList=football?Object.keys(T):T
+const tones='E03A3E 007A33 A8ACB0 1D98A3 CE1141 B05472 48A5EF FEC524 ED174C FFC72C CE1141 FFC72C F0546C C498FF 69DAE5 FF537D 73CBA0 78BEF8 D3BC8D FF8833 EF9651 45ADFF F1687E E56020 FD595A B29BFC C4CED4 CE1141 F9A01B F14969'.split(' ')
+const tint=k=>football?'#'+T[k].color:'#'+tones[clubsList.indexOf(k)]
+const logo=k=>football?badge(k):teamLogo(k)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const style=document.createElement('style')
+style.textContent=`
+#fsDesk,#fsLab,#fsMoves{--ice:#83fae6;--rose:#ff82ad;color:#f5f9ff;font:500 14px/1.45 system-ui;background:linear-gradient(115deg,#112339ed,#091326ec);border:1px solid #40546b;border-radius:16px;box-shadow:0 15px 38px #0003;backdrop-filter:blur(14px);box-sizing:border-box}
+#fsDesk,#fsMoves{max-width:1320px;margin:12px auto;padding:14px 18px}
+#fsDesk{display:grid;grid-template-columns:1fr 1.55fr 1fr auto;gap:20px;align-items:center;border-left:4px solid var(--club)}
+#fsDesk small,#fsLab small,#fsMoves small{display:block;font:800 11px/1.5 system-ui;text-transform:uppercase;color:var(--ice);letter-spacing:.11em}
+#fsDesk b{display:block;font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums}
+#fsDesk button,#fsLab button,#fsLab select{border:1px solid #49657f;background:#10243c;color:white;border-radius:9px;padding:10px;font:750 14px system-ui;cursor:pointer;min-width:0}
+#fsDesk button:hover,#fsLab button:hover,#fsLab button:focus-visible{border-color:var(--ice);box-shadow:0 0 14px #68efde33}
+#fsDesk .fsClub{display:flex;align-items:center;text-align:left;gap:8px;border-color:var(--club);background:linear-gradient(115deg,color-mix(in srgb,var(--club) 24%,#0b1727),#081426)}
+#fsDesk img,#fsLab .fsTeams img{width:38px;height:38px;object-fit:contain}
+#fsDesk .fsCompare{background:var(--ice);color:#041826}
+.fsTrack{height:7px;background:#ffffff1c;display:block;border-radius:6px;margin-top:6px;overflow:hidden}
+.fsTrack i{display:block;height:100%;background:linear-gradient(90deg,#3e91db,var(--ice));border-radius:6px;transform-origin:left;animation:fsFill .55s ease-out}
+.fsTrack.fsOver i{background:linear-gradient(90deg,#ffab66,var(--rose))}
+#fsLab{width:min(900px,95vw);max-height:90dvh;overflow:auto;padding:20px;margin:auto}
+#fsLab::backdrop{background:#010714cd;backdrop-filter:blur(5px)}
+#fsLab h2{font:italic 950 clamp(22px,4vw,36px)/1.1 Arial;margin:8px 0 18px;color:white}
+#fsLab .fsClose{float:right;position:sticky;top:0;z-index:1}
+#fsLab .fsPair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#fsLab .fsCard{background:#050f1e99;padding:16px;border-radius:13px;min-width:0;border:1px solid #486076}
+#fsLab .fsCard:last-child{--ice:#fd91be}
+#fsLab select{width:100%;margin:10px 0}
+#fsLab .fsMetric{margin:14px 0}
+#fsLab .fsMetric strong{float:right;color:var(--ice);letter-spacing:0}
+#fsLab .fsTeams{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:8px}
+#fsLab .fsTeams button,#teams label{transition:box-shadow .2s,transform .2s}
+#fsLab .fsTeams button{display:flex;align-items:center;justify-content:center;gap:4px;border-bottom:3px solid var(--tone)}
+#fsLab .fsTeams button:is(:hover,[aria-pressed=true]),#teams label:has(input:checked){box-shadow:inset 0 0 22px color-mix(in srgb,var(--tone) 42%,transparent);border-color:var(--tone)}
+#teams label:hover{transform:translateY(-2px)}
+#fsMoves:empty{display:none}
+#fsMoves .fsRoute{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff19}
+.fsRoute span{animation:fsSend .4s ease-out;overflow-wrap:anywhere;text-align:center}
+.fsRoute b:last-child{color:var(--ice)}
+#pickAlert:not([hidden]){animation:fsSend .38s ease-out;border:1px solid #85ffe6;box-shadow:0 8px 40px #00ffe538}
+#tabs,nav[aria-label=Simulator]{position:sticky;top:0;z-index:18;background:#081627ed;backdrop-filter:blur(16px);border-block:1px solid #56718b73;box-shadow:0 8px 25px #0209155e;padding:8px}
+#tabs a.on,nav[aria-label=Simulator] a.on{box-shadow:inset 0 -3px #73ffdc;background:#194557;color:white}
+#tabs a:before{content:"";display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:middle;background:currentColor;mask:var(--icon) center/contain no-repeat}
+#app :is(section,article,.franchise),body:has(.hero) :is(.panel,.stat,.scoutFull){border-color:#48637d80;background:linear-gradient(135deg,#11253def,#091424f5);box-shadow:0 10px 28px #0002}
+body:has(.hero) header:has(.hero)::after,#app header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(90deg,transparent 0 65px,#74ffe9 65px 66px);mask-image:linear-gradient(transparent,#000);animation:fsLines 19s linear infinite}
+body:has(.hero) header:has(.hero)::after{background:repeating-radial-gradient(circle at 0 50%,transparent 0 91px,#ffb273 91px 93px);opacity:.12;animation:fsCourt 12s ease-in-out infinite alternate}
+@keyframes fsCourt{to{transform:scale(1.13)}}
+@keyframes fsLines{to{background-position:66px 0}}
+@keyframes fsFill{from{transform:scaleX(0)}}
+@keyframes fsSend{from{opacity:0;translate:-16px 0}}
+@media(max-width:850px){#fsDesk{grid-template-columns:1fr 1fr;gap:12px;padding:12px}#fsDesk b{font-size:14px}#fsDesk small{font-size:10px}#fsDesk img{width:26px;height:26px}#tabs,nav[aria-label=Simulator]{position:relative;top:auto}#fsLab{padding:12px}#fsLab .fsPair{gap:7px}#fsLab .fsCard{padding:8px;font-size:12px}#fsLab .fsMetric strong{float:none;display:block}#fsLab select{padding:8px 2px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#fsLab *,#fsDesk *,#fsMoves *,#pickAlert,body:has(.hero) header:has(.hero)::after,#app header::after{animation:none!important}}
+html.paused header:has(.hero)::after{animation-play-state:paused!important}
+`
+document.head.append(style)
+if(football){
+ const icons=['M4 5H20M4 12H20M4 19H20M8 2V8M16 9V15M11 16V22','M4 20V12M12 20V4M20 20V8','M3 6H21V19H3ZM3 10H21M15 15H19','M3 7H21L16 2M21 17H3L8 22']
+ icons.forEach((d,i)=>style.sheet.insertRule('#tabs a:nth-child('+(i+1)+'){--icon:url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+d+'" fill="none" stroke="black" stroke-width="2.5"/></svg>')+'")}'))
+}else document.querySelectorAll('#teams input').forEach(box=>box.parentElement.style.setProperty('--tone',tint(box.value)))
+anchor.insertAdjacentHTML('afterend','<div id="fsDesk"><button class="fsClub" aria-label="Choose dashboard team"></button><div id="fsCap"></div><div><small id="fsTurn"></small><b id="fsClock"></b></div><button class="fsCompare">Compare prospects</button></div><div id="fsMoves"></div>')
+const desk=id('fsDesk'),clubBtn=desk.querySelector('.fsClub')
+const lab=document.createElement('dialog')
+lab.id='fsLab';lab.setAttribute('aria-labelledby','fsTitle');document.body.append(lab)
+const cashFmt=v=>v==null||!Number.isFinite(v)?'—':(v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(1)+'M'
+const track=(pct,over=false)=>'<span class="fsTrack '+(over?'fsOver':'')+'"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></span>'
+let selected=null,key='',since=0,pausedAt=0,capKey='',routeKey='',audio
+const chosenClub=()=>selected||(football?mine:s.control[0]||'SAS')
+function finance(){
+ const k=chosenClub()
+ if(!clubsList.includes(k))return
+ const cap=football?0:Number(id('cap').value)*1000000
+ const amount=football?space[k]:teamTotal(k)
+ const sig=[k,cap,amount,football?Object.values(space).join():s.control.join()].join('|')
+ if(sig===capKey)return
+ capKey=sig
+ desk.style.setProperty('--club',tint(k))
+ clubBtn.innerHTML=logo(k)+'<span><small>Team view</small>'+h(k)+' ▾</span>'
+ const scale=football?Math.max(1,...Object.values(space).filter(Number.isFinite).map(Math.abs)):cap
+ const title=football?'2027 projected room':cashFmt(cap)+' salary cap'
+ const detail=football?'League scale ±'+cashFmt(scale):cashFmt(Math.abs(cap-amount))+(amount>cap?' over':' left')
+ id('fsCap').innerHTML='<small>'+title+'</small><b>'+cashFmt(amount)+'</b>'+track(scale>0?Math.abs(amount)/scale*100:0,football?amount<0:amount>cap)+'<span>'+detail+'</span>'
+}
+function clock(){
+ const n=football?historyP.length:s.picks.filter(p=>p.player).length
+ const k=football?(n<limit?owners[n]:null):current()?.owner
+ const token=n+'-'+k
+ if(token!==key){key=token;since=Date.now();pausedAt=0;id('fsTurn').textContent=k?k+' · Pick '+(n+1):'Draft complete'}
+ const seconds=Math.floor(((pausedAt||Date.now())-since)/1000)
+ id('fsClock').textContent=k?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')+' elapsed':n+' picks'
+}
+const moveStrip=id('fsMoves')
+function routesView(){
+ const el=moveStrip
+ const target=football?id('review'):id('tradeAssets')
+ if(target&&target.previousElementSibling!==el)target.before(el)
+ let moves=[]
+ if(football&&page()==='trade')moves=[...chosen].map(asset).map(m=>[m.k,m.name,m.to])
+ if(!football&&routes.size)moves=seats.flatMap(t=>list(t).filter(p=>routes.has(p.id)).map(p=>[t,p.name||('Pick '+(p.n||p.id)),routes.get(p.id)]))
+ const token=JSON.stringify(moves)
+ if(token===routeKey)return
+ routeKey=token
+ el.innerHTML=moves.length?'<small>Proposed moves</small>'+moves.map(([a,b,c])=>'<div class="fsRoute"><b>'+h(a)+'</b><span>'+h(b)+'</span><b>→ '+h(c)+'</b></div>').join(''):''
+}
+function refresh(){
+ if(document.hidden||root.hidden)return
+ finance();clock();routesView()
+}
+function openLab(title,content){
+ if(football){if(timer){stop();render()}}else pauseDraft()
+ lab.innerHTML='<button class="fsClose" aria-label="Close panel">Close</button><small>'+(football?'NFL':'NBA')+' / Our GM</small><h2 id="fsTitle">'+title+'</h2>'+content
+ lab.querySelector('button').onclick=()=>lab.close()
+ lab.showModal()
+}
+clubBtn.onclick=()=>{
+ openLab('Team finances','<p>Choose a team to view its cap figures. Your draft controls stay the same.</p><div class="fsTeams">'+clubsList.map(k=>'<button data-team="'+k+'" aria-pressed="'+(k===chosenClub())+'" style="--tone:'+tint(k)+'">'+logo(k)+h(k)+'</button>').join('')+'</div><button id="fsFollow">Follow my draft team</button>')
+ lab.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{selected=b.dataset.team;finance();lab.close()})
+ id('fsFollow').onclick=()=>{selected=null;finance();lab.close()}
+}
+function compare(){
+ const players=football?B.map(b=>b[0]):s.players
+ const options=players.map((x,i)=>'<option value="'+i+'">'+h(x)+'</option>').join('')
+ const card=i=>'<div class="fsCard"><small>Prospect '+(i+1)+'</small><select aria-label="Prospect '+(i+1)+'">'+options+'</select><div class="fsRatings"></div></div>'
+ openLab('Compare prospects','<p>Longer bars indicate a higher ranking. Each source uses the same scale within this board.</p><div class="fsPair">'+card(0)+card(1)+'</div>')
+ lab.querySelectorAll('select').forEach((sel,i)=>{
+  sel.selectedIndex=Math.min(i,players.length-1)
+  sel.onchange=()=>{
+   const j=+sel.value,name=players[j],row=football?B[j]:rankIndex.get(name),bio=football?null:scoutFor(name)
+   const ranks=football?row.slice(4,6):row?.ranks||[]
+   const labels=football?['Tankathon','CBS Sports']:boardSources.map(r=>r[0])
+   const scale=football?Math.max(B.length,...B.flatMap(r=>r.slice(4,6)).filter(Number.isFinite)):60
+   const profile=football?[row[1],row[2],row[3]].filter(Boolean).join(' · '):bio?.[1]||''
+   const details=football?row[6].join(' · '):bio?'NBA comparison · '+bio[7]:''
+   sel.nextElementSibling.innerHTML='<b>'+h(name)+'</b><p>'+h(profile)+'</p><small>Board #'+(j+1)+'</small>'+labels.map((label,n)=>{
+    const r=Number(ranks[n]),valid=r>0&&r<=scale
+    return '<div class="fsMetric"><strong>'+(valid?'#'+r:!football&&r===61?'Outside 60':'—')+'</strong>'+h(label)+track(valid?100*(scale-r+1)/scale:0)+'</div>'
+   }).join('')+'<p>'+h(details)+'</p>'
+  }
+  sel.onchange()
+ })
+}
+desk.querySelector('.fsCompare').onclick=compare
+const sound=id('soundMode')
+let lastCheer=0
+sound?.addEventListener('click',()=>{
+ if(sound.getAttribute('aria-pressed')!=='true'){audio?.suspend();return}
+ if(!window.AudioContext)return
+ audio??=new AudioContext()
+ audio.resume().catch(()=>{})
+})
+function cheer(){
+ if(!audio||audio.state!=='running'||sound.getAttribute('aria-pressed')!=='true'||Date.now()-lastCheer<1500)return
+ lastCheer=Date.now()
+ const t=audio.currentTime,noise=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain()
+ noise.buffer=audio.createBuffer(1,audio.sampleRate*1.5,audio.sampleRate)
+ const samples=noise.buffer.getChannelData(0)
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+ filter.type='bandpass';filter.frequency.value=680;filter.frequency.linearRampToValueAtTime(1100,t+.45);filter.Q.value=.65
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.14,t+.24);gain.gain.exponentialRampToValueAtTime(.001,t+1.45)
+ noise.connect(filter).connect(gain).connect(audio.destination);noise.start()
+}
+const alert=id('pickAlert')
+if(alert)new MutationObserver(()=>{if(!alert.hidden&&!document.hidden&&!root.hidden)cheer()}).observe(alert,{childList:true})
+function visibility(){
+ if(root.hidden||document.hidden){if(!pausedAt)pausedAt=Date.now()}
+ else{if(pausedAt)since+=Date.now()-pausedAt;pausedAt=0;refresh()}
+}
+document.addEventListener('visibilitychange',visibility)
+window.addEventListener('hashchange',visibility)
+document.addEventListener('change',()=>requestAnimationFrame(refresh))
+setInterval(refresh,1000)
+visibility()
+})()
