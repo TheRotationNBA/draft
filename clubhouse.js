@@ -8,6 +8,7 @@ if(back){
 }
 const style=document.createElement('style')
 style.textContent=`
+@media(prefers-reduced-motion:no-preference){html:has(#home:not([hidden])){scroll-behavior:smooth}}
 #scopeBack{display:flex;width:max-content;align-items:center;margin:8px 12px;padding:0 17px;min-height:44px;border-radius:10px;background:#88f8ed;color:#041d2e;font:800 16px system-ui;text-decoration:none}
 #scopeBack:hover,#scopeBack:focus-visible{background:white}
 body:has(#home:not([hidden])) #scopeBack{display:none}
