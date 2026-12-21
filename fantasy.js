@@ -1,0 +1,353 @@
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id),fb=!!$('app'),sport=fb?'NFL':'NBA',period=fb?'Week':'Matchup',key='scLeagues'+sport
+if(!$('fanControls'))return
+const box=document.createElement('dialog');box.className='scopeRoom';box.id='fantasyRoom';document.body.append(box)
+$('fanControls').insertAdjacentHTML('afterbegin','<button id="fantasyOpen">Our GM · Fantasy '+(fb?'Football':'Basketball')+'</button>')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const fc=document.createElement('style')
+fc.textContent=`
+#fantasyOpen{background:linear-gradient(110deg,#7ffce5,#92d6ff);color:#03172a;font-weight:900}
+#fantasyRoom{width:min(930px,96vw);max-width:96vw;max-height:92dvh;box-sizing:border-box;overflow:auto;margin:auto;padding:clamp(14px,3vw,28px);background:radial-gradient(ellipse at top right,#124053,transparent 42%),#071321;color:#f5faff;border:1px solid #67e5df;border-radius:18px;font:15px/1.5 system-ui;text-align:left}
+#fantasyRoom::backdrop{background:#010619ce;backdrop-filter:blur(5px)}
+#fantasyRoom .end{float:right;position:sticky;top:0;z-index:3}
+#fantasyRoom .flex,#fantasyRoom .rowX{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:7px 0}
+#fantasyRoom .rowX{justify-content:space-between;border-bottom:1px solid #ffffff19;padding:6px}
+#fantasyRoom .tile{padding:14px;border:1px solid #385067;border-radius:12px;background:#102337c9;margin:12px 0}
+#fantasyRoom :is(input,button,select){background:#10293e;color:white;border:1px solid #56728b;border-radius:8px;padding:10px;font:600 14px system-ui;max-width:100%;min-width:0;box-sizing:border-box}
+#fantasyRoom :is(summary,button){color:#92fff0;cursor:pointer;font-weight:800}
+#fantasyRoom .accent{background:#89fbe6;color:#041321}
+#fantasyRoom button:disabled{opacity:.45}
+#fantasyRoom label{display:block;margin:6px 0}
+#fantasyRoom :is(h2,h3){color:white;font:bold 22px/1.2 system-ui;margin:14px 0}
+#fantasyRoom .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:12px}
+#fantasyRoom input[type=number]{width:92px}
+#fantasyRoom small{font:13px/1.5 system-ui;letter-spacing:0;color:#bcd5eb}
+#fantasyRoom .fPop{padding:10px;color:#ffcf93;font-size:17px}
+@media(prefers-reduced-motion:no-preference){#fantasyRoom details[open] .fPop{animation:fCheer .5s ease-out}}
+@keyframes fCheer{from{transform:translateY(12px);opacity:0}}
+`
+document.head.append(fc)
+
+const fields=(fb?'Pass yards|Pass TD|Interceptions thrown|Rush yards|Rush TD|Receptions|Receiving yards|Receiving TD|Fumbles lost|Two-point conversions|Completions|Attempts|Carries|Targets|Return TD':'Points|Rebounds|Assists|Steals|Blocks|Turnovers|Threes made|FG made|FG attempts|FT made|FT attempts').split('|')
+const labels=fields.concat(fb?['Passing bonus','Rushing bonus','Receiving bonus']:['Double-double','Triple-double','Points bonus','Rebounds bonus','Assists bonus'])
+const modes=fb?['Full PPR','Half PPR','Standard','6-point pass TD']:['Points','Categories','Efficiency']
+const milestones=fb?['Pass yards','Rush yards','Receiving yards']:['Points','Rebounds','Assists']
+const base=i=>({mode:!fb&&i===1?'Categories':'Points',stack:false,thresholds:fb?[300,100,100]:[40,15,12],weights:fb?[.04,i===3?6:4,-2,.1,6,[1,.5,0,1][i],.1,6,-2,2,0,0,0,0,6,0,0,0]:i===1?[1,1,1,1,1,-1,1,0,0,0,0,0,0,0,0,0]:i===2?[1,1,2,4,4,-2,1,2,-1,1,-1,0,0,0,0,0]:[1,1.2,1.5,3,3,-1,0,0,0,0,0,2,5,0,0,0]})
+function score(a,r){
+ let line=a.slice()
+ if(!fb){let count=a.slice(0,5).filter(x=>x>=10).length;line.push(+(count===2||r.stack&&count>=3),+(count>=3))}
+ line.push(...(fb?[0,3,6]:[0,1,2]).map((j,i)=>+(a[j]>=r.thresholds[i])))
+ return line.map((x,i)=>x*r.weights[i])
+}
+const sum=a=>Math.round(a.reduce((v,n)=>v+n,0)*100)/100
+const btn=(id,label,c='')=>'<button class="'+c+'" id="'+id+'">'+esc(label)+'</button>'
+const on=(id,fn)=>{if($(id))$(id).onclick=fn}
+const input=(id,title,limit)=>'<label>'+title+' <input autocomplete="off" id="'+id+'" maxlength="'+limit+'"></label>'
+const nums=(arr,names,id)=>'<div class=grid2>'+arr.map((x,i)=>'<label class=rowX>'+esc(names[i])+' <input type=number step=any id="'+id+i+'" value="'+Number(x)+'"></label>').join('')+'</div>'
+const read=(id,n)=>Array.from({length:n},(_,i)=>+$(id+i).value)
+let me=0,d,room='',busy=false,secret
+function frame(title,body){
+ dirty=false
+ box.innerHTML=btn('fx','Close','end')+'<strong>Our GM / '+sport+'</strong><h2>'+esc(title)+'</h2><div id="fmsg" role=status style="color:#ffc27a"></div>'+body
+ on('fx',()=>box.close());box.scrollTop=0
+}
+function warn(x){$('fmsg').textContent=x;box.scrollTop=0}
+function init(){
+ secret=localStorage.getItem('scopeManager')
+ if(!secret){secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('scopeManager',secret)}
+}
+async function call(act,payload={},id=room){
+ if(busy)return
+ busy=true;warn('Connecting…')
+ try{
+ const out=await requestData('scope_club',{sport_id:sport,secret,act,room:id,payload})
+ if(out.error)return warn(out.error)
+ me=out.me;d=out.data;room=d.room
+ if(me)localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),[room]:d.title}))
+ render()
+ }catch(e){warn('Could not load this league. Check your connection and refresh.')}finally{busy=false}
+}
+function lobby(){
+ d=null;me=0;room=''
+ const saved=Object.entries(JSON.parse(localStorage.getItem(key)||'{}'))
+ frame('Our GM · Fantasy '+(fb?'Football':'Basketball'),'<p>'+(fb?'Weekly head-to-head · 2–12 teams · up to 18 weeks':'New opponent every day · 4–12 teams · daily by default')+'</p><p>Snake draft · customizable flex rosters, scoring and trade rules. ESPN game stats with commissioner corrections and optional automatic finalization. No entry fee.</p><div class=tile>'+btn('newL','Create a league','accent')+' <strong>or</strong> '+input('invite','Invite code',16)+' '+btn('look','View league')+'</div>'+saved.map(([k,v])=>btn('r'+k,v+' · '+k)).join(' ')+'<details><summary>Manager access & recovery</summary><p>Your browser remembers your teams. Save your private key and league codes before changing devices. Anyone with the key can act as you. Only share the league invite.</p>'+btn('backup','Copy private key')+' <input type=password autocomplete=off id="recover" aria-label="Private manager key" placeholder="Private manager key">'+btn('restoreM','Switch manager')+'</details>')
+ box.insertAdjacentHTML('beforeend',guide());const spot=document.createElement('div');box.append(spot);leaders(base(0),spot,true)
+ on('backup',()=>copy(secret));on('restoreM',()=>{const v=$('recover').value.trim();if(!/^[a-f0-9]{64}$/.test(v))return warn('Check your manager key.');if(confirm('Have you saved your current key? This switches both sports.')){localStorage.setItem('scopeManager',v);init();lobby()}})
+ on('newL',()=>editor(false));on('look',()=>call('view',{},$('invite').value.trim().toUpperCase()));saved.forEach(([k])=>on('r'+k,()=>call('view',{},k)))
+}
+async function copy(x){try{await navigator.clipboard.writeText(x);warn('Copied.')}catch{prompt('Copy this value',x)}}
+const defaults={percentages:'yes',automatic:'yes',playoffs:'no',median:'no',duration:fb?18:84,days:fb?7:1,trades:'Review',deadline:fb?12:60,hours:24,clock:0,starters:5,rounds:8}
+const configFields={duration:'Matchups in season',days:'Days per matchup',clock:'Pick clock in minutes · 0 for off',starters:'Starters · 1–12',rounds:'Roster size · up to 18',trades:'Trades',deadline:'Last matchup for trades · 0 for none',hours:'Offer expires after hours · 1–168'}
+const ids={"date":"2026-12-21","NBA":{"Jayson Tatum":[["PF","SF"],"1822"],"Mitchell Robinson":[["C"],"1887"],"Ron Harper Jr.":[["SF","SG"],"2412"],"Derrick White":[["PG","SG"],"1830"],"Payton Pritchard":[["PG","SG"],"2142"],"Chris Cenac Jr.":[["C","PF"],"4877"],"Paul George":[["PF","SF","SG"],"1074"],"Dillon Mitchell":[["PF","SF"],"4907"],"Jordan Walsh":[["SF","SG"],"2608"],"Hugo González":[["SF","SG"],"4752"],"Sam Hauser":[["PF","SF"],"2329"],"Mike Conley":[["PG"],"1200"],"Luka Garza":[["C"],"2268"],"Baylor Scheierman":[["PF","SF","SG"],"2721"],"Amari Williams":[["C"],"4784"],"Neemias Queta":[["C"],"2302"],"Devin Carter":[["PG","SG"],"2729"],"Josh Minott":[["C","PF","SF"],"2465"],"Mikel Brown Jr.":[["PG","SG"],"4871"],"Keon Ellis":[["PG","SG"],"2432"],"Danny Wolf":[["C","PF","SF"],"4743"],"Jordan Poole":[["PG","SG"],"2012"],"Drake Powell":[["PG","SF","SG"],"4745"],"Egor Dëmin":[["PG","SG"],"4744"],"Joshua Jefferson":[["PF","SF"],"4870"],"Nolan Traore":[["PG"],"4742"],"Moritz Wagner":[["C"],"1932"],"Grant Nelson":[["SF","SG"],"4853"],"Day'Ron Sharpe":[["C"],"2275"],"Noah Clowney":[["C","PF"],"2571"],"Trey Murphy III":[["SF","SG"],"2285"],"Julius Randle":[["C","PF"],"1535"],"Chaney Johnson":[["C","PF"],"4821"],"Ben Saraf":[["PG"],"4746"],"Andre Drummond":[["C"],"1131"],"Jordan Clarkson":[["SF","SG"],"1534"],"Dalton Knecht":[["SF","SG"],"2709"],"Miles McBride":[["PG","SG"],"2256"],"Josh Hart":[["PF","SF","SG"],"1803"],"Pacôme Dadiet":[["PF","SF","SG"],"2732"],"Jose Alvarado":[["PG","SG"],"2322"],"OG Anunoby":[["PF","SF"],"1831"],"Jalen Brunson":[["PG"],"1967"],"Tyler Kolek":[["PG","SG"],"2742"],"Jaden Akins":[["PG","SG"],"4966"],"Mikal Bridges":[["PF","SF","SG"],"1975"],"Karl-Anthony Towns":[["C","PF"],"1613"],"James Wiseman":[["C"],"2122"],"Landry Shamet":[["SF","SG"],"1899"],"Mohamed Diawara":[["PF"],"4767"],"Tyler Nickel":[["PF","SF"],"4893"],"Tyrese Maxey":[["PG","SG"],"2126"],"Labaron Philon Jr.":[["PG","SG"],"4865"],"Kentavious Caldwell-Pope":[["PG","SG"],"1141"],"Anfernee Simons":[["PG","SG"],"1983"],"Jaylen Brown":[["PF","SF","SG"],"1711"],"Caleb Love":[["PG","SG"],"4804"],"Justin Edwards":[["PF","SF"],"2748"],"Rayan Rupert":[["SF","SG"],"2615"],"Joel Embiid":[["C"],"1511"],"LeBron James":[["PF","PG","SF"],"1362"],"Dominick Barlow":[["C","PF"],"2492"],"Adem Bona":[["C"],"2749"],"Jabari Walker":[["C","PF"],"2477"],"Dean Wade":[["PF","SF"],"2008"],"VJ Edgecombe":[["PG","SG"],"4737"],"Tacko Fall":[["C"],"2058"],"Jamal Shead":[["PG","SG"],"2764"],"Kawhi Leonard":[["PF","SF","SG"],"1308"],"Scottie Barnes":[["PF","SF","SG"],"2289"],"Immanuel Quickley":[["PG","SG"],"2157"],"Jaden Bradley":[["PG","SG"],"4910"],"RJ Barrett":[["PF","SF","SG"],"2001"],"Nate Bittle":[["C"],"4967"],"Kyle Anderson":[["PF","SF"],"1548"],"Ja'Kobe Walter":[["SF","SG"],"2723"],"Malachi Smith":[["PG","SG"],"2703"],"Jakob Poeltl":[["C"],"1718"],"Allen Graves":[["C","PF","SF"],"4880"],"Collin Murray-Boyles":[["C","PF"],"4755"],"Trayce Jackson-Davis":[["C"],"2597"],"Alijah Martin":[["PG","SF","SG"],"4786"],"Jamison Battle":[["C","PF","SF"],"2831"],"Noa Essengue":[["PF","SF"],"4736"],"Josh Giddey":[["PG","SG"],"2313"],"Dailyn Swain":[["PF","SF"],"4863"],"Buddy Hield":[["SG"],"1707"],"Caleb Wilson":[["PF","SF"],"4862"],"Nic Claxton":[["C","PF"],"2032"],"Leonard Miller":[["C","PF"],"2621"],"Zach Collins":[["C"],"1866"],"Matas Buzelis":[["PF","SF"],"2835"],"Jordan Hawkins":[["SF","SG"],"2576"],"Tobe Awaka":[["PF","SF"],"4927"],"Jaylin Sellers":[["PG","SG"],"4928"],"Norman Powell":[["SF","SG"],"1637"],"Jalen Smith":[["C","PF"],"2156"],"Tre Jones":[["PG","SF","SG"],"2145"],"Isaac Okoro":[["SF","SG"],"2120"],"Patrick Williams":[["PF"],"2118"],"James Harden":[["PG"],"1240"],"Thomas Bryant":[["C"],"1797"],"Evan Mobley":[["C","PF"],"2259"],"Sam Merrill":[["SF","SG"],"2139"],"Peyton Watson":[["PF","SF"],"2454"],"Craig Porter Jr.":[["PG","SG"],"2640"],"Meleek Thomas":[["PG","SF","SG"],"4895"],"Khalifa Diop":[["C"],"2483"],"Jaylon Tyson":[["PF","SF","SG"],"2712"],"Tyrese Proctor":[["PG","SF","SG"],"4768"],"Jarrett Allen":[["C"],"1787"],"Mario Hezonja":[["PF","SF"],"1660"],"Donovan Mitchell":[["PG","SF","SG"],"1845"],"Zack Austin":[["PF","SF"],"4831"],"Norchad Omier":[["PF","SF"],"4820"],"Jalen Duren":[["C"],"2438"],"Cade Cunningham":[["PG"],"2267"],"Ronald Holland II":[["PF","SF"],"2836"],"Paul Reed":[["C","PF"],"2128"],"Chaz Lanier":[["PG","SG"],"4776"],"Ausar Thompson":[["PF","SF","SG"],"2566"],"Taurean Prince":[["PF","SF"],"1704"],"Isaac Jones":[["PF"],"2780"],"Isaiah Joe":[["SF","SG"],"2125"],"John Collins":[["C","PF"],"1809"],"Ebuka Okorie":[["PG","SG"],"4867"],"Daniss Jenkins":[["PG","SG"],"2776"],"Kevin Huerter":[["SF","SG"],"1941"],"Javonte Green":[["PF","SF","SG"],"2059"],"Tolu Smith":[["C"],"2863"],"Duncan Robinson":[["SF","SG"],"1961"],"Elijah Harkless":[["PG","SF","SG"],"2867"],"Tyrese Haliburton":[["PG","SG"],"2161"],"Obi Toppin":[["PF","SF"],"2119"],"Andrew Nembhard":[["PG","SG"],"2461"],"Braden Smith":[["PG","SG"],"4896"],"Jarace Walker":[["PF","SF"],"2563"],"T.J. McConnell":[["PG"],"1602"],"Kelly Oubre Jr.":[["PF","SF"],"1604"],"Jalen Slawson":[["PF","SF"],"2617"],"Larry Nance Jr.":[["C","PF"],"1620"],"Aaron Nesmith":[["SF","SG"],"2144"],"Kobe Brown":[["PF","SF"],"2579"],"Ben Sheppard":[["SF","SG"],"2562"],"Quenton Jackson":[["PG","SG"],"2521"],"Jay Huff":[["C"],"2335"],"Ivica Zubac":[["C"],"1697"],"Pascal Siakam":[["C","PF","SF"],"1716"],"Jericho Sims":[["C","PF"],"2257"],"Brayden Burries":[["PG","SG"],"4883"],"Myles Turner":[["C"],"1595"],"Gary Trent Jr.":[["SF","SG"],"1982"],"Kel'el Ware":[["C","PF"],"2726"],"Tyler Herro":[["PG","SG"],"2086"],"Caris LeVert":[["SF","SG"],"1690"],"Ryan Rollins":[["PG","SG"],"2463"],"Nate Ament":[["PF","SF"],"4884"],"Kyle Kuzma":[["PF","SF"],"1799"],"AJ Green":[["SF","SG"],"2417"],"Ousmane Dieng":[["PF","SF","SG"],"2482"],"Bogoljub Marković":[["PF","SF"],"4789"],"Jaime Jaquez Jr.":[["PF","SF","SG"],"2583"],"Kasparas Jakučionis":[["PG","SG"],"4759"],"Cormac Ryan":[["PG","SG"],"2856"],"Pete Nance":[["C","PF","SF"],"2657"],"RayJ Dennis":[["PG"],"2860"],"Luguentz Dort":[["SF","SG"],"2095"],"Jalen Johnson":[["PF","SF"],"2284"],"Aaron Wiggins":[["PF","SF","SG"],"2299"],"CJ McCollum":[["PG","SG"],"1450"],"Kingston Flemings":[["PG","SG"],"4876"],"Dyson Daniels":[["PG","SF","SG"],"2449"],"Nickeil Alexander-Walker":[["PG","SF","SG"],"2055"],"Dorian Finney-Smith":[["PF","SF"],"1728"],"Asa Newell":[["C","PF"],"4749"],"Onyeka Okongwu":[["C","PF"],"2136"],"Zuby Ejiofor":[["C","PF"],"4875"],"Jalen Wilson":[["PF","SF"],"2600"],"Corey Kispert":[["SF","SG"],"2266"],"Jock Landale":[["C"],"2317"],"Royce O'Neale":[["PF","SF"],"1841"],"Naz Reid":[["C","PF"],"2036"],"Grant Williams":[["PF"],"2061"],"Coby White":[["PG","SG"],"1998"],"Sion James":[["SF","SG"],"4778"],"Christian Anderson":[["PG","SG"],"4868"],"Kon Knueppel":[["SF","SG"],"4740"],"Grayson Allen":[["SF","SG"],"1959"],"Ryan Kalkbrenner":[["C"],"4777"],"Moussa Diabaté":[["C","PF"],"2474"],"PJ Hall":[["C"],"2773"],"Dennis Schröder":[["PG","SG"],"1254"],"Hannes Steinbach":[["C","PF"],"4869"],"Brandon Miller":[["PF","SF","SG"],"2568"],"Tidjane Salaün":[["C","PF"],"2736"],"Liam McNeeley":[["SF","SG"],"4741"],"Simone Fontecchio":[["C","PF"],"2497"],"Davion Mitchell":[["PG","SG"],"2301"],"Ryan Conwell":[["PG","SG"],"4915"],"Nikola Jović":[["C","PF","SF"],"2480"],"Giannis Antetokounmpo":[["C","PF"],"1380"],"Nick Richards":[["C"],"2141"],"Pelle Larsson":[["SF","SG"],"2768"],"Tim Hardaway Jr.":[["SF","SG"],"1029"],"Klay Thompson":[["PF","SF","SG"],"1081"],"Dru Smith":[["PG","SG"],"2360"],"Bam Adebayo":[["C","PF"],"1846"],"Myron Gardner":[["PF","SF"],"4813"],"Keshad Johnson":[["PF","SF"],"2767"],"Andrew Wiggins":[["PF","SF","SG"],"1525"],"Tre Donaldson":[["PG","SG"],"4914"],"Bobby Portis Jr.":[["C","PF"],"1589"],"Anthony Black":[["PG","SF","SG"],"2590"],"Jevon Carter":[["PG","SG"],"1925"],"Desmond Bane":[["PG","SF","SG"],"2143"],"Jalen Suggs":[["PG","SG"],"2305"],"Paolo Banchero":[["PF"],"2458"],"Kevin Porter Jr.":[["PG","SG"],"2009"],"Jamal Cain":[["SF","SG"],"2537"],"Nikola Vučević":[["C"],"1486"],"Jase Richardson":[["PG","SG"],"4765"],"Colin Castleton":[["PF","SF"],"2642"],"Franz Wagner":[["PF","SF"],"2304"],"Tristan da Silva":[["PF","SF"],"2711"],"Alex Morales":[["PG","SG"],"2658"],"Wendell Carter Jr.":[["C","PF"],"1883"],"Goga Bitadze":[["C"],"2010"],"Bilal Coulibaly":[["PF","SF"],"2565"],"Tre Mann":[["PG","SG"],"2297"],"Trae Young":[["PG"],"1945"],"AJ Dybantsa":[["PF","SF","SG"],"4866"],"Bub Carrington":[["PG","SG"],"2715"],"Deandre Ayton":[["C"],"1974"],"Justin Champagnie":[["PF"],"2324"],"Tre Johnson":[["PG","SG"],"4738"],"Anthony Gill":[["C","PF"],"2192"],"Kyshawn George":[["SF","SG"],"2714"],"Alex Sarr":[["C","PF"],"2733"],"Khris Middleton":[["PF","SF"],"1378"],"Anthony Davis":[["C","PF"],"1272"],"Will Riley":[["PF","SF","SG"],"4739"],"Felix Okpara":[["C","PF"],"4898"],"Christian Braun":[["SF","SG"],"2457"],"Cam Whitmore":[["PF","SF"],"2573"],"Julian Strawther":[["PF","SF","SG"],"2589"],"Marvin Bagley III":[["C"],"1986"],"Tyus Jones":[["PG"],"1614"],"Trevon Brazile":[["PF","SF"],"4922"],"Ryan Nembhard":[["PG","SG"],"4808"],"DeMar DeRozan":[["PF","SF","SG"],"1321"],"Alpha Diallo":[["PG","SG"],"4934"],"Bryce Hopkins":[["PF","SF","SG"],"4923"],"DaRon Holmes II":[["C"],"2730"],"Nikola Jokić":[["C"],"1658"],"Spencer Jones":[["PF","SF"],"2833"],"Zeke Nnaji":[["C","PF"],"2164"],"Cameron Johnson":[["PF","SF","SG"],"2091"],"Jamal Murray":[["PG","SG"],"1747"],"Aaron Gordon":[["C","PF"],"1585"],"LaMelo Ball":[["PG","SG"],"2179"],"Jaden McDaniels":[["PF","SF"],"2135"],"Terrence Shannon Jr":[["PF","SF","SG"],"2716"],"Anthony Edwards":[["PG","SG"],"2133"],"Jaylen Clark":[["SF","SG"],"2602"],"Bones Hyland":[["PG","SG"],"2303"],"Cody Williams":[["SF","SG"],"2725"],"Ayo Dosunmu":[["PG","SG"],"2255"],"Zyon Pullin":[["PG"],"2784"],"Joan Beringer":[["C"],"4747"],"Johni Broome":[["C"],"4774"],"Jonathan Kuminga":[["PF","SF"],"2306"],"Rudy Gobert":[["C"],"1350"],"Isaiah Evans":[["PG","SG"],"4900"],"Trey Lyles":[["C","PF"],"1640"],"Rocco Zikarsky":[["C"],"4779"],"Shai Gilgeous-Alexander":[["PG","SG"],"1957"],"Jared McCain":[["PG","SG"],"2713"],"Jaylin Williams":[["C","PF"],"2475"],"Chet Holmgren":[["C","PF"],"2455"],"Jalen Williams":[["PF","SF","SG"],"2453"],"Alex Caruso":[["PF","SF"],"1801"],"Bennett Stirtz":[["PG","SG"],"4889"],"Aday Mara":[["C","PF"],"4888"],"Micah Peavy":[["PF","SF"],"4783"],"Nique Clifford":[["SF","SG"],"4764"],"Josh Dix":[["PG","SG"],"4920"],"Cason Wallace":[["PG","SF","SG"],"2586"],"Brooks Barnhizer":[["PF","SF"],"4792"],"Ajay Mitchell":[["PG","SF","SG"],"2772"],"Kenrich Williams":[["C","PF"],"1946"],"Nikola Topić":[["PG"],"2734"],"Isaiah Hartenstein":[["C","PF"],"1934"],"Damian Lillard":[["PG","SG"],"1444"],"Scoot Henderson":[["PG","SG"],"2620"],"Ja Morant":[["PG","SG"],"2040"],"John Tonje":[["PG","SG"],"4788"],"Jrue Holiday":[["PG","SG"],"1265"],"Deni Avdija":[["PF","SF","SG"],"2181"],"Micah Potter":[["C"],"2358"],"Branden Carlson":[["C"],"2781"],"Chris Youngblood":[["PG","SG"],"4830"],"Yang Hansen":[["C"],"4763"],"Donovan Clingan":[["C"],"2728"],"Vít Krejčí":[["PF","SF","SG"],"2185"],"Jayson Kent":[["SF"],"4855"],"Toumani Camara":[["PF","SF","SG"],"2613"],"Robert Williams III":[["C"],"1950"],"Sidy Cissoko":[["C","PF","SG"],"2622"],"Jonas Aidoo":[["C"],"4961"],"Harrison Ingram":[["PF","SF"],"2761"],"Kobe Bufkin":[["PG"],"2575"],"Kyle Filipowski":[["C","PF"],"2766"],"Keyonte George":[["PG","SG"],"2580"],"Josh Green":[["SF","SG"],"2155"],"Isaiah Collier":[["PG"],"2724"],"Svi Mykhailiuk":[["SF","SG"],"1907"],"Jaxson Hayes":[["C","PF"],"2053"],"Ace Bailey":[["PF","SF","SG"],"4758"],"Jaren Jackson Jr.":[["C","PF"],"1924"],"Josh Okogie":[["SF","SG"],"1920"],"Darryn Peterson":[["PG","SG"],"4882"],"Lauri Markkanen":[["PF","SF"],"1752"],"Cam Thomas":[["PG","SG"],"2278"],"Brice Sensabaugh":[["PF","SF","SG"],"2581"],"Jusuf Nurkić":[["C"],"1583"],"Mo Bamba":[["C"],"1994"],"Gary Payton II":[["PG","SF","SG"],"1726"],"Yaxel Lendeborg":[["C","PF","SF"],"4864"],"Brandin Podziemski":[["PG","SG"],"2564"],"Will Richard":[["PG","SF","SG"],"4773"],"De'Anthony Melton":[["PG","SG"],"1972"],"Brandon Williams":[["PG"],"2397"],"Gui Santos":[["PF","SF"],"2488"],"LJ Cryer":[["PG"],"4838"],"Al Horford":[["C","PF"],"1257"],"Draymond Green":[["C","PF"],"1082"],"Charles Bassey":[["C"],"2265"],"Stephen Curry":[["PG"],"1085"],"Georges Niang":[["PF"],"1671"],"Malevy Leons":[["C","PF"],"2855"],"Graham Ike":[["PF","SF"],"4949"],"Keaton Wagler":[["PG","SG"],"4881"],"Kobe Sanders":[["PF","SF","SG"],"4787"],"Derrick Jones Jr.":[["PF","SF"],"1736"],"Brandon Ingram":[["PF","SF","SG"],"1698"],"Kris Dunn":[["PG","SG"],"1691"],"Gradey Dick":[["SF","SG"],"2578"],"Darius Garland":[["PG"],"2007"],"Brook Lopez":[["C"],"1178"],"Nick Martinelli":[["PF","SF"],"4911"],"Yanic Konan Niederhäuser":[["C"],"4756"],"Baba Miller":[["PF","SF"],"4913"],"Jalen Pickett":[["PG","SG"],"2619"],"Isaiah Jackson":[["C"],"2260"],"Cam Christie":[["SF","SG"],"2765"],"Rui Hachimura":[["PF","SF"],"2020"],"Max Strus":[["PF","SF"],"1999"],"Adou Thiero":[["PF","SF"],"4781"],"Jarred Vanderbilt":[["C","PF"],"1987"],"Matisse Thybulle":[["SF","SG"],"2017"],"Quentin Grimes":[["SF","SG"],"2258"],"Jaden Hardy":[["PG","SF","SG"],"2485"],"Bronny James":[["PG","SG"],"2755"],"Collin Sexton":[["PG","SG"],"1892"],"Ziaire Williams":[["SF","SG"],"2280"],"Jake LaRavia":[["SF","SG"],"2444"],"Walker Kessler":[["C"],"2441"],"Austin Reaves":[["PG","SG"],"2316"],"Carson Cooper":[["C"],"4930"],"Chris Mañon":[["SF","SG"],"4812"],"Cameron Carr":[["PG","SG"],"4874"],"Sandro Mamukelashvili":[["C","PF"],"2296"],"Kevon Looney":[["C"],"1598"],"Luka Dončić":[["PG"],"1970"],"Ryan Dunn":[["PF","SF"],"2710"],"Drew Timme":[["C","PF"],"2637"],"Dillon Brooks":[["PF","SF","SG"],"1792"],"Dejounte Murray":[["PG","SG"],"1713"],"Luke Kennard":[["PG","SF","SG"],"1777"],"Khaman Maluach":[["C"],"4761"],"Oso Ighodaro":[["C"],"2771"],"Collin Gillespie":[["PG","SG"],"2422"],"Devin Booker":[["PG","SG"],"1648"],"Jamaree Bouyea":[["PF"],"2431"],"Koa Peat":[["PF","SF"],"4887"],"Rasheer Fleming":[["PF"],"4791"],"Miles Bridges":[["PF","SF"],"1913"],"Jordan Goodwin":[["SF","SG"],"2341"],"Duop Reath":[["C","PF"],"2654"],"Pat Spencer":[["SF","SG"],"2505"],"Malik Monk":[["PG","SG"],"1779"],"Darius Acuff Jr.":[["PG","SG"],"4891"],"Zach LaVine":[["SF","SG"],"1526"],"Precious Achiuwa":[["C","PF"],"2152"],"Gabe Vincent":[["PG"],"2084"],"Domantas Sabonis":[["C","PF"],"1739"],"Keegan Murray":[["PF","SF"],"2456"],"De'Andre Hunter":[["PF","SF"],"2050"],"Leaky Black":[["PF","SF"],"2644"],"Jonathan Mogbo":[["C","PF"],"2763"],"Daeqwon Plowden":[["PF","SF"],"2514"],"Dylan Cardwell":[["C","PF"],"4807"],"Alex Karaban":[["PF","SF"],"4890"],"Emanuel Sharp":[["PG","SG"],"4921"],"Maxime Raynaud":[["C"],"4793"],"Max Christie":[["SF","SG"],"2468"],"Walter Clayton Jr.":[["PG"],"4757"],"Naji Marshall":[["PF","SF","SG"],"2233"],"Marcus Sasser":[["PG"],"2567"],"Jett Howard":[["SF","SG"],"2591"],"Zaccharie Risacher":[["SF"],"2737"],"Kyrie Irving":[["PG","SG"],"1054"],"Morez Johnson Jr.":[["C","PF"],"4885"],"Caleb Martin":[["PF","SF","SG"],"2028"],"Daniel Gafford":[["C"],"1997"],"P.J. Washington":[["C","PF","SF"],"2029"],"Moussa Cissé":[["C"],"4818"],"Cooper Flagg":[["PG","SF","SG"],"4760"],"Tobi Lawal":[["PF","SF"],"4917"],"Santi Aldama":[["PF","SF"],"2281"],"Sergio de Larrea":[["PG","SG"],"4886"],"Amen Thompson":[["PG","SF","SG"],"2574"],"Bruce Thornton":[["PG","SG"],"4904"],"Fred VanVleet":[["PG"],"1717"],"Kevin Durant":[["PF","SF"],"1433"],"Jae'Sean Tate":[["SF","SG"],"2193"],"Oscar Tshiebwe":[["C"],"2632"],"Jabari Smith Jr.":[["C","PF"],"2445"],"Steven Adams":[["C"],"1432"],"Reed Sheppard":[["PG","SG"],"2719"],"Tari Eason":[["SF","SG"],"2447"],"Isaiah Crawford":[["PF","SF"],"2779"],"Alperen Sengun":[["C","PF"],"2308"],"Clint Capela":[["C"],"1541"],"Bogdan Bogdanović":[["PG","SF","SG"],"1871"],"Marcus Smart":[["PG","SF","SG"],"1546"],"Jaylen Wells":[["SF","SG"],"2753"],"Scotty Pippen Jr.":[["PG"],"2416"],"Ty Jerome":[["PG","SG"],"2090"],"Jerami Grant":[["PF","SF"],"1512"],"Javon Small":[["PG","SG"],"4780"],"Zach Edey":[["C"],"2718"],"Kris Murray":[["PF","SF","SG"],"2587"],"Olivier-Maxence Prosper":[["C","PF","SF"],"2585"],"Jahmai Mashack":[["PG","SF","SG"],"4782"],"Taylor Hendricks":[["C","PF"],"2582"],"Cedric Coward":[["SF","SG"],"4748"],"Cam Spencer":[["PG","SF","SG"],"2752"],"Cameron Boozer":[["C","PF"],"4873"],"Isaiah Stewart":[["C","PF"],"2159"],"Karim López":[["PF","SF"],"4872"],"Quinten Post":[["C"],"2747"],"GG Jackson":[["PF","SF"],"2603"],"Jeremiah Fears":[["PG","SG"],"4750"],"Zion Williamson":[["PF","SF"],"2054"],"Herbert Jones":[["SF","SG"],"2286"],"Jalen Green":[["SF","SG"],"2309"],"DeAndre Jordan":[["C"],"1328"],"Malik Dia":[["PF","SF"],"4937"],"Trendon Watford":[["PF"],"2325"],"Jaron Pierre Jr.":[["PG","SG"],"4906"],"Bryce McGowens":[["SF","SG"],"2464"],"Julian Reese":[["C"],"4851"],"AJ Johnson":[["PG","SG"],"2738"],"Terance Mann":[["SF","SG"],"2074"],"Michael Porter Jr.":[["PF","SF","SG"],"1988"],"Karlo Matković":[["C","PF"],"2490"],"Yves Missi":[["C"],"2720"],"Derik Queen":[["C","PF"],"4751"],"Bennedict Mathurin":[["SF","SG"],"2435"],"Saddiq Bey":[["PF","SF"],"2131"],"Jordan McLaughlin":[["PG"],"2037"],"Victor Wembanyama":[["C"],"2577"],"Dylan Harper":[["PG","SF","SG"],"4754"],"Keldon Johnson":[["PF","SF"],"2065"],"De'Aaron Fox":[["PG"],"1872"],"Stephon Castle":[["PG","SF","SG"],"2722"],"Luke Kornet":[["C"],"1759"],"Tarris Reed Jr.":[["C"],"4878"],"Carter Bryant":[["PF","SF"],"4753"],"Maliq Brown":[["PF","SF"],"4909"],"Ja'Kobi Gillespie":[["PG","SG"],"4908"],"Tobias Harris":[["PF"],"1487"],"Devin Vassell":[["PF","SF","SG"],"2146"],"David Jones Garcia":[["PF","SF"],"2818"],"Julian Champagnie":[["PF","SF","SG"],"2494"],"Harrison Barnes":[["C","PF"],"1092"]},"NFL":{"Tyler Allgeier":[["RB"],"8132"],"Carson Beck":[["QB"],"13272"],"Jalen Brooks":[["WR"],"11034"],"Phillip Dorsett II":[["WR"],"2334"],"Simi Fehoko":[["WR"],"7812"],"Jerome Ford":[["RB"],"8143"],"Elijah Higgins":[["TE"],"10231"],"Evan Hull":[["RB"],"9220"],"Josh Johnson":[["QB"],"260"],"Hunter Long":[["TE"],"7535"],"Trey McBride":[["TE"],"8130"],"Teagan Quitoriano":[["TE"],"8227"],"Kedon Slovis":[["QB"],"11648"],"Reggie Virgil":[["WR"],"13297"],"Harrison Wallace III":[["WR"],"13670"],"Ke'Shawn Williams":[["WR"],"12971"],"Kendrick Bourne":[["WR"],"4454"],"Jeremiyah Love":[["RB"],"13287"],"Gardner Minshew II":[["QB"],"6011"],"Michael Wilson":[["WR"],"10232"],"Chris Blair":[["WR"],"7521"],"Zachariah Branch":[["WR"],"13320"],"Beaux Collins":[["WR"],"12889"],"Andy Dalton":[["QB"],"829"],"Jahan Dotson":[["WR"],"8119"],"Khalil Herbert":[["RB"],"7608"],"Austin Hooper":[["TE"],"3202"],"Drake London":[["WR"],"8112"],"Jam Miller":[["RB"],"13403"],"Nick Muse":[["TE"],"8523"],"Kyle Pitts Sr.":[["TE"],"7553"],"Bijan Robinson":[["RB"],"9509"],"Jack Strand":[["QB"],"13602"],"Charlie Woerner":[["TE"],"7075"],"Olamide Zaccheaus":[["WR"],"6271"],"Michael Penix Jr.":[["QB"],"11559"],"Brian Robinson Jr.":[["RB"],"8154"],"Rasheen Ali":[["RB"],"11570"],"Mark Andrews":[["TE"],"5012"],"Rashod Bateman":[["WR"],"7571"],"Jacoby Brissett":[["QB"],"3257"],"Josh Cuevas":[["TE"],"13273"],"Joe Fagnano":[["QB"],"13350"],"Zay Flowers":[["WR"],"9997"],"Derrick Henry":[["RB"],"3198"],"Matt Hibner":[["TE"],"13324"],"Justice Hill":[["RB"],"5995"],"Ja'Kobi Lane":[["WR"],"13293"],"Gage Larvadain":[["WR"],"13101"],"Chris Moore":[["WR"],"3269"],"Elijah Sarratt":[["WR"],"13268"],"Nick Vannett":[["TE"],"3258"],"Devontez Walker":[["WR"],"11629"],"Tyler Huntley":[["QB"],"7083"],"Lamar Jackson":[["QB"],"4881"],"Durham Smythe":[["TE"],"5008"],"Josh Allen":[["QB"],"4984"],"Kyle Allen":[["QB"],"5127"],"Skyler Bell":[["WR"],"13402"],"Keon Coleman":[["WR"],"11637"],"James Cook III":[["RB"],"8138"],"Ray Davis":[["RB"],"11575"],"Greg Dortch":[["WR"],"5970"],"Jackson Hawes":[["TE"],"12658"],"Ty Johnson":[["RB"],"6039"],"Dalton Kincaid":[["TE"],"10236"],"Dawson Knox":[["TE"],"5906"],"Keleki Latu":[["TE"],"12765"],"DJ Moore":[["WR"],"4983"],"Khalil Shakir":[["WR"],"8134"],"Tyrell Shavers":[["WR"],"11377"],"Joshua Palmer":[["WR"],"7670"],"Jonathon Brooks":[["RB"],"11583"],"Jalen Coker":[["WR"],"11646"],"Trevor Etienne":[["RB"],"12531"],"Mitchell Evans":[["TE"],"12473"],"Feleipe Franks":[["TE"],"7531"],"Chuba Hubbard":[["RB"],"7594"],"Tetairoa McMillan":[["WR"],"12526"],"John Metchie III":[["WR"],"8147"],"Kenny Pickett":[["QB"],"8160"],"Ja'seem Reed":[["WR"],"13179"],"Ja'Tavion Sanders":[["TE"],"11600"],"Brycen Tremayne":[["WR"],"11157"],"Tommy Tremble":[["TE"],"7694"],"Anthony Tyus III":[["RB"],"12939"],"Darren Waller":[["TE"],"2505"],"Bryce Young":[["QB"],"9228"],"Xavier Legette":[["WR"],"11626"],"Salvon Ahmed":[["RB"],"6918"],"Tyson Bagent":[["QB"],"11256"],"Luther Burden III":[["WR"],"12519"],"Stephen Carlson":[["TE"],"6451"],"Roschon Johnson":[["RB"],"10235"],"Case Keenum":[["QB"],"1737"],"Colston Loveland":[["TE"],"12517"],"Kyle Monangai":[["RB"],"12534"],"Rome Odunze":[["WR"],"11620"],"Kalif Raymond":[["WR"],"3634"],"Sam Roush":[["TE"],"13322"],"D'Andre Swift":[["RB"],"6790"],"Zavion Thomas":[["WR"],"13411"],"Jahdae Walker":[["WR"],"13079"],"Caleb Williams":[["QB"],"11560"],"Nikola Kalinic":[["TE"],"8107"],"Cole Kmet":[["TE"],"6826"],"Hayden Large":[["TE"],"13712"],"Zavier Scott":[["RB"],"11299"],"Tahj Brooks":[["RB"],"12543"],"Chase Brown":[["RB"],"9224"],"Joe Burrow":[["QB"],"6770"],"Ja'Marr Chase":[["WR"],"7564"],"Jack Endries":[["TE"],"13282"],"Joe Flacco":[["QB"],"19"],"Mike Gesicki":[["TE"],"4993"],"Cam Grandy":[["TE"],"12062"],"Tee Higgins":[["WR"],"6801"],"Andrei Iosivas":[["WR"],"10226"],"Dohnte Meyers":[["WR"],"13264"],"Samaje Perine":[["RB"],"4147"],"Drew Sample":[["TE"],"6001"],"Colbie Young":[["WR"],"13477"],"Erick All Jr.":[["TE"],"11592"],"Tanner Hudson":[["TE"],"5409"],"Dillon Bell":[["WR"],"13621"],"Isaiah Bond":[["WR"],"12503"],"Denzel Boston":[["WR"],"13346"],"KC Concepcion":[["WR"],"13298"],"Malachi Corley":[["WR"],"11617"],"Harold Fannin Jr.":[["TE"],"12506"],"Jimmy Horn Jr.":[["WR"],"12523"],"Jerry Jeudy":[["WR"],"6783"],"Quinshon Judkins":[["RB"],"12512"],"Zaire Mitchell-Paden":[["TE"],"8799"],"Carsen Ryan":[["TE"],"13580"],"Dylan Sampson":[["RB"],"12469"],"Raheim Sanders":[["RB"],"12472"],"Shedeur Sanders":[["QB"],"12524"],"Tylan Wallace":[["WR"],"7595"],"Blake Whiteheart":[["TE"],"11201"],"Deshaun Watson":[["QB"],"4017"],"Camden Brown":[["WR"],"13726"],"Jake Ferguson":[["TE"],"8110"],"Ryan Flournoy":[["WR"],"11783"],"Sam Howell":[["QB"],"8162"],"CeeDee Lamb":[["WR"],"6786"],"Kendre Miller":[["RB"],"9757"],"Jonathan Mingo":[["WR"],"10225"],"James Mitchell":[["TE"],"8170"],"George Pickens":[["WR"],"8137"],"Dak Prescott":[["QB"],"3294"],"Luke Schoonmaker":[["TE"],"10871"],"Brevyn Spann-Ford":[["TE"],"11593"],"KaVontae Turpin":[["WR"],"8917"],"Marquez Valdes-Scantling":[["WR"],"5086"],"Javonte Williams":[["RB"],"7588"],"Tyler Goodson":[["RB"],"8207"],"Nate Adkins":[["TE"],"11433"],"Tyler Badie":[["RB"],"8208"],"Pat Bryant":[["WR"],"12492"],"Jonah Coleman":[["RB"],"13345"],"Evan Engram":[["TE"],"4066"],"Troy Franklin":[["WR"],"11627"],"RJ Harvey":[["RB"],"12489"],"Kolbe Katsis":[["WR"],"13981"],"Marvin Mims Jr.":[["WR"],"9494"],"Bo Nix":[["QB"],"11563"],"Jarrett Stidham":[["QB"],"6136"],"Courtland Sutton":[["WR"],"5045"],"Adam Trautman":[["TE"],"6869"],"Jaylen Waddle":[["WR"],"7526"],"DeAndre Carter":[["WR"],"2750"],"Tyler Conklin":[["TE"],"5133"],"Joshua Dobbs":[["QB"],"4179"],"Jahmyr Gibbs":[["RB"],"9221"],"Jared Goff":[["QB"],"3163"],"Sam LaPorta":[["TE"],"10859"],"Tay Martin":[["WR"],"8250"],"Isiah Pacheco":[["RB"],"8205"],"Jacob Saylors":[["RB"],"11237"],"Amon-Ra St. Brown":[["WR"],"7547"],"Isaac TeSlaa":[["WR"],"12535"],"Sione Vaki":[["RB"],"11729"],"Jameson Williams":[["WR"],"8148"],"Brock Wright":[["TE"],"7891"],"Tom Kennedy":[["WR"],"6588"],"Chris Brooks":[["RB"],"11370"],"Matthew Golden":[["WR"],"12501"],"Josh Jacobs":[["RB"],"5850"],"Kaleb Johnson":[["RB"],"12504"],"Tucker Kraft":[["TE"],"9484"],"MarShawn Lloyd":[["RB"],"11581"],"Jordan Love":[["QB"],"6804"],"Bo Melton":[["WR"],"8204"],"Skyy Moore":[["WR"],"8168"],"Mark Redman":[["TE"],"13013"],"Jonnu Smith":[["TE"],"4144"],"J. Michael Sturdivant":[["WR"],"13770"],"Tyrod Taylor":[["QB"],"827"],"Christian Watson":[["WR"],"8167"],"Savion Williams":[["WR"],"12482"],"Jayden Reed":[["WR"],"10222"],"Josh Whyle":[["TE"],"10212"],"Lewis Bond":[["WR"],"13541"],"Kayshon Boutte":[["WR"],"9504"],"Nico Collins":[["WR"],"7569"],"Tank Dell":[["WR"],"9502"],"Emari Demercado":[["RB"],"11199"],"Marvin Harrison Jr.":[["WR"],"11628"],"Xavier Hutchinson":[["WR"],"10218"],"Brevin Jordan":[["TE"],"7568"],"Marlin Klein":[["TE"],"13307"],"Woody Marks":[["RB"],"12474"],"Davis Mills":[["QB"],"7585"],"Foster Moreau":[["TE"],"5985"],"Jaylin Noel":[["WR"],"12536"],"Nikko Remigio":[["WR"],"11320"],"Dalton Schultz":[["TE"],"5001"],"Cade Stover":[["TE"],"11599"],"C.J. Stroud":[["QB"],"9758"],"British Brooks":[["RB"],"12171"],"David Montgomery":[["RB"],"5892"],"Pharaoh Brown":[["TE"],"4443"],"Deion Burks":[["WR"],"13333"],"Ashton Dulin":[["WR"],"6427"],"DJ Giddens":[["RB"],"12471"],"Anthony Gould":[["WR"],"11762"],"Will Mallory":[["TE"],"10220"],"Seth McGowan":[["RB"],"13424"],"Drew Ogletree":[["TE"],"8489"],"Anthony Richardson Sr.":[["QB"],"9229"],"Jonathan Taylor":[["RB"],"6813"],"Laquon Treadwell":[["WR"],"3155"],"Tyler Warren":[["TE"],"12518"],"Quez Watkins":[["WR"],"6927"],"Mo Alie-Cox":[["TE"],"4054"],"Alec Pierce":[["WR"],"8142"],"Ameer Abdullah":[["RB"],"2359"],"LeQuint Allen Jr.":[["RB"],"12544"],"Nate Boerkircher":[["TE"],"13299"],"Josh Cameron":[["WR"],"13394"],"J.K. Dobbins":[["RB"],"6806"],"Quinn Ewers":[["QB"],"12500"],"Tanner Koziol":[["TE"],"13408"],"Trevor Lawrence":[["QB"],"7523"],"Jakobi Meyers":[["WR"],"5947"],"Quintin Morris":[["TE"],"7536"],"Chris Rodriguez Jr.":[["RB"],"10219"],"Brenton Strange":[["TE"],"9480"],"Brian Thomas Jr.":[["WR"],"11631"],"Austin Trammell":[["WR"],"7746"],"Bhayshul Tuten":[["RB"],"12490"],"Parker Washington":[["WR"],"9487"],"CJ Williams":[["WR"],"13554"],"Cyrus Allen":[["WR"],"13413"],"Andrew Armstrong":[["WR"],"12863"],"Jake Briningstool":[["TE"],"12817"],"Josh Downs":[["WR"],"9500"],"Justin Fields":[["QB"],"7591"],"John FitzPatrick":[["TE"],"8500"],"Noah Gray":[["TE"],"7828"],"Emmett Johnson":[["RB"],"13337"],"Travis Kelce":[["TE"],"1466"],"Patrick Mahomes":[["QB"],"4046"],"Jaydn Ott":[["RB"],"13419"],"Rashee Rice":[["WR"],"10229"],"Kenneth Walker III":[["RB"],"8151"],"Xavier Worthy":[["WR"],"11624"],"Jeff Caldwell":[["WR"],"13392"],"Jalen Royals":[["WR"],"12505"],"Brashard Smith":[["RB"],"12455"],"Tyquan Thornton":[["WR"],"8188"],"Jared Wiley":[["TE"],"11595"],"Jack Bech":[["WR"],"12483"],"Malik Benson":[["WR"],"13329"],"Brock Bowers":[["TE"],"11604"],"Ashton Jeanty":[["RB"],"12527"],"Dylan Laube":[["RB"],"11574"],"Michael Mayer":[["TE"],"9482"],"Fernando Mendoza":[["QB"],"13269"],"Chris Myarick":[["TE"],"6529"],"Jalen Nailor":[["WR"],"8180"],"Aidan O'Connell":[["QB"],"10866"],"Carter Runyon":[["TE"],"13122"],"Ian Thomas":[["TE"],"4995"],"Tre Tucker":[["WR"],"10213"],"Mike Washington Jr.":[["RB"],"13305"],"Dareke Young":[["WR"],"8527"],"Derius Davis":[["WR"],"10234"],"Oronde Gadsden":[["TE"],"12493"],"Omarion Hampton":[["RB"],"12507"],"Tre' Harris":[["WR"],"12509"],"Justin Herbert":[["QB"],"6797"],"Patrick Herbert":[["TE"],"12901"],"Quentin Johnston":[["WR"],"9754"],"Charlie Kolar":[["TE"],"8127"],"KeAndre Lambert-Smith":[["WR"],"12670"],"Ladd McConkey":[["WR"],"11635"],"Jaleel McLaughlin":[["RB"],"11439"],"Keaton Mitchell":[["RB"],"9511"],"David Njoku":[["TE"],"4033"],"DJ Uiagalelei":[["QB"],"12773"],"Kimani Vidal":[["RB"],"11647"],"Brenen Thompson":[["WR"],"13380"],"Tutu Atwell":[["WR"],"7562"],"Stetson Bennett IV":[["QB"],"10857"],"Blake Corum":[["RB"],"11586"],"CJ Daniels":[["WR"],"13270"],"Tyler Higbee":[["TE"],"3271"],"Max Klare":[["TE"],"13278"],"Konata Mumpfield":[["WR"],"12718"],"Colby Parkinson":[["TE"],"6865"],"Brennan Presley":[["WR"],"13011"],"Ronnie Rivers":[["RB"],"8195"],"Xavier Smith":[["WR"],"11168"],"Matthew Stafford":[["QB"],"421"],"Jack Stoll":[["TE"],"7946"],"Kyren Williams":[["RB"],"8150"],"Davante Adams":[["WR"],"2133"],"Davis Allen":[["TE"],"10214"],"Dean Connors":[["RB"],"13315"],"Terrance Ferguson":[["TE"],"12487"],"Puka Nacua":[["WR"],"9493"],"Jordan Whittington":[["WR"],"11623"],"Kaytron Allen":[["RB"],"13405"],"Chris Bell":[["WR"],"13311"],"Kevin Coleman Jr.":[["WR"],"13338"],"Caleb Douglas":[["WR"],"13296"],"Greg Dulcich":[["TE"],"8172"],"Ollie Gordon II":[["RB"],"12495"],"Justin Joly":[["TE"],"13400"],"Will Kacmarek":[["TE"],"13434"],"Kyle McCord":[["QB"],"12494"],"Jalen Reagor":[["WR"],"6798"],"Jalen Tolbert":[["WR"],"8117"],"Jared Wayne":[["WR"],"11056"],"Jaylen Wright":[["RB"],"11643"],"De'Von Achane":[["RB"],"9226"],"Seydou Traore":[["TE"],"13429"],"Malik Washington":[["WR"],"11610"],"Malik Willis":[["QB"],"8161"],"Jordan Addison":[["WR"],"9756"],"Gavin Bartholomew":[["TE"],"12700"],"Max Brosmer":[["QB"],"12775"],"Kirk Cousins":[["QB"],"1166"],"Devin Culp":[["TE"],"11820"],"DeeJay Dallas":[["RB"],"6931"],"Tai Felton":[["WR"],"12496"],"T.J. Hockenson":[["TE"],"5844"],"Justin Jefferson":[["WR"],"6794"],"Jeshaun Jones":[["WR"],"11911"],"Aaron Jones Sr.":[["RB"],"4199"],"Jordan Mason":[["RB"],"8408"],"Kyler Murray":[["QB"],"5849"],"Myles Price":[["WR"],"13075"],"Carson Wentz":[["QB"],"3161"],"Cody White":[["WR"],"7039"],"Ben Yurosek":[["TE"],"13121"],"Demond Claiborne":[["RB"],"13347"],"Josh Oliver":[["TE"],"5973"],"Efton Chism III":[["WR"],"12542"],"Tommy DeVito":[["QB"],"11292"],"Romeo Doubs":[["WR"],"8121"],"DeMario Douglas":[["WR"],"9501"],"Hunter Henry":[["TE"],"3214"],"Mack Hollins":[["WR"],"4177"],"Corey Kiner":[["RB"],"12491"],"Lan Larison":[["RB"],"12969"],"Cameron Latu":[["TE"],"10210"],"Drake Maye":[["QB"],"11564"],"Behren Morton":[["QB"],"13295"],"Eli Raridon":[["TE"],"13421"],"Rhamondre Stevenson":[["RB"],"7611"],"Kyle Williams":[["WR"],"12547"],"A.J. Brown":[["WR"],"5859"],"TreVeyon Henderson":[["RB"],"12529"],"Barion Brown":[["WR"],"13533"],"Oscar Delp":[["TE"],"13319"],"Audric Estime":[["RB"],"11579"],"Travis Etienne Jr.":[["RB"],"7543"],"Noah Fant":[["TE"],"5857"],"Juwan Johnson":[["TE"],"7002"],"Alvin Kamara":[["RB"],"4035"],"Bryce Lance":[["WR"],"13420"],"Chris Olave":[["WR"],"8144"],"Spencer Rattler":[["QB"],"11562"],"Tyler Shough":[["QB"],"12545"],"Cedric Tillman":[["WR"],"10444"],"Jordyn Tyson":[["WR"],"13281"],"Devaughn Vele":[["WR"],"11834"],"Treyton Welch":[["TE"],"12079"],"Zamir White":[["RB"],"8139"],"CJ Donaldson":[["RB"],"13277"],"Dalen Cambre":[["WR"],"12888"],"Thomas Fidone II":[["TE"],"12715"],"Malachi Fields":[["WR"],"13285"],"Xavier Gipson":[["WR"],"11306"],"Jalin Hyatt":[["WR"],"9497"],"Theo Johnson":[["TE"],"11597"],"Isaiah Likely":[["TE"],"8131"],"Phil Mafah":[["RB"],"12738"],"Chris Manhertz":[["TE"],"3048"],"J.J. McCarthy":[["QB"],"11565"],"Darnell Mooney":[["WR"],"7090"],"Malik Nabers":[["WR"],"11632"],"Cam Skattebo":[["RB"],"12481"],"Tyrone Tracy Jr.":[["RB"],"11655"],"Jameis Winston":[["QB"],"2306"],"Braxton Berrios":[["WR"],"5121"],"Jaxson Dart":[["QB"],"12508"],"Braelon Allen":[["RB"],"11576"],"Omar Cooper Jr.":[["WR"],"13276"],"Isaiah Davis":[["RB"],"11571"],"Breece Hall":[["RB"],"8155"],"Cade Klubnik":[["QB"],"13303"],"Malik McClain":[["WR"],"13825"],"Adonai Mitchell":[["WR"],"11625"],"Kene Nwangwu":[["RB"],"7720"],"Tim Patrick":[["WR"],"4351"],"Jeremy Ruckert":[["TE"],"8145"],"Kenyon Sadiq":[["TE"],"13330"],"Sterling Shepard":[["WR"],"3200"],"Geno Smith":[["QB"],"1373"],"Mason Taylor":[["TE"],"12498"],"Isaiah Williams":[["WR"],"11608"],"Garrett Wilson":[["WR"],"8146"],"Jelani Woods":[["TE"],"8219"],"Arian Smith":[["WR"],"12539"],"Saquon Barkley":[["RB"],"4866"],"Tank Bigsby":[["RB"],"9225"],"Grant Calcaterra":[["TE"],"8177"],"Darius Cooper":[["WR"],"13150"],"Britain Covey":[["WR"],"8414"],"AJ Dillon":[["RB"],"6828"],"Zach Ertz":[["TE"],"1339"],"Dallas Goedert":[["TE"],"5022"],"Makai Lemon":[["WR"],"13294"],"Tanner McKee":[["QB"],"9230"],"Joe Milton III":[["QB"],"11557"],"Elijah Moore":[["WR"],"7596"],"Johnny Mundt":[["TE"],"4314"],"Cole Payton":[["QB"],"13335"],"Will Shipley":[["RB"],"11577"],"DeVonta Smith":[["WR"],"7525"],"Eli Stowers":[["TE"],"13349"],"Jalen Hurts":[["QB"],"6904"],"Dontayvion Wicks":[["WR"],"9486"],"Germie Bernard":[["WR"],"13274"],"Rico Dowdle":[["RB"],"7021"],"Pat Freiermuth":[["TE"],"7600"],"Eli Heidenreich":[["RB"],"13423"],"Travis Homer":[["RB"],"6012"],"Max Hurleman":[["WR"],"13200"],"DK Metcalf":[["WR"],"5846"],"Lew Nichols":[["RB"],"9510"],"Michael Pittman Jr.":[["WR"],"6819"],"Mason Rudolph":[["QB"],"4972"],"Robert Tonyan":[["TE"],"4602"],"Jaylen Warren":[["RB"],"8228"],"Darnell Washington":[["TE"],"9479"],"Kaden Wetjen":[["WR"],"13491"],"Roman Wilson":[["WR"],"11630"],"Ben Skowronek":[["WR"],"7757"],"Keenan Allen":[["WR"],"1479"],"Kaelon Black":[["RB"],"13414"],"Brandin Cooks":[["WR"],"2197"],"Jacob Cowing":[["WR"],"11616"],"Mike Evans":[["WR"],"2216"],"Luke Farrell":[["TE"],"7842"],"KhaDarel Hodge":[["WR"],"5773"],"Jordan James":[["RB"],"12467"],"Mac Jones":[["QB"],"7527"],"George Kittle":[["TE"],"4217"],"Christian McCaffrey":[["RB"],"4034"],"Brock Purdy":[["QB"],"8183"],"Demarcus Robinson":[["WR"],"3286"],"Deebo Samuel Sr.":[["WR"],"5872"],"Jordan Watkins":[["WR"],"12634"],"Brayden Willis":[["TE"],"10224"],"Christian Kirk":[["WR"],"4950"],"De'Zhaun Stribling":[["WR"],"13417"],"Jake Tonges":[["TE"],"8698"],"AJ Barner":[["TE"],"11603"],"Zach Charbonnet":[["RB"],"9753"],"Sam Darnold":[["QB"],"4943"],"Montorie Foster Jr.":[["WR"],"13199"],"Tory Horton":[["WR"],"12497"],"Nick Kallerup":[["TE"],"13151"],"Cooper Kupp":[["WR"],"4039"],"Jalen Milroe":[["QB"],"12510"],"Nick Mullens":[["QB"],"4464"],"Eric Saubert":[["TE"],"4189"],"Rashid Shaheed":[["WR"],"8676"],"Jaxon Smith-Njigba":[["WR"],"9488"],"Emanuel Wilson":[["RB"],"11435"],"Elijah Arroyo":[["TE"],"12521"],"George Holani":[["RB"],"12048"],"Drew Lock":[["QB"],"5854"],"Jadarian Price":[["RB"],"13286"],"Jalon Daniels":[["QB"],"13425"],"Payne Durham":[["TE"],"10227"],"Emeka Egbuka":[["WR"],"12514"],"Chris Godwin Jr.":[["WR"],"4037"],"Ted Hurst III":[["WR"],"13317"],"Bucky Irving":[["RB"],"11584"],"Kameron Johnson":[["WR"],"11994"],"Tez Johnson":[["WR"],"12485"],"Ko Kieft":[["TE"],"8484"],"Baker Mayfield":[["QB"],"4892"],"Jalen McMillan":[["WR"],"11618"],"Cade Otton":[["TE"],"8111"],"Bauer Sharp":[["TE"],"13308"],"Sean Tucker":[["RB"],"9506"],"Josh Williams":[["RB"],"12787"],"Kenny Gainwell":[["RB"],"7567"],"Elic Ayomanor":[["WR"],"12499"],"Daniel Bellinger":[["TE"],"8225"],"Michael Carter":[["RB"],"7607"],"Julius Chestnut":[["RB"],"8254"],"Chimere Dike":[["WR"],"12540"],"Kylen Granson":[["TE"],"7602"],"Gunnar Helm":[["TE"],"12502"],"David Martin-Robinson":[["TE"],"12357"],"Kalel Mullings":[["RB"],"12516"],"Tony Pollard":[["RB"],"5967"],"Xavier Restrepo":[["WR"],"12520"],"Calvin Ridley":[["WR"],"4981"],"Nicholas Singleton":[["RB"],"13288"],"Carnell Tate":[["WR"],"13279"],"Cam Ward":[["QB"],"12522"],"Wan'Dale Robinson":[["WR"],"8126"],"Tyjae Spears":[["RB"],"9508"],"John Bates":[["TE"],"7716"],"Dyami Brown":[["WR"],"7587"],"Treylon Burks":[["WR"],"8135"],"Jacory Croskey-Merritt":[["RB"],"12533"],"Jayden Daniels":[["QB"],"11566"],"Nick DeGennaro":[["WR"],"13963"],"Stefon Diggs":[["WR"],"2449"],"Austin Ekeler":[["RB"],"4663"],"Robert Henry Jr.":[["RB"],"13418"],"Van Jefferson":[["WR"],"6853"],"Athan Kaliakmanis":[["QB"],"13557"],"Jaylin Lane":[["WR"],"12641"],"Marcus Mariota":[["QB"],"2307"],"Chig Okonkwo":[["TE"],"8210"],"Ben Sinnott":[["TE"],"11596"],"Rachaad White":[["RB"],"8136"],"Antonio Williams":[["WR"],"13301"],"Colson Yankoff":[["TE"],"11942"],"Luke McCaffrey":[["WR"],"11650"],"Terry McLaurin":[["WR"],"5927"],"Jeremy McNichols":[["RB"],"4219"]}}
+let injury={},checked='',poolData=[],loadId=0
+const optionsF={...(fb?{}:{percentages:'Include FG% and FT% in Categories'}),automatic:'Auto-finalize completed matchups',median:'Extra regular-season result vs median (points only)',playoffs:'Top four playoffs in the last two matchups'}
+const phrases={range:'🔥 Too hot to handle!',broom:'🧹 Get the broom ready!',clock:'⏳ Your lead is on borrowed time!',clap:'👏 Respect. That was a great pick!'}
+function extras(a){
+ const cfg=d.rules.config
+ const wall=document.createElement('details')
+ wall.className='tile'
+ wall.innerHTML='<summary>League reactions · '+Object.keys(d.jabs||{}).length+'</summary><div class=flex>'+Object.entries(phrases).map(([k,v])=>btn('jab'+k,v)).join('')+'</div><p>One reaction per manager every 30 seconds. Refresh to see replies.</p>'+Object.entries(d.jabs||{}).sort((a,b)=>Date.parse(b[1].stamp)-Date.parse(a[1].stamp)).map(([i,x])=>'<div class=fPop>'+team(+i)+' · '+esc(phrases[x.phrase])+'</div>').join('')
+ if(d.stage!=='final')a.before(wall)
+ Object.keys(phrases).forEach(k=>on('jab'+k,()=>call('jab',{phrase:k})))
+ if(d.stage==='final')return
+ const holdings=rosterOf(me)
+ const wire=document.createElement('details')
+ wire.className='tile'
+ const free=poolData.filter(([p])=>!d.picks.includes(p)).sort(([a],[b])=>(values[a]?.rank||9999)-(values[b]?.rank||9999))
+ const alerts=holdings.filter(p=>injury[p])
+ wire.innerHTML='<summary>Injuries ('+alerts.length+') & waiver wire</summary><p>'+(checked?'ESPN · '+esc(new Date(checked).toLocaleString()):'Injury feed unavailable')+'</p>'+alerts.map(p=>'<div>⚠ '+esc(p)+' · '+esc(injury[p])+'</div>').join('')+'<p>One pending claim per team. Claims run at 3 AM Eastern, beginning in reverse draft order. Winners move to the back. Locked starters change next matchup.</p><p>Order · '+(d.priority||d.names.map((_,i)=>d.size-i)).map(team).join(' → ')+'</p>'+(d.claim?'<p>Pending · '+esc(d.claim.drop)+' → '+esc(d.claim.add)+'</p>'+btn('cancelClaim','Cancel claim'):'')+'<label>Drop <select id="waiveDrop">'+holdings.map(p=>'<option>'+esc(p)+'</option>').join('')+'</select></label><label>Add <select id="waiveAdd">'+free.map(([p,pos])=>'<option value="'+esc(p)+'">'+esc(p)+' · '+esc(pos)+(injury[p]?' · '+esc(injury[p]):'')+'</option>').join('')+'</select></label>'+btn('claimF',d.claim?'Replace claim':'Submit claim')+'<h3>Recent pickups</h3>'+(d.wire||[]).map(c=>'<p>'+team(c.owner)+' · '+esc(c.drop)+' → '+esc(c.add)+'</p>').join('')
+ a.prepend(wire)
+ on('cancelClaim',()=>call('waiver',{cancel:'yes'}))
+ on('claimF',()=>call('waiver',{player:$('waiveAdd').value,drop:$('waiveDrop').value}))
+}
+function bracket(){
+ const cfg=d.rules.config,cut=cfg.duration-2
+ const rec=d.names.map((_,i)=>({i:i+1,pts:0,total:0}))
+ for(let j=0;j<Math.min(d.past.length,cut);j++){
+  const rows=results(d.past[j],j),mid=median(rows)
+  for(const [u,v,x,y] of rows)for(const [i,a,b] of [[u,x,y],[v,y,x]]){
+   rec[i-1].pts+=+(a>=b)+ +(a>b)
+   if(withMedian())rec[i-1].pts+=+(a>=mid)+ +(a>mid)
+   rec[i-1].total+=a
+  }
+ }
+ return rec.sort((a,b)=>b.pts-a.pts||b.total-a.total||a.i-b.i).map(x=>x.i)
+}
+function median(rows){const a=rows.flatMap(r=>r.slice(2)).sort((a,b)=>a-b);return (a[a.length/2]+a[a.length/2-1])/2}
+function withMedian(){return d.rules.config.median==='yes'&&d.rules.mode==='Points'}
+function playoff(j){return d.rules.config.playoffs==='yes'&&j>=d.rules.config.duration-2}
+function matchups(j){
+ if(!playoff(j))return pairs(d.size,j)
+ const seeds=bracket(),cut=d.rules.config.duration-2
+ if(j===cut)return [[seeds[0],seeds[3]],[seeds[1],seeds[2]]]
+ if(!d.past[cut])return []
+ return [results(d.past[cut],cut).map(([u,v,x,y])=>x>=y?u:v).sort((a,b)=>seeds.indexOf(a)-seeds.indexOf(b))]
+}
+function guide(){
+ return '<details class=tile><summary>Scoring guide · Commissioner options</summary><p>'+(fb?'Half PPR balances catches and yardage. Full PPR favors volume. Standard rewards yards and touchdowns. Six-point pass TDs raise quarterback value.':'Daily opponents keep the schedule moving. Choose two or three days for a larger sample. Efficiency penalizes missed shots. The default Categories preset includes FG% and FT% from team makes divided by attempts. Zero attempts count as 0%. Categories awards one matchup win for taking more categories, with negative weights favoring lower totals.')+'</p><p>Median scoring gives a second result against the middle score, reducing schedule luck. Playoff seeding uses record, then total points or categories won, then draft order. Higher seeds advance on ties.</p><p>ESPN box scores refresh during active periods. Only games starting at or after the lock on the included Eastern calendar dates count. Use a lock before the earliest game. Automatic finalization checks after 5 AM Eastern the next day after the last date. Unmatched or inactive starters get zero when enabled. Turn it off for manual review. Commissioner corrections take priority. Final scores freeze.</p></details>'
+}
+
+function settings(cfg){
+ return guide()+'<p>Automatic scoring gives unmatched and inactive starters zero after all reported games finish. Uncheck to review before finalizing.</p>'+Object.entries(optionsF).map(([k,v])=>'<label><input type=checkbox id=opt'+k+' '+(cfg[k]==='yes'?'checked':'')+'> '+v+'</label>').join('')+'<h3>League rules</h3><div class=grid2>'+Object.entries(configFields).map(([k,v])=>{
+ const choices=k==='trades'?['Off','Direct','Review']:k==='days'?(fb?[7]:[1,2,3]):null
+ return '<label class=rowX>'+v+(choices?'<select id="cf'+k+'">'+choices.map(x=>'<option '+(cfg[k]===x?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input type=number min=0 id="cf'+k+'" value="'+Number(cfg[k])+'">')+'</label>'
+ }).join('')+'</div><p>Up to '+(fb?18:180)+' matchups. Direct trades need both owners. Review adds commissioner approval. Pick clock expiry lets the commissioner select for the owner. All teams draft in join order, reversing each round. Set the first lock after the draft.</p>'
+}
+function configuration(){return Object.fromEntries([...Object.keys(optionsF).map(k=>[k,$('opt'+k).checked?'yes':'no']),...Object.keys(configFields).map(k=>[k,k==='trades'?$('cftrades').value:+$('cf'+k).value])])}
+function rosterOf(i){return d.picks.filter((p,j)=>owner(j)===i)}
+let board=[],values={}
+function rankings(r){
+ const data=window.scopeFeed?.[sport]||{}
+ board=Object.entries(data).map(([name,[pos,gp,tot]])=>{
+ const a=tot.map(x=>x/gp)
+ if(!fb&&r.stack)a[11]+=a[12]
+ const vec=a.map((x,i)=>x*r.weights[i])
+ if(r.mode==='Categories'&&r.config?.percentages==='yes')vec.push(a[8]?a[7]/a[8]:0,a[10]?a[9]/a[10]:0)
+ return {name,pos,gp,vec,v:sum(vec)}
+ })
+ if(r.mode==='Categories'){
+ for(let i=0;i<(board[0]?.vec.length||0);i++){
+ if(i<13&&!r.weights[i])continue
+ const sorted=[...board].sort((a,b)=>a.vec[i]-b.vec[i])
+ let j=0
+ while(j<sorted.length){let k=j+1;while(k<sorted.length&&sorted[k].vec[i]===sorted[j].vec[i])k++
+ for(let q=j;q<k;q++)sorted[q].vec[i]=100*(j+k-1)/2/(sorted.length-1)
+ j=k}
+ }
+ board.forEach(p=>p.v=+(sum(p.vec)/(r.weights.slice(0,13).filter(Boolean).length+(r.config?.percentages==='yes'?2:0))||0).toFixed(2))
+ }
+ board.sort((a,b)=>b.v-a.v||b.gp-a.gp)
+ values=Object.fromEntries(board.map((p,i)=>[p.name,{...p,rank:i+1}]))
+}
+const metric=()=>d?.rules?.mode==='Categories'?'category index':'pts/game'
+function leaders(r,where,standalone=false){
+ rankings(r)
+ const el=document.createElement('details');el.open=standalone;el.className='tile'
+ const pos=fb?['QB','RB','WR','TE']:['PG','SG','SF','PF','C']
+ el.innerHTML='<summary>Player rankings · Top 20 by position</summary><div class=flex><select aria-label="Position" id="topPos">'+['Overall',...pos].map(x=>'<option>'+x+'</option>').join('')+'</select><input id="rankQ" aria-label="Player name" placeholder="Find a player" autocomplete=off></div><small>Our GM · '+(standalone?modes[0]:r.mode)+' · '+metric()+' · Sleeper 2026 season totals through feed retrieval '+esc(window.scopeFeed?.date||'unavailable')+' UTC. Per-game values include recorded doubles. Custom threshold bonuses count in matchups only. Category index averages enabled stat percentiles. Small samples can move rankings.</small><div id="rankList"></div>'
+ if(standalone)where.append(el);else $('actionF').before(el)
+ function filter(){
+ let list=board.filter(p=>($('topPos').value==='Overall'||p.pos.includes($('topPos').value))).map((p,i)=>({...p,num:i+1})).filter(p=>p.name.toLowerCase().includes($('rankQ').value.trim().toLowerCase())).slice(0,20)
+ $('rankList').innerHTML=list.map(p=>'<div class=rowX><span><strong>'+p.num+'</strong> '+esc(p.name)+'<br><small>'+esc(p.pos.join('/'))+' · '+p.gp+' games'+(injury[p.name]?' · ⚠ '+esc(injury[p.name]):'')+(d?.picks?.includes(p.name)?' · '+team(owner(d.picks.indexOf(p.name))):'')+'</small></span><b>'+p.v.toFixed(2)+'</b></div>').join('')||'No matching players with statistics.'
+ }
+ $('topPos').onchange=filter;$('rankQ').oninput=filter;filter()
+}
+function gradeTrade(a,b,x,y){
+ const val=p=>values[p]?.v
+ if([...x,...y].some(p=>val(p)==null))return {html:'Ungraded · missing player statistics.',gap:Infinity}
+ const give=sum(x.map(val)),get=sum(y.map(val)),delta=+(get-give).toFixed(2),gap=Math.abs(delta),fair=gap<=Math.max(.5,.05*Math.max(Math.abs(give),Math.abs(get)))
+ const verdict=fair?'Balanced':team(delta>0?a:b)+' wins · '+team(delta>0?b:a)+' loses'
+ const rate=n=>fair?'B':n>0?'A':gap>Math.max(Math.abs(get),Math.abs(give))*.25?'D':'C'
+ return {gap,fair,html:'<strong>'+verdict+'</strong><br>'+team(a)+' · '+rate(delta)+' · '+(delta>0?'+':'')+delta+' '+metric()+'<br>'+team(b)+' · '+rate(-delta)+' · '+(delta<0?'+':'')+(-delta)+' '+metric()+'<br><small>Outgoing '+give+' · Incoming '+get+' · Balanced within 5% or 0.5. Based on per-game production, excluding custom threshold bonuses and injuries.</small>'}
+}
+function analyzer(){
+ const b=+$('toF').value,x=$('giveF').value,y=$('getF').value
+ const option=p=>'<option>'+esc(p)+'</option>'
+ $('extraF').innerHTML='<div class=flex><label>Also send <select id=addA><option value="">None</option>'+rosterOf(me).filter(p=>p!==x).map(option).join('')+'</select></label><label>Also receive <select id=addB><option value="">None</option>'+rosterOf(b).filter(p=>p!==y).map(option).join('')+'</select></label></div>'
+ function recalc(){
+ const aa=$('addA').value,bb=$('addB').value
+ $('sendF').disabled=!!aa!==!!bb
+ if($('sendF').disabled){$('gradeF').textContent='Add one player on each side to balance roster size.';return}
+ const v=gradeTrade(me,b,[x,aa].filter(Boolean),[y,bb].filter(Boolean))
+ $('gradeF').innerHTML=v.html
+ if(v.fair||!isFinite(v.gap))return
+ let best=v
+ for(const p of rosterOf(me))for(const q of rosterOf(b)){
+ if(p===x||q===y)continue
+ const z=gradeTrade(me,b,[x,p],[y,q])
+ if(z.gap<best.gap)best={...z,p,q}
+ }
+ if(best.p){
+ $('gradeF').insertAdjacentHTML('beforeend','<div class=tile><strong>'+(best.fair?'Fair package':'Closest improvement')+'</strong><br>Add '+esc(best.p)+' from '+team(me)+' and '+esc(best.q)+' from '+team(b)+' instead of any extras.<br>'+best.html+'<br>'+btn('applyFair','Preview this package')+'</div>')
+ on('applyFair',()=>{$('addA').value=best.p;$('addB').value=best.q;recalc()})
+ }else $('gradeF').insertAdjacentHTML('beforeend','<p>No closer two-for-two package with these main players. Try changing the main offer.</p>')
+ }
+ $('addA').onchange=$('addB').onchange=recalc;recalc()
+}
+
+function trades(a,j){
+ const cfg=d.rules.config
+ const div=document.createElement('div');a.append(div)
+ div.innerHTML='<h3>Trade center · '+cfg.trades+'</h3>'+(d.deals||[]).map(v=>'<p>'+team(v.a)+' sent '+esc([v.give,v.addA].filter(Boolean).join(' + '))+' to '+team(v.b)+' for '+esc([v.get,v.addB].filter(Boolean).join(' + '))+' · effective matchup '+v.effective+'</p>').join('')
+ if(cfg.trades==='Off'||j>=cfg.deadline||d.stage==='final'){div.insertAdjacentHTML('beforeend','Trading closed.');return}
+ const options=i=>rosterOf(i).map(p=>'<option>'+esc(p)+'</option>').join('')
+ div.insertAdjacentHTML('beforeend','<div class=tile>One-for-one or two-for-two trades after lineup lock take effect next matchup. Limit four open proposals per owner.<div class=flex><label>Send <select id=giveF>'+options(me)+'</select></label><label>To <select id=toF>'+d.names.map((n,i)=>i+1===me?'':'<option value="'+(i+1)+'">'+team(i+1)+'</option>').join('')+'</select></label><label>Receive <select id=getF></select></label>'+'</div><div id=extraF></div><div class=tile id=gradeF></div><div>'+btn('sendF','Propose trade')+'</div></div>')
+ $('toF').onchange=()=>{$('getF').innerHTML=options(+$('toF').value);analyzer()};$('giveF').onchange=$('getF').onchange=analyzer;$('toF').onchange()
+ on('sendF',()=>call('offer',{to:+$('toF').value,give:$('giveF').value,get:$('getF').value,addA:$('addA').value||null,addB:$('addB').value||null}))
+ ;(d.offers||[]).filter(v=>Date.parse(v.until)>Date.now()&&(me===v.a||me===v.b||me===1&&v.status==='review')).forEach((v,i)=>{
+ const review=v.status==='review',can=review?me===1:me===v.b
+ div.insertAdjacentHTML('beforeend','<div class=tile>'+team(v.a)+' offers '+esc([v.give,v.addA].filter(Boolean).join(' + '))+' for '+team(v.b)+'’s '+esc([v.get,v.addB].filter(Boolean).join(' + '))+' · '+(review?'Commissioner review':'Awaiting owner')+' · Expires '+new Date(v.until).toLocaleString()+'<br>'+gradeTrade(v.a,v.b,[v.give,v.addA].filter(Boolean),[v.get,v.addB].filter(Boolean)).html+'<br>'+(can?btn('accept'+i,review?'Approve':'Accept'):'')+btn('decline'+i,me===v.a?'Withdraw':'Decline')+'</div>')
+ for(const decision of ['accept','decline'])on(decision+i,()=>call(review?'review':'respond',{id:v.id,decision}))
+ })
+}
+
+function editor(edit){
+ frame(edit?'Edit scoring':'Start a league',btn('cancelF','Back')+(edit?'':'<div class="tile flex">'+input('leagueTitle','League name',32)+input('teamTitle','Your team',24)+'<label>Teams <select id="sizeF">'+(fb?[2,4,6,8,10,12]:[4,6,8,10,12]).map(x=>'<option '+(x===8?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div>')+settings(edit?d.rules.config:defaults)+'<h3>Scoring presets</h3><div class=flex>'+modes.map((v,i)=>btn('preset'+i,v)).join('')+'</div><div id="weights"></div>'+btn('createF',edit?'Save rules':'Create league','accent'))
+ on('cancelF',edit?render:lobby)
+ const rules=()=>({config:configuration(),mode:$('weights').dataset.mode,weights:read('weight',labels.length),thresholds:read('mark',3),stack:!!$('stack')?.checked})
+ function fill(r){
+ const cat=r.mode==='Categories'
+ $('weights').dataset.mode=r.mode
+ $('weights').innerHTML='<h3>'+r.mode+'</h3><p>'+(cat?'Each enabled category is one contest. Positive values favor higher totals, negative values favor lower totals. Most categories won takes the day.':'Points per stat. Use 0 to ignore a stat or a negative number for a penalty.')+(fb?' For example, 0.04 per passing yard awards 1 point per 25 yards.':'')+'</p>'+nums(r.weights,labels,'weight')+'<h3>Bonus thresholds</h3>Once per player per '+period.toLowerCase()+'.'+nums(r.thresholds,milestones,'mark')+(fb?'':'<label><input id=stack type=checkbox '+(r.stack?'checked':'')+'> Award both bonuses on a triple-double</label><p>Ten or more in two or three of points, rebounds, assists, steals and blocks.</p>')+'<div class=tile><strong id="previewF"></strong><details><summary>Test a stat line</summary>'+nums(fb?[300,2,1,30,0,0,0,0,0,0,23,35,5,0,0]:[25,10,10,2,1,3,3,9,18,4,5],fields,'sample')+'</details></div>'
+ if(fb){
+ $('weights').insertAdjacentHTML('beforeend','<details><summary>Set yards per point</summary><small>Each entry updates the per-yard weight above.</small>'+nums([25,10,10],milestones,'yards')+'</details>')
+ ;[0,3,6].forEach((k,i)=>{const y=$('yards'+i),w=$('weight'+k);y.value=w.value>0?1/w.value:'';y.oninput=()=>{w.value=y.value>0?1/y.value:0};w.oninput=()=>{y.value=w.value>0?1/w.value:''}})
+ }
+ function preview(){const a=score(read('sample',fields.length),rules());$('previewF').textContent=cat?rules().weights.filter(Boolean).length+' active categories':'Sample player · '+sum(a)+' pts'}
+ $('weights').oninput=preview;preview()
+ }
+ modes.forEach((v,i)=>on('preset'+i,()=>fill(base(i))));fill(edit?d.rules:base(0))
+ $('cfduration').onchange=()=>{$('cfdeadline').value=Math.min(+$('cfdeadline').value,+$('cfduration').value)};on('createF',()=>call(edit?'rules':'new',{rules:rules(),...edit?{}:{name:$('teamTitle').value,title:$('leagueTitle').value,cap:+$('sizeF').value}},edit?room:''))
+}
+function owner(i){return Math.floor(i/d.size)%2?d.size-i%d.size:i%d.size+1}
+function team(i){return esc(d.names[i-1])}
+function render(){
+ const cfg=d.rules.config,r=d.rules,cat=r.mode==='Categories'
+ frame(d.title,'<div class=flex>'+btn('backF','My leagues')+' '+btn('reloadF','Refresh')+' '+btn('copyF','Copy invite code')+'</div><strong>'+room+' · '+d.stage.toUpperCase()+'</strong><p>'+d.names.map((x,i)=>team(i+1)+(i===0?' ★':'')+(me===i+1?' (you)':'')).join(' · ')+'</p><details><summary>'+period+' matchups · '+r.mode+' · View rules</summary><p>'+Object.entries({...configFields,...optionsF}).map(([k,v])=>v+' = '+esc(cfg[k]|| (cfg[k]===0?0:'no'))).join('<br>')+'<br>All slots are flex. Trades exchange one or two players per side. Review requires commissioner approval. The commissioner can pick for a team once its timer expires. Limits of four pending offers per team and 200 completed trades per season. ESPN scoring with commissioner overrides. Round robin with ties. '+(fb?'Weekly':'Recurring')+' locks follow Eastern time. Star denotes commissioner. Rules freeze at draft start.</p>'+labels.map((x,i)=>r.weights[i]?esc(x)+' '+(cat?r.weights[i]>0?'↑':'↓':r.weights[i]):'').filter(Boolean).join(' · ')+'<p>'+milestones.map((x,i)=>x+' ≥ '+r.thresholds[i]).join(' · ')+(fb?'':r.stack?' · Bonuses stack':' · Triple-double replaces double-double')+'</p></details><div id="actionF"></div>')
+ on('backF',lobby);on('reloadF',()=>call('view'));on('copyF',()=>copy(room))
+ const a=$('actionF');leaders(r,box)
+ if(!me){a.innerHTML=d.stage==='lobby'?input('nameF','Team name',24)+btn('joinF','Join league','accent'):'Draft already started.';on('joinF',()=>call('join',{name:$('nameF').value}));return}
+ if(d.stage==='lobby'){
+ a.innerHTML='<p>'+d.names.length+' of '+d.size+' teams joined. Share your invite code. Refresh to see new teams. Draft order follows join order.</p>'+(me===1?btn('editF','Edit scoring')+(d.size===d.names.length?btn('draftF','Begin snake draft','accent'):''):'')
+ on('editF',()=>editor(true));on('draftF',()=>{if(confirm('Lock scoring and begin the draft?'))call('draft')});return
+ }
+ if(d.stage==='draft'){
+ const i=d.picks.length,until=Date.parse(d.tick)+cfg.clock*60000,can=owner(i)===me||me===1&&cfg.clock>0&&Date.now()>=until
+ a.innerHTML='<h3>Pick '+(i+1)+' / '+d.size*cfg.rounds+' · '+team(owner(i))+' on the clock</h3>'+(cfg.clock?'Timer ends '+new Date(until).toLocaleString()+' · Refresh for commissioner override.<br>':'')+(can?input('searchF','Search name, team or position',60)+'<div id="poolF"></div>':'Refresh for the latest pick.')+'<h3>Draft log</h3>'+d.picks.map((p,j)=>'<div>'+(j+1)+'. '+team(owner(j))+' · '+esc(p)+'</div>').reverse().join('')
+ if(!can)return
+ const pool=(poolData.length?poolData:fb?baseline.players.filter(p=>['QB','WR','RB','TE'].includes(p[2])).map(p=>[p[1],p[2],p[0]]):s.roster.map(p=>[p.name,sheet(p)?.[2],sheet(p)?.[0]||p.owner])).filter(p=>!d.picks.includes(p[0])).sort((a,b)=>(values[a[0]]?.rank||9999)-(values[b[0]]?.rank||9999))
+ function filter(){const rows=pool.filter(p=>p.join(' ').toLowerCase().includes($('searchF').value.toLowerCase().trim())).slice(0,24)
+ $('poolF').innerHTML=rows.map((p,j)=>'<div class=rowX>'+(values[p[0]]?'#'+values[p[0]].rank+' · '+values[p[0]].v+' · ':'')+esc(p.join(' · '))+(injury[p[0]]?' · ⚠ '+esc(injury[p[0]]):'')+btn('pF'+j,'Draft')+'</div>').join('')||'No matches'
+ rows.forEach((p,j)=>on('pF'+j,()=>{if(confirm('Draft '+p[0]+'?'))call('pick',{turn:i,player:p[0]})}))}
+ $('searchF').oninput=filter;filter();return
+ }
+ season(a)
+}
+function pairs(n,round){
+ const a=Array.from({length:n},(_,i)=>i+1)
+ for(let i=0;i<round%(n-1);i++)a.splice(1,0,a.pop())
+ return a.slice(0,n/2).map((v,i)=>[v,a[n-1-i]])
+}
+function results(rec,j){
+ const a=Object.fromEntries(Object.entries(rec.active).map(([i,list])=>[i,list.map(p=>score(rec.stats[p]||fields.map(()=>0),d.rules)).reduce((a,b)=>a.map((x,k)=>x+b[k]))]))
+ if(d.rules.mode==='Categories'&&d.rules.config.percentages==='yes')for(const [i,list] of Object.entries(rec.active)){
+ const total=n=>list.reduce((v,p)=>v+(rec.stats[p]?.[n]||0),0)
+ a[i].push(total(8)?total(7)/total(8):0,total(10)?total(9)/total(10):0)
+ }
+ return matchups(j).map(([u,v])=>{const count=(x,y)=>d.rules.mode==='Points'?sum(a[x]):a[x].filter((z,i)=>z>a[y][i]+1e-8).length
+ return [u,v,count(u,v),count(v,u)]})
+}
+function season(a){
+ const cfg=d.rules.config,j=d.past.length,open=d.stage==='ready'||Date.parse(d.lock)>Date.now()&&d.stage==='season',mine=d.picks.filter((p,i)=>owner(i)===me)
+ const record=d.names.map((_,i)=>({i:i+1,w:0,l:0,t:0,total:0}))
+ function rows(rec,n,past){
+ const res=results(rec,n),mid=median(res)
+ if(past&&!playoff(n)&&withMedian())for(const [u,v,x,y] of res)for(const [i,p] of [[u,x],[v,y]])record[i-1][p>mid?'w':p<mid?'l':'t']++
+ return (withMedian()&&!playoff(n)?'<small>League median · '+(+mid.toFixed(3))+'</small>':'')+res.map(([u,v,x,y])=>{if(past&&!playoff(n)){record[u-1].total+=x;record[v-1].total+=y;record[u-1][x>y?'w':x<y?'l':'t']++;record[v-1][x<y?'w':x>y?'l':'t']++}
+ return '<p>'+team(u)+' <strong>'+x+' – '+y+'</strong> '+team(v)+'</p>'}).join('')
+ }
+ const history=d.past.map((rec,n)=>'<details><summary>'+period+' '+(n+1)+'</summary>'+rows(rec,n,true)+'</details>').reverse().join('')
+ const next=d.stage==='final'?'Season complete':'<h3>'+period+' '+(j+1)+(d.lock?' · Lock '+new Date(d.lock).toLocaleString():'')+'</h3>'+rows(d,j,false)
+ a.innerHTML='<div class=tile>'+next+'</div><details><summary>Opponent schedule</summary>'+Array.from({length:cfg.duration},(_,n)=>playoff(n)?(n===cfg.duration-2?'Semifinals':'Championship'):period+' '+(n+1)+' · '+team(pairs(d.size,n).find(pair=>pair.includes(me)).find(x=>x!==me))).join('<br>')+'</details><h3>Standings · W–L–T</h3>'+record.sort((x,y)=>2*(y.w-x.w)+y.t-x.t||y.total-x.total||x.i-y.i).map(z=>team(z.i)+' · '+z.w+'–'+z.l+'–'+z.t).join('<br>')+'<h3>My starters · choose '+cfg.starters+'</h3>'+mine.map((p,i)=>'<div><label><input type=checkbox '+(d.active[me].includes(p)?'checked ':'')+(open?'':'disabled ')+'id="start'+i+'"> '+esc(p)+'</label></div>').join('')+(open?btn('lineF','Save starters','accent'):'Lineups locked')+'<div id="adminF"></div><h3>Results</h3>'+history
+ on('lineF',()=>call('line',{list:mine.filter((_,i)=>$('start'+i).checked)}))
+ extras(a)
+ if(cfg.playoffs==='yes'){
+ const cut=cfg.duration-2
+ const stage=n=>matchups(n).map(([u,v])=>team(u)+' vs '+team(v)).join(' · ')||'Pending'
+ const final=d.past[cut+1]?results(d.past[cut+1],cut+1)[0]:null
+ a.insertAdjacentHTML('afterbegin','<div class=tile><h3>Playoff bracket</h3>'+(j<cut?'Projected seeds':'Seeds')+' · '+bracket().slice(0,4).map(team).join(' / ')+'<p>Semifinals · '+stage(cut)+'</p><p>Final · '+stage(cut+1)+'</p>'+(final?'<strong>Champion · '+team(final[2]>=final[3]?final[0]:final[1])+'</strong>':'')+'<small>Higher seed wins playoff ties. Regular season standings freeze at the semifinals.</small></div>')
+ }
+ if(d.hold)a.insertAdjacentHTML('afterbegin','<p role=status>'+esc(d.hold)+'</p>')
+ trades(a,j);const admin=$('adminF')
+ if(me===1&&d.stage==='ready'){
+ admin.innerHTML='<h3>First lineup lock</h3>Choose a time before the first game in your local time zone. Each matchup advances by '+cfg.days+' day(s) on the same Eastern clock. Close each period before the next lock.<br><input type=datetime-local id="lockF">'+btn('goF','Start season')
+ on('goF',()=>{if($('lockF').value&&confirm('Start with this lock time?'))call('start',{lock:new Date($('lockF').value).toISOString()})})
+ }
+ if(d.stage!=='season')return
+ const players=Object.values(d.active).flat()
+ admin.innerHTML='<h3>Starter scores</h3>'+Object.entries(d.active).map(([k,list])=>'<details><summary>'+team(k)+'</summary>'+list.map(p=>'<div>'+esc(p)+(injury[p]?' · '+esc(injury[p]):'')+' · '+(d.stats[p]?d.rules.mode==='Points'?sum(score(d.stats[p],d.rules)): 'Recorded':'Pending')+(d.stats[p]?'<br><small>'+fields.map((x,i)=>x+' '+d.stats[p][i]).join(' · ')+'</small>':'')+'</div>').join('')+'</details>').join('')
+ if(me!==1||open)return
+ admin.insertAdjacentHTML('beforeend','<h3>Commissioner · box scores</h3><select id="playerF">'+players.map((p,i)=>'<option value="'+i+'" '+(d.stats[p]?'':'')+'>'+(d.stats[p]?'✓ ':'')+esc(p)+'</option>').join('')+'</select><div id="boxF"></div>'+btn('submitF','Record stats','accent')+' '+btn('endF','Finalize '+period))
+ const player=()=>players[+$('playerF').value]
+ function draw(){$('boxF').innerHTML=nums(d.stats[player()]||fields.map(()=>0),fields,'lineStat')}
+ $('playerF').value=Math.max(0,players.findIndex(p=>!d.stats[p]));$('playerF').onchange=draw;draw()
+ on('submitF',()=>call('box',{round:j,player:player(),line:read('lineStat',fields.length)}))
+ on('endF',()=>{if(confirm('Finalize these results permanently?'))call('finish',{round:j})})
+}
+on('fantasyOpen',async()=>{
+ box.showModal()
+ try{init();lobby()}catch{warn('Allow browser storage to manage your league.');return}
+ const ticket=++loadId
+ try{
+ const out=await requestData('scope_club',{sport_id:sport,secret,act:'feed',room:'',payload:{}})
+ if(ticket!==loadId)return
+ poolData=out.pool||[];injury=out.health||{};checked=out.checked
+ if(out.updated&&out.totals){
+ const live={}
+ for(const [name,[positions,code]] of Object.entries(ids[sport])){
+ const row=out.totals[code]
+ if(row?.[0]>0&&row[1]?.length===(fb?15:13))live[name]=[positions,...row]
+ }
+ if(Object.keys(live).length>300){
+ window.scopeFeed??={}
+ window.scopeFeed[sport]=live
+ window.scopeFeed.date=out.updated.slice(0,10)
+ if(!d&&$('topPos')&&!dirty&&!$('invite')?.value)lobby()
+ }
+ }
+ }catch{if(!d)warn('Live injury reports unavailable. Check your connection.')}
+})
+let dirty=false
+box.addEventListener('input',()=>dirty=true)
+box.addEventListener('close',()=>{d=null;dirty=false;loadId++})
+setInterval(async()=>{
+ if(!box.open||!d||document.hidden||busy||dirty||!me||!['season','draft','lobby'].includes(d.stage))return
+ const was=d,oldRoom=room
+ try{
+ const out=await requestData('scope_club',{sport_id:sport,secret,act:'view',room:oldRoom,payload:{}})
+ if(busy||dirty||d!==was||!box.open||oldRoom!==room||!out.data||!out.me||JSON.stringify(out.data)===JSON.stringify(d))return
+ const y=box.scrollTop;d=out.data;me=out.me;render();box.scrollTop=y
+ }catch{warn('Live refresh unavailable. Use Refresh to retry.')}
+},30000)
+})()
