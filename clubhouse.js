@@ -248,6 +248,43 @@ function challenge(){
  el('gmPoster').onclick=()=>poster('GM CHALLENGE',totals().score+' PTS',positions.map((p,i)=>p+'   /   '+styles[i].split(' • ')[choices[i]]+'   ·   '+cost[slot(i,choices[i])]+' credits'),challenge)
  tally()
 }
+function weekly(){
+ const day=86400000,start=Math.floor((Date.now()-Date.UTC(1970,0,5))/(7*day))
+ const monday=new Date(Date.UTC(1970,0,5)+start*7*day).toISOString().slice(0,10)
+ const budget=88+(start*7)%19,boost=start%5
+ const storeKey='scope-week-'+lg+'-'+monday
+ const picks=Array(5).fill(-1)
+ let best=0
+ try{const val=JSON.parse(localStorage.getItem(storeKey));if(/^[012]{5}$/.test(val?.line))picks.splice(0,5,...val.line.split('').map(Number))}catch{}
+ function score(line){
+  let a=0,b=0,c=0,bonus=0
+  line.forEach((v,i)=>{if(v<0)return;const j=slot(i,v);a+=attack[j];b+=cover[j];c+=cost[j];if(i===boost)bonus=attack[j]+cover[j]})
+  return {c,points:a+b+Math.min(a,b)+bonus,valid:!line.includes(-1)&&c<=budget}
+ }
+ let max=0
+ for(let n=0;n<243;n++){
+  const result=score(n.toString(3).padStart(5,'0').split('').map(Number))
+  if(result.valid)max=Math.max(max,result.points)
+ }
+ const goal=Math.ceil(max*.96)
+ openRoom('WEEKLY CHALLENGE','<p>Week of '+monday+' · Resets Mondays at 00:00 UTC.</p><p>Build five for '+budget+' credits. Reach '+goal+' points. Add impact and reliability, then add the lower total and both ratings from your '+positions[boost]+' again.</p>'+positions.map((pos,i)=>'<div class="gmrow"><strong>'+pos+(i===boost?' ×2':'')+'</strong>'+styles[i].split(' • ').map((name,v)=>{const j=slot(i,v);return '<button data-role="'+i+'" data-choice="'+v+'">'+name+'<b>'+cost[j]+' cr</b>'+attack[j]+' + '+cover[j]+'</button>'}).join('')+'</div>').join('')+'<div id="weekScore" class="gmstats" aria-live="polite"></div><div class="gmbar"><button class="hot" id="weekCard">Make results card</button><button id="weekReset">Reset lineup</button></div><p>Best lineup saved on this browser when storage is available. Share your card to challenge a friend.</p>')
+ function draw(){
+  const result=score(picks)
+  if(result.valid&&result.points>best){
+   best=result.points
+   try{localStorage.setItem(storeKey,JSON.stringify({line:picks.join('')}))}catch{}
+  }
+  dlg.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',picks[b.dataset.role]===+b.dataset.choice))
+  el('weekScore').textContent=result.c+'/'+budget+' credits · '+result.points+' pts · Best '+best+' · '+(result.c>budget?'Over budget':!result.valid?'Complete the lineup':result.points>=goal?'Challenge cleared!':(goal-result.points)+' to target')
+  el('weekCard').disabled=!result.valid
+ }
+ dlg.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{picks[b.dataset.role]=+b.dataset.choice;draw()})
+ el('weekReset').onclick=()=>{picks.fill(-1);draw()}
+ el('weekCard').onclick=()=>poster('WEEK OF '+monday,score(picks).points+' PTS',['Target '+goal+' · '+score(picks).c+'/'+budget+' credits',...positions.map((pos,i)=>pos+(i===boost?' ×2':'')+' / '+styles[i].split(' • ')[picks[i]])],weekly)
+ draw()
+}
+el('gmPlay').insertAdjacentHTML('afterend','<button id="gmWeekly">Weekly challenge</button>')
+el('gmWeekly').onclick=weekly
 el('gmPlay').onclick=challenge
 async function leagueTable(post){
  if(post&&!totals().valid)return
@@ -306,12 +343,30 @@ function cards(){
  let field=el('gmTeam')
  teams.forEach(k=>field.add(new Option(k,k)))
  const t=nfl?mine:s.control[0];if(teams.includes(t))field.value=t
+ function breakdown(){
+  const k=field.value
+  const rows=nfl?historyP.flatMap((n,i)=>owners[i]===k?[{name:B[n][0],n:i+1,delta:i-n}]:[]):s.picks.filter(p=>p.owner===k&&p.player&&s.players.includes(p.player)).map(p=>({name:p.player.split(' — ')[0],n:p.n,delta:p.n-s.players.indexOf(p.player)-1}))
+  if(!rows.length)return []
+  rows.sort((a,b)=>b.delta-a.delta)
+  const best=rows[0],reach=rows.at(-1)
+  const needs=nfl?Object.values(needsFor(k)).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.g):Object.entries(depth(k)).filter(([role,count])=>count<(role==='C'?3:6)).sort((a,b)=>a[1]/(a[0]==='C'?3:6)-b[1]/(b[0]==='C'?3:6)).map(([role])=>role)
+  return ['Best value · '+(best.delta>0?'#'+best.n+' '+best.name+' (+'+best.delta+')':'None below board rank'),'Biggest reach · '+(reach.delta<0?'#'+reach.n+' '+reach.name+' ('+reach.delta+')':'None above board rank'),'Depth needs · '+(needs.slice(0,3).join(', ')||'Targets covered')]
+ }
+ const notes=document.createElement('div')
+ field.closest('.gmbar').after(notes)
+ field.onchange=()=>{
+  notes.replaceChildren()
+  for(const line of breakdown()){const p=document.createElement('p');p.textContent=line;notes.append(p)}
+  if(!field.value)notes.textContent='Make a pick to unlock team analysis.'
+  else notes.append('Value compares pick number with board rank. Needs reflect simulated roster depth.')
+ }
+ field.onchange()
  el('gmDraftCard').onclick=()=>{
  const k=field.value;if(!k)return status('Draft a player first.')
  let picks=nfl?historyP.flatMap((n,i)=>owners[i]===k?[[n,i]]:[]):s.picks.filter(p=>p.owner===k&&p.player&&s.players.includes(p.player))
  if(!picks.length)return status('No graded picks for this team.')
  const v=picks.map(p=>nfl?pickScore(p[1],p[0]):nbaPickScore(p))
- poster('2027 DRAFT   /   '+k,'GRADE '+grade(v.reduce((a,b)=>a+b,0)/v.length),picks.map((p,i)=>nfl?'#'+(p[1]+1)+'   '+B[p[0]][0]+' · '+B[p[0]][1]+'   /   '+grade(v[i]):'#'+p.n+'   '+p.player+'   /   '+grade(v[i])),cards)
+ poster('2027 DRAFT   /   '+k,'GRADE '+grade(v.reduce((a,b)=>a+b,0)/v.length),breakdown().concat(picks.map((p,i)=>nfl?'#'+(p[1]+1)+'   '+B[p[0]][0]+' · '+B[p[0]][1]+'   /   '+grade(v[i]):'#'+p.n+'   '+p.player+'   /   '+grade(v[i]))),cards)
  }
  el('gmDealCard').onclick=()=>{
  const div=document.createElement('div')
