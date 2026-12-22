@@ -194,7 +194,7 @@ function adjustedValue(k,m,a){
 }
 
 function list(){let isSchool=B.some(row=>row[2]===query),isPosition=B.some(row=>row[1]===query);let fitMap=needsFor(mine);$('onlyPins').textContent=(pinsOnly?'Show all':'Shortlist')+' · '+pins.size;$('pool').innerHTML=B.map(([n,p,s,h,a,b,stats],j)=>{let taken=historyP.includes(j);return (pinsOnly&&!pins.has(j))||(matchPosition&&matchPosition!=p)||(taken&&page()=='draft')||!(isSchool?s===query:isPosition?p===query:[n,p,s].join(' ').toLowerCase().includes(query.trim().toLowerCase()))?'':`<div class=row><strong>${j+1}</strong>${face(B[j][7],"college-football")}<div><details><summary><b>${n}</b> · ${p}<br>${s}</summary>${scoutPanel(j,fitMap)}</details></div>${taken?'Picked':page()=='draft'&&!timer?'<button onclick="pick('+j+')">Draft</button>':''}</div>`}).join('')||'No matches'}
-function pick(n,quiet=false){if(historyP.length>=limit)return;let k=owners[historyP.length];if(n==null)n=coachPick(k);lastTrade=null;historyP.push(n);if(historyP.length===limit)measure('draft');dismissed=-1;matchPosition='';query='';if(!quiet)render()}
+function pick(n,quiet=false){if(historyP.length>=limit)return;let k=owners[historyP.length];if(n==null)n=coachPick(k);lastTrade=null;historyP.push(n);if(!quiet)window.scopeReveal?.('Pick '+historyP.length+' · '+k,B[n][0],k);if(historyP.length===limit)measure('draft');dismissed=-1;matchPosition='';query='';if(!quiet)render()}
 function play(until){stop();if(until&&owners[historyP.length]==mine)return;timer=setInterval(()=>{pick(null,true);if(historyP.length>=limit||until&&owners[historyP.length]==mine)stop();render()},550);render()}
 function finish(){stop();while(historyP.length<limit)pick(null,true);render()}
 function resetAll(){if(confirm('Erase this draft and all simulated trades?'))location.reload()}
@@ -401,7 +401,7 @@ function review(apply){
  lastTrade={at:historyP.length,space:{...space},moves:moves.map(({id,j,k,p})=>({id,j,k,hit:p?.[6]}))}
  for(let {id,p,j,to} of moves){if(id[0]==='f')rights[j].k=to;else if(p){p[0]=to;p[6]=p[8];p.moved=true}else owners[j]=to}
  for(let k of teams)space[k]=v[k].cap
- measure('trade');log.unshift('<article><strong>'+(sandbox?'Sandbox':'Accepted')+'</strong> · '+names+'<p>'+grades+'</p>'+nflExample(moves,teams)+'</article>');resetDeal();$('review').innerHTML='<strong>Trade complete</strong><p>'+names+'</p><a href="#draft">Back to draft →</a>';return}
+ measure('trade');window.scopeReveal?.(sandbox?'Sandbox trade':'Trade accepted',names);log.unshift('<article><strong>'+(sandbox?'Sandbox':'Accepted')+'</strong> · '+names+'<p>'+grades+'</p>'+nflExample(moves,teams)+'</article>');resetDeal();$('review').innerHTML='<strong>Trade complete</strong><p>'+names+'</p><a href="#draft">Back to draft →</a>';return}
  let offer=''
  if(ready&&reject&&!sandbox&&!qb){
  let gap=Math.ceil(v[reject].out*.9-v[reject].in),ids=owners.map((k,i)=>k==mine&&i>=historyP.length&&!chosen.has('d'+i)?'d'+i:null).filter(Boolean),id=ids.concat(rights.flatMap((x,i)=>x.k===mine&&!x.locked&&!chosen.has('f'+i)?['f'+i]:[])).sort((a,b)=>asset(a).val-asset(b).val).find(id=>asset(id).val>=gap&&asset(id).val<=gap+v[reject].out*.32)
@@ -636,4 +636,4 @@ route()
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script><script src="./profiles.js?release=rosters30"></script><script src="./clubhouse.js?release=scroll255"></script></html>
+</script><script src="./profiles.js?release=rosters30"></script><script src="./clubhouse.js?release=arena260"></script></html>
