@@ -782,7 +782,7 @@ visibility()
  function load(name){
   return new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src=new URL(name+'?release=mygm1',src).href
+   script.src=new URL(name+'?release=arena260',src).href
    script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
  }
@@ -1047,6 +1047,279 @@ body #app.fsGridiron header h1{font-size:7vw}
  if(home){const b=document.createElement('button');b.id='myGMdoor';b.textContent='My GM →';b.onclick=open;home.querySelector('#fantasyLeagues')?.append(b)}
  door(by('fanControls'),'myGMtools','My GM')
  if(new URLSearchParams(location.search).get('gm')==='1'&&home&&!home.hidden)open()
+})()
+
+
+;(()=>{
+const $=id=>document.getElementById(id),fb=!!$('app'),lg=fb?'NFL':'NBA',home=$('home'),h=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const st=document.createElement('style')
+st.textContent=`
+.fsScores,.fsCorner,#arenaModal,#draftShow,.fsMenu{--mint:#94f7e7;--rose:#ff78ad;color:#f5f9ff;font:500 14px/1.5 system-ui;box-sizing:border-box}
+.fsScores{max-width:1332px;margin:0 auto 14px;display:flex;gap:8px;align-items:stretch}
+.fsGames{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;min-width:0;flex:1;scroll-snap-type:x proximity}
+.fsScores button,#arenaModal button,#arenaModal select,.fsCorner button,.fsMenu button{font:700 13px/1.35 system-ui;letter-spacing:0;text-transform:none;min-height:36px;padding:9px 13px;width:auto;background:#12263c;border:1px solid #ffffff30;border-radius:9px;color:white;cursor:pointer}
+.fsGames button{min-width:144px;text-align:left;scroll-snap-align:start;background:linear-gradient(125deg,#17273be6,#101322e6);font-variant-numeric:tabular-nums;padding:6px 11px}
+.fsGames button b{display:flex;gap:5px;align-items:center}.fsGames img{width:19px;height:19px;object-fit:contain}.fsGames i{margin-left:auto;font-style:normal}
+.fsGames button:hover,#arenaModal button:hover,.fsScores button:focus-visible,.fsMenu button:hover{border-color:var(--mint)}
+.fsGames small,#arenaModal small,.fsCorner small,#draftShow small{font:800 11px/1.35 system-ui;color:var(--mint);letter-spacing:.05em;text-transform:uppercase}
+.fsScores .fsHub,#arenaModal .on,.fsMenu .on{background:var(--accent,#94f7e7);color:#06182b}
+.fsScores .fsHot small,.fsUrgent{color:#ff8caa;animation:fsFlare 2s ease-in-out infinite alternate}
+#arenaModal{width:min(790px,96vw);max-width:96vw;height:auto;max-height:90dvh;margin:auto;padding:20px;border-radius:18px;background:radial-gradient(ellipse at 95% 0,#49203e,transparent 45%),#091524;border:1px solid #56899d;overflow:auto;text-align:left}
+#arenaModal::backdrop{background:#020815ca;backdrop-filter:blur(8px)}
+#arenaModal .arRow,.fsCorner,.fsMenu{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#arenaModal h2,.fsCorner h2,#draftShow strong{font:bold italic clamp(23px,4vw,36px)/1.05 system-ui;letter-spacing:-.045em;color:white;margin:6px 0 12px;text-transform:uppercase}
+#arenaModal h3{font:800 18px/1.2 system-ui;margin:14px 0 7px;color:white}
+#arenaModal article,.fsCorner,.fsMenu{margin:12px 0;padding:16px;border:1px solid #ffffff21;border-radius:14px;background:linear-gradient(110deg,#21395488,#0c122390);backdrop-filter:blur(13px)}
+#arenaModal p{margin:8px 0;color:#d5dfef}#arenaModal a,.fsCorner a{color:#90e9ff}
+#arenaModal .arMeter{background:#334459;border-radius:8px;height:7px;margin:8px 0;overflow:hidden}
+.arMeter i{height:100%;display:block;background:linear-gradient(90deg,#62e8e1,#ff74ad);transform-origin:left;animation:arRise .65s ease-out}
+.fsCorner{background:radial-gradient(ellipse at 87% 0,#71224477,transparent 55%),#0c1926;justify-content:space-between}
+.fsCorner div{max-width:580px}.fsCorner p{font-size:14px;margin:6px 0}.fsCorner a{display:inline-block;margin:5px 12px 5px 0}
+.fsMenu{max-width:1332px;margin:10px auto;padding:8px}.fsMenu small{margin-left:auto}
+#draftShow{position:fixed;z-index:12000;bottom:20px;left:50%;transform:translateX(-50%);width:min(540px,94vw);background:linear-gradient(110deg,#0b2133f7,#41142df9);border:1px solid #83e5de;border-radius:14px;padding:18px;box-shadow:0 12px 45px #0009;animation:arPop .3s ease-out;pointer-events:none}
+#draftShow strong{display:block;font-size:24px}#draftShow img{float:right;width:55px;height:55px;object-fit:contain}
+#arenaModal .arFace{float:right;width:96px;max-height:105px;object-fit:contain}
+@keyframes arRise{from{transform:scaleX(0)}}@keyframes arPop{from{bottom:-50px;opacity:0}}@keyframes fsFlare{to{opacity:.68}}
+@media(min-width:1650px){.fsMenu{position:fixed;top:25%;left:8px;width:136px;z-index:40;flex-direction:column;align-items:stretch;background:#0a1729eb}.fsMenu small{margin:0}}
+@media(max-width:650px){.fsScores .fsHub{padding:7px;width:76px}.fsMenu{flex-wrap:nowrap;overflow:auto}.fsMenu button{flex:none}.fsMenu small{display:none}#arenaModal{padding:12px}}
+@media(prefers-reduced-motion:reduce){.fsUrgent,.fsScores .fsHot small,.arMeter i,#draftShow{animation:none!important}}
+`
+st.textContent+=`.fsMenu.folded button:not(:last-of-type),.fsMenu.folded small{display:none}
+.fsMenu .fold{order:-1;color:#91fcea}
+.fsStudio header{isolation:isolate;overflow:hidden}
+.fsBeams{position:absolute;pointer-events:none;inset:0;overflow:hidden;z-index:0;perspective:430px;opacity:.48}
+.fsBeams i{position:absolute;inset:0;background:conic-gradient(from 165deg at 50% -8%,transparent 0deg,rgba(var(--glow),.36) 16deg,transparent 30deg);animation:beamSweep 11s infinite alternate ease-in-out;transform-origin:50% 0}
+.fsBeams i:nth-child(2){left:45%;animation-delay:-7s}
+.fsBeams i:nth-child(3){right:60%;animation-delay:-4s}
+.fsBeams b{position:absolute;bottom:-32%;height:64%;left:-20%;width:140%;transform:rotateX(62deg);border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 35px var(--accent),0 -20px 0 #182c4999,0 -22px 0 #ffffff66,0 -43px 0 #19254488,0 -46px 0 var(--accent);background:repeating-linear-gradient(90deg,#83eaff66 0 1px,transparent 1px 8%),repeating-linear-gradient(#fff4 0 1px,transparent 1px 21%)}
+@keyframes beamSweep{from{transform:rotate(-26deg)}to{transform:rotate(29deg)}}
+@media(prefers-reduced-motion:reduce){.fsBeams i{animation:none}}
+html.paused .fsBeams i{animation-play-state:paused}
+#arenaModal select{max-width:100%}#arenaModal label{max-width:100%;overflow-wrap:anywhere}
+.fsStudio .fsMenu{box-shadow:0 10px 25px #0002}
+.fsCorner .byline{border-left:2px solid #f473ae;padding-left:12px}
+`
+document.head.append(st)
+document.querySelector(fb?'#app header':'header .hero')?.insertAdjacentHTML('afterbegin','<span aria-hidden="true" class="fsBeams"><i></i><i></i><i></i><b></b></span>')
+const dlg=document.createElement('dialog');dlg.id='arenaModal';dlg.setAttribute('aria-label','Full Scope game center');document.body.append(dlg)
+const strip=(anchor,sport)=>{
+ if(!anchor)return
+ const row=document.createElement('div');row.className='fsScores';row.dataset.sport=sport;row.innerHTML='<button class=fsHub>Scores<br>+ Picks</button><div class=fsGames>Checking games…</div><button aria-label="More games">›</button>'
+ anchor.after(row);row.firstChild.onclick=()=>open('Games',sport);row.lastChild.onclick=()=>{let g=row.children[1];g.scrollBy({left:g.scrollLeft+g.offsetWidth>=g.scrollWidth-5?-g.scrollWidth:300,behavior:'smooth'})}
+}
+strip(home?.querySelector('.wire'),'');strip($('gmTicker'),lg)
+const menu=document.createElement('div');menu.className='fsMenu';$('gmTicker').nextElementSibling.after(menu)
+menu.innerHTML='<button class=on>GM Hub</button><button>What if?</button><button>Players</button><button>Daily</button><button>Rankings</button><button>Draft night</button><small></small>'
+const tabs=['Games','What if?','Players','Daily','Rankings','Draft night']
+Array.from(menu.querySelectorAll('button')).forEach((b,i)=>b.onclick=()=>open(tabs[i],lg))
+const fold=document.createElement('button');fold.className='fold';fold.textContent='− Tools';fold.setAttribute('aria-expanded','true');menu.append(fold)
+fold.onclick=()=>{const folded=menu.classList.toggle('folded');fold.textContent=folded?'+ Tools':'− Tools';fold.setAttribute('aria-expanded',String(!folded))}
+if(home){
+ const corner=document.createElement('section');corner.className='fsCorner';corner.id='nickCorner'
+ corner.innerHTML='<div><small>By Nick Torrey</small><h2>Nick’s Corner</h2><p id=nickFeature></p><a href="#magazines">Preview The Rotation ↓</a><a href="https://thefullscope.substack.com/archive" target="_blank" rel="noopener">Columns ↗</a></div><div><button>Daily challenges</button> <button>GM rankings</button><p><a href="./?sport=basketball&fantasy=1&beat=1">Beat Nick · NBA</a><a href="./football.html?fantasy=1&beat=1#draft">Beat Nick · NFL</a></p><small id=monthStar></small></div>'
+ home.querySelector('.read').before(corner);const article=home.querySelector('.stories a');if(article){const a=article.cloneNode(true);a.querySelector('img')?.remove();a.className='';$('nickFeature').append(a)}
+ corner.querySelector('button').onclick=()=>open('Daily','');corner.querySelectorAll('button')[1].onclick=()=>open('Rankings','')
+}
+let token,cache,tab='Games',scope='',openGame='',stamp=0,mutating=false
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})
+const fav=()=>{try{return JSON.parse(localStorage.scopeFavoriteTeams||'{}')}catch{return {}}}
+const icon=(s,k)=>'<img alt="" loading="lazy" onerror="this.remove()" src="https://a.espncdn.com/i/teamlogos/'+s.toLowerCase()+'/500/scoreboard/'+encodeURIComponent(k.toLowerCase())+'.png">'
+const date=g=>new Date(g.tip).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})
+const live=g=>g.phase==='in'&&Date.now()-Date.parse(g.checked)<300000
+const label=g=>g.phase==='pre'?date(g):g.phase==='in'&&!live(g)?'Delayed':g.detail
+function sorted(filter){
+ const prefs=fav()
+ const rank=g=>(live(g)?0:g.phase==='pre'?2:4)-([g.a,g.b].includes(prefs[g.s])?1:0)
+ return (cache?.games||[]).filter(g=>!filter||g.s===filter).sort((a,b)=>rank(a)-rank(b)||(a.phase==='pre'?1:-1)*(Date.parse(a.tip)-Date.parse(b.tip)))
+}
+function draw(){
+ for(const row of document.querySelectorAll('.fsScores')){
+ const g=row.children[1],x=g.scrollLeft
+ const games=sorted(row.dataset.sport)
+ g.innerHTML=games.map(r=>'<button data-game="'+r.id+'" class="'+(live(r)?'fsHot':'')+'"><small>'+r.s+' · '+h(label(r))+'</small>'+[r.a,r.b].map((k,i)=>'<b>'+icon(r.s,k)+h(k)+'<i>'+(r.phase==='pre'?r.mine===k?'✓':'':h(i?r.sb:r.sa))+'</i></b>').join('')+'</button>').join('')||'No recent scores or upcoming games available.'
+ g.scrollLeft=x;g.querySelectorAll('button').forEach(b=>b.onclick=()=>open('Games',row.dataset.sport,b.dataset.game))
+ }
+ const star=cache?.star;if($('monthStar'))$('monthStar').textContent=star?'GM of the month · '+star.tag+' · '+star.month_wins+' correct':'GM of the month · awaiting results'
+ menu.querySelector('small').textContent=(fav()[lg]||lg)+' / '+(cache?.streak||0)+' day streak'
+}
+async function load(kind_id='',ref_id='',vote=''){
+ if(mutating||document.hidden&&!kind_id)return
+ const ticket=++stamp
+ if(kind_id)mutating=true
+ try{
+ token=localStorage.scopeManager
+ if(!token){token=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');localStorage.scopeManager=token}
+ const result=await requestData('scope_arena',{token,kind_id,ref_id,vote})
+ if(ticket!==stamp)return
+ if(result?.error)throw Error(result.error)
+ if(!Array.isArray(result?.games))throw Error()
+ cache=result;draw()
+ if(dlg.open&&(kind_id||tab==='Games'||tab==='Daily'||!$('arBody')?.children.length||$('arBody')?.textContent.startsWith('Waiting')))paint()
+ }catch(e){if(!cache)draw();if(dlg.open&&$('arenaMsg'))$('arenaMsg').textContent='Unable to update. Check the game lock and retry.'}
+ finally{if(kind_id)mutating=false}
+}
+function open(t,l,id=''){
+ tab=t;scope=l;openGame=id
+ if(!dlg.open)dlg.showModal()
+ paint();dlg.scrollTop=0;if(!cache||cache.date!==today())load()
+}
+function paint(){
+ const y=dlg.scrollTop
+ dlg.innerHTML='<div class=arRow><small>THE FULL SCOPE / '+(scope||'NBA + NFL')+'</small><button style="margin-left:auto" id=arExit>Close</button></div><h2>'+h(tab)+'</h2><div class=arRow>'+tabs.filter(t=>scope||['Games','Daily','Rankings'].includes(t)).map(t=>'<button data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+t+'</button>').join('')+'</div><div id=arenaMsg role=status></div><div id=arBody></div>'
+ $('arExit').onclick=()=>dlg.close();dlg.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>open(b.dataset.tab,scope))
+ const box=$('arBody')
+ if(tab==='What if?'||tab==='Players')lab(box)
+ else if(tab==='Draft night')night(box)
+ else if(!cache){box.innerHTML='<p>Waiting for game data…</p><button>Retry</button>';box.querySelector('button').onclick=()=>load()}
+ else if(tab==='Games')gamesView(box)
+ else if(tab==='Daily')daily(box)
+ else ranks(box)
+ dlg.scrollTop=y
+}
+function gamesView(box){
+ const games=sorted(scope)
+ box.innerHTML='<p>Pick a winner before the scheduled start. Your first pick is final. Results exclude ties. Scores may lag the broadcast.</p>'+games.sort((a,b)=>Number(b.id===openGame)-Number(a.id===openGame)).map(g=>{
+ const can=g.phase==='pre'&&!g.mine&&Date.now()<Date.parse(g.tip)
+ return '<article><small>'+g.s+' · '+h(label(g))+'</small><h3>'+h(g.a)+' '+(g.phase==='pre'?'':g.sa)+' at '+h(g.b)+' '+(g.phase==='pre'?'':g.sb)+'</h3>'+(can?[g.a,g.b].map(k=>'<button data-vote="'+h(k)+'" data-id="'+g.id+'">Pick '+h(k)+'</button> ').join(''):(g.mine?'Your pick · '+h(g.mine):'Picks closed'))+' <a target="_blank" rel="noopener" href="https://www.espn.com/'+g.s.toLowerCase()+'/game/_/gameId/'+g.id+'">Game details ↗</a><p>Updated '+new Date(g.checked).toLocaleTimeString()+'</p></article>'
+ }).join('')
+ box.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>load('pick',b.dataset.id,b.dataset.vote))
+}
+const quizzes=[['Which draft has a lottery?','NBA','NFL','Both',0],['How many points is a touchdown worth?','3','6','7',1],['What does a triple-double require?','Three double-digit categories','Three dunks','Three games',0],['How many players per team are on the court in basketball?','6','7','5',2],['Which position normally snaps the football?','Tackle','Center','Quarterback',1],['How many minutes in an NBA regulation game?','40','48','60',1],['How many points is a safety worth in football?','2','3','1',0]]
+function daily(box){
+ const day=Math.floor(Date.parse(cache.date)/86400000),q=quizzes[day%quizzes.length],p=3+day%14,early=12+day%6,late=21+day%8
+ const value=n=>Math.round(1000/Math.sqrt(n))
+ const options=[value(early)+value(late),value(p+3),value(early)+value(29)+value(30)]
+ const target=value(p),best=options.reduce((i,x,j)=>Math.abs(x-target)<Math.abs(options[i]-target)?j:i,0)
+ const poll=['Build around a rookie or trade for a veteran?','Which matters most in a rebuild?','What should Nick cover next?'][day%3]
+ const questions=[['quiz',q[0],q.slice(1,4),q[4]],['trade','Trade No. '+p+' for the closest package. Value = 1,000 ÷ √pick, rounded per pick.',['Nos. '+early+' + '+late,'No. '+(p+3),'Nos. '+early+' + 29 + 30'],best],['poll',poll,[['Rookie','Veteran','Depends on the cap'],['Draft capital','Coaching','Cap room'],['NBA','NFL','Both']][day%3]],['draft','Grade the move · Take a developmental QB at No. '+p+' behind an established starter.',['A · Plan ahead','B · Depends on fit','C · Address a need now']]]
+ box.innerHTML='<p>'+cache.date+' · Resets at midnight Eastern. Vote once per question.</p>'+questions.map(([kind,title,labels,answer])=>{
+ const rows=cache.votes.filter(x=>x.kind===kind),mine=rows.find(x=>x.mine),total=rows.reduce((a,b)=>a+b.n,0)
+ return '<article><small>'+kind+' / '+total+' votes</small><h3>'+title+'</h3>'+labels.map((x,i)=>'<button data-kind="'+kind+'" data-n="'+i+'" '+(mine?'disabled':'')+' class="'+(+mine?.choice===i?'on':'')+'">'+x+(mine?' · '+(rows.find(r=>+r.choice===i)?.n||0):'')+'</button> ').join('')+(mine&&answer!=null?'<p>'+(answer===+mine.choice?'Correct':'Answer · '+labels[answer])+(kind==='trade'?' · Target '+target+', packages '+options.join(' / '):'')+'</p>':'')+'</article>'
+ }).join('')
+ box.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>load(b.dataset.kind,cache.date,b.dataset.n))
+}
+function ranks(box){
+ const w=cache.me?.w||0,l=cache.me?.l||0,streak=cache.streak
+ box.innerHTML='<article><small>Your GM profile · '+cache.tag+'</small><h2>'+w+' W / '+l+' L</h2><p>'+streak+' day participation streak · '+[streak?'First entry':'Make your first prediction',streak>=3?'Three straight days':'',w>=5?'Five wins':'',w>=20?'Scout':''].filter(Boolean).join(' · ')+'</p><button id=shareGM>Share record</button></article><h3>Global predictions · Top 25</h3><p>Sorted by wins, then fewest losses. Public standings show anonymous GM codes.</p>'+cache.leaders.map((x,i)=>'<p>'+(i+1)+' · GM '+x.tag+' — '+x.w+' W / '+x.l+' L</p>').join('')+'<p>Head-to-head · Compare results on the same completed games. Enter a friend’s public GM code. Matching picks count as ties.</p><input id=opGM maxlength=8 placeholder="GM code" style="max-width:100%;padding:8px"><button id=compareGM>Compare</button><p id=duelGM></p>'
+ $('compareGM').onclick=async()=>{
+ const opponent=$('opGM').value.trim().toLowerCase(),out=$('duelGM')
+ if(!/^[0-9a-f]{8}$/.test(opponent)||opponent===cache.tag){out.textContent='Enter another manager’s eight-character code.';return}
+ try{const r=await requestData('scope_duel',{token,opponent});out.textContent=r.played?r.played+' common games · '+r.wins+' wins / '+r.losses+' losses / '+r.ties+' ties':'No shared results yet. Both managers must pick the same games.'}catch{out.textContent='Unable to load matchup.'}
+ }
+ $('shareGM').onclick=async()=>{const text='The Full Scope · GM '+cache.tag+' · '+w+' wins / '+l+' losses · https://therotationnba.github.io/draft/';try{await navigator.clipboard.writeText(text);$('shareGM').textContent='Copied'}catch{$('duelGM').textContent=text}}
+}
+const money=x=>x==null?'Unknown':'$'+(x/1e6).toFixed(2)+'M'
+const meter=n=>'<div class=arMeter><i style="width:'+Math.min(100,Math.max(0,n))+'%"></i></div>'
+function lab(box){
+ const names=fb?Object.keys(T):Object.keys(clubs)
+ const roster=fb?R.map((p,i)=>({team:p[0],name:p[1],pos:p[2],cash:p[6],id:p[3],val:p[6]?Math.max(1,p[6]/1e6*(p[2]==='QB'?1.6:1)*Math.max(.45,1-Math.max(0,p[4]-27)*.075)):0})):s.roster.map(p=>({team:p.owner,name:p.name,pos:sheet(p)?.[2]||'—',cash:p.salary,val:Number(p.value)||0}))
+ const base=fav()[lg]||(fb?mine:s.control[0])||(fb?'DAL':'SAS')
+ const opts=names.map(k=>'<option>'+h(k)+'</option>').join('')
+ const model=tab==='What if?'
+ box.innerHTML='<article><div class=arRow><label>Team <select id=arTeam>'+opts+'</select></label><label>Player <select id=arP></select></label></div><div id=arCard></div></article>'+(model?'<article><div class=arRow><label>Scenario <select id=arMode><option>Swap players</option><option>Injury</option></select></label><label id=arOther>Partner <select id=arB>'+opts+'</select> <select aria-label="Receive" id=arQ></select></label></div><div id=arResult></div></article>':'')+'<article id=arFit></article>'
+ $('arTeam').value=names.includes(base)?base:names[0]
+ const list=k=>roster.filter(x=>x.team===k).sort((a,b)=>b.val-a.val)
+ function fill(id,k){
+ const field=$(id);field.replaceChildren()
+ for(const p of list(k))field.add(new Option(p.name+' · '+p.pos,roster.indexOf(p)))
+ }
+ function view(){
+ const k=$('arTeam').value,a=roster[+$('arP').value],club=list(k)
+ if(!club.length||!a){$('arCard').textContent='No roster available.';return}
+ const max=Math.max(...club.map(x=>x.val),1),stats=window.scopeFeed?.[lg]?.[a.name],stat=stats?.[2],gp=stats?.[1]
+ const img=fb?face(a.id,'nfl'):portrait(a.name,true)
+ const fields=fb?['Pass yards','Pass TD','INT','Rush yards','Rush TD','Receptions','Receiving yards','Receiving TD']:['Points','Rebounds','Assists','Steals','Blocks']
+ $('arCard').innerHTML='<span class=arFace>'+img+'</span><h3>'+h(a.name)+'</h3><p>'+h(a.pos)+' · '+h(k)+' · '+money(a.cash)+' '+(fb?'2027 cap hit':'salary')+'</p><small>Roster value · '+Math.round(100*a.val/max)+' / 100 on this team</small>'+meter(100*a.val/max)+(gp?'<p>'+fields.map((x,i)=>stat[i]?x+' '+(stat[i]/gp).toFixed(1):'').filter(Boolean).join(' · ')+' per game · '+gp+' games</p>':'<p>No recent box-score sample.</p>')
+ const needs=fb?needsFor(k):depth(k)
+ const pool=fb?B.filter((x,i)=>!historyP.includes(i)).slice(0,12).map(x=>[x[0],x[1],priority(needs,x[1])]):avail().slice(0,12).map(x=>[x.split(' — ')[0],x.split(' — ')[1],need(needs,x.split(' — ')[1])])
+ const pick=pool.map(([name,pos,n],i)=>({name,pos,score:n*8-i})).sort((a,b)=>b.score-a.score)[0]
+ const deals=club.filter(p=>p.cash>0&&p.val>0).sort((a,b)=>b.val/b.cash-a.val/a.cash).slice(0,3)
+ $('arFit').innerHTML='<small>Draft recommendation / '+h(k)+'</small><h3>'+h(pick?pick.name+' · '+pick.pos:'Board complete')+'</h3><p>Ranks the first 12 available players with up to eight spots of credit for positional need.</p><small>Value per cap dollar</small><p>'+deals.map(x=>h(x.name)+' · '+money(x.cash)).join('<br>')+'</p><p>'+(fb?'Football value uses cap hit, an age discount after 27 and a 1.6× QB weight. This favors younger QBs.':'Basketball uses the simulator’s player values and salaries.')+' Treat the shortlist as a starting point for scouting.</p>'
+ if(!model)return
+ const injury=$('arMode').value==='Injury',j=$('arB').value,b=roster[+$('arQ').value]
+ $('arOther').hidden=injury
+ if(!injury&&(j===k||!b)){ $('arResult').textContent='Choose another team.';return }
+ const sum=arr=>arr.reduce((n,p)=>n+p.val,0)
+ const totals=names.map(t=>({t,v:sum(list(t))})),delta=(injury?0:b.val)-a.val
+ const project=change=>{
+ const field=totals.map(r=>({t:r.t,v:Math.max(1,r.v+(r.t===k?change:!injury&&r.t===j?-change:0))})).sort((x,y)=>y.v-x.v)
+ const v=field.find(r=>r.t===k).v,season=fb?17:82
+ return {rank:field.findIndex(r=>r.t===k)+1,wins:(field.filter(r=>r.t!==k).reduce((z,r)=>z+v/(v+r.v),0)*season/(field.length-1)).toFixed(1),odds:(100*v**3/field.reduce((n,r)=>n+r.v**3,0)).toFixed(1),field}
+ }
+ const before=project(0),after=project(delta)
+ let note=''
+ if(!injury){
+ const alt=list(j).filter(x=>x!==b).sort((x,y)=>Math.abs(x.val-a.val)-Math.abs(y.val-a.val))[0]
+ note='<p>'+h(k)+' receives '+h(b.name)+' · '+(delta>=0?'+':'')+delta.toFixed(1)+' value. '+h(j)+' receives '+h(a.name)+' · '+(-delta>=0?'+':'')+(-delta).toFixed(1)+' value.</p><p>Depth changes · '+h(k)+' gains '+h(b.pos)+' and sends '+h(a.pos)+'. '+h(j)+' makes the reverse move.</p>'+(alt&&Math.abs(alt.val-a.val)<Math.abs(delta)?'<p>Closer counteroffer · Ask for '+h(alt.name)+' instead. Value gap falls to '+Math.abs(alt.val-a.val).toFixed(1)+'.</p>':'')
+ }
+ $('arResult').innerHTML='<h3>'+h(k)+' · '+before.wins+' → '+after.wins+' projected wins</h3>'+meter(after.wins*100/(fb?17:82))+'<p>League rank '+before.rank+' → '+after.rank+' · Title estimate '+before.odds+'% → '+after.odds+'%</p>'+note+'<details><summary>Model and projected standings</summary><p>Illustration only. Sum roster values, assume equal opponent frequency and split each matchup in proportion to the two teams’ values. Title share equals cubed team value divided by the sum of all cubes. No playoff path, cap or trade validation. Check terms in Trades.</p>'+after.field.map((r,i)=>'<p>'+(i+1)+' · '+h(r.t)+' · '+r.v.toFixed(1)+'</p>').join('')+'</details>'
+ }
+ $('arTeam').onchange=()=>{fill('arP',$('arTeam').value);view()};$('arP').onchange=view
+ if(model){$('arB').value=names.find(k=>k!==$('arTeam').value);$('arMode').onchange=$('arQ').onchange=view;$('arB').onchange=()=>{fill('arQ',$('arB').value);view()};fill('arQ',$('arB').value)}
+ $('arTeam').onchange()
+}
+let timerID
+function reveal(title,who,k){
+ if(document.hidden||home&&!home.hidden||localStorage.fsNight==='off')return
+ let node=$('draftShow')
+ if(!node){node=document.createElement('aside');node.id='draftShow';node.setAttribute('role','status');document.body.append(node)}
+ node.innerHTML=(k?icon(lg,k):'')+'<small>'+h(title)+'</small><strong>'+h(who)+'</strong>'
+ clearTimeout(timerID);timerID=setTimeout(()=>node.remove(),3600)
+}
+window.scopeReveal=reveal
+function night(box){
+ box.innerHTML='<article><small>Draft night / '+lg+'</small><h3>Run a televised pick</h3><p>Start a five-second countdown and let Our GM select the next available prospect. This advances your simulator by one pick.</p><button id=arClock>Start countdown</button> <button id=arToggle></button><p>Use Sound in the simulator to enable crowd audio.</p><h2 id=arTime></h2></article>'
+ const update=()=>$('arToggle').textContent=localStorage.fsNight==='off'?'Enable reveals':'Disable reveals'
+ update();$('arToggle').onclick=()=>{localStorage.fsNight=localStorage.fsNight==='off'?'on':'off';update()}
+ $('arClock').onclick=()=>{
+ if(fb)stop();else pauseDraft()
+ const start=fb?historyP.length:current()?.n
+ if(fb?start>=limit:!start||!avail().length){$('arTime').textContent='Draft complete';return}
+ let n=5;const field=$('arTime');field.textContent=n;$('arClock').disabled=true
+ const id=setInterval(()=>{
+ if(!dlg.open||!field.isConnected||start!==(fb?historyP.length:current()?.n)){clearInterval(id);return}
+ field.textContent=--n
+ if(!n){clearInterval(id);dlg.close();if(fb)pick(null,false);else next()}
+ },1000)
+ }
+}
+const brief=async()=>{
+ const rows=await readWire(),prefs=fav()
+ for(const row of document.querySelectorAll('.fsScores')){
+ let tag=row.nextElementSibling
+ if(!tag?.classList.contains('arBrief')){tag=document.createElement('details');tag.className='arBrief';tag.style.cssText='max-width:1332px;margin:0 auto 12px;padding:8px 12px;border-radius:10px;background:#12223595;color:#edfbff';row.after(tag)}
+ const scoped=rows.filter(x=>!row.dataset.sport||row.dataset.sport===x.league.toUpperCase())
+ const matches=scoped.filter(x=>{const k=prefs[x.league.toUpperCase()],name=TEAMNAMES[x.league]?.[k];return name&&x.title.toLowerCase().includes(name.split(' ').pop().toLowerCase())})
+ const breaking=scoped.filter(x=>/\bbreaking\b/i.test(x.title)&&Date.now()-Date.parse(x.posted)<7200000)
+ const last=matches[0]
+ if(last&&row.parentElement&&!row.closest('[hidden]')&&localStorage.fsBriefAlerts==='yes'&&localStorage['fsLast'+last.league]!==last.link){
+ localStorage['fsLast'+last.league]=last.link
+ if('Notification' in window&&Notification.permission==='granted')try{const alert=new Notification(last.publisher,{body:last.title});alert.onclick=()=>window.open(last.link,'_blank','noopener')}catch{}
+ }
+ const lead=[...new Set([...breaking,...matches,...scoped])].slice(0,5)
+ tag.innerHTML='<summary style="cursor:pointer;font-weight:700">'+(breaking.length?'<span class=fsUrgent>BREAKING · </span>':'')+'Daily briefing'+(matches.length?' · '+matches.length+' favorite team alerts':'')+'</summary>'+lead.map(x=>'<p><a style="color:#a5eaff" target="_blank" rel="noopener" href="'+h(x.link)+'">'+h(x.publisher)+' · '+h(x.title)+'</a></p>').join('')
+ const alertButton=document.createElement('button')
+ alertButton.textContent=localStorage.fsBriefAlerts==='yes'?'Disable team alerts':'Notify me about my favorite teams'
+ alertButton.onclick=async()=>{
+ if(localStorage.fsBriefAlerts==='yes'){localStorage.fsBriefAlerts='no';brief();return}
+ if(!Object.keys(fav()).length){alertButton.textContent='Choose a favorite in My GM first';return}
+ try{
+ if(!('Notification' in window)||await Notification.requestPermission()!=='granted')throw Error()
+ localStorage.fsBriefAlerts='yes';brief()
+ }catch{alertButton.textContent='Browser notifications unavailable'}
+ }
+ tag.append(alertButton)
+ }
+}
+const TEAMNAMES={"nba": {"ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets", "CHA": "Charlotte Hornets", "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets", "DET": "Detroit Pistons", "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers", "LAC": "LA Clippers", "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies", "MIA": "Miami Heat", "MIL": "Milwaukee Bucks", "MIN": "Minnesota Timberwolves", "NOP": "New Orleans Pelicans", "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder", "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns", "POR": "Portland Trail Blazers", "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs", "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"}, "nfl": {"ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens", "BUF": "Buffalo Bills", "CAR": "Carolina Panthers", "CHI": "Chicago Bears", "CIN": "Cincinnati Bengals", "CLE": "Cleveland Browns", "DAL": "Dallas Cowboys", "DEN": "Denver Broncos", "DET": "Detroit Lions", "GB": "Green Bay Packers", "HOU": "Houston Texans", "IND": "Indianapolis Colts", "JAX": "Jacksonville Jaguars", "KC": "Kansas City Chiefs", "LV": "Las Vegas Raiders", "LAC": "Los Angeles Chargers", "LAR": "Los Angeles Rams", "MIA": "Miami Dolphins", "MIN": "Minnesota Vikings", "NE": "New England Patriots", "NO": "New Orleans Saints", "NYG": "New York Giants", "NYJ": "New York Jets", "PHI": "Philadelphia Eagles", "PIT": "Pittsburgh Steelers", "SF": "San Francisco 49ers", "SEA": "Seattle Seahawks", "TB": "Tampa Bay Buccaneers", "TEN": "Tennessee Titans", "WSH": "Washington Commanders"}}
+const nickContent={takes:[],player:'',mock:'',preview:'',podcast:'',video:''}
+if(home){
+ const story=$('nickFeature')
+ for(const [label,value] of [['Player of the week',nickContent.player],['Magazine preview',nickContent.preview],...nickContent.takes.map(t=>['Nick’s take',t])])if(value){const n=document.createElement('p');n.className='byline';n.textContent=label+' · '+value;story.append(n)}
+ for(const [label,href] of [['Nick’s mock draft',nickContent.mock],['Podcast',nickContent.podcast],['Video',nickContent.video]])if(href.startsWith('https://')){const n=document.createElement('a');n.textContent=label+' ↗';n.href=href;n.target='_blank';n.rel='noopener';story.append(n)}
+}
+load();brief();setInterval(()=>{if(!document.hidden)load()},60000);setInterval(()=>{if(!document.hidden)brief()},900000)
+window.addEventListener('scopeFavorite',()=>{draw();brief()})
 })()
 
 })();
