@@ -2112,7 +2112,7 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
  const shared=()=>location.hash.startsWith('#result=')
  function arrive(){
   returnHome()
-  if(!accountMode&&$('returnGame').hidden&&navigator.onLine!==false&&!shared()&&!document.querySelector('dialog[open]'))invite()
+  if(new URLSearchParams(location.search).get('fantasy')!=='1'&&!accountMode&&$('returnGame').hidden&&navigator.onLine!==false&&!shared()&&!document.querySelector('dialog[open]'))invite()
  }
  window.addEventListener('pageshow',e=>{if(!e.persisted)returnHome()})
  window.addEventListener('popstate',()=>{if(!location.hash)returnHome()})
@@ -2218,4 +2218,4 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script><script src="./clubhouse.js?release=gm236b"></script></html>
+</script><script src="./clubhouse.js?release=gm239c"></script></html>
