@@ -1,5 +1,30 @@
 ;(()=>{
 let cached,until=0
+function crawl(anchor,next,stopped){
+ let offset=0,last=0,track
+ const paint=()=>{
+ track=document.createElement('span')
+ track.textContent=anchor.textContent
+ track.style.cssText='display:inline-block;white-space:nowrap;width:max-content;max-width:none;will-change:transform'
+ anchor.replaceChildren(track)
+ offset=0;last=0
+ }
+ const observer=new MutationObserver(()=>{if(anchor.firstChild!==track)paint()})
+ observer.observe(anchor,{childList:true});paint()
+ function step(t){
+ const dt=Math.min(64,t-(last||t));last=t
+ if(!document.hidden&&!stopped()&&anchor.clientWidth&&!anchor.matches(':hover,:focus')&&!document.querySelector('dialog[open]')){
+ offset+=dt*.055
+ track.style.transform='translateX('+(-Math.max(0,offset-85))+'px)'
+ if(offset>track.offsetWidth+90){offset=0;next()}
+ }
+ requestAnimationFrame(step)
+ }
+ requestAnimationFrame(step)
+}
+const tickerStyle=document.createElement('style')
+tickerStyle.textContent='html body #gmTicker #wireStory,html body #home .wire a{display:block;min-width:0;overflow:hidden;white-space:nowrap;animation:none;text-overflow:clip}html body #gmTicker #wireStory:focus,html body #home .wire a:focus{overflow:auto}html body :is(#gmTicker,#home .wire) a:focus span,html body :is(#gmTicker,#home .wire):has(button[aria-label="Play headlines"]) a span{transform:none!important;white-space:normal!important;width:auto!important}#home .wire button{white-space:nowrap} @media(max-width:540px){#home .wire{flex-wrap:wrap}#home .wire a{flex-basis:100%;order:4}#home .wire small{margin-right:auto}}'
+document.head.append(tickerStyle)
 async function readWire(){
  if(!cached||Date.now()>until){
  until=Date.now()+600000
@@ -198,7 +223,7 @@ function label(){toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('a
 function show(){const [title,url]=items[pos];headline.textContent=title;headline.href=url;headline.classList.remove('moving');void headline.offsetWidth;headline.classList.add('moving')}
 toggle.onclick=()=>{paused=!paused;label();if(!paused){pos=(pos+1)%items.length;show()}}
 label()
-setInterval(()=>{if(paused||document.hidden||home.hidden||headline.matches(':hover,:focus'))return;pos=(pos+1)%items.length;show()},6500)
+crawl(headline,()=>{pos=(pos+1)%items.length;show()},()=>paused||home.hidden)
 wireMenu(wire)
 async function news(){
  if(home.hidden||document.hidden)return
@@ -275,7 +300,7 @@ function headline(){
  el('wireStory').href=row[3]||'https://www.espn.com/'+lg+'/transactions'
  el('wireStory').title=el('wireStory').textContent
  el('wirePause').hidden=el('wireNext').hidden=false
- el('wirePause').textContent=paused?'Play':'Pause'
+ el('wirePause').textContent=paused?'Play':'Pause';el('wirePause').setAttribute('aria-label',paused?'Play headlines':'Pause headlines')
 }
 wireMenu(el('gmTicker'),lg)
 async function refresh(){
@@ -292,7 +317,7 @@ async function refresh(){
 }
 el('wireNext').onclick=()=>{if(feeds.length){ix=(ix+1)%feeds.length;headline()}}
 el('wirePause').onclick=()=>{paused=!paused;headline()}
-setInterval(()=>{if(!document.hidden&&!paused&&!dlg.open&&!el('gmTicker').matches(':hover,:focus-within')&&!document.documentElement.classList.contains('paused'))el('wireNext').click()},12000)
+crawl(el('wireStory'),()=>el('wireNext').click(),()=>!feeds.length||paused||document.documentElement.classList.contains('paused'))
 setInterval(()=>{if(!document.hidden&&!paused)refresh()},900000)
 refresh()
 const positions=nfl?['QB','WR','OT','EDGE','CB']:['PG','SG','SF','PF','C']
@@ -887,6 +912,7 @@ body #app.fsGridiron header h1{font-size:7vw}
  const icon=path=>'<svg class="fsMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
  if(home)rail.append(home)
  rail.append(wrap)
+ if($('gmTicker'))rail.after($('gmTicker'))
  if(fantasy){fantasy.removeAttribute('style');fantasy.insertAdjacentHTML('afterbegin',icon('M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v6M7 21h10'));rail.append(fantasy)}
  if(nfl)hero.querySelector('h1').innerHTML='Football<br><span>Draft Room</span>'
  hero.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="fsRing"></span>')
