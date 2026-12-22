@@ -561,7 +561,11 @@ const lab=document.createElement('dialog')
 lab.id='fsLab';lab.setAttribute('aria-labelledby','fsTitle');document.body.append(lab)
 const cashFmt=v=>v==null||!Number.isFinite(v)?'—':(v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(1)+'M'
 const track=(pct,over=false)=>'<span class="fsTrack '+(over?'fsOver':'')+'"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></span>'
-let selected=null,key='',since=0,pausedAt=0,capKey='',routeKey='',audio
+function favorite(){
+ try{const k=JSON.parse(localStorage.getItem('scopeFavoriteTeams')||'{}')[football?'NFL':'NBA'];return clubsList.includes(k)?k:null}catch{return null}
+}
+let selected=favorite(),key='',since=0,pausedAt=0,capKey='',routeKey='',audio
+window.addEventListener('scopeFavorite',()=>{selected=favorite();capKey='';finance()})
 const chosenClub=()=>selected||(football?mine:s.control[0]||'SAS')
 function finance(){
  const k=chosenClub()
@@ -572,7 +576,14 @@ function finance(){
  if(sig===capKey)return
  capKey=sig
  desk.style.setProperty('--club',tint(k))
- clubBtn.innerHTML=logo(k)+'<span><small>Team view</small>'+h(k)+' ▾</span>'
+ const shade=tint(k)
+ if(/^#[0-9a-f]{6}$/i.test(shade)){
+ const rgb=shade.slice(1).match(/../g).map(x=>parseInt(x,16))
+ root.style.setProperty('--glow',rgb.join(','))
+ root.style.setProperty('--accent','rgb('+rgb.map(x=>Math.round(x*.48+132)).join(',')+')')
+ root.style.setProperty('--franchise',shade)
+ }
+ clubBtn.title=(football?T[k].name:clubs[k][0])+' · Change dashboard team and colors';clubBtn.innerHTML=logo(k)+'<span><small>Team view</small>'+h(k)+' ▾</span>'
  const scale=football?Math.max(1,...Object.values(space).filter(Number.isFinite).map(Math.abs)):cap
  const title=football?'2027 projected room':cashFmt(cap)+' salary cap'
  const detail=football?'League scale ±'+cashFmt(scale):cashFmt(Math.abs(cap-amount))+(amount>cap?' over':' left')
@@ -690,7 +701,7 @@ visibility()
  function load(name){
   return new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src=new URL(name+'?release=gm239c',src).href
+   script.src=new URL(name+'?release=mygm1',src).href
    script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
  }
@@ -840,4 +851,118 @@ body #app.fsGridiron header h1{font-size:7vw}
  shortcuts.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(()=>shortcuts.scrollIntoView({block:'start'}))))
  }
  else shortcuts.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{const el=$(a.hash.slice(1));if(el?.tagName==='DETAILS')el.open=true}))
+})()
+;(()=>{
+ const by=id=>document.getElementById(id)
+ const nfl=!!by('app'),home=by('home'),league=nfl?'NFL':'NBA'
+ const safe=t=>String(t??'').replace(/[&<>"']/g,k=>'&#'+k.charCodeAt(0)+';')
+ const paths={NBA:'./?sport=basketball',NFL:'./football.html?view=football'}
+ const dest=(sport,fantasy=false)=>paths[sport]+(fantasy?'&fantasy=1':'')+(sport==='NFL'?'#draft':'')
+ const nba={"ATL": ["Atlanta Hawks", "#E03A3E"], "BOS": ["Boston Celtics", "#007A33"], "BKN": ["Brooklyn Nets", "#A8ACB0"], "CHA": ["Charlotte Hornets", "#1D98A3"], "CHI": ["Chicago Bulls", "#CE1141"], "CLE": ["Cleveland Cavaliers", "#B05472"], "DAL": ["Dallas Mavericks", "#48A5EF"], "DEN": ["Denver Nuggets", "#FEC524"], "DET": ["Detroit Pistons", "#ED174C"], "GSW": ["Golden State Warriors", "#FFC72C"], "HOU": ["Houston Rockets", "#CE1141"], "IND": ["Indiana Pacers", "#FFC72C"], "LAC": ["LA Clippers", "#F0546C"], "LAL": ["Los Angeles Lakers", "#C498FF"], "MEM": ["Memphis Grizzlies", "#69DAE5"], "MIA": ["Miami Heat", "#FF537D"], "MIL": ["Milwaukee Bucks", "#73CBA0"], "MIN": ["Minnesota Timberwolves", "#78BEF8"], "NOP": ["New Orleans Pelicans", "#D3BC8D"], "NYK": ["New York Knicks", "#FF8833"], "OKC": ["Oklahoma City Thunder", "#EF9651"], "ORL": ["Orlando Magic", "#45ADFF"], "PHI": ["Philadelphia 76ers", "#F1687E"], "PHX": ["Phoenix Suns", "#E56020"], "POR": ["Portland Trail Blazers", "#FD595A"], "SAC": ["Sacramento Kings", "#B29BFC"], "SAS": ["San Antonio Spurs", "#C4CED4"], "TOR": ["Toronto Raptors", "#CE1141"], "UTA": ["Utah Jazz", "#F9A01B"], "WAS": ["Washington Wizards", "#F14969"]}
+ const football={"ARI": ["Arizona Cardinals", "#a40227"], "ATL": ["Atlanta Falcons", "#a71930"], "BAL": ["Baltimore Ravens", "#29126f"], "BUF": ["Buffalo Bills", "#00338d"], "CAR": ["Carolina Panthers", "#0085ca"], "CHI": ["Chicago Bears", "#0b1c3a"], "CIN": ["Cincinnati Bengals", "#fb4f14"], "CLE": ["Cleveland Browns", "#472a08"], "DAL": ["Dallas Cowboys", "#002a5c"], "DEN": ["Denver Broncos", "#0a2343"], "DET": ["Detroit Lions", "#0076b6"], "GB": ["Green Bay Packers", "#204e32"], "HOU": ["Houston Texans", "#021018"], "IND": ["Indianapolis Colts", "#003b75"], "JAX": ["Jacksonville Jaguars", "#007487"], "KC": ["Kansas City Chiefs", "#e31837"], "LV": ["Las Vegas Raiders", "#000000"], "LAC": ["Los Angeles Chargers", "#0080c6"], "LAR": ["Los Angeles Rams", "#003594"], "MIA": ["Miami Dolphins", "#008e97"], "MIN": ["Minnesota Vikings", "#4f2683"], "NE": ["New England Patriots", "#002a5c"], "NO": ["New Orleans Saints", "#d3bc8d"], "NYG": ["New York Giants", "#003c7f"], "NYJ": ["New York Jets", "#115740"], "PHI": ["Philadelphia Eagles", "#06424d"], "PIT": ["Pittsburgh Steelers", "#000000"], "SF": ["San Francisco 49ers", "#aa0000"], "SEA": ["Seattle Seahawks", "#002a5c"], "TB": ["Tampa Bay Buccaneers", "#bd1c36"], "TEN": ["Tennessee Titans", "#4495d2"], "WSH": ["Washington Commanders", "#5a1414"]}
+ const clubsIndex={NBA:nba,NFL:football}
+ const keys=['NBA','NFL']
+ const prefs=()=>{try{return JSON.parse(localStorage.getItem('scopeFavoriteTeams')||'{}')||{}}catch{return {}}}
+ const panel=document.createElement('dialog')
+ panel.id='myGMHome';panel.setAttribute('aria-labelledby','myGMtitle');document.body.append(panel)
+ const style=document.createElement('style')
+ style.textContent=`
+.fsStudio .fsRail #ourGMLink{background:linear-gradient(112deg,var(--accent),#e9f0ff)}
+.fsStudio .fsAction a{border-bottom:2px solid var(--franchise)}
+.fsStudio .fsRing{box-shadow:0 0 0 26px rgba(var(--glow),.09),0 0 0 27px rgba(var(--glow),.35),0 0 0 60px rgba(var(--glow),.055)}
+#myGMHome{background:radial-gradient(ellipse at top right,#183452,transparent 48%),#071322;color:#f1f6ff;max-height:92dvh;width:min(920px,96vw);max-width:96vw;border-radius:19px;border:1px solid #41627c;box-shadow:0 18px 88px #000a;margin:auto;overflow:auto;box-sizing:border-box;font:15px/1.45 system-ui;text-align:left;padding:clamp(14px,3vw,30px)}
+#myGMHome::backdrop{background:#020814de;backdrop-filter:blur(6px)}
+#myGMHome h2{margin:4px 0 10px;font:italic 950 clamp(32px,5vw,52px)/1.1 system-ui;letter-spacing:-.045em;color:white}
+#myGMHome h3{color:#f8fbff;margin:20px 0 10px;font:800 19px/1.25 system-ui}
+#myGMHome .gmPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#myGMHome .gmPick,#myGMHome .gmEntry{padding:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 27%,#0b1726),#0b1726);border:1px solid #44607d;border-top:3px solid var(--tone);border-radius:14px;overflow-wrap:anywhere}
+#myGMHome :is(button,select,a),#home #myGMdoor,#home #myGMnav,.fsStudio #myGMtools{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:#12263d;color:#e8f6ff;border:1px solid #47617b;border-radius:10px;font:750 14px/1.3 system-ui;cursor:pointer;text-decoration:none;max-width:100%;min-width:0;box-sizing:border-box}
+#myGMHome button:hover,#myGMHome a:hover,#home #myGMdoor:hover,.fsStudio #myGMtools:hover{border-color:#82ffe8;background:#193956}
+#home #myGMnav{background:none;border:none;color:#87ffee;padding:0;font-weight:850}
+#home #myGMdoor{min-height:44px;color:#c7fff3;border-color:#81eed7}
+.fsStudio #myGMtools{border-color:var(--accent);color:var(--accent);white-space:nowrap}
+#myGMHome .gmKicker{font:800 11px/1.4 ui-monospace,monospace;color:#8afae1;text-transform:uppercase;letter-spacing:.12em}
+#myGMHome .gmPick select{display:block;margin:10px 0;width:100%;background:#071525}
+#myGMHome .gmRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#myGMHome .gmRow b{font-size:17px}
+#myGMHome .gmTag{font:800 12px/1.2 system-ui;text-transform:uppercase;color:#ffcb91}
+#myGMHome .gmEvent{border-top:1px solid #2a405a;padding:10px 0;overflow-wrap:anywhere}
+#myGMHome .gmEvent time,#myGMHome p{color:#b7c8dd;font:500 14px/1.5 system-ui;margin:6px 0 12px}
+#myGMHome .gmEvent time{font-size:12px;margin:0}
+#myGMHome .gmEntry strong{display:block;font-size:21px;letter-spacing:-.02em}
+#myGMHome #gmWake{color:#071424;background:#8ef9e0}
+#myGMHome #gmSync{color:#acc4d8;font-size:12px}
+#myGMHome .gmEvent strong{display:block;margin:3px 0}
+#myGMHome :focus-visible{outline:3px solid #ffba6f;outline-offset:2px}
+#home .scopeFantasy:has(#myGMdoor) div{flex-basis:245px}
+@media(max-width:740px){#myGMHome .gmPair{grid-template-columns:1fr}#home .scopeFantasy:has(#myGMdoor) div,#home #myGMdoor{flex-basis:100%}#myGMHome .gmPick{padding:12px}#myGMHome .gmPick select{font-size:16px}#myGMHome h3{font-size:17px}}
+`
+ document.head.append(style)
+ let data=[],token=0,access='',last='',pending=false
+ const color=x=>/^#[a-f0-9]{6}$/i.test(x)?x:'#82efda'
+ function open(){
+ if(panel.open)return
+ if(nfl&&!home?.hidden){}else if(nfl&&typeof stop==='function'&&typeof timer!=='undefined'&&timer){stop();render()}else if(!nfl&&typeof pauseDraft==='function')pauseDraft()
+ const pref=prefs()
+ panel.innerHTML='<div class=gmRow><span class=gmKicker>The Full Scope / Manager home</span><button id=gmExit>Close</button></div><h2 id=myGMtitle>MY GM</h2><p>Choose a favorite for each sport on this device. The colors and dashboard follow your selection without changing your draft.</p><div class=gmPair>'+keys.map(s=>{
+ const club=clubsIndex[s][pref[s]]
+ return '<div class=gmPick id="tile'+s+'" style="--tone:'+color(club?.[1]||(s==='NBA'?'#ff9d60':'#64f6dc'))+'"><label><span class=gmKicker>'+s+' / '+(s==='NBA'?'Basketball':'Football')+'</span><select id="pref'+s+'"><option value="">Follow simulator team</option>'+Object.entries(clubsIndex[s]).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,[name]])=>'<option value="'+k+'" '+(pref[s]===k?'selected':'')+'>'+safe(name)+'</option>').join('')+'</select></label><div class=gmRow><a href="'+dest(s)+'">Draft room ↗</a><a href="'+dest(s,true)+'">Fantasy ↗</a></div></div>'}).join('')+'</div><div class=gmRow><h3>My leagues</h3><button id=gmWake>Refresh</button></div><div id=gmSync role=status>Checking membership…</div><div id=myRooms></div><div class=gmRow><h3>League activity</h3><select id=gmWhich aria-label="Activity filter"><option>All sports</option><option>NBA</option><option>NFL</option></select></div><div id=myStream></div>'
+ panel.showModal();panel.scrollTop=0;by('gmExit').onclick=()=>panel.close()
+ keys.forEach(s=>{
+ const sel=by('pref'+s)
+ sel.onchange=()=>{
+ const next=prefs();next[s]=sel.value
+ try{localStorage.setItem('scopeFavoriteTeams',JSON.stringify(next))}catch{by('gmSync').textContent='Allow browser storage to save favorites.';return}
+ by('tile'+s).style.setProperty('--tone',clubsIndex[s][sel.value]?.[1]||(s==='NBA'?'#ff9d60':'#64f6dc'))
+ window.dispatchEvent(new Event('scopeFavorite'))
+ }
+ })
+ by('gmWhich').onchange=stream
+ by('gmWake').onclick=()=>sync(true)
+ last='';data=[];access=localStorage.getItem('scopeManager');sync(true)
+ }
+ function stream(){
+ const filter=by('gmWhich').value
+ const list=data.filter(x=>filter==='All sports'||filter===x.sport).flatMap(x=>(x.activity||[]).map(v=>({...v,title:x.title,sport:x.sport}))).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,24)
+ by('myStream').innerHTML=list.map(v=>'<div class=gmEvent><div class=gmRow><span class=gmKicker>'+safe(v.sport+' · '+v.kind)+'</span><time>'+safe(new Date(v.at).toLocaleString())+'</time></div><strong>'+safe(v.title)+'</strong>'+safe(v.text)+'</div>').join('')||'<p>Draft picks, finalized trades, waiver pickups and results will appear here.</p>'
+ }
+ function draw(){
+ by('myRooms').innerHTML=data.length?'<div class=gmPair>'+data.map((x,i)=>{
+ const state=x.stage==='season'?(x.sport==='NBA'?'Matchup ':'Week ')+x.period+' · '+(Date.parse(x.lock)>Date.now()?'Locks ':'Locked ')+new Date(x.lock).toLocaleString():x.stage==='draft'?(x.turn?'Your pick':'Draft')+' · #'+x.pick:x.stage==='lobby'?x.joined+' of '+x.size+' managers':x.stage==='ready'?'Set your starters':'Season complete'
+ return '<div class=gmEntry style="--tone:'+color(x.color)+'"><span class=gmKicker>'+safe(x.sport)+' · '+safe(x.title)+'</span><strong>'+safe(x.name)+'</strong><p>'+safe(state)+'</p><div class=gmRow><button id="resumeGM'+i+'">Open league →</button><span class=gmTag>'+(x.offers?Number(x.offers)+' trade offer'+(x.offers===1?'':'s'):'')+'</span></div></div>'}).join('')+'</div>':'<p>Choose Fantasy above to create or join a league, or restore your manager backup to find existing teams.</p>'
+ data.forEach((x,i)=>by('resumeGM'+i).onclick=()=>{
+ if(access!==localStorage.getItem('scopeManager'))return panel.close()
+ sessionStorage.setItem('scopeLaunch'+x.sport,x.room)
+ panel.close()
+ if(x.sport===league&&(!home||home.hidden)&&by('fantasyOpen'))by('fantasyOpen').click()
+ else location.href=dest(x.sport,true)
+ })
+ stream()
+ }
+ async function sync(manual){
+ if(!panel.open||pending||document.hidden)return
+ if(access!==localStorage.getItem('scopeManager'))return panel.close()
+ const id=token
+ if(!access){draw();by('gmSync').textContent='No manager key on this device.';return}
+ pending=true
+ try{
+ const out=await requestData('scope_home',{secret:access})
+ if(id!==token||!panel.open)return
+ if(access!==localStorage.getItem('scopeManager'))return panel.close()
+ if(!Array.isArray(out?.teams))throw Error()
+ data=out.teams.sort((a,b)=>Number(b.turn)-Number(a.turn)||b.offers-a.offers)
+ const sig=JSON.stringify(data)+data.map(x=>Date.parse(x.lock)>Date.now()).join()
+ if(manual||last!==sig){draw();last=sig}
+ by('gmSync').textContent='Checks every 15 seconds while visible · Updated '+new Date().toLocaleTimeString()
+ }catch{if(id===token&&panel.open)by('gmSync').textContent='Could not update leagues. Try Refresh.'}
+ finally{if(id===token)pending=false}
+ }
+ panel.onclose=()=>{token++;pending=false;data=[];access='';panel.innerHTML=''}
+ setInterval(()=>sync(false),15000)
+ window.addEventListener('storage',e=>{if(e.key==='scopeManager'&&panel.open)panel.close();if(e.key==='scopeFavoriteTeams')window.dispatchEvent(new Event('scopeFavorite'))})
+ const door=(where,id,label)=>{if(where){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=open;where.prepend(b)}}
+ door(home?.querySelector('.scopeTop .links'),'myGMnav','My GM')
+ if(home){const b=document.createElement('button');b.id='myGMdoor';b.textContent='My GM →';b.onclick=open;home.querySelector('#fantasyLeagues')?.append(b)}
+ door(by('fanControls'),'myGMtools','My GM')
+ if(new URLSearchParams(location.search).get('gm')==='1'&&home&&!home.hidden)open()
 })()
