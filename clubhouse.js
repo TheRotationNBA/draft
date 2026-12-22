@@ -37,7 +37,10 @@ body:has(#home:not([hidden])) main{padding:0 4%;max-width:1500px}
 #home .lane:nth-child(2){align-items:flex-end;--accent:var(--mint)}
 #home .lane:before,#home .lane:after{content:"";position:absolute;inset:0;z-index:-1;transition:transform .5s}
 #home .scopeFantasy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:clamp(14px,2vw,26px);margin:18px 0;border-radius:18px;border:1px solid #79fff0;background:repeating-linear-gradient(120deg,#ffffff06 0 2px,transparent 2px 24px),linear-gradient(115deg,#113746,#1d1934 60%,#6c1d46)}
-#home .scopeFantasy div{flex:1 1 310px}#home .scopeFantasy h2{font:1000 italic clamp(23px,3vw,43px)/1.1 system-ui;margin:4px 0;color:white}#home .scopeFantasy a{padding:12px 14px;background:#87f7e7;border-radius:10px;text-align:center;font-weight:900;color:#0c1623;flex:1 1 110px;max-width:210px;text-decoration:none}#home .scopeFantasy a:last-child{background:#ffc793}#home .scopeFantasy a:hover{background:white}
+#home .scopeFantasy div{flex:1 1 310px}#home .scopeFantasy h2{font:1000 italic clamp(23px,3vw,43px)/1.1 system-ui;margin:4px 0;color:white}#home .scopeFantasy a{padding:12px 14px;background:#87f7e7;border-radius:10px;text-align:center;font-weight:900;color:#0c1623;flex:1 1 110px;max-width:245px;text-decoration:none;font:850 16px/1.25 system-ui}#home .scopeFantasy a:last-child{background:#ffc793}#home .scopeFantasy a:hover{background:white}
+#home .scopeFantasy a:focus-visible{outline:3px solid white}
+#home .scopeFantasy{margin:0 0 16px;padding:14px 20px}
+@media(max-width:740px){#home .scopeFantasy{gap:7px;padding:10px;text-align:center}#home .scopeFantasy div{flex-basis:100%}#home .scopeFantasy small{display:none}#home .scopeFantasy h2{font-size:22px;margin:0}#home .scopeFantasy a{padding:10px 4px;font-size:14px;max-width:none}}
 #home .lane:before{background:url("https://images.unsplash.com/photo-1773161009810-3625731b769f?w=850&auto=format&q=85") center 12%/cover}
 #home .lane:nth-child(2):before{background:url("https://images.unsplash.com/photo-1759022484952-b52cdb701708?w=850&auto=format&q=85") center 30%/cover}
 #home .lane:after{background:linear-gradient(0deg,#080918 0%,transparent 65%),linear-gradient(to left,#070e19,transparent 55%)}
@@ -114,12 +117,12 @@ const brand='<a class="brand" href="#home">THE FULL <span>SCOPE</span></a>'
 home.innerHTML=`
 <div class="scopeRow scopeTop">${brand}<div class="links" role="navigation" aria-label="Main"><a href="#home">Home</a><a href="./?sport=basketball">Basketball</a><a href="#draft">Football</a><a href="#magazines">The Rotation</a><a href="#home" data-about>About</a></div>${subscribe}</div>
 <div class="wire"><small>Sports wire</small><a href="https://www.espn.com/nba/" ${ext}>NBA news on ESPN →</a><button type="button">Pause</button></div>
+<section class="scopeFantasy"><div><small>BUILD YOUR LEAGUE</small><h2>OUR GM FANTASY</h2></div><a href="./?sport=basketball&amp;fantasy=1">Fantasy Basketball →</a><a href="./football.html?fantasy=1#draft">Fantasy Football →</a></section>
 <div class="arena" role="navigation" aria-label="Choose your sport">
 <a class="lane" href="./?sport=basketball"><small>NBA</small><b>BASKETBALL</b><small>Enter →</small></a>
 <a class="lane" href="#draft"><small>NFL</small><b>FOOTBALL</b><small>Enter →</small></a>
 <img class="seal" src="./fullscope-fiesta.svg" alt="">
 <div class="tag"><h1>THE FULL SCOPE <span>SPORTS TALK</span></h1></div></div>
-<section class="scopeFantasy"><div><small>BUILD YOUR LEAGUE</small><h2>OUR GM FANTASY</h2></div><a href="./?sport=basketball&amp;fantasy=1">Basketball ↗</a><a href="./football.html?fantasy=1#draft">Football ↗</a></section>
 <a class="read" href="#magazines">THE ROTATION</a>
 <div id="magazines"><small>The Full Scope &nbsp; / &nbsp; Monthly magazine</small><h2>THE ROTATION</h2>
 <p>Choose an edition to read on Substack. A free subscription unlocks subscriber issues.</p>
@@ -669,10 +672,24 @@ visibility()
  const btn=document.getElementById('fanControls')
  if(!btn)return
  const src=document.currentScript.src
+ const sportBar=document.getElementById('sportSwitch')
+ const isNFL=!!document.getElementById('app')
+ if(sportBar){
+ const link=document.createElement('a')
+ link.id='ourGMLink'
+ link.href=isNFL?'./football.html?fantasy=1#draft':'./?sport=basketball&fantasy=1'
+ link.textContent='Our GM · Fantasy '+(isNFL?'Football':'Basketball')+' →'
+ link.style.cssText='display:flex;justify-content:center;align-items:center;min-height:48px;margin:0 auto 12px;width:calc(100% - 20px);max-width:1160px;border-radius:12px;background:linear-gradient(110deg,#89ffe2,#8ccaff);color:#051327;font:italic 950 clamp(16px,1.7vw,22px)/1.2 system-ui;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 22px #0004'
+ link.addEventListener('click',event=>{
+ const button=document.getElementById('fantasyOpen')
+ if(button&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();button.click()}
+ })
+ sportBar.after(link)
+ }
  function load(name){
   return new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src=new URL(name,src).href
+   script.src=new URL(name+'?release=gm236b',src).href
    script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
  }
