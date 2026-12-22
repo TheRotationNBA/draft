@@ -55,7 +55,7 @@ book=field(',book=')
 clubs=field('const clubs=')
 codes=field('const faceCodes=')
 names=[r[1] for r in book]+[r[0].split(' — ')[0] for r in field('const rankRows=')]
-allowed={'cdn-img.zerozero.pt','www.nanterre92.com','cdn.prod.website-files.com','lba-media.s3.eu-south-1.amazonaws.com','www.aba-liga.com','images2.minutemediacdn.com'}
+allowed={'images.sidearmdev.com','cdn-img.zerozero.pt','www.nanterre92.com','cdn.prod.website-files.com','lba-media.s3.eu-south-1.amazonaws.com','www.aba-liga.com','images2.minutemediacdn.com'}
 def image(name):
     try:
         c=codes[name]
@@ -94,3 +94,4 @@ duplicates=[v for k,v in checks.items() if len(v)>1 and not k.startswith('FAIL')
 print('PHOTO CHECK',len(names),'FAILED',sum(map(len,missing.values())),'DUPLICATES',len(duplicates))
 print(str(missing)[:1300],str(duplicates)[:500])
 Path('audit.json').write_text(json.dumps(dict(sheets=sheets,missing=missing,duplicates=duplicates),indent=2))
+
