@@ -1,5 +1,7 @@
 name: Check roster contracts and portrait links
 on:
+  schedule:
+    - cron: '23 10 * * 2'
   workflow_dispatch:
   push:
     paths: ['.github/workflows/data-check.yml']
@@ -18,7 +20,27 @@ jobs:
           python-version: '3.12'
       - run: pip install Pillow
       - run: python tools/verify_assets.py
+      - name: Check NFL roster coverage and summarize contract exceptions
+        run: |
+          python - <<'PY'
+          import json, collections, os
+          from pathlib import Path
+          doc=json.loads(Path('audit.json').read_text())
+          snap=json.loads(Path('nfl-current.json').read_text())
+          players=snap['players']
+          counts=collections.Counter(x[0] for x in players)
+          ids=collections.Counter(x[3] for x in players if x[3])
+          doc['NFL']=dict(date=snap.get('date'),counts=counts,duplicates=[k for k,v in ids.items() if v>1],unknown=[x[:3] for x in players if x[5] is None],missingTeams=sorted(set(snap['teams'])-counts.keys()),negativeCapHits=[x[:3] for x in players if (x[6] or 0)<0])
+          Path('audit.json').write_text(json.dumps(doc,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print('## Weekly roster review',file=f)
+              print('NFL snapshot',doc['NFL']['date'],len(players),'entries across',len(counts),'teams.',file=f)
+              print('Unknown salaries',len(doc['NFL']['unknown']),'Duplicate IDs',len(doc['NFL']['duplicates']),file=f)
+              for team,row in doc['sheets'].items():
+                  print('* NBA',team, 'unavailable' if 'unavailable' in row else str(len(row['differences']))+' salary sheet differences',file=f)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: roster-check
           path: audit.json
+
