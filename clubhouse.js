@@ -710,3 +710,134 @@ visibility()
  enter()
  window.addEventListener('hashchange',enter)
 })()
+
+;(()=>{
+ const $=id=>document.getElementById(id),nfl=!!$('app'),wrap=$('sportSwitch'),hero=document.querySelector(nfl?'#app header':'header .hero')
+ if(!wrap||!hero)return
+ const ball=hero.querySelector('.scopeLeather'),host=nfl?$('app'):document.body
+ host.classList.add('fsStudio',nfl?'fsGridiron':'fsHoops')
+ const sheet=document.createElement('style')
+ sheet.textContent=`
+.fsStudio{--accent:#ff9d60;--glow:255,114,53;--blue:#79f5df;--night:#08101d;--ink2:#c5d6ec}
+.fsGridiron{--accent:#64f6dc;--glow:24,210,235;--blue:#86caff}
+body:has(.fsStudio:not([hidden])),body.fsHoops{background:radial-gradient(ellipse at 70% 0,#122139 0,transparent 820px),#060c16;color:#eff5ff}
+.fsStudio *{scroll-margin-top:72px}
+.fsStudio .fsRail{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;max-width:1360px;padding:12px 14px;margin:auto;box-sizing:border-box}
+.fsStudio #scopeBack,.fsStudio #ourGMLink{display:flex;align-items:center;justify-content:center;font:850 15px/1.2 system-ui;text-decoration:none;min-height:52px;padding:0 20px;box-sizing:border-box;border-radius:12px;margin:0;transition:filter .2s,transform .2s}
+.fsStudio #scopeBack{background:#101e30;color:#eff7ff;border:1px solid #35485d}
+.fsStudio #ourGMLink{background:linear-gradient(115deg,var(--accent),#fcdd9e);color:#081426;box-shadow:0 0 24px rgba(var(--glow),.13);gap:12px}
+.fsGridiron #ourGMLink{background:linear-gradient(115deg,var(--accent),#83cbff)}
+.fsStudio #ourGMLink:hover,.fsStudio #scopeBack:hover{transform:translateY(-2px);filter:brightness(1.17)}
+html body .fsRail #sportSwitch{width:100%;max-width:none;padding:0!important;gap:10px}
+html body .fsRail #sportSwitch a{height:52px;font:bold italic clamp(16px,1.6vw,23px)/1 system-ui;letter-spacing:-.03em;background-size:cover,45% auto;box-shadow:none;border:1px solid #364961;color:#d5ddeb;filter:saturate(.65)}
+html body .fsRail #sportSwitch a[aria-current]{color:var(--accent);border-color:var(--accent);filter:none;box-shadow:inset 4px 0 var(--accent)}
+.fsStudio .fsMark{height:20px;width:20px;flex:none}
+body.fsHoops header:has(.hero),body #app.fsGridiron header{isolation:isolate;max-width:1332px;margin:auto;overflow:hidden;border:1px solid #32475f;border-radius:20px;background:linear-gradient(95deg,#0a1221 0%,#0c192c 46%,transparent 77%),radial-gradient(circle at 79% 51%,rgba(var(--glow),.36),transparent 35%),linear-gradient(125deg,#111c30,#071220);box-shadow:0 12px 34px #0003;box-sizing:border-box}
+body.fsHoops header:has(.hero):after,body #app.fsGridiron header:after{inset:0;z-index:-1;opacity:.8;animation:none;background-image:linear-gradient(#aecfff14 1px,transparent 1px),linear-gradient(90deg,#aecfff14 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 18%,black 100%)}
+body #app.fsGridiron header,body.fsHoops header .hero{display:flex;align-items:center;padding:24px 4%;min-height:clamp(255px,22vw,314px);height:auto;aspect-ratio:auto;box-sizing:border-box;gap:24px}
+body #app.fsGridiron header{justify-content:flex-start}
+body #app.fsGridiron header #logo{width:clamp(74px,9vw,120px);position:static;border:1px solid #7de1e644;box-shadow:0 8px 22px #0007}
+body #app.fsGridiron header>div{max-width:51%;padding:0}
+body #app.fsGridiron header h1,body.fsHoops header .hero .brand{font:1000 italic clamp(38px,5.4vw,78px)/.99 system-ui;letter-spacing:-.065em;white-space:nowrap;color:#fff;text-shadow:0 5px 22px #02091355;margin:11px 0;background:none;-webkit-text-fill-color:currentColor}
+body #app.fsGridiron header h1{font-size:clamp(34px,4.2vw,57px);margin:7px 0}
+body.fsHoops header .hero .brand span,body #app.fsGridiron header h1 span{color:var(--accent);background:none;-webkit-text-fill-color:currentColor}
+body.fsHoops header .hero .eyebrow,body #app.fsGridiron header small{font:800 12px/1.3 ui-monospace,monospace;letter-spacing:.13em;color:var(--accent)}
+body.fsHoops header .hero h1,body #app.fsGridiron header p{font:550 clamp(13px,1.35vw,18px)/1.45 system-ui;color:var(--ink2);margin:6px 0 14px;letter-spacing:0}
+body.fsHoops header .hero button{border:1px solid #4b617d;background:#18293e;color:#f6fbff;padding:9px 14px;min-height:38px;border-radius:9px;box-shadow:none}
+body.fsHoops header .hero #installApp{background:var(--accent);color:#101928;border-color:transparent}
+.fsStudio .fsRing{position:absolute;top:50%;left:79%;transform:translate(-50%,-50%);width:clamp(300px,31vw,435px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(var(--glow),.4);box-shadow:0 0 0 34px #d6f4ff06,0 0 0 35px #bbd9ff15,0 0 0 80px #ffffff03;pointer-events:none;z-index:-1}
+.fsRing:before,.fsRing:after{content:"";position:absolute;inset:5%;border-radius:inherit;background:repeating-conic-gradient(from 3deg,var(--accent) 0 .45deg,transparent .45deg 5deg);mask-image:radial-gradient(closest-side,transparent 94%,black 95%);opacity:.6}
+.fsRing:after{inset:10%;background:conic-gradient(transparent 12%,var(--accent) 12% 27%,transparent 27% 61%,var(--accent) 61% 77%,transparent 77%);mask-image:radial-gradient(closest-side,transparent 98%,black 99%)}
+body.fsHoops header .hero .scopeLeather,body #app.fsGridiron header .scopeLeather{width:clamp(188px,17vw,243px);right:auto;left:79%;translate:-50% 0;z-index:1;isolation:isolate;animation:fsStampSpin 12s linear infinite;container-type:inline-size}
+body #app.fsGridiron header .scopeLeather{width:clamp(229px,21vw,300px)}
+@keyframes fsStampSpin{0%,14%{transform:translateY(-50%) rotate(0)}86%,100%{transform:translateY(-50%) rotate(360deg)}}
+html.paused body.fsHoops header .hero .scopeLeather,body #app.fsGridiron header .scopeLeather.still{animation-play-state:paused}
+.fsStudio .fsStamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) skew(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;width:72%;height:31%;background:linear-gradient(140deg,#382116,#140e0e 60%,#311f15);border:1px solid #f2c68c;border-radius:48% / 20%;box-shadow:0 1px 2px #110800ba,inset 0 0 0 2px #1a0a01;font:1000 italic 11.2cqw/.98 Arial,system-ui;letter-spacing:-.055em;color:#ffe6c1;text-shadow:0 2px 0 #110900}
+.fsStudio .fsStamp b{font:900 5cqw/1.2 system-ui;letter-spacing:.24em;margin-left:.2em}
+.fsGridiron .fsStamp{left:56.3%;top:51.2%;transform:translate(-50%,-50%) rotate(-36deg) skew(-5deg);width:48%;height:25%;font-size:7.65cqw;border-radius:30% / 16%;background:linear-gradient(150deg,#482213,#2c120b);color:#f9deab}
+.fsGridiron .fsStamp b{font-size:3.3cqw}
+.fsStudio .fsAction{display:flex;align-items:center;gap:12px;margin:12px auto;max-width:1332px}
+.fsStudio .fsAction a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:linear-gradient(110deg,rgba(var(--glow),.1),#0c1727 52%);border:1px solid #2c4157;color:#edf6ff;text-decoration:none;font:800 16px/1.25 system-ui;padding:14px;border-radius:13px;transition:border-color .18s,background .18s}
+.fsStudio .fsAction a:after{content:"↗︎";margin-left:auto;color:var(--accent)}
+.fsStudio .fsAction a:hover{border-color:var(--accent);background:#1a2b42}
+.fsStudio .fsAction svg{color:var(--accent);width:25px;height:25px}
+.fsStudio .fsAction small{display:block;color:#a7bdd3;font:500 12px/1.5 system-ui;letter-spacing:0;text-transform:none}
+.fsStudio #fsDesk{border:1px solid #334d67;border-left:4px solid var(--club);border-radius:14px;background:linear-gradient(105deg,color-mix(in srgb,var(--club) 16%,#0e1a2b),#0a1525 40%);max-width:1332px;box-sizing:border-box}
+.fsStudio #fsDesk small,.fsStudio #gmTicker strong{color:var(--accent)}
+.fsStudio #fsDesk .fsCompare{color:#061225;background:var(--accent)}
+.fsStudio #fanControls{max-width:1332px;display:flex;gap:6px;padding:6px 0;margin:auto;justify-content:flex-start}
+.fsStudio #fanControls :is(button,a){border-radius:8px;font-weight:680;min-height:36px}
+.fsStudio #fanControls #fantasyOpen{display:none}
+#app.fsGridiron #tabs{display:none}
+#app.fsGridiron .fsAction{position:sticky;top:0;z-index:18;background:#07101ef5;backdrop-filter:blur(15px);padding:6px 0;border-radius:12px}
+#app.fsGridiron .fsAction a[aria-current]{border-color:var(--accent);color:#fff;background:linear-gradient(100deg,#124b4a,#0b2633);box-shadow:inset 0 -2px var(--accent)}
+#app.fsGridiron .fsAction a[aria-current] small{color:#c7eee7}
+.fsStudio #fanControls button:hover,.fsStudio #fanControls a:hover{border-color:var(--accent)}
+.fsStudio .fsAction a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.fsStudio #gmTicker{max-width:1332px;box-sizing:border-box;margin:8px auto 14px}
+.fsStudio :is(#tabs,nav[aria-label=Simulator]){border-radius:9px;max-width:1332px;margin:auto}
+.fsStudio #tabs a.on{background:rgba(var(--glow),.13);box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+.fsStudio :is(#mock,#draft,#desk,#bigBoard,#panel>section,#panel>article){border-radius:16px;border-color:#31485e;box-shadow:0 10px 30px #0002}
+.fsStudio :is(#fanControls,.fsRail,.fsAction,#tabs) :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){
+.fsStudio .fsRail{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px 0}
+.fsStudio #ourGMLink{grid-column:1/-1;min-height:40px}
+.fsStudio #scopeBack{padding:0 11px;min-height:46px;font-size:14px}
+html body .fsRail #sportSwitch a{height:46px;font-size:clamp(12px,3vw,18px);padding:0 6px}
+html body .fsRail #sportSwitch{gap:6px}
+body #app.fsGridiron header #logo{display:none}
+body #app.fsGridiron header,body.fsHoops header .hero{min-height:196px;gap:0;padding:16px 3%}
+body.fsHoops header .hero .brand{font-size:6.4vw}
+body #app.fsGridiron header h1{font-size:5.5vw}
+body.fsHoops header .hero .scopeLeather{width:min(29vw,158px);left:80%}
+body #app.fsGridiron header .scopeLeather{width:min(34vw,187px);left:79%}
+.fsStudio .fsRing{width:min(40vw,222px)}
+.fsStudio .fsAction{gap:6px;margin:8px 0}
+.fsStudio .fsAction a{font-size:14px;padding:12px 7px;justify-content:center;gap:6px}
+.fsStudio .fsAction a:after,.fsStudio .fsAction small{display:none}
+.fsStudio .fsAction svg{width:19px;height:19px}
+.fsStudio #fanControls{display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+.fsStudio #fanControls :is(button,a){flex:none;white-space:nowrap}
+}
+@media(max-width:540px){
+.fsStudio .fsRail{padding:7px 4px}
+body #app.fsGridiron header,body.fsHoops header .hero{min-height:166px;padding:12px 3%}
+body.fsHoops header .hero .eyebrow,body #app.fsGridiron header small{font-size:2.25vw}
+body.fsHoops header .hero h1{font-size:2.8vw;margin:4px 0 8px}
+body.fsHoops header .hero button{font-size:11px;padding:7px 8px;min-height:34px}
+body #app.fsGridiron header h1{font-size:7vw}
+.fsStudio .fsAction a{font-size:12px;text-align:center;flex-direction:column;gap:4px;padding:8px 0}
+.fsStudio .fsAction svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){body.fsHoops header .hero .scopeLeather,body #app.fsGridiron header .scopeLeather{animation:none!important}}
+`
+ document.head.append(sheet)
+ const rail=document.createElement('div')
+ rail.className='fsRail'
+ wrap.before(rail)
+ const home=$('scopeBack'),fantasy=$('ourGMLink')
+ const icon=path=>'<svg class="fsMark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'
+ if(home)rail.append(home)
+ rail.append(wrap)
+ if(fantasy){fantasy.removeAttribute('style');fantasy.insertAdjacentHTML('afterbegin',icon('M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v6M7 21h10'));rail.append(fantasy)}
+ if(nfl)hero.querySelector('h1').innerHTML='Football<br><span>Draft Room</span>'
+ hero.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="fsRing"></span>')
+ if(ball)ball.innerHTML='<span class="fsStamp"><b>THE</b>ROTATION</span>'
+ const shortcuts=document.createElement('div')
+ shortcuts.className='fsAction'
+ const choices=[
+ [nfl?'#draft':'#mock','Draft','Run the simulator','M4 4h16v17H4zM8 2v4m8-4v4M8 11h8m-8 5h5'],
+ [nfl?'#board':'#bigBoard','Big board','Scout prospects','M4 20V9h4v11zM10 20V3h4v17zM16 20V6h4v14z'],
+ [nfl?'#trade':'#desk','Trades','Build a deal','M3 7h17l-4-4m5 14H4l4 4'],
+ [nfl?'#clubs':'#contracts','Salaries','Check cap space','M3 5h17v15H3zM3 9h18v7h-7V9m3 3h1']
+ ]
+ shortcuts.innerHTML=choices.map(([href,name,desc,path])=>'<a href="'+href+'">'+icon(path)+'<span>'+name+'<small>'+desc+'</small></span></a>').join('')
+ ;(nfl?hero:hero.parentElement).after(shortcuts)
+ if(nfl){
+ const highlight=()=>shortcuts.querySelectorAll('a').forEach(a=>{if(a.hash===(location.hash||'#draft'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ highlight();window.addEventListener('hashchange',highlight)
+ shortcuts.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>requestAnimationFrame(()=>shortcuts.scrollIntoView({block:'start'}))))
+ }
+ else shortcuts.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{const el=$(a.hash.slice(1));if(el?.tagName==='DETAILS')el.open=true}))
+})()
