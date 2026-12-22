@@ -1,4 +1,48 @@
 ;(()=>{
+let cached,until=0
+async function readWire(){
+ if(!cached||Date.now()>until){
+ until=Date.now()+600000
+ cached=requestData('scope_news',{}).then(a=>a.filter(x=>/^https:\/\/news\.google\.com\/rss\/articles\//.test(x.link)&&x.title&&Date.now()-Date.parse(x.posted)<172800000)).catch(()=>{until=Date.now()+30000;return []})
+ }
+ return cached
+}
+function wireMenu(root,lg){
+ const open=document.createElement('button')
+ open.type='button';open.textContent='All news';root.append(open)
+ open.onclick=async()=>{
+ const dialog=document.createElement('dialog')
+ dialog.setAttribute('aria-label','League news')
+ dialog.style.cssText='background:#0a1422;color:#fff;border:1px solid #49707c;border-radius:16px;padding:20px;width:min(640px,94vw);max-height:85dvh;margin:auto;box-sizing:border-box;text-align:left;font:16px/1.45 system-ui;overflow:auto'
+ dialog.innerHTML='<form method="dialog" style="float:right"><button>Close</button></form><h2 style="margin:0 0 12px">League news</h2><select aria-label="League"><option value="">Both leagues</option><option value="nba">NBA</option><option value="nfl">NFL</option></select> <select aria-label="News search"></select><p style="font-size:13px;color:#b7cbd9">Checked every 15 minutes. Insider searches include coverage by other publishers. Links open via Google News.</p><section>Loading headlines…</section>'
+ document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()
+ const [league,filter]=dialog.querySelectorAll('select'),body=dialog.querySelector('section')
+ league.value=lg||''
+ for(const s of [league,filter])s.style.cssText='width:auto;max-width:100%;background:#19304b;color:white;border:1px solid #4b6577;padding:8px;border-radius:8px;margin:3px 0'
+ const rows=await readWire()
+ function list(){
+ body.replaceChildren()
+ for(const x of rows.filter(x=>(!league.value||x.league===league.value)&&(!filter.value||x.topic===filter.value)).sort((a,b)=>Date.parse(b.posted)-Date.parse(a.posted))){
+ const a=document.createElement('a'),meta=document.createElement('small')
+ a.target='_blank';a.rel='noopener noreferrer';a.href=x.link;a.style.cssText='display:block;padding:15px 0;border-top:1px solid #334458;color:white;font-weight:650;text-decoration:none'
+ meta.style.cssText='display:block;color:#8ff8eb;margin-bottom:4px'
+ meta.textContent=x.league.toUpperCase()+' · '+x.publisher+' · '+new Date(x.posted).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
+ a.append(meta,x.title);body.append(a)
+ }
+ if(!body.children.length)body.textContent='No recent headlines available for this search.'
+ }
+ function options(){
+ filter.replaceChildren(new Option('All sources',''))
+ for(const k of ['Shams Charania','Adam Schefter','Ian Rapoport','site:bleacherreport.com','site:espn.com','site:apnews.com','site:cbssports.com','site:nba.com','site:nfl.com']){
+ if(league.value&&['Shams Charania','site:nba.com'].includes(k)&&league.value==='nfl'||league.value==='nba'&&['Adam Schefter','Ian Rapoport','site:nfl.com'].includes(k))continue
+ filter.add(new Option(({'site:bleacherreport.com':'Bleacher Report','site:espn.com':'ESPN','site:apnews.com':'Associated Press','site:cbssports.com':'CBS Sports','site:nba.com':'NBA.com','site:nfl.com':'NFL.com'})[k]||k,k))
+ }
+ list()
+ }
+ options();league.onchange=options;filter.onchange=list
+ }
+}
+;(()=>{
 const home=document.getElementById('home')
 const back=document.querySelector('#fanControls a[href="./football.html#home"]')
 if(back){
@@ -155,8 +199,15 @@ function show(){const [title,url]=items[pos];headline.textContent=title;headline
 toggle.onclick=()=>{paused=!paused;label();if(!paused){pos=(pos+1)%items.length;show()}}
 label()
 setInterval(()=>{if(paused||document.hidden||home.hidden||headline.matches(':hover,:focus'))return;pos=(pos+1)%items.length;show()},6500)
+wireMenu(wire)
 async function news(){
  if(home.hidden||document.hidden)return
+ const rows=await readWire()
+ if(rows.length){
+ const leagues=['nba','nfl'].map(l=>rows.filter(x=>x.league===l))
+ if(headline.matches(':hover,:focus'))return
+ items=Array.from({length:Math.max(...leagues.map(a=>a.length))},(_,i)=>leagues.map(a=>a[i])).flat().filter(Boolean).map(x=>[x.league.toUpperCase()+' · '+x.publisher+' — '+x.title,x.link]);pos=0;show();return
+ }
  const feeds=await Promise.all(['basketball/nba','football/nfl'].map(async (path,i)=>{
  try{
  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=5',{credentials:'omit',signal:AbortSignal.timeout(8000)})
@@ -170,6 +221,7 @@ async function news(){
  items=Array.from({length:5},(_,i)=>feeds.map(f=>f[i])).flat().filter(Boolean);pos=0;show()
 }
 news();setInterval(news,900000)
+new MutationObserver(()=>{if(!home.hidden)news()}).observe(home,{attributes:true,attributeFilter:['hidden']})
 })();
 (()=>{
 'use strict'
@@ -203,7 +255,7 @@ css.textContent=`
 `
 document.head.append(css)
 bar.insertAdjacentHTML('afterbegin','<button class="playGM" id="gmPlay">GM Challenge</button><button id="gmCards">Report cards</button><button id="gmSave">Cloud saves</button>')
-bar.insertAdjacentHTML('afterend',`<div id="gmTicker"><strong>${sport} MOVES</strong><a id="wireStory" target="_blank" rel="noopener" href="https://www.espn.com/${lg}/transactions">View transactions on ESPN →</a><button id="wirePause" hidden>Pause</button><button id="wireNext" hidden>Next →</button></div>`)
+bar.insertAdjacentHTML('afterend',`<div id="gmTicker"><strong>${sport} WIRE</strong><a id="wireStory" target="_blank" rel="noopener" href="https://www.espn.com/${lg}/transactions">View transactions on ESPN →</a><button id="wirePause" hidden>Pause</button><button id="wireNext" hidden>Next →</button></div>`)
 const dlg=document.createElement('dialog')
 dlg.id='gmroom';dlg.setAttribute('aria-labelledby','gmTitle')
 dlg.innerHTML='<button style="float:right" id="gmClose">Close ×</button><span class="lbl">THE FULL SCOPE &nbsp; / &nbsp; '+sport+'</span><h2 id="gmTitle"></h2><div id="gmBody"></div><p id="gmStatus" role="status"></p>'
@@ -220,17 +272,21 @@ let feeds=[],ix=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 function headline(){
  const row=feeds[ix];if(!row)return
  el('wireStory').textContent=row[0]+' · '+row[1]+' — '+row[2]
+ el('wireStory').href=row[3]||'https://www.espn.com/'+lg+'/transactions'
  el('wireStory').title=el('wireStory').textContent
  el('wirePause').hidden=el('wireNext').hidden=false
  el('wirePause').textContent=paused?'Play':'Pause'
 }
+wireMenu(el('gmTicker'),lg)
 async function refresh(){
+ const stories=(await readWire()).filter(x=>x.league===lg).map(x=>[new Date(x.posted).toLocaleDateString(undefined,{month:'short',day:'numeric'}),x.publisher,x.title,x.link])
+ if(stories.length){feeds=stories;ix=0;headline()}
  for(const url of ['https://raw.githubusercontent.com/TheRotationNBA/draft/main/scope-wire.json','./scope-wire.json']){
  try{
  const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(6000)})
  const a=(await r.json())[lg]
  if(!a?.length)continue
- feeds=a;ix=0;headline();return
+ feeds=stories.length?stories.flatMap((x,j)=>j%3===2&&a[Math.floor(j/3)]?[x,a[Math.floor(j/3)]]:[x]):a;ix=0;headline();return
  }catch{}
  }
 }
@@ -966,3 +1022,5 @@ body #app.fsGridiron header h1{font-size:7vw}
  door(by('fanControls'),'myGMtools','My GM')
  if(new URLSearchParams(location.search).get('gm')==='1'&&home&&!home.hidden)open()
 })()
+
+})();
