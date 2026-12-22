@@ -51,7 +51,7 @@ function extraValues(a,r){
  })
 }
 function score(a,r){
- const line=a.slice(0,fields.length)
+ const line=a.slice(0,fields.length);while(line.length<fields.length)line.push(0)
  const doubles=line.slice(0,5).filter(x=>x>=10).length
  if(r.tiers){
  const hits=r.tiers.map(([i,n])=>(i===11&&!fb?doubles:line[i])>=n)
@@ -98,11 +98,205 @@ async function call(act,payload={},id=room){
  render()
  }catch(e){console.error(e);warn('Could not load this league. Check your connection and refresh.')}finally{busy=false}
 }
+const idMap=fb&&typeof baseline!=='undefined'&&Array.isArray(baseline.players)?Object.fromEntries(baseline.players.map(x=>[x[1],x[3]])):{}
+function photo(p){
+ if(!fb&&typeof portrait==='function')return portrait(p)
+ const id=idMap[p]
+ if(id&&typeof face==='function'&&/^\d+$/.test(id))return face(id,'nfl')
+ return ''
+}
+fc.textContent+='#fantasyRoom .gmLine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}#fantasyRoom .gmLine>*{flex:1 1 auto}#fantasyRoom .face,#fantasyRoom .face img{width:44px;height:44px;object-fit:contain;border-radius:12px;background:#19344a}#fantasyRoom .gmHead{letter-spacing:.12em;color:#91ffe3;font-size:12px;font-weight:850}#fantasyRoom .xpBanner strong{font-size:19px}#fantasyRoom .gmGif{width:94px;vertical-align:middle}#fantasyRoom .gmNote{padding:10px 14px;border-left:3px solid #ff9658;background:#213249}#fantasyRoom .gmTeam{padding:10px;border-radius:10px;background:linear-gradient(125deg,#184957,#202535);border-bottom:3px solid #68f6d8}#fantasyRoom #timeGM{font:800 24px monospace;color:#8dffe5}#fantasyRoom .gmNav{position:sticky;top:-12px;background:#091927;padding:6px 0;z-index:5;gap:5px;display:flex;overflow:auto}#fantasyRoom .gmNav button{white-space:nowrap}#fantasyRoom .tile{overflow-wrap:anywhere}#fantasyRoom button{cursor:pointer}@media (max-width:560px){#fantasyRoom .gmNav button{font-size:12px;padding:9px}#fantasyRoom .grid2{grid-template-columns:1fr}#fantasyRoom input,#fantasyRoom select{font-size:16px}}@media(prefers-reduced-motion:no-preference){#fantasyRoom .gmWin{position:relative;overflow:hidden}#fantasyRoom .gmWin:after{content:"✦  ◆  ★  ✧  ◆  ✦  ✧  ★  ◆  ✦";position:absolute;inset:0;color:#ffca62;letter-spacing:10px;animation:gmShower 2s ease-in 3;opacity:0;pointer-events:none}@keyframes gmShower{0%{opacity:1;transform:translateY(-20%)}100%{opacity:0;transform:translateY(100%)}}}'
+let managerID='',audioGM
+function ring(){
+ if(!audioGM||localStorage.gmSound!=='yes')return
+ const a=audioGM,o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);g.gain.value=.04;o.frequency.value=620;o.frequency.setValueAtTime(880,a.currentTime+.12);o.start();o.stop(a.currentTime+.3)
+}
+function alertGM(k,text){
+ if(localStorage.gmAlert!=='yes'||sessionStorage.getItem('alert'+k)===text)return
+ sessionStorage.setItem('alert'+k,text)
+ if($('gmAlerts'))$('gmAlerts').textContent=text
+ try{if(Notification.permission==='granted')new Notification('Our GM · '+sport,{body:text,tag:k})}catch{}
+}
+function reminder(){
+ if(!box.open||!d||!me)return
+ if(d.stage==='draft'){
+ const ms=Date.parse(d.tick)+d.rules.config.clock*60000-Date.now()
+ if($('timeGM'))$('timeGM').textContent=d.rules.config.clock?(ms<=0?'Auto-pick pending':Math.ceil(ms/1000)+'s'):'Untimed'
+ if(owner(d.picks.length)===me)alertGM(room+'draft'+d.tick,d.title+' · Your pick is up')
+ }
+ if(d.stage==='season'&&Date.parse(d.lock)>Date.now()&&Date.parse(d.lock)-Date.now()<3600000)alertGM(room+'lock'+d.lock,d.title+' · Lineups lock in under an hour')
+}
+setInterval(reminder,1000)
+async function encryptedKey(pass,salt){
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function clubLobby(){
+ const v=document.createElement('div')
+ $('newL').parentNode.after(v)
+ v.innerHTML='<div class=gmLine>'+btn('practice','Mock draft')+btn('findGM','Explore leagues')+btn('profileGM','GM career')+'</div><div id=directoryGM></div><details class=tile><summary>Manager account · backup & restore</summary><p>One manager key for both sports. Save a protected copy to open your teams on another device. Keep your passphrase separately. Lost keys cannot be recovered without a backup.</p><label>Backup passphrase <input type=password id=phraseGM minlength=12 autocomplete=off></label>'+btn('exportGM','Save protected key')+'<p>Restore from your backup</p><input type=file id=fileGM accept=".gm">'+btn('importGM','Restore account')+'<p>Only share your public manager ID with a commissioner assigning a team.</p>'+btn('idGM','Copy manager ID')+'</details>'
+ on('practice',()=>mockDraft())
+ on('exportGM',async()=>{
+ try{
+ const pass=$('phraseGM').value;if(pass.length<12)return warn('Use at least 12 characters.')
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await encryptedKey(pass,salt)
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(secret))
+ const a=document.createElement('a');a.download='Our-GM-backup.gm';a.href=URL.createObjectURL(new Blob([salt,iv,data]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('phraseGM').value=''
+ }catch{warn('Backup unavailable in this browser. Use Copy private key under recovery.')}
+ })
+ on('importGM',async()=>{
+ try{const f=$('fileGM').files[0];if(f?.size!==108)throw Error()
+ const b=new Uint8Array(await f.arrayBuffer()),key=await encryptedKey($('phraseGM').value,b.slice(0,16))
+ const k=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28)))
+ if(!/^[a-f0-9]{64}$/.test(k))throw Error()
+ if(confirm('Switch accounts in both sports? Save your current key first.')){localStorage.setItem('scopeManager',k);init();lobby()}
+ }catch{warn('Check your passphrase and backup file.')}
+ })
+ const dir=$('directoryGM')
+ async function directory(mode){
+ dir.textContent='Loading leagues…'
+ try{
+ const {rooms,manager}=await rpc('directory');if(!dir.isConnected)return
+ managerID=manager
+ if(mode==='id'){dir.textContent='';return copy(manager)}
+ const items=rooms.filter(r=>r.member===(mode!=='public'))
+ if(mode==='career'){
+ let w=0,l=0,t=0,titles=0,count=0,high=0,played=0
+ for(const item of items){
+ const o=await requestData('scope_club',{sport_id:sport,act:'view',room:item.room,secret,payload:{}})
+ if(!o.me)continue
+ const h=await requestData('scope_club',{sport_id:sport,act:'archive',room:item.room,secret,payload:{}})
+ if(!dir.isConnected||d)return
+ try{for(const season of [o.data,...h.history]){
+ d=season;played+=d.past.length
+ if(d.stage==='final'){count++;if(hall()===o.me)titles++}
+ const rec=power(d.past.length).find(x=>x.i===o.me);w+=rec.w;l+=rec.l;t+=rec.t
+ if(d.rules.mode==='Points')d.past.forEach((v,j)=>high=Math.max(high,points(v,o.me,j)))
+ }}finally{d=null}
+ }
+ dir.innerHTML='<div class=xpBanner><small>OUR GM / '+sport+'</small><h3>'+w+' W · '+l+' L · '+t+' T</h3>Regular season across your current franchises · '+count+' seasons finished<p>🏆 '+titles+' titles · Best score '+high+'</p>'+(titles?'★ Champion ':'')+(w>=10?'★ Ten wins ':'')+(played?'★ First matchup':'Play your first matchup to earn a badge.')+'</div>';return
+ }
+ dir.innerHTML='<h3>'+(mode==='public'?'Open leagues':'My teams')+'</h3>'+(items.map((r,i)=>'<div class=rowX><span>'+esc(r.title)+' · '+esc(r.format||'Classic')+' · '+r.joined+'/'+r.size+'</span>'+btn('visit'+i,r.member?'Manage':'Review & join')+'</div>').join('')||(mode==='public'?'No public openings yet. A commissioner can list a league from the lobby.':'No memberships yet.'))
+ items.forEach((r,i)=>on('visit'+i,()=>call('view',{},r.room)))
+ }catch{if(dir.isConnected)dir.textContent='League directory unavailable. Try again.'}
+ }
+ on('findGM',()=>directory('public'));on('profileGM',()=>directory('career'));on('idGM',()=>directory('id'))
+ directory('mine')
+}
+function mockDraft(){
+ frame('Mock draft · '+sport,btn('exitMock','Back')+'<p>Practice an eight-round snake draft against simulated managers. Picks stay on this device for this session.</p><label>Teams '+sel('mockN',[[4,4],[6,6],[8,8],[10,10],[12,12]],8)+'</label><label>Draft seat '+sel('mockSeat',integers(1,8),1)+'</label>'+btn('mockStart','Begin practice')+'<div id=simGM></div>')
+ on('exitMock',lobby);$('mockN').onchange=()=>{$('mockSeat').innerHTML=integers(1,+$('mockN').value).map(([i])=>'<option>'+i+'</option>').join('')}
+ on('mockStart',()=>{
+ const n=+$('mockN').value,seat=+$('mockSeat').value,stock=[...board],picks=[],own=[],dest=$('simGM')
+ if(stock.length<8*n)return warn('Wait for rankings to load and try again.')
+ const turn=()=>Math.floor(picks.length/n)%2?n-picks.length%n:1+picks.length%n
+ function take(x){if(turn()===seat)own.push(x);picks.push('Team '+turn()+' · '+esc(x.name));stock.splice(stock.indexOf(x),1)}
+ function step(){
+ while(picks.length<8*n&&turn()!==seat)take(stock[Math.floor(Math.random()*3)])
+ dest.innerHTML='<h3>Your team · '+own.map(x=>esc(x.name)).join(' / ')+'</h3>'+(own.length===8?'<strong>Draft complete · '+sum(own.map(x=>x.v))+' combined average points per game</strong>':'<p>Pick '+(picks.length+1)+'</p><input id=mockFilter placeholder="Filter name or position"><div id=mockPool></div>')+'<details><summary>Draft log</summary>'+picks.join('<br>')+'</details>'
+ if(own.length===8)return
+ function filter(){
+ const matches=stock.filter(x=>(x.name+' '+x.pos).toLowerCase().includes($('mockFilter').value.toLowerCase())).slice(0,16)
+ $('mockPool').innerHTML=matches.map((x,i)=>'<div class=rowX>'+photo(x.name)+esc(x.name)+' · '+esc(x.pos)+' · '+x.v+btn('mp'+i,'Pick')+'</div>').join('')
+ matches.forEach((x,i)=>on('mp'+i,()=>{take(x);step()}))
+ }
+ $('mockFilter').oninput=filter;filter()
+ }
+ step()
+ })
+}
+const stickers={"clap": "R0lGODlhdAAyAPMAABEiOhgyRixeZjyBgE6onV7Lt3b/3nDy1W/v0nX83AAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQAEAAAACwAAAAAdAAyAAAE/xDISau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILBqPyKRyyWw6iwFCAWFAFAYBicDAFWwOXAPBsg1zD9fsUzIwmwvasDdTDqsndXf13iS8C1MGcAB1cxgFboZxXAVSVIxPdQiKAgOLBooVAWGPg3hyEgGIXHxKfl10oBhtBgd1fIUTpwalSY8IGrGHXGOPlp+oAKJ2TmFjqcEWm6inuMCCjmGeTMa5qhanB5eGeW4ItbZczhi6Fo/HAOfPYWhYa7OZFOXyembj82uXk/K/+BKz9TBty4ftT6BBkgApxAIGGoGHBDoNJFgB4JtLegjgm5XFH8UogS6sCFDTzYwUccrCWPJIsaXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRmhEAACH5BAAQAAAALAAAAAB0ADIAghEiOhkyRi1fZzyAfz2Dgk2lm1/NuXT72wP/CLrc/jDKSau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru9878MBgsFwKBoKgkBjUDRmCM2mEgKNWo8CSCBqMAUK1jCBwWx2MUTrmBpuG6aMrbkkaIfPirLzUr9HqnZccApyeyJ9gXMLgAd4FWBtWQ96iUUFDYWNI5lGSYQCYI6MjhSBl5NcDIhNmKkikE2nDgGSCqN8UbBFbIoLqwe1AJmkHlcXtxa6oFHBi64LnMHDh1bNEsgUnACrsgzYhNVxzx+MB4MT3xLcClbnAOnlzeMeugcY6RFpRZLKDthBYRzM66CL2LWBD7QpWEWsXKJuCvRBJGjlHkJ/uRi0a+DQuc4bB7DWgCjn7s/FBvqAMdAl0lYlSyVhWePwayYvQxE4DdlpzJvHIQRKLtwpdEPPCvhAvmTms5eNehMJtUyKcmmspjhrcGrkSdgyUYICiB0rdqHVKFg1XZg24lcgsEuV6IoKIGUtqlpO0lwK96WScA/mOnOaTS+HL5WmWqVVEcKvKXgTGu4QZIgZJOc6tgmQki47pu8miyP8o7Tp06hTq17NurXr17Bjy55Nu7bt27hz697Nu7dvEwkAACH5BAAQAAAALAAAAAB0ADIAgxEiOhgxRSdSXjyAf0ykml7Lt3X+3WvmzHX93D6EgwAAAAAAAAAAAAAAAAAAAAAAAAT/EMhJq7046827/2AojmRpnmiqrmzrvnAsz3Rt33iu73zv/8CgcEgsGo/IpHLJTAoIhYPBcCAIKNPpdRPIai9eb3WbDBDC3sLES84kwgQw2htHBgrzrFrC5kjFclMHf14JSGdZVhIBAgV7AH0aAnNtfFlbjVkHR5NZhhYBa5cbiAZvU3VYoxKdU6FFpZsbkRhdggCEr6Jfi7RDeKgcvhatcaWVtK0GukOElYEGzxTA0QCtj5a8AoSyRc7Cqxe2VBO5qnm8RdSpGcMUpwappZ/ZeexEseDpFtyDg5rnqPgroAiJMnoUdLljhY7WwiSl4m1h5GhXtAAYM0qIiC7VQzvUTDTpsUgJVxZmAMYtqydNiRl0jxqaunaB2paPSp5EEVSw3pwE1BBOoAkpXJOjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMPOiAAAOw==", "ice": "R0lGODlhdAAyAPMAABEiOho3TyhWcDVzjj2FoUWWs1Kz0WXf/2Td/QAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQAEAAAACwAAAAAdAAyAAAE4hDISau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILBqPyKRyyWw6m4KDVFAJEAyIA8IwCEii0nB48CyBD9QJQSw2fNlicnl0TgPWYYM+6wac9YAGdnMgdW9SCIMCBIdohCiGAAVhgxWRj2aUElkHfRh/gZ6YHpFhBRpncKOFmgCmqHBhqx+RnKIWl7OsUxKTvJ+turuOfmGJFIuNlcIcl3hSBgVYnY2hXMywvxLPbH2pbKfYwNoSVtNbXY1w4eLt7u/w8fLz9PX29/j5+vv8/f7/AAMKHEiQRwQAIfkEABAAAAAsAAAAAHQAMgCDESI6Fy9HJ1NtNXKNPoejRpq3VbvZZd7+ZN39AAAAAAAAAAAAAAAAAAAAAAAAAAAABP8QyEmrvTjrzbv/YCiOZGmeaKqubOu+cCzPdG3feK7vfO//wKBwSCwah4OD8mDIBAYFw9JQGAQqyaV226QEtN2jJKsMewvb9IBCToMr36l40jZLBAg3l63fe99zAHUVAnoIeXJ0fYATcWWBgowAAYhTAleTAmhmdQGen59wkkeDEwRbBRhPfIkcjkyQpRJ+HbIbr3ZGsoVaax62GrixjG0HmLWLSwIWo7qMp0sIIMV6yxVSSqmBsmityMkH1hTYBwTDrdBK0h/UbuIT3Qe+c7LFxxydoKEW6e+kjLyWzMPXLIMAAwj9OfNGi6A3SNMkpcumaiAwiL8kUeJySUIATbBUFE3RB0rUw4WPKATcUinlGHBK7gnb1gwPOE4wjf05WeTipHh6LOaUWZCIT49QyFGxgmXoTpcYo0qdSrWq1atYs2rdyrWr169gw4odS7as2bNoIUUAACH5BAAQAAAALAAAAAB0ADIAghEiOhYtRiBDXTRxjD+JpUebuFCwzmTe/gPrCLrc/jDKSau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILDYOyIPAISAYkobCILBIWq1LYwbLCBSuVkMVzNViyoDAk4wUK9jJrNmC/iYL2YDA4AZgA4CBc2dxCgJWAw9yaIMaZQRQFIyNhEhZawcEknB9lBJlmIkTcAednhCgSaKfnKejhQCYmq+WgYCutEoKkG2blrgXZYeqD1RvsMC+ugp2SHgKegV9f7bGyUfIaqTTpKvXx78LXq3gbN7fkwBNmFFTY3Dn3/Lz9PX29/j5+vv8/f7/AAMKHEiwoMGDCD8kAAA7", "fire": "R0lGODlhdAAyAPMAABEiOkI8PVNEPnNVQZ5rQ8V/Rv+dSu2USfiZSgAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQAEAAAACwAAAAAdAAyAAAE9RDISau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILBqPyKRyyWw6jQKDdDodSKJSwZUqPRysFCxXCn5WxGOwWAtAcwvhcdVsER8KXi97ve0SClRsbVN5eAeCdH0GiHFZintzj4kafBeVlQGRg46TGHZ5XhOXU2wEU40GoKGdimOipK1Uh6iurJtyr5xumrFUtreMuYuKBQQHUwSowbaVdbDAEsdSAcLLrM1nz5jI1b/ZnM66zwCAUsKqB8nX49/D0Irqu9zr4O2Q9dIHvfPe/f7/AAMKHEiwoMGDCBMqXMiwocOHECNKnEixIo4IACH5BAAQAAAALAAAAAB0ADIAgxEiOkM8PVJEPnVWQaNuRMN+Rv+dSvWYSeaQSPmaSgAAAAAAAAAAAAAAAAAAAAAAAAT/EMhJq7046827/2AojmRpnmiqrmzrvnAsz3Rt33iu73zv/8CgcEgsGnMDg3LJXCIoSSe0uTwgCoQAJkptPivMb43blU7IYgC5bCBc1uW0JHyDd9PoKZvprtipcgB0Nn9eekp4TFYIB1QHFoWDFJI0eRyWEpgABE0CfpQboDKaGZqkTQOfZh2iMaRblKQITJ6HBoEZrTCvb7GgjUtatrgYui+RS7WZvqubTAWQe8kWxi7ISspqzEoHBQUIs07CtmzZEuFtddLYw+RdWb3r5gDofWPrBtmm0gip8dLzOCnxd69ZqW177LXzIDCfOoOwmlkKUKBTNIilwCEYV6naGYRpcdDduojoyMIN+5oFQKWqpMllGEmO/GiwokFeGA7otPLQJUqQFQRYpLmOWsxjHmH61AZRZCJ8RpfOwNlyplKrE4TSIiotKtapSZku5eWU6x6vxF6qXcu2rdu3cOPKnUu3rt27ePPq3cu3r9+/gAMLdhsBACH5BAAQAAAALAAAAAB0ADIAgxEiOkI7PVJEPnJUQbZ3Rf+dSvmaSvGWSe2USf2cSgAAAAAAAAAAAAAAAAAAAAAAAAT/EMhJq7046827/2AojmRpnmiqrmzrvnAsz3Rt33iu73zv/8CgcEgsGo/IpHLJVBae0GghMDFAqRLp84AgYClW7bU5EUe/4WnZ/BxU0uJvk/1EjyVpLtxQoavJAGcagnh3Amlua3WAGISNdwBpXwRQiVmQjBSOF44GYZNQApqYmYVQcAhgkJ5WWAFhqaNmsYBwUrSRq54FCL2norJiuE22UbiSVbNypsKZmxbIzFrDuYulwctvq2MCCFAE2tbXl+IX0dV/r5jn4+zQ2+KUT+CKf+Po2ari5wFRwIF0LBEjFc4eO3kF6AFkI5CJu4J2yvULRc5Mw3sYM2rcyLGjx48gFEOKHEmypMmTKFOqXMmypcuXLCMAADs=", "wow": "R0lGODlhdAAyAPMAABEiOicrRkw6W2hGa4lTfahgjtp0qv+Dv/+DvwAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwECAAAh+QQAEAAAACwAAAAAdAAyAAAE/xDISau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILBqPyKRyyWw6gQOENDCJSgeTgBQhoAgKBsPBUMBWt1SJFWEGaKXd5Js9KWwLZ8SBYt/6DWlzbX0IeGpSe0sGUoYAi1IGdZCSiGSPCJESj42XmQB9nkmgEm+LiY6MEgJbgJR0n5NukHoTm0xrqldwslcShHGkj5lrVKtsu4JMc10EmAEHCAQAxJqxfGi8XADNkdDS1EyP0ouRi3ijEncWhGm25Kjn1kuj3rDlqen411O+k4vSdu4VcmLlgLEuVgRAe4UK0zps0xAdjMhlYZslxgrR4sXOFTA3wmkmZOxDihHEJpccVmPlhVUaWL1q/ZHJ8gmhgf3U7cNkqSZNfTcbNWm2pc0ahq78OKtANCZFp00yIng5R5uFL2LGlLkglaqfj0/Cih1LtqzZs2jTql3Ltq3bt3Djyp1Lt67du3jz6t27NwIAIfkEABAAAAAsAAAAAHQAMgCCESI6Ky1JTTpbbkhuh1J8pV6N3HWr/4O/A/8Iutz+MMpJq7046827/2AojmRpnmiqrmzrvnAsz3Rt33iu73zvn4GDUOgQDIWBRnBogAgKBsMhaiAIHsth8XhIMrLT77HZkQ6vjAF30FAPC0Uz9+1lyA/ohXvITh/hC2BkHAVHfQuFfw2JQocKe3NjeQqMB44AlQeAiIZiTB6Qmwp3YXZHk5BMpEKoiqZjDXeTgh60gZENsLdcBF4BmYMAtgpgWgy6u0LBG3d1e3J5Rp+cpw4Ea69IekxnC9LKSsiEnZR8QwQL12/Hrg53wZWHjHvoCupCosLiG6ELZk3rynVT8I0VhFR+AgL4B0BhpUn6pnUoSCYLHIajjjjjEqH/IB5vuiwuBJdxSJ0F+5hpBPCNDaMkFBlUWuZpYEltLTGZZJlyJD4QsgDcS7KHTT9qJCFg81dtKM9GAI7GUtjhniadpUTGk9mT2FJ7ijBqJbeID4iYZjYxbJbQ2AOPk9D+LNmErQNGEDlw+VYPK559cA9yzHXqHNKYDwZQOVnmj809lfI1bDdVItM3jzFTVZHJbcQ5l/wabGDV0t1IB2p+XZEq6c1q4Xj5ApY40rJVHx0MqxUpX+fUtedEiZT3M2XRnlXT5LDqUuvlj1BzMVD8NdS2lpWL6MzY49WOuOlI4N7Au2Sv2TukWg6awpPhVKxQWP+gPZauP/Lr38+/v///GwAGKOCABBZo4IEIJqjgggw26OCDEEYoYQgJAAAh+QQAEAAAACwAAAAAdAAyAIIRIjosLUlOO1xvSG6GUXulXo3edaz/g78D/wi63P4wykmrvTjrzbv/YCiOZGmeaKqubOu+cCzPdG3feK7vfO//wKBwSNQJDshCw4A8CBiE5qAhKBiY10KA2lQymk6oVNc0MI5NAqPQfCoCTDDYuyifweoFG+nGxcMKA3MMfwtwcn9JhG0Lgl2LSDtRSFMKe0hmCmgHdH8GlQGXB5UAk6N6YJkAm3Q4rAtYe26OB3mbgKiYC68KsXyBaTx2AAFJk5WXbpeqhmB9w8Wcx5aMO39bjgRoXoW9wQ5/eQDXANnb3pE8l1OyALrRB6p/pGuP1JQA7e/DO69x6AFodRrj4BIdf+niBLS3A56BaJn2DFgH69sSiw4h3ptYjYhHOEWrkpC7F88BPFzjpIDcNlJdmV8KMPEL2ZEks3wvccnU5YNWky3oGAb99EYUvXJyDgBNOcjHyZK5CBpKFE9OqzeI6oE5aq2pJjlLpyYVCgnkVzBhXUollipClSvxDGiJYJTByZtF8urdy7ev37+AAwseTLiw4cOIEytezLix48eQI0ueLCIBADs="}
+function badgeGM(i){
+ const b=d.brands?.[i]||{}
+ return (b.logo?'<img class=xpBadge alt="" src="data:image/jpeg;base64,'+esc(b.logo)+'"> ':'')+'<span style="border-bottom:3px solid '+esc(b.color||'#60e5dc')+'">'+team(i)+'</span>'
+}
+function divisionSeeds(ranks){
+ const ids=ranks.map(x=>x.i)
+ if(!d.rules.config.divisions||d.rules.config.divisions==='Off')return ids
+ const leaders=[ids[0],ids.find(i=>i%2!==ids[0]%2)]
+ return leaders.concat(ids.filter(i=>!leaders.includes(i)))
+}
+function forecast(){
+ const cfg=d.rules.config,end=cfg.duration-2,now=d.past.length,rank=power(now)
+ if(now>=end)return 'Regular season complete. See the seeded playoff bracket.'
+ const counts=teamIds().map(()=>0),titles=counts.slice(),high=counts.slice(),low=counts.slice()
+ const remaining=Array.from({length:end-now},(_,i)=>vs(d.size,now+i))
+ const cmp=(a,b)=>2*(b.w-a.w)+b.t-a.t||b.total-a.total||a.i-b.i
+ const chance=(a,b)=>a/(a+b)
+ const strength=teamIds().map(i=>{const x=rank.find(z=>z.i===i);return (x.w+2+x.t/2)/(x.l+2+x.t/2)})
+ const pick=(a,b)=>Math.random()<chance(strength[a-1],strength[b-1])?a:b
+ for(let k=0;k<300;k++){
+ const table=rank.map(x=>({...x})).sort((a,b)=>a.i-b.i)
+ for(const matches of remaining){
+ const performance=strength.map(x=>Math.log(x)-Math.log(-Math.log(Math.max(.000001,Math.random()))))
+ for(const [a,b] of matches){const winner=performance[a-1]>performance[b-1]?a:b
+ table[winner-1].w++;table[(a+b-winner)-1].l++}
+ if(withMedian()){
+ const mid=performance.slice().sort((x,y)=>y-x)[d.size/2]
+ performance.forEach((p,i)=>table[i][p>mid?'w':'l']++)
+ }
+ }
+ const seeds=divisionSeeds(table.sort(cmp));seeds.slice(0,4).forEach(i=>counts[i-1]++)
+ titles[pick(pick(seeds[0],seeds[3]),pick(seeds[1],seeds[2]))-1]++
+ }
+ return '<p>300 simulations using win records, remaining opponents and current tiebreakers. Zero simulated wins does not guarantee elimination.</p>'+rank.map(x=>{
+ const games=(end-now)*((cfg.opponents||1)+Number(withMedian())),v=x.w+x.t/2
+ const status=cfg.divisions==='Two'?'':rank.filter(r=>r.w+r.t/2>v+games).length>=4?' · eliminated':rank.filter(r=>r.i!==x.i&&r.w+r.t/2+games>=v).length<4?' · clinched':''
+ return '<p>'+team(x.i)+' · '+Math.round(counts[x.i-1]/3)+'% playoffs · '+Math.round(titles[x.i-1]/3)+'% title'+status+'</p>'}).join('')
+}
+function awardsGM(){
+ const j=d.past.length-1,rec=d.past[j];if(!rec||d.rules.mode!=='Points')return ''
+ const score=p=>sum(rawScore(rec,p,j)),entries=Object.entries(rec.active).flatMap(([i])=>activeFor(rec,+i,j).map(p=>[+i,p,score(p)])).sort((a,b)=>b[2]-a[2])
+ const top=entries[0],pickup=entries.find(([i,p])=>d.wire?.some(w=>+w.owner===i&&w.add===p))
+ let costly=null
+ for(const [i,p,v] of entries){const drop=d.wire?.find(w=>w.drop===p&&w.owner!==i);if(drop){const diff=v-score(drop.add);if(rec.stats[drop.add]&&diff>0&&(!costly||diff>costly.diff))costly={diff,p,i:drop.owner}}}
+ return '<h3>'+period+' '+(j+1)+' awards</h3>'+(top?'<p>Top starter · '+esc(top[1])+' · '+team(top[0])+' · '+top[2]+'</p>':'')+(pickup?'<p>Best waiver starter · '+esc(pickup[1])+' · '+team(pickup[0])+'</p>':'')+(costly?'<p>Costliest drop · '+team(costly.i)+' gave up '+esc(costly.p)+' · '+sum([costly.diff])+' points above the replacement</p>':'')
+}
+function manageGM(a){
+ const cfg=d.rules.config,admin=me===1,playing=['ready','season'].includes(d.stage),v=document.createElement('div')
+ a.before(v)
+ let tools=''
+ if(admin){
+ tools+='<details class=tile><summary>Commissioner dashboard</summary>'
+ if(d.stage==='lobby')tools+='<p>Private by default. Listing makes the name, team names and rules discoverable. Anyone may join until full.</p>'+btn('publishGM',d.listed?'Remove public listing':'List publicly')
+ tools+=input('noticeGM','Announcement or ruling',200)+btn('announceGM','Pin announcement')
+ if(d.names.length>1)tools+='<h4>Transfer ownership</h4><p>Use the incoming owner’s public manager ID. Their team will appear in My teams. The previous owner loses access.</p>'+sel('oldGM',teamIds().slice(1).map(i=>[i,d.names[i-1]]))+input('managerGM','New manager ID',64)+btn('replaceGM','Transfer team')
+ if(playing&&d.rollback)tools+='<h4>Reverse latest roster move</h4><p>Restores all lineups to the moment before the move and clears pending offers and claims. Only within the same lock window.</p>'+input('reasonGM','Reason',140)+btn('undoGM','Reverse move')
+ tools+='</details>'
+ }
+ v.innerHTML='<div id=gmAlerts role=status></div>'+(d.notice?'<p class=gmNote>Commissioner · '+esc(d.notice)+'</p>':'')+'<details class=tile><summary>Alerts & draft sound</summary><p>While this room is open, get reminders for draft turns, injuries, incoming trades and the final hour before lock. Enable desktop notifications when supported.</p>'+btn('alertsGM',localStorage.gmAlert==='yes'?'Disable alerts':'Enable alerts')+btn('soundGM',localStorage.gmSound==='yes'?'Mute chime':'Test & enable chime')+'</details>'+tools
+ on('alertsGM',async()=>{localStorage.gmAlert=localStorage.gmAlert==='yes'?'no':'yes';if(localStorage.gmAlert==='yes'&&'Notification' in window)try{await Notification.requestPermission()}catch{}render()})
+ on('soundGM',()=>{localStorage.gmSound=localStorage.gmSound==='yes'?'no':'yes';if(localStorage.gmSound==='yes'){audioGM??=new AudioContext();audioGM.resume();ring()}render()})
+ on('publishGM',()=>call('publish',{listed:d.listed?'no':'yes'}));on('announceGM',()=>call('announce',{text:$('noticeGM').value}))
+ on('replaceGM',()=>{if(confirm('Transfer this team and remove the current manager?'))call('replace',{slot:+$('oldGM').value,manager:$('managerGM').value.trim()})})
+ on('undoGM',()=>{if(confirm('Reverse the latest roster move and reset pending offers and claims?'))call('undo',{text:$('reasonGM').value})})
+ const chat=$('chat')
+ if(chat){
+ chat.insertAdjacentHTML('afterend','<div class=gmLine>'+Object.keys(stickers).map(k=>btn('gif'+k,k.toUpperCase())).join('')+'</div>'+Object.entries(d.reactions||{}).map(([i,k])=>team(+i)+' '+(matchMedia('(prefers-reduced-motion: reduce)').matches?esc(k):'<img class=gmGif alt="'+esc(k)+'" src="data:image/gif;base64,'+stickers[k]+'">')).join(' '))
+ Object.keys(stickers).forEach(kind=>on('gif'+kind,()=>call('reaction',{kind})))
+ }
+ if(!playing&&d.stage!=='final')return
+ if(playing&&cfg.trades!=='Off'&&d.past.length<cfg.deadline){
+ const last=d.block?.[me]
+ v.insertAdjacentHTML('beforeend','<details class=tile><summary>Trade block</summary>'+Object.entries(d.block||{}).filter(([i,x])=>rosterOf(+i).includes(x.player)).map(([i,x])=>'<p>'+team(+i)+' · '+esc(x.player)+' · wants '+esc(x.want||'offers')+'</p>').join('')+sel('sellGM',[['','Remove listing'],...rosterOf(me).map(p=>[p,p])],last?.player)+input('wantGM','Looking for',70)+btn('blockGM','Update listing')+'</details>')
+ on('blockGM',()=>call('block',{player:$('sellGM').value,want:$('wantGM').value}))
+ }
+ if(cfg.divisions==='Two')v.insertAdjacentHTML('beforeend','<details><summary>Division standings · W–L–T</summary>'+[1,0].map(i=>'<h4>'+esc(i?cfg.east:cfg.west)+'</h4>'+power(d.past.length).filter(x=>x.i%2===i).map(x=>team(x.i)+' · '+[x.w,x.l,x.t].join('–')).join('<br>')).join('')+'</details>')
+ if(cfg.playoffs==='yes'){v.insertAdjacentHTML('beforeend','<details id=oddsGM><summary>Playoff predictor</summary><div></div></details>');const el=$('oddsGM');el.ontoggle=()=>{if(el.open&&el.isConnected)el.lastChild.innerHTML=forecast()}}
+ for(const p of rosterOf(me))if(injury[p])alertGM(room+p,p+' · '+injury[p])
+ for(const x of d.offers||[])if(x.b===me&&x.status==='pending')alertGM(room+x.id,d.title+' · Offer for '+x.get)
+}
+function jumpGM(){
+ const tabs=[['Scores','#actionF'],['Lineup','#start0'],['Waivers','#waiveAdd'],['Trades','#giveF'],['Chat','#chat'],['Rules','#noticeGM']].filter(([_,q])=>box.querySelector(q))
+ const nav=document.createElement('nav');nav.className='gmNav';nav.innerHTML=tabs.map(([name],i)=>btn('jump'+i,name)).join('');$('fmsg').after(nav)
+ tabs.forEach(([,q],i)=>on('jump'+i,()=>{const x=box.querySelector(q);if(x.closest('details'))x.closest('details').open=true;x.scrollIntoView({block:'center'})}))
+}
+
 function lobby(){
  d=null;me=0;room=''
  const saved=Object.entries(JSON.parse(localStorage.getItem(key)||'{}'))
  frame('Our GM · Fantasy '+(fb?'Football':'Basketball'),'<p>'+(fb?'Weekly head-to-head · 2–12 teams · up to 18 weeks':'New opponent every day · 4–12 teams · daily by default')+'</p><p>Snake draft · customizable flex rosters, scoring and trade rules. Game stats with commissioner corrections and optional automatic finalization. No entry fee.</p><div class=tile>'+btn('newL','Create a league','accent')+' <strong>or</strong> '+input('invite','Invite code',16)+' '+btn('look','View league')+'</div>'+saved.map(([k,v])=>btn('r'+k,v+' · '+k)).join(' ')+'<details><summary>Manager access & recovery</summary><p>Your browser remembers your teams. Save your private key and league codes before changing devices. Anyone with the key can act as you. Only share the league invite.</p>'+btn('backup','Copy private key')+' <input type=password autocomplete=off id="recover" aria-label="Private manager key" placeholder="Private manager key">'+btn('restoreM','Switch manager')+'</details>')
- beat();box.insertAdjacentHTML('beforeend',guide());const spot=document.createElement('div');box.append(spot);leaders(base(0),spot,true)
+ beat();clubLobby();box.insertAdjacentHTML('beforeend',guide());const spot=document.createElement('div');box.append(spot);leaders(base(0),spot,true)
  on('backup',()=>copy(secret));on('restoreM',()=>{const v=$('recover').value.trim();if(!/^[a-f0-9]{64}$/.test(v))return warn('Check your manager key.');if(confirm('Have you saved your current key? This switches both sports.')){localStorage.setItem('scopeManager',v);init();lobby()}})
  on('newL',()=>editor(false));on('look',()=>call('view',{},$('invite').value.trim().toUpperCase()));saved.forEach(([k])=>on('r'+k,()=>call('view',{},k)))
 }
@@ -132,7 +326,7 @@ function extras(a){
  on('cancelClaim',()=>call('waiver',{cancel:'yes'}))
  on('claimF',()=>call('waiver',{bid:+($('bidF')?.value||0),player:$('waiveAdd').value,drop:$('waiveDrop').value}))
 }
-function bracket(){return power(d.rules.config.duration-2).map(x=>x.i)}
+function bracket(){return divisionSeeds(power(d.rules.config.duration-2))}
 function median(rows){const a=rows.flatMap(r=>r.slice(2)).sort((a,b)=>a-b);return (a[a.length/2]+a[a.length/2-1])/2}
 function withMedian(){return d.rules.config.median==='yes'&&d.rules.mode==='Points'}
 function playoff(j){return d.rules.config.playoffs==='yes'&&j>=d.rules.config.duration-2}
@@ -142,6 +336,7 @@ function matchups(j){
  if(j===cut)return [[seeds[0],seeds[3]],[seeds[1],seeds[2]]]
  if(!d.past[cut])return []
  const semi=results(d.past[cut],cut)
+ if(d.rules.config.consolation==='Off')return [winner(semi).sort((a,b)=>seeds.indexOf(a)-seeds.indexOf(b))]
  return [winner(semi),semi.map(([u,v,x,y])=>x>=y?v:u)].map(row=>row.sort((a,b)=>seeds.indexOf(a)-seeds.indexOf(b)))
 }
 function guide(){
@@ -156,11 +351,11 @@ const configPlus=cfg=>{
  const c={...settingsPlus,...cfg}
  const pick=(label,key,items)=>'<label>'+label+' '+sel('xp'+key,items.map(x=>[x,x]),c[key])+'</label>'
  const num=(label,key,max)=>'<label>'+label+' <input id="xp'+key+'" type=number min=0 max="'+max+'" step=1 value="'+Number(c[key])+'"></label>'
- return '<details class=tile open><summary>Commissioner control center</summary><div class=grid2>'+pick('Competition','format',['Classic','Best ball','Guillotine','Tournament','Postseason'])+num('Opponents per matchup','opponents',11)+num('Salary cap · credits (0 off)','budget',5000)+num('Blind waiver budget (0 rolling)','faab',10000)+num('Keepers (0 redraft)','keep',17)+pick('One injured reserve slot','ir',['no','yes'])+'</div><button id="allVs" type=button>Everyone vs everyone</button><button id="dynasty" type=button>Dynasty · keep all but one</button><p>Best ball uses your highest scoring players each period. Guillotine eliminates the lowest scorer each round, with later draft slots losing ties. Both use points. Tournament and postseason use the final two matchups for a top-four bracket with a third-place game. Use a playoff start date for postseason play.</p><p>Cap prices are game credits from a preseason production ranking, fixed for this build. Reserve one credit per unfilled spot. Set keepers below roster size.</p><label>Required starting positions <input id=xpSlots value="'+esc(c.slots.join(' '))+'" placeholder="'+(fb?'QB RB WR TE FLEX SUPER K DST':'PG SG SF PF C UTIL')+'"></label><small>Enter one per starter or leave blank for all utility. '+(fb?'FLEX = RB/WR/TE. SUPER also allows a QB. DST = team defense.':'Use PG, SG, SF, PF, C, G, F or UTIL. Players use their listed primary position.')+' Best ball uses utility only. Bench size equals roster size minus starters.</small></details>'
+ return '<details class=tile open><summary>Commissioner control center</summary><div class=grid2>'+pick('Divisions','divisions',['Off','Two'])+pick('Third-place playoff','consolation',['On','Off'])+'<label>Odd draft slots <input maxlength=18 id=eastGM value="'+esc(c.east||'East')+'"></label><label>Even draft slots <input maxlength=18 id=westGM value="'+esc(c.west||'West')+'"></label><label>Trophy name <input maxlength=30 id=cupGM value="'+esc(c.cup||'Full Scope Cup')+'"></label><small>With two divisions, division winners earn the top two playoff seeds. Next two qualify by record. Enable playoffs below. A timed draft automatically picks by position and salary value on the next minute check.</small>'+pick('Competition','format',['Classic','Best ball','Guillotine','Tournament','Postseason'])+num('Opponents per matchup','opponents',11)+num('Salary cap · credits (0 off)','budget',5000)+num('Blind waiver budget (0 rolling)','faab',10000)+num('Keepers (0 redraft)','keep',17)+pick('One injured reserve slot','ir',['no','yes'])+'</div><button id="allVs" type=button>Everyone vs everyone</button><button id="dynasty" type=button>Dynasty · keep all but one</button><p>Best ball uses your highest scoring players each period. Guillotine eliminates the lowest scorer each round, with later draft slots losing ties. Both use points. Tournament and postseason use the final two matchups for a top-four bracket with a third-place game. Use a playoff start date for postseason play.</p><p>Cap prices are game credits from a preseason production ranking, fixed for this build. Reserve one credit per unfilled spot. Set keepers below roster size.</p><label>Required starting positions <input id=xpSlots value="'+esc(c.slots.join(' '))+'" placeholder="'+(fb?'QB RB WR TE FLEX SUPER K DST':'PG SG SF PF C UTIL')+'"></label><small>Enter one per starter or leave blank for all utility. '+(fb?'FLEX = RB/WR/TE. SUPER also allows a QB. DST = team defense.':'Use PG, SG, SF, PF, C, G, F or UTIL. Players use their listed primary position.')+' Best ball uses utility only. Bench size equals roster size minus starters.</small></details>'
 }
 function xpRead(){
  const v=k=>$('xp'+k).value
- return {format:v('format'),opponents:+v('opponents'),budget:+v('budget'),faab:+v('faab'),ir:v('ir'),keep:+v('keep'),slots:v('Slots').trim().toUpperCase().split(/[, ]+/).filter(Boolean)}
+ return {east:$('eastGM').value,west:$('westGM').value,cup:$('cupGM').value,divisions:v('divisions'),consolation:v('consolation'),format:v('format'),opponents:+v('opponents'),budget:+v('budget'),faab:+v('faab'),ir:v('ir'),keep:+v('keep'),slots:v('Slots').trim().toUpperCase().split(/[, ]+/).filter(Boolean)}
 }
 function xpValidate(cfg,mode,n){
  if(['Best ball','Guillotine'].includes(cfg.format)&&mode!=='Points')return 'Choose points scoring for this format.'
@@ -192,7 +387,7 @@ function lineup(roster,cfg){
  return i<0?null:left.splice(i,1)[0]
  }).filter(Boolean)
 }
-function note(p){return esc(p)+' · '+esc(profile(p)[0])+' · '+playerCost(p)+' cr'+(injury[p]?' · ⚠ '+esc(injury[p]):'')}
+function note(p){return photo(p)+esc(p)+' · '+esc(profile(p)[0])+' · '+playerCost(p)+' cr'+(injury[p]?' · ⚠ '+esc(injury[p]):'')}
 function teamIds(){return d.names.map((_,i)=>i+1)}
 function vs(n,j){
  if(d.rules.config.format==='Guillotine')return []
@@ -270,7 +465,7 @@ function gameCenter(j){
  const scores=results(d,j);const match=pairsNow.map(([a,b])=>{
  const x=totals[a-1],y=totals[b-1],row=scores.find(v=>v[0]===a&&v[1]===b)
  const pct=Math.max(0,Math.min(100,50+50*(row[2]-row[3])/Math.max(1,Math.abs(row[2])+Math.abs(row[3]))))
- return '<div class="tile matchF"><div class=rowX>'+team(a)+' <b>'+row[2]+' – '+row[3]+'</b> '+team(b)+'</div><div class=scoreTrack><i style="width:'+pct+'%"></i></div>'+(pts?'<small>Estimate '+x.proj+' – '+y.proj+' · '+(x.proj===y.proj?'Even':team(x.proj>y.proj?a:b)+' favored')+'</small>':'')+'</div>'
+ return '<div class="tile matchF"><div class=rowX>'+badgeGM(a)+' <b>'+row[2]+' – '+row[3]+'</b> '+badgeGM(b)+'</div><div class=scoreTrack><i style="width:'+pct+'%"></i></div>'+(pts?'<small>Estimate '+x.proj+' – '+y.proj+' · '+(x.proj===y.proj?'Even':team(x.proj>y.proj?a:b)+' favored')+'</small>':'')+'</div>'
  })
  return '<h3>Game center · '+period+' '+(j+1)+'</h3><small>Scores refresh with league data. Estimates use reported totals plus one typical game per pending player. They exclude schedule and minutes remaining.</small>'+(cfg.format==='Guillotine'?survivors(j).alive.map(i=>'<p>'+team(i)+' · '+totals[i-1].score+'</p>').join(''):match.join(''))+'<details><summary>Player breakdown</summary>'+teamIds().map(i=>'<h3>'+team(i)+'</h3>'+activeFor(d,i,j).map(p=>'<p>'+esc(p)+' · '+(d.stats[p]?(pts?sum(rawScore(d,p,j))+' pts':'Recorded'):'Pending')+'</p>').join('')).join('')+'</details>'
 }
@@ -286,7 +481,7 @@ function beat(){
  const id=++request,root=$('nickBoard')
  root.textContent='Loading…'
  try{
- const x=await rpc('beat',{next,...list?{list}:{}})
+ const x=await rpc('beat',{next,...list?{list}:{}});if(!poolData.length){const feed=await rpc('feed');poolData=feed.pool||[]}
  if(id!==request||!root.isConnected)return
  if(x.error){root.textContent=x.error;return}
  const total=players=>sum(players.flatMap(p=>(x.games?.[p]||[]).map(v=>sum(score(v,base(0))))))
@@ -356,7 +551,7 @@ function hub(a,j,open){
  const free=poolData.map(x=>x[0]).filter(p=>!d.picks.includes(p)&&!Object.values(d.reserve||{}).includes(p)&&!isOut(p)).sort((x,y)=>(values[y]?.v||0)-(values[x]?.v||0))
  const weak=[...mine].sort((a,b)=>estimate(a)-estimate(b))[0],fit=p=>(!c.budget||costOf(me)-playerCost(weak)+playerCost(p)<=c.budget)&&(!c.slots?.length||profile(p)[0]===profile(weak)[0])
  const add=free.find(p=>fit(p)&&estimate(p)>estimate(weak)),target=d.picks.filter(p=>!mine.includes(p)&&fit(p)&&estimate(p)>estimate(weak)).sort((p,q)=>estimate(p)-estimate(q))[0]
- v.innerHTML=(final?'<div class="xpBanner xpWin"><h2>🏆 Season '+(d.yr||1)+' champion</h2>'+team(hall())+'</div>':'<details open><summary>Game center · '+esc(c.format||'Classic')+'</summary>'+gameCenter(j)+'</details>')+'<details class=tile><summary>Newsroom & power rankings</summary>'+recaps()+'</details>'
+ v.innerHTML=(final?'<div class="xpBanner xpWin gmWin"><h2>🏆 '+esc(c.cup||'Full Scope Cup')+' · Season '+(d.yr||1)+' champion</h2>'+team(hall())+'</div>':'<details open><summary>Game center · '+esc(c.format||'Classic')+'</summary>'+gameCenter(j)+'</details>')+'<details class=tile><summary>Newsroom & power rankings</summary>'+awardsGM()+recaps()+'</details>'
  if(j){
  const last=d.past[j-1],order=teamIds().map(i=>[i,d.rules.mode==='Points'?points(last,i,j-1):sum(results(last,j-1).map(([u,w,x,y])=>u===i?x:w===i?y:0))]).sort((a,b)=>b[1]-a[1]),val=order.find(([i])=>i===me)[1],rank=order.findIndex(x=>x[1]===val)+1
  const lines=['OUR GM / '+sport,d.title,d.names[me-1],period+' '+j+'  •  Grade '+['A','B','C','D'][Math.floor(4*(rank-1)/d.size)],'#'+rank+'  /  '+val+(d.rules.mode==='Points'?' points':' category wins'),final?'Champion • '+d.names[hall()-1]:'THE FULL SCOPE']
@@ -427,7 +622,7 @@ function leaders(r,where,standalone=false){
  if(standalone)where.append(el);else $('actionF').before(el)
  function filter(){
  let list=board.filter(p=>($('topPos').value==='Overall'||p.pos.includes($('topPos').value))).map((p,i)=>({...p,num:i+1})).filter(p=>p.name.toLowerCase().includes($('rankQ').value.trim().toLowerCase())).slice(0,20)
- $('rankList').innerHTML=list.map(p=>'<div class=rowX><span><strong>'+p.num+'</strong> '+esc(p.name)+'<br><small>'+esc(p.pos.join('/'))+' · '+p.gp+' games'+(injury[p.name]?' · ⚠ '+esc(injury[p.name]):'')+(d?.picks?.includes(p.name)?' · '+team(owner(d.picks.indexOf(p.name))):'')+'</small></span><b>'+p.v.toFixed(2)+'</b></div>').join('')||'No matching players with statistics.'
+ $('rankList').innerHTML=list.map(p=>'<div class=rowX>'+photo(p.name)+'<span><strong>'+p.num+'</strong> '+esc(p.name)+'<br><small>'+esc(p.pos.join('/'))+' · '+p.gp+' games'+(injury[p.name]?' · ⚠ '+esc(injury[p.name]):'')+(d?.picks?.includes(p.name)?' · '+team(owner(d.picks.indexOf(p.name))):'')+'</small></span><b>'+p.v.toFixed(2)+'</b></div>').join('')||'No matching players with statistics.'
  }
  $('topPos').onchange=filter;$('rankQ').oninput=filter;filter()
 }
@@ -584,7 +779,7 @@ function render(){
  on('backF',lobby);on('reloadF',()=>call('view'));on('copyF',()=>copy(room))
  const a=$('actionF');leaders(r,box)
  if(!me){a.innerHTML=d.stage==='lobby'?input('nameF','Team name',24)+btn('joinF','Join league','accent'):'Draft already started.';on('joinF',()=>call('join',{name:$('nameF').value}));return}
- social(a)
+ social(a);manageGM(a)
  if(d.stage==='lobby'){
  a.innerHTML='<p>'+d.names.length+' of '+d.size+' teams joined. Share your invite code. Refresh to see new teams. Draft order follows join order.</p>'+(me===1?btn('editF','Edit scoring')+(d.size===d.names.length?btn('draftF','Begin snake draft','accent'):''):'')
  on('editF',()=>editor(true));on('draftF',()=>{if(confirm('Lock scoring and begin the draft?'))call('draft')});return
@@ -592,6 +787,7 @@ function render(){
  if(d.stage==='draft'){
  const i=d.picks.length,until=Date.parse(d.tick)+cfg.clock*60000,can=owner(i)===me||me===1&&cfg.clock>0&&Date.now()>=until
  a.innerHTML='<h3 class=xpWin>Pick '+(i+1)+' / '+d.size*cfg.rounds+' · '+team(owner(i))+' on the clock</h3>'+esc(cfg.slots?.join(' ')||'Utility')+(cfg.budget?' · '+costOf(owner(i))+' / '+cfg.budget+' credits':'')+(cfg.clock?'Timer ends '+new Date(until).toLocaleString()+' · Refresh for commissioner override.<br>':'')+(can?input('searchF','Search name, team or position',60)+'<div id="poolF"></div>':'Refresh for the latest pick.')+'<h3>Draft log</h3>'+d.picks.map((p,j)=>'<div>'+(j+1)+'. '+team(owner(j))+' · '+esc(p)+'</div>').reverse().join('')
+ a.insertAdjacentHTML('afterbegin','<div id=timeGM></div>');reminder();if(owner(i)===me)ring()
  if(!can)return
  const pool=(poolData.length?poolData:fb?baseline.players.filter(p=>['QB','WR','RB','TE'].includes(p[2])).map(p=>[p[1],p[2],p[0]]):s.roster.map(p=>[p.name,sheet(p)?.[2],sheet(p)?.[0]||p.owner])).filter(p=>!d.picks.includes(p[0])).sort((a,b)=>(values[a[0]]?.rank||9999)-(values[b[0]]?.rank||9999))
  function filter(){const rows=pool.filter(p=>p.join(' ').toLowerCase().includes($('searchF').value.toLowerCase().trim())).slice(0,24)
@@ -599,7 +795,7 @@ function render(){
  rows.forEach((p,j)=>on('pF'+j,()=>{if(confirm('Draft '+p[0]+'?'))call('pick',{turn:i,player:p[0]})}))}
  $('searchF').oninput=filter;filter();return
  }
- season(a)
+ season(a);jumpGM()
 }
 function pairs(n,round){
  const a=Array.from({length:n},(_,i)=>i+1)
@@ -670,7 +866,7 @@ on('fantasyOpen',async()=>{
  window.scopeFeed??={}
  window.scopeFeed[sport]=live
  window.scopeFeed.date=out.updated.slice(0,10)
- if(!d&&$('topPos')&&!dirty&&!$('invite')?.value)lobby()
+ if(!d&&$('topPos')&&!dirty&&!$('invite')?.value&&!box.querySelector('.xpBanner[open]')){rankings(base(0));$('topPos').onchange()}
  }
  }
  }catch{if(!d)warn('Live injury reports unavailable. Check your connection.')}
@@ -679,12 +875,13 @@ let dirty=false
 box.addEventListener('input',()=>dirty=true)
 box.addEventListener('close',()=>{d=null;dirty=false;loadId++})
 setInterval(async()=>{
- if(!box.open||!d||document.hidden||busy||dirty||!me||!['season','draft','lobby'].includes(d.stage))return
+ if(!box.open||!d||document.hidden||busy||(dirty&&d.stage!=='draft')||!me||!['season','draft','lobby'].includes(d.stage))return
  const was=d,oldRoom=room
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act:'view',room:oldRoom,payload:{}})
- if(busy||dirty||d!==was||!box.open||oldRoom!==room||!out.data||!out.me||JSON.stringify(out.data)===JSON.stringify(d))return
+ if(busy||(dirty&&d.stage!=='draft')||d!==was||!box.open||oldRoom!==room||!out.data||!out.me||JSON.stringify(out.data)===JSON.stringify(d))return
  const y=box.scrollTop;d=out.data;me=out.me;render();box.scrollTop=y
  }catch{warn('Live refresh unavailable. Use Refresh to retry.')}
-},30000)
+},12000)
+if(new URLSearchParams(location.search).get("fantasy")==="1")$("fantasyOpen").click()
 })()
