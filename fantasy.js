@@ -403,6 +403,7 @@ const profile=p=>meta[p]||[values[p]?.pos?.[0]||'—',1]
 const playerCost=p=>profile(p)[1]
 const isOut=p=>/out|injured reserve|suspension|inactive/i.test(injury[p]||'')
 function estimate(p){
+ if(p.endsWith(' QBs'))return Math.max(0,...poolData.filter(x=>x[3]===p.split(' ')[0]&&x[1]==='QB'&&x[0]!==p).map(x=>estimate(x[0])))
  const v=values[p]
  if(isOut(p)||!v)return 0
  const avg=board.filter(x=>x.pos.includes(v.pos[0])).slice(0,30)
@@ -485,6 +486,7 @@ function recaps(){
  const losses=(d.deals||[]).map(x=>{const amt=p=>values[p]?.v||0;const diff=amt(x.give)+amt(x.addA)-amt(x.get)-amt(x.addB);return [diff>=0?x.a:x.b,Math.abs(diff)]}).sort((a,b)=>b[1]-a[1])
  return '<h3>'+period+' '+n+' · League newsroom</h3><p>'+team(rank[0].i)+' leads the regular-season table. '+(close?'Closest game · '+team(close[0])+' '+close[2]+' – '+close[3]+' '+team(close[1])+'. ':'')+(n>1&&upset&&at(upset[0])>at(upset[1])?'Biggest upset · '+team(upset[0])+' beat '+team(upset[1])+'.':'')+'</p><p>Largest margin · '+team(best.a)+' by '+sum([best.margin])+' in '+period+' '+(best.j+1)+'. '+(losses.length?'Steepest trade cost at current values · '+team(losses[0][0])+' gave up '+sum([losses[0][1]])+' more per game.':'')+'</p><h3>Power rankings</h3>'+rank.map((x,i)=>'<div class=rowX><strong>#'+(i+1)+' '+team(x.i)+'</strong> '+x.w+'–'+x.l+'–'+x.t+' · '+(n===1?'Opening rank':at(x.i)>i?'Up '+(at(x.i)-i):at(x.i)<i?'Down '+(i-at(x.i)):'Holding steady')+'</div>').join('')
 }
+fc.textContent+='#fantasyRoom .scoreTrack i{animation:arRise .75s ease-out}#fantasyRoom meter{accent-color:#75f4dd;width:88px}#fantasyRoom .matchF{background:linear-gradient(125deg,#142d44,#17182d);border:1px solid #8fffe635}'
 function gameCenter(j){
  const cfg=d.rules.config
  const pts=d.rules.mode==='Points'
@@ -495,10 +497,11 @@ function gameCenter(j){
  const pairsNow=cfg.format==='Guillotine'?[]:matchups(j)
  const scores=results(d,j);const match=pairsNow.map(([a,b])=>{
  const x=totals[a-1],y=totals[b-1],row=scores.find(v=>v[0]===a&&v[1]===b)
- const pct=Math.max(0,Math.min(100,50+50*(row[2]-row[3])/Math.max(1,Math.abs(row[2])+Math.abs(row[3]))))
- return '<div class="tile matchF"><div class=rowX>'+badgeGM(a)+' <b>'+row[2]+' – '+row[3]+'</b> '+badgeGM(b)+'</div><div class=scoreTrack><i style="width:'+pct+'%"></i></div>'+(pts?'<small>Estimate '+x.proj+' – '+y.proj+' · '+(x.proj===y.proj?'Even':team(x.proj>y.proj?a:b)+' favored')+'</small>':'')+'</div>'
+ const scale=Math.max(5,.15*(Math.abs(x.proj)+Math.abs(y.proj)))
+ const pct=pts?Math.max(1,Math.min(99,Math.round(100/(1+Math.exp((y.proj-x.proj)/scale))))):Math.round(100*(row[2]+1)/(row[2]+row[3]+2))
+ return '<div class="tile matchF"><div class=rowX>'+badgeGM(a)+' <b>'+row[2]+' – '+row[3]+'</b> '+badgeGM(b)+'</div><div class=scoreTrack><i style="width:'+pct+'%"></i></div>'+(pts?'<small>Illustrative win chance · '+team(a)+' '+pct+'% / '+team(b)+' '+(100-pct)+'%<br>Estimate '+x.proj+' – '+y.proj+' · '+(x.proj===y.proj?'Even':team(x.proj>y.proj?a:b)+' favored')+'</small>':'')+'</div>'
  })
- return '<h3>Game center · '+period+' '+(j+1)+'</h3><small>Scores refresh with league data. Estimates use reported totals plus one typical game per pending player. They exclude schedule and minutes remaining.</small>'+(cfg.format==='Guillotine'?survivors(j).alive.map(i=>'<p>'+team(i)+' · '+totals[i-1].score+'</p>').join(''):match.join(''))+'<details><summary>Player breakdown</summary>'+teamIds().map(i=>'<h3>'+team(i)+'</h3>'+activeFor(d,i,j).map(p=>'<p>'+esc(p)+' · '+(d.stats[p]?(pts?sum(rawScore(d,p,j))+' pts':'Recorded'):'Pending')+'</p>').join('')).join('')+'</details>'
+ return '<h3>Game center · '+period+' '+(j+1)+'</h3><small>Scores refresh with league data. Estimates use reported totals plus one typical game per pending player. They exclude schedule and minutes remaining. Points win estimates use a logistic curve with a spread of 15% of combined projected totals (minimum 5). Category bars show relative category leads. These estimates are uncalibrated.</small>'+(cfg.format==='Guillotine'?survivors(j).alive.map(i=>'<p>'+team(i)+' · '+totals[i-1].score+'</p>').join(''):match.join(''))+'<details><summary>Player breakdown</summary>'+teamIds().map(i=>'<h3>'+team(i)+'</h3>'+activeFor(d,i,j).map(p=>'<p>'+esc(p)+' · '+(d.stats[p]?(pts?sum(rawScore(d,p,j))+' pts':'Recorded'):'Pending')+'</p>').join('')).join('')+'</details>'
 }
 fc.textContent+='.scoreTrack{background:#ff7293;height:5px;margin:10px 0}.scoreTrack i{background:#66f8df;display:block;height:100%;transform-origin:left}.xpBanner{padding:18px;background:linear-gradient(112deg,#183653,#702048);border-radius:16px;margin:12px auto}.xpBadge{width:36px;height:36px;border-radius:50%;vertical-align:middle;object-fit:cover} @media(prefers-reduced-motion:no-preference){.scoreTrack i,.xpWin{animation:xpReveal .7s ease-out}@keyframes xpReveal{from{opacity:.1;transform:scale(.75)}}}'
 const rpc=(act,payload={})=>requestData('scope_club',{sport_id:sport,secret,room,act,payload})
@@ -521,7 +524,7 @@ function beat(){
  on('saveN',()=>{const picks=integers(0,4).map(([i])=>$('np'+i).value);if(!picks.includes('')&&new Set(picks).size===5)load(next,picks);else warn('Choose five different players.')})
  }catch{root.textContent='Challenge unavailable. Try again.'}
  }
- panel.ontoggle=()=>{if(panel.open&&!request)load('no')}
+ panel.ontoggle=()=>{if(panel.open&&!request)load('no')};if(new URLSearchParams(location.search).has('beat')){panel.open=true;requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}))}
  on('thisN',()=>load('no'));on('nextN',()=>load('yes'))
 }
 function social(a){
@@ -582,7 +585,14 @@ function hub(a,j,open){
  const free=poolData.filter(row=>selectable(row,d.rules.config)).map(x=>x[0]).filter(p=>!d.picks.includes(p)&&!Object.values(d.reserve||{}).includes(p)&&!isOut(p)).sort((x,y)=>(values[y]?.v||0)-(values[x]?.v||0))
  const weak=[...mine].sort((a,b)=>estimate(a)-estimate(b))[0],fit=p=>(!c.budget||costOf(me)-playerCost(weak)+playerCost(p)<=c.budget)&&(!c.slots?.length||profile(p)[0]===profile(weak)[0])
  const add=free.find(p=>fit(p)&&estimate(p)>estimate(weak)),target=d.picks.filter(p=>!mine.includes(p)&&fit(p)&&estimate(p)>estimate(weak)).sort((p,q)=>estimate(p)-estimate(q))[0]
- v.innerHTML=(final?'<div class="xpBanner xpWin gmWin"><h2>🏆 '+esc(c.cup||'Full Scope Cup')+' · Season '+(d.yr||1)+' champion</h2>'+team(hall())+'</div>':'<details open><summary>Game center · '+esc(c.format||'Classic')+'</summary>'+gameCenter(j)+'</details>')+'<details class=tile><summary>Newsroom & power rankings</summary>'+awardsGM()+recaps()+'</details>'
+ v.innerHTML=(final?'<div class="xpBanner xpWin gmWin"><h2>🏆 '+esc(c.cup||'Full Scope Cup')+' · Season '+(d.yr||1)+' champion</h2>'+team(hall())+'</div>':'<details open><summary>Game center · '+esc(c.format||'Classic')+'</summary><div id=liveGMStats>'+gameCenter(j)+'</div></details>')+'<details class=tile><summary>Newsroom & power rankings</summary>'+awardsGM()+recaps()+'</details>'
+ if(!bb&&!final){
+ const protectedGM=!!d.protection?.[me]
+ v.insertAdjacentHTML('beforeend','<details class=tile><summary>Injury protection · '+(protectedGM?'ON':'OFF')+'</summary><p>In the last ten minutes before lineup lock, replace starters reported out, inactive, suspended or on injured reserve with the highest-priced unflagged bench player at the same primary position. No waiver moves. Requires an injury feed checked within 24 hours.</p>'+btn('autoCover',protectedGM?'Turn off':'Enable for my team')+(d.lastCover?.[me]?'<p>Last replacement · '+esc(d.lastCover[me])+'</p>':'')+'</details>')
+ on('autoCover',()=>call('protect',{enabled:protectedGM?'no':'yes'}))
+ }
+ const rankNow=teamIds().map(i=>({i,total:sum(rosterOf(i).map(estimate))})).sort((a,b)=>b.total-a.total)
+ v.insertAdjacentHTML('beforeend','<details class=tile><summary>Roster grades & player tracker</summary><p>Relative roster depth using per-game estimates for the full current roster, including bench players. Grades change with roster moves.</p>'+rankNow.map(({i,total},n)=>'<p><strong>'+['A','B','C','D'][Math.floor(n*4/d.size)]+'</strong> · '+team(i)+' · '+total+'</p>').join('')+'<h3>My starters</h3>'+activeFor(d,me,j).map(p=>'<p>'+note(p)+' · '+(d.stats[p]?sum(rawScore(d,p,j))+' reported points':'Pending')+'</p>').join('')+'</details>')
  if(j){
  const last=d.past[j-1],order=teamIds().map(i=>[i,d.rules.mode==='Points'?points(last,i,j-1):sum(results(last,j-1).map(([u,w,x,y])=>u===i?x:w===i?y:0))]).sort((a,b)=>b[1]-a[1]),val=order.find(([i])=>i===me)[1],rank=order.findIndex(x=>x[1]===val)+1
  const lines=['OUR GM / '+sport,d.title,d.names[me-1],period+' '+j+'  •  Grade '+['A','B','C','D'][Math.floor(4*(rank-1)/d.size)],'#'+rank+'  /  '+val+(d.rules.mode==='Points'?' points':' category wins'),final?'Champion • '+d.names[hall()-1]:'THE FULL SCOPE']
@@ -658,12 +668,12 @@ function leaders(r,where,standalone=false){
  $('topPos').onchange=filter;$('rankQ').oninput=filter;filter()
 }
 function gradeTrade(a,b,x,y){
- const val=p=>values[p]?.v
+ const val=p=>p.endsWith(' QBs')?estimate(p):values[p]?.v
  if([...x,...y].some(p=>val(p)==null))return {html:'Ungraded · missing player statistics.',gap:Infinity}
  const give=sum(x.map(val)),get=sum(y.map(val)),delta=+(get-give).toFixed(2),gap=Math.abs(delta),fair=gap<=Math.max(.5,.05*Math.max(Math.abs(give),Math.abs(get)))
  const verdict=fair?'Balanced':team(delta>0?a:b)+' wins · '+team(delta>0?b:a)+' loses'
  const rate=n=>fair?'B':n>0?'A':gap>Math.max(Math.abs(get),Math.abs(give))*.25?'D':'C'
- return {gap,fair,html:'<strong>'+verdict+'</strong><br>'+team(a)+' · '+rate(delta)+' · '+(delta>0?'+':'')+delta+' '+metric()+'<br>'+team(b)+' · '+rate(-delta)+' · '+(delta<0?'+':'')+(-delta)+' '+metric()+'<br><small>Outgoing '+give+' · Incoming '+get+' · Balanced within 5% or 0.5. Based on per-game production, excluding bonuses, manual entries and injuries.</small>'}
+ return {gap,fair,html:'<meter aria-label="Trade balance" min=0 max=100 value="'+Math.max(0,100-100*gap/Math.max(1,Math.abs(give),Math.abs(get)))+'"></meter> <strong>'+verdict+'</strong><br>'+team(a)+' · '+rate(delta)+' · '+(delta>0?'+':'')+delta+' '+metric()+'<br>'+team(b)+' · '+rate(-delta)+' · '+(delta<0?'+':'')+(-delta)+' '+metric()+'<br><small>Outgoing '+give+' · Incoming '+get+' · Balanced within 5% or 0.5. Based on per-game production, excluding bonuses, manual entries and injuries.</small>'}
 }
 function analyzer(){
  const b=+$('toF').value,x=$('giveF').value,y=$('getF').value
@@ -932,6 +942,7 @@ setInterval(async()=>{
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act:'view',room:oldRoom,payload:{}})
  if(d===was&&box.open&&!busy&&room===oldRoom){
+ if(out.data&&out.me&&d.stage==='season'&&dirty&&out.data.past.length===d.past.length&&JSON.stringify(out.data.stats)!==JSON.stringify(d.stats)&&$('liveGMStats')){const prior=d;try{d=out.data;$('liveGMStats').innerHTML=gameCenter(d.past.length)}finally{d=prior}}
  if(out.data&&!out.me){lobby();warn('Manager access changed.');return}
  if(out.data&&out.me&&dirty&&d.stage!=='draft'){d.activity=out.data.activity;drawActivity(d);return}
  }
