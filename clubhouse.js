@@ -1495,10 +1495,11 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
  const routes=[['NBA','Draft simulator',nba+'#mock'],['NFL','Draft simulator',nfl+'#draft'],['NBA','Trade machine',nba+'#desk'],['NFL','Trade machine',nfl+'#trade'],['NBA','Our GM fantasy',nba+'&fantasy=1'],['NFL','Our GM fantasy',nfl+'?fantasy=1#draft'],['NBA','Big board · Prospects',nba+'#bigBoard'],['NFL','Big board · Prospects',nfl+'#board'],['NBA','Salaries & contracts',nba+'#contracts'],['NFL','Salaries & contracts',nfl+'#clubs'],['READ','The Rotation magazines',nfl+'#magazines'],['SITE','Full Scope home',nfl+'#home']]
  routes.push(['FILM','End Credit Takes · Movie trivia',nfl+'?movies=1#home'])
  routes.unshift(['NBA','Nick’s Rebuild',nba+'&play=rebuild'],['NFL','Nick’s Rebuild',nfl+'?play=rebuild'],['NBA','Sports trivia',nba+'&play=trivia'],['NFL','Sports trivia',nfl+'?play=trivia'])
- for(const tile of document.querySelectorAll('#home .shelf a'))routes.push(['READ','The Rotation · '+tile.textContent.trim().replace(/\s+/g,' '),tile.href])
+ 
  function render(){
   results.replaceChildren()
-  for(const [sport,name,url] of routes){
+  const issues=Array.from(document.querySelectorAll('#home .shelf a'),tile=>['READ','The Rotation · '+tile.textContent.trim().replace(/\s+/g,' '),tile.href])
+  for(const [sport,name,url] of [...routes,...issues]){
    const tags=(sport+' '+name+' '+(sport==='NBA'?'basketball':sport==='NFL'?'football':'')).toLowerCase()
    if(!input.value.toLowerCase().trim().split(/\s+/).every(word=>tags.includes(word.replace(/^(draft|trade)s$/,'$1'))))continue
    const link=document.createElement('a'),badge=document.createElement('b')
@@ -1856,10 +1857,15 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
   const answered=memory.get(logKey)||new Set(get(logKey)||[])
   memory.set(logKey,answered)
   dialog.dataset.mode='trivia'
-  const groups=movies||questionBank(),total=groups.flat().length,answers=[],round=[]
+  const groups=movies?movies.map(a=>a.slice()):questionBank(),answers=[],round=[]
+  const custom=(window.scopeExtraQuestions||[]).filter(p=>movies?p.channel==='Movies':p.channel===league||p.channel==='Both').map(p=>[p.title,...p.choices])
+  groups[3].push(...custom)
+  const total=groups.flat().length
   const labels=movies?['Cast call','Acting nominees','Directors','Oscar winners']:['Draft history','Game archive','Roster IQ','Rules & legends']
   const left=groups.map(g=>mix(g.filter(q=>!answered.has(q[0]))))
   function take(k){if(left[k].length)round.push([k,left[k].pop()])}
+  const fresh=left[3].findIndex(q=>custom.includes(q))
+  if(fresh>=0)round.push([3,left[3].splice(fresh,1)[0]])
   for(const k of mix([0,1,2,3]))take(k)
   while(round.length<5){
    if(left.every(g=>!g.length)){
@@ -1913,4 +1919,93 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
    history.replaceState(history.state,'',u)
   },{once:true})
  }
+})()
+
+;(()=>{
+ const home=document.getElementById('home')
+ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+ const good=x=>typeof x==='string'&&/^https:\/\//i.test(x)
+ const external=(url,title)=>{
+  const a=make('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+ }
+ if(home){
+  const gate=make('a','Staff sign in');gate.href='./admin.html'
+  home.querySelector('.bottom .links')?.append(gate)
+ }
+ const style=make('style')
+ style.textContent=`
+ #home .editorial{margin:14px 0;padding:18px;background:linear-gradient(115deg,#11273d,#211931);border:1px solid #4e5981;border-left:4px solid #fc7495;border-radius:14px}
+ #home .editorial .tile{display:block;border:0;border-radius:0;padding:10px 0;background:none;color:white;text-align:left;cursor:pointer}
+ #home .editorial .tile+.tile{border-top:1px solid #ffffff30}
+ #home .editorial b{font:850 20px system-ui;display:block}
+ #home .editorial img{max-height:145px;width:auto;max-width:100%;object-fit:contain}
+ #home a.tile{cursor:pointer;overflow-wrap:anywhere}
+ #home .shelf .tile b{display:block;font:700 15px system-ui}
+ #scopeReader{max-height:88dvh;width:min(680px,94vw);padding:22px;box-sizing:border-box;border:1px solid #43708b;border-radius:15px;background:#0c192c;color:white;overflow:auto;overflow-wrap:anywhere}
+ #scopeReader::backdrop{background:#020818cc;backdrop-filter:blur(6px)}
+ #scopeReader p{white-space:pre-wrap;font:17px/1.65 system-ui;color:#e4ecfa}
+ #scopeReader h2{font:850 clamp(25px,4vw,36px)/1.18 system-ui}
+ #scopeReader img{display:block;max-width:100%;max-height:440px;margin:12px auto}
+ #scopeReader a,#scopeReader button{display:inline-block;font:bold 15px system-ui;background:#81f7df;color:#081729;border:none;border-radius:8px;padding:12px;margin:5px;cursor:pointer}
+ `
+ document.head.append(style)
+ const reader=make('dialog');reader.id='scopeReader';reader.setAttribute('aria-label','The Full Scope reader');document.body.append(reader)
+ function image(src){
+  const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();return img
+ }
+ function open(p){
+  const close=make('button','Close ×');close.onclick=()=>reader.close()
+  reader.replaceChildren(close,make('h2',p.title),make('small',p.label||p.channel))
+  if(good(p.cover))reader.append(image(p.cover))
+  if(p.body)reader.append(make('p',p.body))
+  if(good(p.pdf))reader.append(external(p.pdf,'Read PDF ↗'))
+  if(good(p.link))reader.append(external(p.link,p.kind==='Rebuild'?'Play this rebuild ↗':'Open link ↗'))
+  reader.showModal();reader.scrollTop=0
+ }
+ function tile(p){
+  const a=make('a','','tile'),direct=!p.body&&(good(p.link)||good(p.pdf))
+  a.href=direct?p.link||p.pdf:'./football.html?read='+p.id+'#home'
+  if(direct){a.target='_blank';a.rel='noopener noreferrer'}
+  else a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();open(p)}}
+  if(good(p.cover))a.append(image(p.cover))
+  a.append(make('small',p.label||p.channel+' · '+p.kind),make('b',p.title+' →'))
+  return a
+ }
+ function populate(pages){
+  window.scopeExtraQuestions=pages.filter(p=>p.kind==='Trivia')
+  if(!home)return
+  const articles=pages.filter(p=>p.kind==='Article'&&p.channel!=='Movies')
+  const editions=pages.filter(p=>p.kind==='Magazine')
+  const stories=home.querySelector('.stories'),shelf=home.querySelector('.shelf')
+  if(!stories||!shelf)return
+  stories.replaceChildren(...articles.map(tile));shelf.replaceChildren(...editions.map(tile))
+  stories.parentElement.hidden=!articles.length
+  const featured=home.querySelector('#nickFeature')
+  if(featured){
+   featured.replaceChildren()
+   if(articles.length){const a=tile(articles[0]);a.querySelector('img')?.remove();a.className='';featured.append(a)}
+  }
+  home.querySelectorAll('.editorial').forEach(x=>x.remove())
+  function place(anchor,group,before=false){
+   if(!anchor||!group.length)return
+   const section=make('section','','editorial')
+   for(const p of group)section.append(tile(p))
+   if(before)anchor.before(section);else anchor.after(section)
+  }
+  place(home.querySelector('.nrShelf'),pages.filter(p=>p.kind==='Banner'))
+  place(home.querySelector('#nickCorner'),pages.filter(p=>['Prediction','Ranking','Rebuild'].includes(p.kind)&&p.channel!=='Movies'))
+  place(home.querySelector('#movieStrip'),pages.filter(p=>p.channel==='Movies'&&!['Trivia','Magazine','Banner'].includes(p.kind)))
+  const id=new URLSearchParams(location.search).get('read')
+  const wanted=pages.find(p=>p.id===id&&p.kind!=='Trivia')
+  if(wanted&&!reader.open&&reader.dataset.read!==id){reader.dataset.read=id;open(wanted)}
+ }
+ async function sync(){
+  try{
+   const r=await fetch('https://ttgtgkurnnfimdwaknsb.supabase.co/functions/v1/scope-studio',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)})
+   if(r.ok){const pages=await r.json();if(Array.isArray(pages))populate(pages)}
+  }catch{}
+ }
+ sync()
+ setInterval(()=>{if(!document.hidden)sync()},1800000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 })()
