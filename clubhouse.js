@@ -1493,6 +1493,7 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
  const input=modal.querySelector('input'),results=modal.querySelector('div')
  const nba='./?sport=basketball',nfl='./football.html'
  const routes=[['NBA','Draft simulator',nba+'#mock'],['NFL','Draft simulator',nfl+'#draft'],['NBA','Trade machine',nba+'#desk'],['NFL','Trade machine',nfl+'#trade'],['NBA','Our GM fantasy',nba+'&fantasy=1'],['NFL','Our GM fantasy',nfl+'?fantasy=1#draft'],['NBA','Big board · Prospects',nba+'#bigBoard'],['NFL','Big board · Prospects',nfl+'#board'],['NBA','Salaries & contracts',nba+'#contracts'],['NFL','Salaries & contracts',nfl+'#clubs'],['READ','The Rotation magazines',nfl+'#magazines'],['SITE','Full Scope home',nfl+'#home']]
+ routes.push(['FILM','End Credit Takes · Movie trivia',nfl+'?movies=1#home'])
  routes.unshift(['NBA','Nick’s Rebuild',nba+'&play=rebuild'],['NFL','Nick’s Rebuild',nfl+'?play=rebuild'],['NBA','Sports trivia',nba+'&play=trivia'],['NFL','Sports trivia',nfl+'?play=trivia'])
  for(const tile of document.querySelectorAll('#home .shelf a'))routes.push(['READ','The Rotation · '+tile.textContent.trim().replace(/\s+/g,' '),tile.href])
  function render(){
@@ -1791,12 +1792,72 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
   groups[3]=trivia
   return groups
  }
- const logKey='scopePlayed3'+league
- let answered=new Set(get(logKey)||[])
- function quiz(){
+ // Film facts drawn from prust/wikipedia-movie-data and lupillow/AcademyAwards.
+ const ticket=document.querySelector('#home .movieTicket')
+ if(ticket){
+  ticket.id='endCredit'
+  const css=document.createElement('style')
+  css.textContent=`
+  #home #endCredit{scroll-margin-top:14px}
+  #home #movieStrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:26px 22px;margin:10px 0 20px;border-radius:12px;color:white;background:repeating-linear-gradient(90deg,#f9dfaf73 0 10px,transparent 10px 20px) 0 6px/100% 5px no-repeat,repeating-linear-gradient(90deg,#f9dfaf73 0 10px,transparent 10px 20px) 0 calc(100% - 6px)/100% 5px no-repeat,linear-gradient(110deg,#2d0c22,#861d35 70%,#361439);border:1px solid #e9b77c}
+  #home #movieStrip small{color:#ffda90}
+  #home #movieStrip h2{font:italic 950 clamp(24px,3vw,39px)/1.1 system-ui;margin:4px 0}
+  #home #movieStrip p{margin:4px 0;font-size:15px;color:#ffebe3}
+  #movieStart{background:#ffda90;color:#340e22;border:0;border-radius:9px;padding:14px 18px;font:bold 16px system-ui;cursor:pointer}
+  #nrPlay[data-movie] .nrTop{background:linear-gradient(110deg,#3e102b,#801c3d)}
+  #nrPlay[data-movie] .nrTop small,#nrPlay[data-movie] small{color:#ffdc94}
+  #nrPlay[data-movie] .nrBody{background:linear-gradient(120deg,#28152a,#121024)}
+  #nrPlay[data-movie] .nrPrimary{background:#ffdb97;color:#25131b}
+  @media(max-width:540px){#movieStart{width:100%}}
+  `
+  document.head.append(css)
+  ticket.insertAdjacentHTML('afterend','<section id="movieStrip"><div><small>End Credit Takes · 1,500 questions</small><h2>MOVIE TRIVIA</h2><p>Five questions on casts, directors and Oscar history.</p></div><button type="button" id="movieStart">Play movie trivia ▶</button></section>')
+  const movieBtn=document.getElementById('movieStart')
+  const jump=()=>{ticket.scrollIntoView({block:'start',behavior:'instant'});movieBtn.focus({preventScroll:true})}
+  const nav=document.createElement('a')
+  nav.href='./football.html?movies=1#home';nav.textContent='Movies';nav.style.color='#ffdb97'
+  nav.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();jump()}}
+  top.querySelector('[data-about]').before(nav)
+  if(qs.has('movies')&&location.hash==='#home')window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(jump)),{once:true})
+  let library
+  movieBtn.onclick=async()=>{
+   dialog.setAttribute('data-movie','')
+   dialog.setAttribute('aria-label','End Credit Takes movie trivia')
+   dialog.querySelector('.nrTop small').textContent='END CREDIT TAKES'
+   dialog.style.setProperty('--nrTint','#ffda90')
+   dialog.showModal()
+   draw('<h2>Movie trivia</h2><p>Loading your round…</p>')
+   try{
+    if(!library){
+     const r=await fetch('./movie-trivia.json',{signal:AbortSignal.timeout(15000)})
+     if(!r.ok)throw Error()
+     const rows=await r.json()
+     if(rows.length!==4||rows.flat().length!==1500||!rows.flat().every(x=>Array.isArray(x)&&x.length===5))throw Error()
+     library=rows
+    }
+    if(dialog.open&&dialog.hasAttribute('data-movie'))quiz(library)
+   }catch{
+    if(dialog.open&&dialog.hasAttribute('data-movie'))draw('<h2>Movie trivia</h2><p>Could not load the film questions. Close and try again when connected.</p>')
+   }
+  }
+  dialog.addEventListener('close',()=>{
+   if(!dialog.hasAttribute('data-movie'))return
+   dialog.removeAttribute('data-movie')
+   dialog.querySelector('.nrTop small').textContent='THE FULL SCOPE / '+league
+   dialog.setAttribute('aria-label',league+' games')
+   dialog.style.setProperty('--nrTint',fb?'#72ffdf':'#ffb37b')
+   if(qs.has('movies')){const u=new URL(location.href);u.searchParams.delete('movies');history.replaceState(history.state,'',u)}
+  })
+ }
+ const memory=new Map()
+ function quiz(movies=null){
+  const league=movies?'Movie':fb?'NFL':'NBA'
+  const logKey='scopePlayed3'+league
+  const answered=memory.get(logKey)||new Set(get(logKey)||[])
+  memory.set(logKey,answered)
   dialog.dataset.mode='trivia'
-  const groups=questionBank(),total=groups.flat().length,answers=[],round=[]
-  const labels=['Draft history','Game archive','Roster IQ','Rules & legends']
+  const groups=movies||questionBank(),total=groups.flat().length,answers=[],round=[]
+  const labels=movies?['Cast call','Acting nominees','Directors','Oscar winners']:['Draft history','Game archive','Roster IQ','Rules & legends']
   const left=groups.map(g=>mix(g.filter(q=>!answered.has(q[0]))))
   function take(k){if(left[k].length)round.push([k,left[k].pop()])}
   for(const k of mix([0,1,2,3]))take(k)
@@ -1825,8 +1886,8 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
   }
   function finish(){
    const k='nrBest'+league,best=Math.max(score,Number(get(k))||0),saved=save(k,best)
-   draw('<small>'+league+' trivia'+(saved?' · Device best '+best+'/5':'')+'</small><h2>'+score+' / 5 · '+(score===5?'Perfect round!':score>=3?'Strong finish':'Back to practice')+'</h2>'+btn('Again','Play again',true)+btn('Build','Nick’s Rebuild')+answers.map(([q,a,v])=>'<div class="nrBox"><small>'+(a===v?'Correct':'Missed')+'</small>'+enc(q)+'<br><b>'+enc(a)+'</b>'+(a===v?'':'<br>Your pick · '+enc(v))+'</div>').join(''))
-   el('Again').onclick=quiz;el('Build').onclick=()=>rebuild()
+   draw('<small>'+league+' trivia'+(saved?' · Device best '+best+'/5':'')+'</small><h2>'+score+' / 5 · '+(score===5?'Perfect round!':score>=3?'Strong finish':'Back to practice')+'</h2>'+btn('Again','Play again',true)+btn('Build',movies?'Back to End Credit Takes':'Nick’s Rebuild')+answers.map(([q,a,v])=>'<div class="nrBox"><small>'+(a===v?'Correct':'Missed')+'</small>'+enc(q)+'<br><b>'+enc(a)+'</b>'+(a===v?'':'<br>Your pick · '+enc(v))+'</div>').join(''))
+   el('Again').onclick=()=>quiz(movies);el('Build').onclick=()=>movies?dialog.close():rebuild()
   }
   ask(0)
  }
