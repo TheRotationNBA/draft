@@ -1323,3 +1323,97 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
 })()
 
 })();
+;(()=>{
+ const style=document.createElement('style')
+ style.textContent=`
+#home .scopeTop{padding:16px 0}
+#home .brand:before{content:"";display:inline-block;width:.69em;height:.69em;margin-right:.35em;border-radius:50%;background:radial-gradient(circle,#ff5587 16%,transparent 18% 42%,#79ffec 44% 56%,transparent 58%),conic-gradient(#75ffe7 18%,transparent 18% 25%,#75ffe7 25% 43%,transparent 43% 50%,#75ffe7 50% 68%,transparent 68% 75%,#75ffe7 75% 93%,transparent 93%);box-shadow:0 0 15px #49dfd844}
+#home .scopeTop .links{gap:clamp(9px,1.2vw,21px)}
+#home .arena .lane{--edge:#ff9664;background:radial-gradient(ellipse at 15% 65%,#772447,transparent 80%),#080e1d;isolation:isolate}
+#home .arena .lane:nth-child(2){--edge:#67ffde;background:radial-gradient(ellipse at 85% 65%,#095c67,transparent 80%),#080e1d}
+#home .arena .lane:after{background:linear-gradient(0deg,#050a18 0%,#060d1ace 17%,transparent 70%),linear-gradient(270deg,#070e19 0%,transparent 57%)}
+#home .arena .lane:nth-child(2):after{background:linear-gradient(0deg,#050a18 0%,#060d1ace 17%,transparent 70%),linear-gradient(90deg,#070e19 0%,transparent 57%)}
+#home .arena .lane small:first-child{font:800 13px monospace;color:var(--edge);display:flex;align-items:center;gap:9px;text-shadow:0 1px 6px #000}
+#home .arena .lane small:first-child:before{content:"";width:26px;height:10px;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,var(--edge) 0 5px,transparent 5px 9px)}
+#home .arena .lane small:last-child{padding:9px 16px;color:#071124;background:var(--edge);border-radius:5px;letter-spacing:.09em;font-size:11px}
+#home .arena .lane b{margin:8px 0 16px;text-shadow:0 4px 18px #01050d}
+#home .arena .lane:is(:focus-visible,:hover) small:last-child{box-shadow:0 0 22px color-mix(in srgb,var(--edge) 40%,transparent);background:white}
+#home .arena .seal{z-index:2}
+#home .arena .tag{z-index:3}
+#home .arena .orbit{position:absolute;width:27%;aspect-ratio:1;left:50%;top:40%;translate:-50% -50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#b2f9ff66 0 .35deg,transparent .35deg 4deg);mask:radial-gradient(closest-side,transparent 96%,black 96.5%);z-index:1}
+#home .orbit:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#62ffe5,transparent 15%,transparent 49%,#ff437b 50%,transparent 67%)}
+@media(prefers-reduced-motion:no-preference){html:not(.paused) #home .orbit{animation:scopeDial 48s linear infinite}}
+@keyframes scopeDial{to{rotate:360deg}}
+#home .scopeFantasy,#home .read,.fsStudio .fsMenu,.fsStudio .fsAction a:not([aria-current=page]),.fsStudio #fanControls{background:linear-gradient(115deg,#142941ed,#080f20f7),#091427;border:1px solid #84d9ff44;box-shadow:inset 0 1px #ffffff0a,0 8px 24px #02081935}
+#home .scopeFantasy{border-left:3px solid #6afbe4}
+#home .read{border-left:3px solid #ff5185}
+.fsStudio .fsAction a:not([aria-current=page]){border-bottom:2px solid var(--franchise);color:white}
+.fsStudio .fsAction a:is(:hover,:focus-visible),#home .read:hover{border-color:var(--accent,#7afce8);box-shadow:0 0 20px #5fffe620}
+.fsStudio .fsAction a svg{filter:drop-shadow(0 0 7px #74ebff66)}
+.fsStudio .fsBeams{opacity:.3}
+.fsStudio .fsRing{outline:1px dashed #ffffff55;outline-offset:12px}
+#home .scopeTop .scopeJump,.fsStudio .fsMenu .scopeJump{display:inline-flex;align-items:center;gap:8px;order:-2;white-space:nowrap;border:1px solid #64ead591;background:#091929;color:#86ffeb;border-radius:8px;font:700 14px system-ui;padding:9px 12px;cursor:pointer}
+.scopeJump:before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid;box-shadow:5px 5px 0 -4px currentColor}
+#scopeSearch{box-sizing:border-box;width:min(520px,94vw);max-height:85dvh;padding:18px;border:1px solid #6ce8de88;border-radius:18px;background:radial-gradient(ellipse at top right,#174359,transparent 55%),#081120;color:white;margin:auto;box-shadow:0 28px 100px #000b;font:16px system-ui}
+#scopeSearch::backdrop{background:#030714cd;backdrop-filter:blur(7px)}
+#scopeSearch label{display:flex;align-items:center;justify-content:space-between;color:#88ffe8;font:bold 13px monospace;letter-spacing:.13em}
+#scopeSearch button{background:#112137;color:white;border:1px solid #ffffff44;padding:8px 13px;border-radius:8px;cursor:pointer}
+#scopeSearch input{box-sizing:border-box;width:100%;padding:14px;margin:12px 0;font:16px system-ui;background:#040b17;color:white;border:1px solid #8aeeda77;border-radius:9px}
+#scopeSearch div{max-height:49dvh;overflow:auto}
+#scopeSearch a{display:flex;align-items:center;gap:12px;padding:13px 8px;color:white;text-decoration:none;border-bottom:1px solid #ffffff19;font-weight:650}
+#scopeSearch a:after{content:"↗";margin-left:auto;color:#8ba8bd}
+#scopeSearch b{color:#7efce5;font:700 12px monospace;width:46px}
+#scopeSearch b.hoops{color:#ff9984}
+#scopeSearch a:is(:focus,:hover){background:#1b334a;outline-offset:-2px}
+@media(max-width:1100px){#home .scopeTop .links{order:3;width:100%;justify-content:center}}
+@media(max-width:700px){
+#home .orbit{display:none}
+#home .arena .lane{min-height:190px;border:1px solid #ffffff33}
+#home .arena .lane small:last-child{position:absolute;right:14px;bottom:18px;padding:9px}
+#home .arena .lane b{margin:6px 0 0;font-size:clamp(21px,6.7vw,34px)}
+#home .scopeTop{gap:12px;padding:12px 0}
+#home .scopeTop .links{gap:10px}
+#home .scopeTop .scopeJump{font-size:12px;padding:7px 9px}
+#home .scopeTop .brand:before{display:none}}
+@media(max-width:360px){#home .arena .lane small:last-child{font-size:9px;padding:7px}#home .scopeTop .pill{padding:9px 6px}}
+`
+ document.head.append(style)
+ const arena=document.querySelector('#home .arena')
+ arena?.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="orbit"></span>')
+ const modal=document.createElement('dialog')
+ modal.id='scopeSearch'
+ modal.setAttribute('aria-label','Jump to a Full Scope feature')
+ modal.innerHTML='<label for="scopeQuery">THE FULL SCOPE / QUICK FIND<button type="button">Close</button></label><input type="search" id="scopeQuery" autocomplete="off" placeholder="Find drafts, trades, fantasy, magazines…" aria-label="Search site features"><div></div>'
+ document.body.append(modal)
+ const input=modal.querySelector('input'),results=modal.querySelector('div')
+ const nba='./?sport=basketball',nfl='./football.html'
+ const routes=[['NBA','Draft simulator',nba+'#mock'],['NFL','Draft simulator',nfl+'#draft'],['NBA','Trade machine',nba+'#desk'],['NFL','Trade machine',nfl+'#trade'],['NBA','Our GM fantasy',nba+'&fantasy=1'],['NFL','Our GM fantasy',nfl+'?fantasy=1#draft'],['NBA','Big board · Prospects',nba+'#bigBoard'],['NFL','Big board · Prospects',nfl+'#board'],['NBA','Salaries & contracts',nba+'#contracts'],['NFL','Salaries & contracts',nfl+'#clubs'],['READ','The Rotation magazines',nfl+'#magazines'],['SITE','Full Scope home',nfl+'#home']]
+ for(const tile of document.querySelectorAll('#home .shelf a'))routes.push(['READ','The Rotation · '+tile.textContent.trim().replace(/\s+/g,' '),tile.href])
+ function render(){
+  results.replaceChildren()
+  for(const [sport,name,url] of routes){
+   const tags=(sport+' '+name+' '+(sport==='NBA'?'basketball':sport==='NFL'?'football':'')).toLowerCase()
+   if(!input.value.toLowerCase().trim().split(/\s+/).every(word=>tags.includes(word.replace(/^(draft|trade)s$/,'$1'))))continue
+   const link=document.createElement('a'),badge=document.createElement('b')
+   badge.textContent=sport
+   if(sport==='NBA')badge.className='hoops'
+   link.append(badge,name);link.href=url
+   if(url.startsWith('https://')){link.target='_blank';link.rel='noopener'}
+   link.onclick=()=>modal.close()
+   results.append(link)
+  }
+  if(!results.children.length)results.textContent='No matches. Try NBA, NFL or fantasy.'
+  results.scrollTop=0
+ }
+ function show(){if(document.querySelector('dialog[open]'))return;input.value='';render();modal.showModal();input.focus()}
+ modal.querySelector('button').onclick=()=>modal.close()
+ input.oninput=render
+ input.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();modal.close()}else if(e.key==='Enter'){e.preventDefault();results.querySelector('a')?.click()}else if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus()}}
+ for(const host of document.querySelectorAll('#home .scopeTop .links,.fsMenu')){
+  const btn=document.createElement('button')
+  btn.className='scopeJump';btn.type='button';btn.textContent='Find';btn.title='Quick find (Ctrl or Command + K)';btn.onclick=show
+  host.prepend(btn)
+ }
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();show()}})
+})()
+
