@@ -2034,17 +2034,17 @@ const button=(t,fn)=>{const b=make('button',t);b.type='button';b.onclick=fn;retu
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const get=k=>{try{return Number(localStorage.getItem(k))||0}catch{return 0}};
 const save=(k,v)=>{try{localStorage.setItem(k,String(v))}catch{}};
-function play(l,daily=false){
+function play(l,daily=false,level='All'){
  d.style.setProperty('--q',colors[l]);if(!d.open)d.showModal();
- const bank=banks[l],day=Math.floor(Date.now()/86400000);
- const seenKey='scopeQuoteSeen:'+l;
+ const full=banks[l],filtered=full.filter((q,i)=>level==='All'||(level==='Classic'?i<6:i>=6)),bank=filtered.length>=5?filtered:full,day=Math.floor(Date.now()/86400000);
+ const seenKey='scopeQuoteSeen:'+l+':'+level;
  let seen=[];try{seen=JSON.parse(localStorage.getItem(seenKey)||'[]');if(!Array.isArray(seen))seen=[];}catch{}
  let fresh=bank.filter(q=>!seen.includes(q[0]));
  if(fresh.length<5){seen=[];fresh=bank;}
  const round=daily?[bank[day%bank.length]]:shuffle(fresh).slice(0,5);
  function remember(q){if(daily)return;seen.push(q[0]);try{localStorage.setItem(seenKey,JSON.stringify([...new Set(seen)]));}catch{}}
  let i=0,score=0,streak=0,max=0;
- function base(){d.replaceChildren(button('Close ×',()=>d.close()),make('h2',titles[l]));}
+ function base(){d.replaceChildren(button('Close ×',()=>d.close()),make('h2',titles[l]));const label=make('label','Quote collection: '),sel=make('select','');for(const v of ['All','Classic','More quotes']){const o=make('option',v);o.value=v;sel.append(o);}sel.value=level;sel.onchange=()=>play(l,false,sel.value);label.append(sel);d.append(label);}
  function ask(){base();let hints=0,locked=false;const q=round[i];
  d.append(make('p',(daily?'Daily challenge':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'),make('p',l==='Movies'?'What movie is this from?':'Who said this?'),make('blockquote','“'+q[0]+'”'));
  const clue=make('p',''),help=button('Reveal hint 1 of 3',()=>{if(locked||hints>=3)return;hints++;clue.textContent=q.slice(2,2+hints).join(' • ');help.textContent=hints===3?'All hints revealed':'Reveal hint '+(hints+1)+' of 3';help.disabled=hints===3;});clue.setAttribute('aria-live','polite');d.append(help,clue);
@@ -2052,7 +2052,7 @@ function play(l,daily=false){
  for(const a of shuffle([q[1],...shuffle([...new Set(bank.map(x=>x[1]).filter(x=>x!==q[1]))]).slice(0,3)])){choices.append(button(a,()=>{if(locked)return;locked=true;remember(q);help.disabled=true;for(const b of choices.children)b.disabled=true;const hit=a===q[1];score+=hit?100-hints*25:0;streak=hit?streak+1:0;max=Math.max(max,streak);feedback.textContent=(hit?'Correct! ':'Answer: ')+q[1]+' · '+q.slice(2).join(' • ');d.append(button(i+1===round.length?'Results':'Next →',()=>{i++;i===round.length?finish():ask()}));}));}
  d.append(choices,feedback);
  }
- function finish(){base();const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);save(key,best);d.append(make('h3',score+' / '+round.length*100+' points'),make('p','Device best: '+best+' · Longest streak: '+max),make('p',score===round.length*100?'Perfect round!':'Keep playing!'),button('Play again',()=>play(l)),button('Daily challenge',()=>play(l,true)),button('Share result',async()=>{const msg=titles[l]+' — '+score+'/'+round.length*100+' points! '+location.origin+location.pathname+'?quotes='+l;try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);d.append(make('p','Result copied.'));}}catch{d.append(make('p',msg));}}));}
+ function finish(){base();const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);save(key,best);d.append(make('h3',score+' / '+round.length*100+' points'),make('p','Device best: '+best+' · Longest streak: '+max),make('p',score===round.length*100?'Perfect round!':'Keep playing!'),button('Play again',()=>play(l,false,level)),button('Daily challenge',()=>play(l,true)),button('Share result',async()=>{const msg=titles[l]+' — '+score+'/'+round.length*100+' points! '+location.origin+location.pathname+'?quotes='+l;try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);d.append(make('p','Result copied.'));}}catch{d.append(make('p',msg));}}));}
  ask();
 }
 function shelf(anchor,leagues){if(!anchor)return;const bar=make('div','');bar.className='scopeQuotes';for(const l of leagues){const b=button(titles[l]+' · '+banks[l].length+' quotes ↗',()=>play(l));b.style.setProperty('--q',colors[l]);bar.append(b);}anchor.after(bar);}
