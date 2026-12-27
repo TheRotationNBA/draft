@@ -1388,6 +1388,7 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
  const input=modal.querySelector('input'),results=modal.querySelector('div')
  const nba='./?sport=basketball',nfl='./football.html'
  const routes=[['NBA','Draft simulator',nba+'#mock'],['NFL','Draft simulator',nfl+'#draft'],['NBA','Trade machine',nba+'#desk'],['NFL','Trade machine',nfl+'#trade'],['NBA','Our GM fantasy',nba+'&fantasy=1'],['NFL','Our GM fantasy',nfl+'?fantasy=1#draft'],['NBA','Big board · Prospects',nba+'#bigBoard'],['NFL','Big board · Prospects',nfl+'#board'],['NBA','Salaries & contracts',nba+'#contracts'],['NFL','Salaries & contracts',nfl+'#clubs'],['READ','The Rotation magazines',nfl+'#magazines'],['SITE','Full Scope home',nfl+'#home']]
+ routes.unshift(['NBA','Nick’s Rebuild',nba+'&play=rebuild'],['NFL','Nick’s Rebuild',nfl+'?play=rebuild'],['NBA','Sports trivia',nba+'&play=trivia'],['NFL','Sports trivia',nfl+'?play=trivia'])
  for(const tile of document.querySelectorAll('#home .shelf a'))routes.push(['READ','The Rotation · '+tile.textContent.trim().replace(/\s+/g,' '),tile.href])
  function render(){
   results.replaceChildren()
@@ -1417,3 +1418,219 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();show()}})
 })()
 
+
+;(()=>{
+ const fb=!!document.getElementById('app'),league=fb?'NFL':'NBA',qs=new URLSearchParams(location.search)
+ const path=(l,mode)=>(l==='NBA'?'./?sport=basketball&':'./football.html?')+'play='+mode
+ const css=document.createElement('style')
+ css.textContent=`
+#home .nrShelf,.fsStudio .nrShelf{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:14px auto;max-width:1332px}
+.nrShelf>div{padding:18px;border-radius:14px;border:1px solid #ff835f70;background:radial-gradient(ellipse at 100% 0%,#85284a88,transparent 65%),repeating-linear-gradient(115deg,#ffffff05 0 1px,transparent 1px 14px),#101525}
+.nrShelf>div+div{background:radial-gradient(ellipse at top right,#16707470,transparent 70%),#0a1829;border-color:#5fffe67a}
+#home .nrShelf strong{font:italic 1000 clamp(21px,2.4vw,36px)/1.1 system-ui;display:block;letter-spacing:-.05em;color:white}
+#home .nrShelf p{color:#c2d0e4;margin:8px 0 14px;font:15px/1.4 system-ui}
+.nrShelf a,#home .nrShelf a,#nrPlay button,#nrPlay a.nrBtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;box-sizing:border-box;font:750 14px system-ui;color:#f3f9ff;border:1px solid #536782;background:#14253a;padding:9px 14px;border-radius:9px;margin:3px 4px 3px 0;text-decoration:none;cursor:pointer;white-space:normal;max-width:100%}
+#home .nrShelf a:first-of-type,.nrShelf a:first-of-type,#nrPlay .nrPrimary{background:#84ffdf;color:#061823;border-color:transparent}
+#home .nrShelf>div:first-child a:first-of-type{background:#ffac7a}
+.fsStudio .nrShelf{margin:8px auto}
+.fsStudio .nrShelf a{margin:0;font-size:15px}
+#nrPlay{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(730px,95vw);max-height:90dvh;color:#f5f9ff;background:#081323;border:1px solid #41627d;border-radius:18px;font:16px/1.45 system-ui;overflow:auto;overscroll-behavior:contain;text-align:left;box-shadow:0 26px 90px #000a;color-scheme:dark}
+#nrPlay::backdrop{background:#030812d9;backdrop-filter:blur(8px)}
+#nrPlay .nrTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;background:#0d2136;border-bottom:1px solid #30445c}
+#nrPlay .nrBody{padding:clamp(14px,3vw,26px)}
+#nrPlay h2{font:italic 950 clamp(26px,4vw,42px)/1.1 system-ui;color:white;margin:0 0 12px;letter-spacing:-.04em}
+#nrPlay h3{font:800 19px/1.3 system-ui;margin:14px 0 8px;color:white}
+#nrPlay small,#nrPlay label{font:800 12px/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#88f9e7;display:block}
+#nrPlay p{color:#d0dced;margin:9px 0 16px;font:15px/1.5 system-ui}
+#nrPlay select,#nrPlay input{width:100%;box-sizing:border-box;display:block;background:#071321;color:white;border:1px solid #45627d;border-radius:8px;font:16px system-ui;padding:11px;margin:6px 0 16px;min-width:0;text-transform:none}
+#nrPlay .nrBox{background:linear-gradient(120deg,#192d45,#0e1d31);border:1px solid #354e69;padding:15px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}
+#nrPlay .nrGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#nrPlay .nrGrid button{min-height:62px}
+#nrPlay .nrHit{background:#194b45;border-color:#71f8cb;color:#adffea}
+#nrPlay .nrMiss{background:#67223d;border-color:#ff719d}
+#nrPlay button:disabled{cursor:default;opacity:1}
+#nrPlay :focus-visible,.nrShelf a:focus-visible{outline:3px solid #ffb870;outline-offset:2px}
+#nrPlay button:hover:enabled,#home .nrShelf a:hover,.nrShelf a:hover{border-color:white;filter:brightness(1.14)}
+#nrPlay progress{width:100%;height:9px;accent-color:#7bffdf}
+@media(max-width:660px){#home .nrShelf{grid-template-columns:1fr;gap:8px}.nrShelf>div{padding:14px}.fsStudio .nrShelf{gap:6px}.fsStudio .nrShelf a{padding:8px 4px;font-size:13px}#nrPlay .nrGrid{grid-template-columns:1fr}#nrPlay .nrGrid button{min-height:46px}}
+`
+ document.head.append(css)
+ const home=document.querySelector('#home .arena'), actions=document.querySelector('.fsAction')
+ if(home)home.insertAdjacentHTML('afterend',`<div class="nrShelf"><div><strong>NICK’S REBUILD</strong><p>Take over any of 62 franchises. Pick your core, make a deal and challenge a friend.</p><a href="${path('NBA','rebuild')}">NBA rebuild ↗</a><a href="${path('NFL','rebuild')}">NFL rebuild ↗</a></div><div><strong>SPORTS TRIVIA</strong><p>Five questions. Can you go perfect?</p><a href="${path('NBA','trivia')}">NBA trivia ↗</a><a href="${path('NFL','trivia')}">NFL trivia ↗</a></div></div>`)
+ const dialog=document.createElement('dialog')
+ dialog.id='nrPlay';dialog.setAttribute('aria-label',league+' games')
+ dialog.innerHTML='<div class="nrTop"><small>THE FULL SCOPE / '+league+'</small><button type="button">Close ×</button></div><div class="nrBody"></div>'
+ document.body.append(dialog)
+ const box=dialog.lastElementChild
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ const el=id=>box.querySelector('#nr'+id)
+ function draw(html){box.innerHTML=html;dialog.scrollTop=0;const heading=box.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ const enc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
+ const btn=(id,text,primary=false)=>'<button id="nr'+id+'" class="'+(primary?'nrPrimary':'')+'">'+text+'</button>'
+ const select=(id,label,list,at=0)=>'<label>'+label+'<select id="nr'+id+'">'+list.map((v,i)=>'<option value="'+i+'" '+(at===i?'selected':'')+'>'+enc(v)+'</option>').join('')+'</select></label>'
+ const teams=()=>Object.keys(fb?T:clubs).sort((a,b)=>full(a).localeCompare(full(b)))
+ const full=t=>fb?T[t].name:clubs[t][0]
+ const price=v=>!fb&&v===0?'$0 cap':v>0?'$'+(v/1e6).toFixed(2)+'M':'unlisted'
+ const player=p=>p.n+' · '+p.pos+' · '+price(p.cost)
+ function pool(){
+  const codes=teams();const rows=fb?active.players.map(p=>({t:p[0],n:p[1],pos:p[2],cost:p[5]})):book.map(p=>({t:p[0],n:p[1],pos:p[2],cost:amount(p[4])}))
+  return rows.filter(p=>p.n&&codes.includes(p.t)).sort((a,b)=>(b.cost||0)-(a.cost||0))
+ }
+ const board=()=>fb?B.map(p=>p[0]+' · '+p[1]):rankRows.map(p=>p[0])
+ const goals=['Win now','Build through the draft','Cut payroll']
+ const key='nr2'+league
+ let plan,reference,players,prospects,all
+ const clean=t=>({team:t,goal:0,core:'',moves:[],picks:[]})
+ const valid=p=>p&&all.includes(p.team)&&Number.isInteger(p.goal)&&goals[p.goal]&&typeof p.core==='string'&&p.core.length<=100&&Array.isArray(p.moves)&&p.moves.length<=3&&p.moves.every(m=>Array.isArray(m)&&m.length===3&&m.every(s=>typeof s==='string'&&s.length<=100))&&Array.isArray(p.picks)&&p.picks.length<=2&&p.picks.every(s=>typeof s==='string'&&s.length<=120)
+ function rebuild(shared){
+  all=teams();players=pool();prospects=board();reference=null
+  const fav=qs.get('team')||get('scopeFavoriteTeams')?.[league],saved=get(key)
+  plan=clean(all.includes(fav)?fav:fb?'DAL':'SAS')
+  if(shared){
+   try{const v=JSON.parse(shared);if(valid(v)&&v.picks.length===2&&v.core){reference=v;plan=clean(v.team);return report(true)}}catch{}
+  }
+  setup(valid(saved)?saved:null,!!shared)
+ }
+ function setup(saved=null,bad=false){
+  draw('<h2>Nick’s Rebuild</h2><p>Choose your franchise and protect one player. Then make up to three trades and target two rookies. Your simulator saves stay untouched.</p>'+(bad?'<p>That shared plan could not be opened. Start a new one below.</p>':'')+select('Team','Your franchise',all.map(full),all.indexOf(plan.team))+select('Goal','Your strategy',goals,plan.goal)+'<div id="nrCoreBox"></div>'+btn('Start','Open front office →',true)+(saved?btn('Resume','Resume '+enc(full(saved.team))):'')+'<p>Fan sandbox using the site’s roster snapshot. Deals do not check trade rules, cap eligibility or draft order. Nick’s personal selections will be labeled separately when published.</p>')
+  let group
+  function refresh(){
+   group=players.filter(p=>p.t===all[+el('Team').value])
+   el('CoreBox').innerHTML=select('Core','Keep at all costs',group.map(player),Math.max(0,group.findIndex(p=>p.n===plan.core)))
+  }
+  el('Team').onchange=()=>{reference=null;refresh()};refresh()
+  el('Start').onclick=()=>{plan=clean(all[+el('Team').value]);plan.goal=+el('Goal').value;plan.core=group[+el('Core').value].n;office()}
+  if(saved)el('Resume').onclick=()=>{plan=saved;reference=null;office()}
+ }
+ const moves=p=>p.moves.map(([out,t,inc])=>'<p>'+enc(out)+' → '+enc(t)+'<br>In return <b>'+enc(inc)+'</b></p>').join('')
+ function delta(p){
+  let d=0
+  for(const [out,t,inc] of p.moves){
+   const a=players.find(x=>x.t===p.team&&x.n===out)?.cost,b=players.find(x=>x.t===t&&x.n===inc)?.cost
+   if(!([a,b].every(v=>Number.isFinite(v)&&(fb?v>0:v>=0))))return 'Unknown'
+   d+=b-a
+  }
+  return d===0?'No change':(d>0?'+':'−')+price(Math.abs(d))
+ }
+ function office(){
+  const stored=save(key,plan),local=players.filter(p=>p.t===plan.team&&!plan.moves.some(m=>m[0]===p.n))
+  const send=local.filter(p=>p.n!==plan.core),partners=all.filter(t=>t!==plan.team)
+  draw('<small>01 / Front office · '+goals[plan.goal]+'</small><h2>'+enc(full(plan.team))+'</h2><div class="nrBox"><small>Protected · '+enc(plan.core)+'</small>'+moves(plan)+'<b>Charge change · '+delta(plan)+'</b></div>'+(plan.moves.length<3?select('Out','Send',send.map(player))+select('Partner','Trade partner',partners.map(full))+'<div id="nrReceive"></div>'+btn('Swap','Make trade'):'')+(plan.moves.length?btn('Undo','Undo last trade'):'')+btn('Next','Draft targets →',true)+btn('Restart','Change team')+'<p>'+(stored?'Saved on this device.':'Device storage unavailable.')+' '+(fb?'2026 cap hits · '+enc(activeDate)+'':'2026–27 cap charges')+' only. Rookie costs and dead money excluded.</p>')
+  if(el('Swap')){
+   let take
+   function refresh(){
+    const t=partners[+el('Partner').value]
+    take=players.filter(p=>p.t===t&&!plan.moves.some(m=>m[1]===t&&m[2]===p.n))
+    el('Receive').innerHTML=select('In','Receive',take.map(player))
+   }
+   el('Partner').onchange=refresh;refresh()
+   el('Swap').onclick=()=>{const p=take[+el('In').value];plan.moves.push([send[+el('Out').value].n,p.t,p.n]);office()}
+  }
+  if(el('Undo'))el('Undo').onclick=()=>{plan.moves.pop();office()}
+  el('Next').onclick=draft;el('Restart').onclick=()=>setup(plan)
+ }
+ function draft(){
+  draw('<small>02 / Scouting · '+enc(plan.team)+'</small><h2>Set your draft board</h2><p>Rank two distinct 2027 targets. Availability on draft night is not guaranteed.</p>'+select('Pick','First choice',prospects,Math.max(0,prospects.indexOf(plan.picks[0])))+'<div id="nrBackup"></div>'+btn('Finish','Reveal my rebuild →',true)+btn('Back','Back to trades'))
+  let rest
+  function refresh(){rest=prospects.filter(x=>x!==prospects[+el('Pick').value]);el('Backup').innerHTML=select('Alt','Second choice',rest,Math.max(0,rest.indexOf(plan.picks[1])))}
+  el('Pick').onchange=refresh;refresh()
+  el('Back').onclick=office
+  el('Finish').onclick=()=>{plan.picks=[prospects[+el('Pick').value],rest[+el('Alt').value]];save(key,plan);report(false)}
+ }
+ function card(p,title){
+  const note=p.goal===2?(delta(p)==='Unknown'?'An unlisted charge prevents a savings estimate.':delta(p).startsWith('−')?'You reduced listed charges before rookie costs.':'Try sending a larger charge than you take back.'):p.goal===1?'Draft priority · '+enc(p.picks[0])+' ahead of '+enc(p.picks[1]):'Veteran plan · '+(p.moves.length?'Added '+enc(p.moves.map(m=>m[2]).join(', ')):'Kept the current core intact')
+  return '<div class="nrBox"><small>'+title+' · '+goals[p.goal]+'</small><h3>Built around '+enc(p.core)+'</h3>'+(moves(p)||'<p>Kept the roster together</p>')+'<b>Charge change · '+delta(p)+'</b><p>1. '+enc(p.picks[0])+'<br>2. '+enc(p.picks[1])+'</p>'+note+'</div>'
+ }
+ function report(shared){
+  const p=shared?reference:plan
+  draw('<small>Nick’s Rebuild / '+league+'</small><h2>'+enc(full(p.team))+'</h2>'+(shared?'':card(plan,'Your plan'))+(reference?card(reference,'Shared fan plan'):'')+'<p>Hypothetical deals. Charge changes use local roster data. Shared plans are fan submissions, not verified picks from Nick.</p>'+(shared?btn('Challenge','Try this franchise →',true):btn('Copy','Copy challenge link',true)+btn('Edit','Edit plan'))+btn('New','Pick another team')+'<div id="nrMsg" role="status"></div>')
+  if(shared)el('Challenge').onclick=()=>setup()
+  else{
+   el('Edit').onclick=office
+   el('Copy').onclick=async()=>{
+    const u=new URL(path(league,'rebuild'),location.href);u.searchParams.set('plan',JSON.stringify(plan))
+    try{await navigator.clipboard.writeText(u.href);el('Msg').textContent='Copied. Send the link to challenge a friend.'}catch{el('Msg').innerHTML='<input aria-label="Copy challenge link" readonly>';el('Msg').firstChild.value=u.href;el('Msg').firstChild.select()}
+   }
+  }
+  el('New').onclick=()=>{reference=null;setup(get(key))}
+ }
+
+ const trivia=fb?[
+ ['How many points does a touchdown score before the try?','6','7','8','3'],
+ ['A team trails by eight and scores a touchdown. Which try ties it?','Two-point conversion','Extra-point kick','Field goal','Punt'],
+ ['How many yards separate the two goal lines?','100','120','90','110'],
+ ['What does a defense score when it tackles a runner in his own end zone after he carried the ball back there?','Safety','Touchback','Field goal','Fair catch'],
+ ['Which position usually snaps the ball?','Center','Quarterback','Tight end','Left tackle'],
+ ['Which division includes Dallas and Philadelphia?','NFC East','AFC East','NFC North','AFC South'],
+ ['Which team plays its home games at Lambeau Field?','Green Bay Packers','Minnesota Vikings','Chicago Bears','Detroit Lions'],
+ ['Which franchise completed a perfect 1972 season?','Miami Dolphins','Dallas Cowboys','Pittsburgh Steelers','Las Vegas Raiders'],
+ ['Which trophy goes to the Super Bowl champions?','Vince Lombardi Trophy','Larry O’Brien Trophy','Stanley Cup','Heisman Trophy'],
+ ['What is an interception returned for a touchdown called?','Pick six','Sack','Bootleg','Onside kick'],
+ ['Two touchdowns, two successful extra-point kicks and a field goal add up to what?','17','15','18','16'],
+ ['Which franchise drafted Tom Brady in 2000?','New England Patriots','Tampa Bay Buccaneers','San Francisco 49ers','New York Jets']
+ ]:[
+ ['How many minutes are in a regulation NBA quarter?','12','10','15','8'],
+ ['How long is each NBA overtime period?','5 minutes','3 minutes','4 minutes','10 minutes'],
+ ['A shooter has a toe on the three-point line at takeoff and makes the shot. How many points?','2','3','1','0'],
+ ['How many points is a made free throw worth?','1','2','3','0'],
+ ['Which team drafted Tim Duncan in 1997?','San Antonio Spurs','Boston Celtics','Miami Heat','Denver Nuggets'],
+ ['Who scored 100 points in a single NBA game in 1962?','Wilt Chamberlain','Bill Russell','Jerry West','Oscar Robertson'],
+ ['Which team won the 2019 NBA championship?','Toronto Raptors','Golden State Warriors','Milwaukee Bucks','Cleveland Cavaliers'],
+ ['Which franchise won six championships in the 1990s?','Chicago Bulls','Houston Rockets','Detroit Pistons','Los Angeles Lakers'],
+ ['Which franchise retired Dirk Nowitzki’s No. 41?','Dallas Mavericks','San Antonio Spurs','Phoenix Suns','Denver Nuggets'],
+ ['Which stat line is a triple-double in points, rebounds and assists?','10 / 12 / 10','30 / 9 / 11','20 / 15 / 8','9 / 10 / 10'],
+ ['Four made threes, three made twos and two made free throws add up to what?','20','18','21','22'],
+ ['Which trophy goes to the NBA champions?','Larry O’Brien Trophy','Vince Lombardi Trophy','Stanley Cup','Heisman Trophy']
+ ]
+ function quiz(){
+  const codes=teams(),rows=pool(),stars=codes.map(t=>rows.find(p=>p.t===t&&p.cost>0&&rows.filter(r=>r.n===p.n).length===1)).filter(Boolean)
+  const extra=mix(stars).slice(0,2).map(p=>['Which team lists '+p.n+' in the '+(fb?activeDate:'2026–27')+' site roster?',full(p.t),...mix(codes.filter(t=>t!==p.t)).slice(0,3).map(full)])
+  const round=mix([...mix(trivia).slice(0,5-extra.length),...extra]),answers=[]
+  let score=0
+  function ask(i){
+   const [question,correct,...others]=round[i],options=mix([correct,...others])
+   draw('<small>Question '+(i+1)+' / 5 · '+score+' correct</small><h2>'+league+' trivia</h2><progress max="5" value="'+i+'"></progress><h3>'+enc(question)+'</h3><div class="nrGrid">'+options.map((v,j)=>btn('A'+j,enc(v))).join('')+'</div><div id="nrAnswer" role="status"></div>')
+   options.forEach((v,j)=>el('A'+j).onclick=()=>{
+    const hit=v===correct
+    if(hit)score++
+    answers.push([question,correct,v])
+    options.forEach((o,k)=>{const b=el('A'+k);b.disabled=true;b.className=o===correct?'nrHit':j===k?'nrMiss':''})
+    box.querySelector('progress').value=i+1
+    el('Answer').innerHTML='<p>'+(hit?'Correct!':'Answer · '+enc(correct))+' · '+score+' / '+(i+1)+'</p>'+btn('Next',i===4?'See results':'Next question →',true)
+    el('Next').onclick=()=>i===4?finish():ask(i+1)
+    el('Next').focus()
+   })
+  }
+  function finish(){
+   const k='nrBest'+league,best=Math.max(score,Number(get(k))||0),saved=save(k,best)
+   draw('<small>'+league+' trivia'+(saved?' · Device best '+best+'/5':'')+'</small><h2>'+score+' / 5 · '+(score===5?'Perfect round!':score>=3?'Strong finish':'Back to practice')+'</h2>'+btn('Again','Play again',true)+btn('Build','Nick’s Rebuild')+answers.map(([q,a,v])=>'<div class="nrBox"><small>'+(a===v?'Correct':'Missed')+'</small>'+enc(q)+'<br><b>'+enc(a)+'</b>'+(a===v?'':'<br>Your pick · '+enc(v))+'</div>').join(''))
+   el('Again').onclick=quiz;el('Build').onclick=()=>rebuild()
+  }
+  ask(0)
+ }
+ function launch(mode,shared){
+  if(!dialog.open)dialog.showModal()
+  if(mode==='trivia')quiz();else rebuild(shared)
+ }
+ if(actions){
+  const bar=document.createElement('div');bar.className='nrShelf'
+  for(const mode of ['rebuild','trivia']){
+   const a=document.createElement('a');a.href=path(league,mode);a.textContent=mode==='trivia'?league+' trivia':'Nick’s Rebuild'
+   a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();launch(mode)}}
+   bar.append(a)
+  }
+  actions.after(bar)
+ }
+ const mode=qs.get('play')
+ if(['trivia','rebuild'].includes(mode)){
+  document.querySelector('#scopePopup[open]')?.close()
+  launch(mode,qs.get('plan'))
+  dialog.addEventListener('close',()=>{
+   const u=new URL(location.href);u.searchParams.delete('play');u.searchParams.delete('plan');u.searchParams.delete('team')
+   history.replaceState(history.state,'',u)
+  },{once:true})
+ }
+})()
