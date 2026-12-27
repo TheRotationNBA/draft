@@ -2009,3 +2009,47 @@ window.addEventListener('scopeFavorite',()=>{draw();brief()})
  setInterval(()=>{if(!document.hidden)sync()},1800000)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 })()
+
+
+;(()=>{
+const banks={"NBA":[["Practice?","Allen Iverson","2000s","Philadelphia 76ers","2001 MVP"],["Ball don't lie.","Rasheed Wallace","2000s","Detroit Pistons","Power forward"],["I'm back.","Michael Jordan","1995","Chicago Bulls","Six championships"],["Anything is possible!","Kevin Garnett","2008","Boston Celtics","Power forward"],["Not one, not two, not three...","LeBron James","2010","Miami Heat","Four-time MVP"],["The ceiling is the roof.","Michael Jordan","2017","North Carolina","Six-time NBA champion"]],"NFL":[["I'm just here so I won't get fined.","Marshawn Lynch","2015","Seattle Seahawks","Running back"],["You play to win the game!","Herm Edwards","2002","New York Jets","Head coach"],["Playoffs?","Jim Mora","2001","Indianapolis Colts","Head coach"],["I guarantee it.","Joe Namath","1969","New York Jets","Quarterback"],["I'm the best corner in the game!","Richard Sherman","2014","Seattle Seahawks","Cornerback"],["They are who we thought they were!","Dennis Green","2006","Arizona Cardinals","Head coach"]],"Movies":[["I'll be back.","The Terminator","1984","Science fiction","Arnold Schwarzenegger"],["Here's looking at you, kid.","Casablanca","1942","Romance","Humphrey Bogart"],["You're gonna need a bigger boat.","Jaws","1975","Thriller","Roy Scheider"],["I see dead people.","The Sixth Sense","1999","Supernatural thriller","Haley Joel Osment"],["There's no place like home.","The Wizard of Oz","1939","Fantasy","Judy Garland"],["Why so serious?","The Dark Knight","2008","Superhero","Heath Ledger"]]};
+const titles={NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNFILTERED',Movies:'SCRIPT FLIP'};
+const colors={NBA:'#ff995c',NFL:'#62f6b3',Movies:'#ffd17d'};
+const style=document.createElement('style');style.textContent=`
+.scopeQuotes{display:flex;flex-wrap:wrap;gap:7px;margin:8px auto;max-width:1332px}
+.scopeQuotes button,#scopeQuoteGame button{font:750 14px system-ui;padding:12px;border-radius:10px;border:1px solid var(--q);color:#fff;background:#142033;cursor:pointer;min-height:44px}
+.scopeQuotes button{flex:1;background:linear-gradient(120deg,#101828,#292137);border-left:4px solid var(--q)}
+#scopeQuoteGame{box-sizing:border-box;width:min(620px,94vw);max-height:88dvh;overflow:auto;margin:auto;padding:22px;background:linear-gradient(145deg,#101827,#211b30);color:white;border:1px solid var(--q);border-radius:20px;font:16px/1.5 system-ui}
+#scopeQuoteGame::backdrop{background:#030713cc;backdrop-filter:blur(6px)}
+#scopeQuoteGame h2{color:var(--q);font:900 clamp(22px,5vw,34px) system-ui}
+#scopeQuoteGame blockquote{font:italic 800 26px/1.35 system-ui;margin:18px 0;padding:16px;border-left:4px solid var(--q)}
+#scopeQuoteGame .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#scopeQuoteGame button:disabled{opacity:.5;cursor:default}
+#scopeQuoteGame button:focus-visible,.scopeQuotes button:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(max-width:480px){#scopeQuoteGame .choices{grid-template-columns:1fr}}
+`;document.head.append(style);
+const d=document.createElement('dialog');d.id='scopeQuoteGame';d.setAttribute('aria-label','Quote challenge');document.body.append(d);
+const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
+const button=(t,fn)=>{const b=make('button',t);b.type='button';b.onclick=fn;return b};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const get=k=>{try{return Number(localStorage.getItem(k))||0}catch{return 0}};
+const save=(k,v)=>{try{localStorage.setItem(k,String(v))}catch{}};
+function play(l,daily=false){
+ d.style.setProperty('--q',colors[l]);if(!d.open)d.showModal();
+ const bank=banks[l],day=Math.floor(Date.now()/86400000),round=daily?[bank[day%bank.length]]:shuffle(bank).slice(0,5);
+ let i=0,score=0,streak=0,max=0;
+ function base(){d.replaceChildren(button('Close ×',()=>d.close()),make('h2',titles[l]));}
+ function ask(){base();let hints=0,locked=false;const q=round[i];
+ d.append(make('p',(daily?'Daily challenge':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'),make('p',l==='Movies'?'What movie is this from?':'Who said this?'),make('blockquote','“'+q[0]+'”'));
+ const clue=make('p',''),help=button('Reveal hint 1 of 3',()=>{if(locked||hints>=3)return;hints++;clue.textContent=q.slice(2,2+hints).join(' • ');help.textContent=hints===3?'All hints revealed':'Reveal hint '+(hints+1)+' of 3';help.disabled=hints===3;});clue.setAttribute('aria-live','polite');d.append(help,clue);
+ const choices=make('div','');choices.className='choices';const feedback=make('p','');feedback.setAttribute('aria-live','polite');
+ for(const a of shuffle([q[1],...shuffle([...new Set(bank.map(x=>x[1]).filter(x=>x!==q[1]))]).slice(0,3)])){choices.append(button(a,()=>{if(locked)return;locked=true;help.disabled=true;for(const b of choices.children)b.disabled=true;const hit=a===q[1];score+=hit?100-hints*25:0;streak=hit?streak+1:0;max=Math.max(max,streak);feedback.textContent=(hit?'Correct! ':'Answer: ')+q[1]+' · '+q.slice(2).join(' • ');d.append(button(i+1===round.length?'Results':'Next →',()=>{i++;i===round.length?finish():ask()}));}));}
+ d.append(choices,feedback);
+ }
+ function finish(){base();const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);save(key,best);d.append(make('h3',score+' / '+round.length*100+' points'),make('p','Device best: '+best+' · Longest streak: '+max),make('p',score===round.length*100?'Perfect round!':'Keep playing!'),button('Play again',()=>play(l)),button('Daily challenge',()=>play(l,true)),button('Share result',async()=>{const msg=titles[l]+' — '+score+'/'+round.length*100+' points! '+location.origin+location.pathname+'?quotes='+l;try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);d.append(make('p','Result copied.'));}}catch{d.append(make('p',msg));}}));}
+ ask();
+}
+function shelf(anchor,leagues){if(!anchor)return;const bar=make('div','');bar.className='scopeQuotes';for(const l of leagues){const b=button(titles[l]+' ↗',()=>play(l));b.style.setProperty('--q',colors[l]);bar.append(b);}anchor.after(bar);}
+const home=document.querySelector('#home .nrShelf');shelf(home,['NBA','NFL','Movies']);shelf(document.querySelector('.fsStudio .nrShelf'),[document.getElementById('app')?'NFL':'NBA']);shelf(document.querySelector('#movieStrip'),['Movies']);
+const mode=new URLSearchParams(location.search).get('quotes');if(Object.hasOwn(banks,mode)){document.querySelector('#scopePopup[open]')?.close();play(mode);}
+})();
