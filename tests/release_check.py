@@ -11,6 +11,9 @@ def test_session(browser, root, width):
 
     def mock_cloud(route):
         data = route.request.post_data_json
+        # Only the locker RPCs use access_key; other cloud services are isolated.
+        if not isinstance(data, dict) or 'access_key' not in data:
+            return route.fulfill(status=503, json={'message': 'Service not mocked in locker test'})
         key = data['access_key']
         if 'rotation_remove' in route.request.url:
             del records[key]
