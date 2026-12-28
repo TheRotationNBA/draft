@@ -63,6 +63,8 @@ function nav(name){
  view=name;dirty=false;message();root.oninput=null
  $('nav').innerHTML=tabs.slice(0,admin?5:2).map((v,i)=>btn('tab'+i,v,v===name?'on':'')).join('')+link('./football.html#home','View site')
  tabs.forEach((v,i)=>{if($('tab'+i))$('tab'+i).onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(i===0)library();else if(i===1)edit();else if(i===4)access();else dashboard(await call('stats'),i)})}})
+ if(admin&&window.ScopePlaybookAdmin){const b=document.createElement('button');b.type='button';b.textContent='Playbook desk';b.className=name==='Playbook desk'?'on':'';b.onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(!admin)throw Error('Administrator required.');nav('Playbook desk');await window.ScopePlaybookAdmin(root,async(op,payload={})=>{if(!admin||!session)throw Error('Administrator sign-in required.');if(session.expires_at*1000<Date.now()+60000)await call('list');return send('/functions/v1/scope-playbook',{op,payload},session.access_token)},run,message)})};$('nav').append(b)}
+
  scrollTo(0,0)
 }
 function status(r){
