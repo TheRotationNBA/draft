@@ -10,7 +10,7 @@ const alert=console.log
 const src=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 
 const fixedDate=class extends Date{constructor(...args){super(...(args.length?args:['2026-12-12T17:00:00Z']))}}
-vm.runInNewContext(src+'\n'+checks,{Date:fixedDate,document,localStorage,alert,assert,console,clearInterval,setInterval})
+vm.runInNewContext(src+'\n'+checks,{Date:fixedDate,document,localStorage,alert,assert,console,clearInterval,setInterval,window:{addEventListener(){}},location:{hash:""}})
 }
 test('Projected lottery, pick protections and rollover obligations',()=>run(`
 assert.equal(Object.keys(existingCaps).length,23)
@@ -50,7 +50,7 @@ test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(
 const player=name=>s.roster.find(p=>p.name===name)
 for(const name of eligibility.keys())assert(player(name),name)
 assert.equal([...eligibility.values()].filter(r=>r.b).length,41)
-assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,128)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,127)
 for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
 assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
 assert.equal(bonus(player('Jayson Tatum')),15)
@@ -473,13 +473,10 @@ assert.equal(new Set(s.picks.map(p=>p.player)).size,60)
 assert.ok(s.picks.every(p=>p.player))
 `))
 
-test('Chicago includes Peterson once and respects his signing window',()=>run(`
-const players=s.roster.filter(p=>p.name==='Drew Peterson')
-assert.equal(players.length,1)
-assert.equal(players[0].salary,1750018)
-assert.equal(players[0].years,2)
-assert.equal(teamTotal('CHI'),167731358)
-assert.match(conditions(players[0]).join(' '),/Mar 13/)
+test('Chicago reflects Peterson release and includes the updated dead cap',()=>run(`
+assert.equal(s.roster.filter(p=>p.name==='Drew Peterson').length,0)
+assert.equal(teamTotal('CHI'),166185502)
+assert.equal(clubs.CHI[3][0]-clubs.CHI[4],1490878)
 `))
 
 test('Roster and consensus board portraits supply HTTPS images with initials fallback',()=>run(`
@@ -522,7 +519,7 @@ assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/
 test('Weekly draw reconciles both rounds and current cap sheets',()=>run(`
 const order=projection.slice(0,30).map(p=>p[1])
 assert.deepEqual(projectedRights(order),projection)
-assert.equal(new Set(s.roster.map(p=>p.name)).size,527)
+assert.equal(new Set(s.roster.map(p=>p.name)).size,526)
 assert.equal(new Set(s.future.map(p=>p.id)).size,s.future.length)
 for(const t of T)assert.equal(teamTotal(t),clubs[t][3][0])
 for(const p of s.roster){assert.equal(sheet(p)[0],p.owner);assert.equal(amount(sheet(p)[4]),p.salary)}
@@ -545,3 +542,4 @@ assert.match(conditions(wesley[0]).join(' '),/Mar 20/)
 assert.equal(teamTotal('IND'),207890648)
 assert.equal(clubs.LAC[3][0]-clubs.LAC[4],2291688)
 `))
+
