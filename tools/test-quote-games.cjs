@@ -26,9 +26,16 @@ function fixture(){
 function all(e,p){return [...(p(e)?[e]:[]),...e.children.flatMap(x=>all(x,p))]}
 function find(e,p){const x=all(e,p)[0];assert(x,'Expected element');return x}
 function btn(e,text){return find(e,x=>x.tag==='button'&&x.textContent===text)}
+const total=new Set();
 for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNFILTERED',Movies:'SCRIPT FLIP'})){
  const {body,movie,storage,dialog}=fixture();const bank=banks[c],seen=new Set();
- assert(bank.length<=250);assert(bank.every(q=>q[5]&&new URL(q[5]).protocol==='https:'));
+ assert.equal(bank.length,250);
+ assert(bank.every(q=>q[5]&&new URL(q[5]).protocol==='https:'));
+ const actual=bank.filter(q=>q[6]?.kind!=='context'),original=bank.filter(q=>q[6]?.kind==='context');
+ assert.equal(actual.length,({NBA:21,NFL:25,Movies:47})[c]);
+ assert.equal(original.length,({NBA:229,NFL:225,Movies:203})[c]);
+ for(const q of bank){assert.equal(new Set(q.slice(2,5).map(key)).size,3);assert(q.slice(0,6).every(v=>typeof v==='string'&&v.trim()));assert(!total.has(key(q[0])),'Cross-bank duplicate');total.add(key(q[0]));}
+ if(c!=='Movies')assert.equal(bank.filter(q=>q[6]?.scope==='College').length,({NBA:87,NFL:86})[c]);
  const launcher=find(body,e=>e.tag==='button'&&e.attributes['aria-label']===t+' · '+bank.length+' '+(bank.some(q=>q[6]?.kind==='context')?'questions':c==='Movies'?'movie lines':'quotes')+' ↗');
  assert.equal(launcher.children.filter(e=>e.tag==='img').length,1);if(c==='Movies')assert.equal(launcher.parentNode.parentNode,movie);
  launcher.click();assert(dialog.open);
@@ -60,16 +67,18 @@ for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNF
  assert.equal(seen.size,bank.length);assert.equal(JSON.parse(storage.get('scopeQuoteSeenV2:'+c)).length,bank.length);
  btn(dialog,'Daily challenge').click();assert(find(dialog,e=>e.tag==='p'&&e.textContent.startsWith('Daily challenge · 1 / 1')));
  btn(dialog,'Close ×').click();assert(!dialog.open);
- if(c==='Movies'){
-  launcher.click();const sel=find(dialog,e=>e.tag==='select');sel.value='Actual quotes';sel.onchange();assert(find(dialog,e=>e.className==='quoteKind').textContent.includes('ACTUAL'));
-  find(dialog,e=>e.tag==='select').value='Original clues';find(dialog,e=>e.tag==='select').onchange();assert(find(dialog,e=>e.className==='quoteKind').textContent.includes('ORIGINAL'));
-  btn(dialog,'Close ×').click();
+ launcher.click();
+ for(const level of ['Actual quotes','Original clues','Classic','More quotes',...(c==='Movies'?[]:['College','Pro']),'All']){
+  const sel=find(dialog,e=>e.tag==='select');sel.value=level;sel.onchange();
+  const displayed=find(dialog,e=>e.tag==='blockquote').textContent, q=bank.find(r=>r[0]===displayed||'“'+r[0]+'”'===displayed);
+  assert(q);
+  if(['Actual quotes','Classic','More quotes'].includes(level))assert(!q[6]||q[6].kind!=='context');
+  if(level==='Original clues')assert.equal(q[6]?.kind,'context');
+  if(level==='College'){assert.equal(q[6]?.scope,'College');assert(find(dialog,e=>e.className==='quoteScope').textContent.includes('COLLEGE'))}
+  if(level==='Pro')assert.notEqual(q[6]?.scope,'College');
  }
- if(c!=='Movies'){
-  launcher.click();const sel=find(dialog,e=>e.tag==='select');sel.value='College';sel.onchange();
-  const quote=find(dialog,e=>e.tag==='blockquote').textContent.slice(1,-1);assert(bank.find(q=>q[0]===quote)[6]?.scope==='College');
-  assert(find(dialog,e=>e.className==='quoteScope').textContent.includes('COLLEGE'));
-  btn(dialog,'Close ×').click();
- }
+ btn(dialog,'Close ×').click();
  console.log(c+': '+bank.length+' unique, '+rounds+' rounds, 3 independent hints, 4 unique choices, correct weighted scores, wrong answer 0, no double scoring, attribution and daily tested.');
 }
+
+assert.equal(total.size,750);console.log('TOTAL: 750 unique questions and all applicable collection filters passed.');
