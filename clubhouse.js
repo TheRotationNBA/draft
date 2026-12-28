@@ -2152,3 +2152,47 @@ const movieStrip=document.querySelector('#home #movieStrip');shelf(movieStrip,['
 const mode=new URLSearchParams(location.search).get('quotes');
 if(Object.hasOwn(banks,mode)){document.querySelector('#scopePopup[open]')?.close();if(mode==='Movies'&&movieStrip)movieStrip.scrollIntoView({block:'center'});play(mode)}
 })();
+
+;(()=>{
+ // Keep the two sport gateways and the existing Full Scope artwork above every
+ // editorial, game and score shelf. Move the original nodes to preserve links.
+ const home=document.getElementById('home');
+ const menu=home?.querySelector('.scopeTop');
+ const arena=home?.querySelector('.arena');
+ if(!menu||!arena)return;
+ const seal=arena.querySelector('.seal'),tag=arena.querySelector('.tag'),orbit=arena.querySelector('.orbit');
+ if(!seal||!tag)return;
+ const brand=document.createElement('div');brand.className='scopeHeroBrand';
+ brand.append(seal);if(orbit)brand.append(orbit);brand.append(tag);arena.append(brand);
+ arena.classList.add('scopeHeroFirst');
+ menu.after(arena);
+ const style=document.createElement('style');
+ style.textContent=`
+ #home .arena.scopeHeroFirst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);grid-template-areas:"hoops brand football";gap:0;margin:0 auto 18px;max-width:1332px;padding:0;border:1px solid #ffffff30;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#233242,#080e1b 57%)}
+ #home .scopeHeroFirst .lane{grid-area:hoops;min-height:clamp(320px,32vw,440px);padding:24px 20px;align-items:flex-start;min-width:0}
+ #home .scopeHeroFirst .lane:nth-child(2){grid-area:football;align-items:flex-end}
+ #home .scopeHeroFirst .lane b{font-size:clamp(22px,3vw,45px);max-width:100%;white-space:nowrap;margin-bottom:16px}
+ #home .scopeHeroFirst .scopeHeroBrand{grid-area:brand;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;overflow:hidden;padding:8px 5px 18px}
+ #home .scopeHeroFirst .seal{position:relative;left:auto;top:auto;transform:none;width:100%;max-width:485px;aspect-ratio:1;object-fit:contain;mask-image:radial-gradient(ellipse,#000 60%,transparent 78%);z-index:2}
+ #home .scopeHeroFirst .orbit{width:92%;max-width:440px;top:46%;left:50%}
+ #home .scopeHeroFirst .tag{position:relative;top:auto;left:auto;transform:none;text-align:center;margin:-12px 8px 0;z-index:3}
+ #home .scopeHeroFirst .tag h1{font-size:clamp(18px,2vw,29px);margin:3px 0}
+ #home .scopeHeroFirst .tag span{font-size:12px;letter-spacing:.23em}
+ #home .scopeHeroFirst + .nrShelf{margin-top:12px}
+ @media(max-width:760px){
+ #home .arena.scopeHeroFirst{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand brand" "hoops football";gap:10px;border:0;padding:0;background:none;overflow:visible;margin-bottom:16px}
+ #home .scopeHeroFirst .scopeHeroBrand{padding:0 0 9px;background:radial-gradient(ellipse at center,#1f3040,transparent 72%);border-radius:14px}
+ #home .scopeHeroFirst .seal{width:min(68vw,300px);max-width:100%;mask-image:radial-gradient(ellipse,#000 61%,transparent 78%)}
+ #home .scopeHeroFirst .tag{margin:-15px 0 0}
+ #home .scopeHeroFirst .tag h1{font-size:23px}
+ #home .scopeHeroFirst .orbit{display:none}
+ #home .scopeHeroFirst .lane,#home .scopeHeroFirst .lane:nth-child(2){min-height:210px;padding:14px 10px 43px;align-items:flex-start;border-radius:12px}
+ #home .scopeHeroFirst .lane b{font-size:clamp(16px,4.3vw,31px);white-space:normal;line-height:1.05;margin:6px 0}
+ #home .scopeHeroFirst .lane small:last-child{right:auto;left:10px;bottom:10px;min-height:30px;padding:7px 9px}
+ #home .scopeHeroFirst .lane small:first-child{font-size:11px;gap:4px}
+ #home .scopeHeroFirst .lane small:first-child:before{width:18px;height:8px}
+ }
+ @media(max-width:345px){#home .arena.scopeHeroFirst{grid-template-columns:1fr;grid-template-areas:"brand" "hoops" "football"}#home .scopeHeroFirst .lane,#home .scopeHeroFirst .lane:nth-child(2){min-height:168px}}
+ `;
+ document.head.append(style);
+})();
