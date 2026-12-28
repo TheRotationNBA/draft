@@ -1,0 +1,31 @@
+begin;
+do $$ declare daynow text:=(now() at time zone 'America/New_York')::date::text; a text:=repeat('e',64); b text:=repeat('f',64); payload jsonb; rs jsonb; st uuid; tid bigint; q record; begin
+ rs:=public.scope_competition_v1('daily',a);if jsonb_array_length(rs->'questions')<>6 or (rs->'questions'->0) ? 'answer' or (rs->'questions'->0) ? 'hints' then raise exception 'daily leak or insufficient questions';end if;
+ for q in select * from scope_comp.daily_questions(daynow::date) loop
+  perform public.scope_competition_v1('hint',a,jsonb_build_object('day',daynow,'id',q.id,'index',0));
+  perform public.scope_competition_v1('hint',a,jsonb_build_object('day',daynow,'id',q.id,'index',0));
+  perform public.scope_competition_v1('hint',b,jsonb_build_object('day',daynow,'id',q.id,'index',1));
+ end loop;
+ select jsonb_build_object('day',daynow,'answers',jsonb_agg(jsonb_build_object('id',q2.id,'choice',q2.answer,'hints',0))) into payload from scope_comp.daily_questions(daynow::date) q2;
+ rs:=public.scope_competition_v1('submit',a,payload);if (rs->>'score')::int<>450 then raise exception 'wrong score';end if;
+ begin perform public.scope_competition_v1('submit',a,payload);raise exception 'duplicate accepted';exception when others then if sqlerrm='duplicate accepted' then raise;end if;end;
+ perform public.scope_competition_v1('submit',b,payload);
+ rs:=public.scope_competition_v1('duel',a,jsonb_build_object('code',left(b,12)));if (rs->>'ties')::int<>1 then raise exception 'duel failure';end if;
+ rs:=public.scope_competition_v1('profile',a);if (rs->>'played')::int<>1 then raise exception 'profile failure';end if;
+ rs:=public.scope_competition_v1('ranks',a,'{"period":"Monthly","mode":"All"}');if jsonb_array_length(rs->'leaders')<2 then raise exception 'rank failure';end if;
+ rs:=public.scope_competition_v1('poll',a);rs:=public.scope_competition_v1('vote_poll',a,jsonb_build_object('week',rs->>'week','choice',1));if (rs->>'mine')::int<>1 then raise exception 'poll failure';end if;
+ select member into st from public.scope_staff where enabled and level='admin' and member is not null limit 1;
+ if st is null then raise exception 'staff not linked';end if;
+ perform public.scope_competition_v1('admin_target',a,jsonb_build_object('day',daynow,'code',left(b,12)),st);
+ rs:=public.scope_competition_v1('daily',a);if (rs->>'nick')::int<>450 then raise exception 'Nick target failure';end if;
+ perform public.scope_competition_v1('admin_take',a,jsonb_build_object('title','QA rollback only','body','QA rollback only','sport','NBA','closes',now()+interval '1 day'),st);
+ select id into tid from scope_comp.takes where title='QA rollback only' order by id desc limit 1;
+ rs:=public.scope_competition_v1('vote_take',a,jsonb_build_object('id',tid,'choice','yes'));
+ update scope_comp.takes set closes=now()-interval '1 day' where id=tid;
+ perform public.scope_competition_v1('admin_resolve',a,jsonb_build_object('id',tid,'outcome','yes'),st);
+ perform public.scope_competition_v1('event',a,'{"feature":"Daily Challenge"}');
+ perform public.scope_competition_v1('admin_subscribers',a,'{"total":123}',st);
+ rs:=public.scope_competition_v1('admin_stats',a,'{}',st);if jsonb_array_length(rs->'subscribers')<1 then raise exception 'admin analytics failure';end if;
+ begin perform public.scope_competition_v1('admin_stats',a);raise exception 'unauthorized accepted';exception when others then if sqlerrm='unauthorized accepted' then raise;end if;end;
+end $$;
+rollback;

@@ -2133,6 +2133,7 @@ function play(l,daily=false,level='All'){
   d.append(choices,feedback);
  }
  function finish(){
+  if(typeof window!=='undefined')window.scopeCompetitionEvent?.('Quote practice');
   base();const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);write(key,best);
   d.append(make('h3',score+' / '+round.length*100+' points'),make('p','Device best: '+best+' · Longest streak: '+max),make('p',score===round.length*100?'Perfect round!':'Keep playing!'),button('Play again',()=>play(l,false,level)),button('Daily challenge',()=>play(l,true)),button('Share result',async()=>{
    const shareUrl=new URL(location.href);shareUrl.searchParams.set('quotes',l);if(l==='Movies'){shareUrl.searchParams.set('movies','1');shareUrl.hash='home'}

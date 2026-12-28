@@ -427,6 +427,7 @@ function measure(kind){
  localStorage.setItem('rotation-visit',today)
  }
  requestData('rotation_event',{kind}).catch(()=>{})
+ if(kind==='draft'||kind==='trade')window.scopeCompetitionEvent?.('NFL '+(kind==='draft'?'draft completed':'trade applied'))
  }catch{}
 }
 
@@ -636,4 +637,4 @@ route()
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script><script src="./profiles.js?release=rosters30"></script><script src="./clubhouse.js?release=full750-264"></script></html>
+</script><script src="./profiles.js?release=rosters30"></script><script src="./clubhouse.js?release=competition265"></script><script src="./competition-core.js?release=competition265"></script><script src="./scope-competition.js?release=competition265"></script></html>
