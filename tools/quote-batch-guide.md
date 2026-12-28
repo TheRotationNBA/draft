@@ -3,7 +3,7 @@
 The existing games use `clubhouse.js`. The three banks are NBA (Courtside Confessions), NFL (Gridiron Unfiltered), and Movies (Script Flip, in End Credit Takes).
 
 ## Milestones
-Cap each collection at **250 total**. The importer refuses any batch that would cross that cap. Existing source-linked records are not a representation that all legacy entries have been checked.
+Cap each collection at **250 total playable entries** (quotes plus explicitly labeled original context clues). Use batches of at least 200 when expanding a category, or the remaining capacity if less than 200. The importer refuses any batch that would cross that cap. Existing source-linked records are not a representation that all legacy entries have been checked.
 
 ## Review each record
 
@@ -11,7 +11,7 @@ Cap each collection at **250 total**. The importer refuses any batch that would 
 - Use exactly three distinct, fact-checked hints, ordered from broad to specific. They must not hand the player the exact answer.
 - Document why publication is authorized (example: rights-holder permission or a public-domain source), the reviewer, and the date. A citation is not a license.
 - Avoid duplicate lines, including punctuation or capitalization variants, and overlapping excerpts from the same speaker or scene.
-- Use genuine lines and remarks only. College basketball and college football quotes belong in their respective sports banks with the optional scope field set to College. Do not use draft facts, filler trivia or paraphrases as quotations.
+- Keep genuine lines and remarks distinct from original context questions. Use actual spoken wording only for quote records. The separate original scene/context clues must be authored in your own words, based on actual films or documented sports contexts, and never put in quotation marks or attributed as spoken dialogue. College basketball and college football records belong in their respective sports banks with the optional scope field set to College. Do not use unrelated draft facts or filler trivia. Film-reference links support film identity and metadata; they may not contain the exact scene.
 
 ## Batch input format
 
@@ -31,6 +31,8 @@ Each JSON record has these fields. The example is a fictional illustration, not 
   }
 ]
 ```
+
+For original context clues, set `kind` to `context`, replace the `quote` field with `prompt`, and set `rightsBasis` to an accurate description of the original authorship. Continue to require the source, reviewer, and verification date.
 
 Run a validation-only pass:
 

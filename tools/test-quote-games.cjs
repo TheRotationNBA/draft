@@ -29,14 +29,16 @@ function btn(e,text){return find(e,x=>x.tag==='button'&&x.textContent===text)}
 for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNFILTERED',Movies:'SCRIPT FLIP'})){
  const {body,movie,storage,dialog}=fixture();const bank=banks[c],seen=new Set();
  assert(bank.length<=250);assert(bank.every(q=>q[5]&&new URL(q[5]).protocol==='https:'));
- const launcher=find(body,e=>e.tag==='button'&&e.attributes['aria-label']===t+' · '+bank.length+' '+(c==='Movies'?'movie lines':'quotes')+' ↗');
+ const launcher=find(body,e=>e.tag==='button'&&e.attributes['aria-label']===t+' · '+bank.length+' '+(bank.some(q=>q[6]?.kind==='context')?'questions':c==='Movies'?'movie lines':'quotes')+' ↗');
  assert.equal(launcher.children.filter(e=>e.tag==='img').length,1);if(c==='Movies')assert.equal(launcher.parentNode.parentNode,movie);
  launcher.click();assert(dialog.open);
  let rounds=0;
  while(seen.size<bank.length){
   const count=Number(find(dialog,e=>e.tag==='p'&&e.textContent.startsWith('Round · ')).textContent.match(/\/ (\d+)/)[1]);let points=0;
   for(let i=0;i<count;i++){
-   const quote=find(dialog,e=>e.tag==='blockquote').textContent.slice(1,-1),q=bank.find(r=>r[0]===quote);
+   const displayed=find(dialog,e=>e.tag==='blockquote').textContent,q=bank.find(r=>r[0]===displayed||'“'+r[0]+'”'===displayed),quote=q?.[0];
+   assert.equal(find(dialog,e=>e.className==='quoteKind').textContent.includes('ORIGINAL'),q?.[6]?.kind==='context');
+   if(q?.[6]?.kind==='context')assert(!displayed.startsWith('“'));
    assert(q);assert(!seen.has(key(quote)),c+' repeated '+quote);seen.add(key(quote));
    const choices=find(dialog,e=>e.className==='choices').children;
    assert.equal(choices.length,4);assert.equal(new Set(choices.map(b=>b.textContent)).size,4);
@@ -58,6 +60,11 @@ for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNF
  assert.equal(seen.size,bank.length);assert.equal(JSON.parse(storage.get('scopeQuoteSeenV2:'+c)).length,bank.length);
  btn(dialog,'Daily challenge').click();assert(find(dialog,e=>e.tag==='p'&&e.textContent.startsWith('Daily challenge · 1 / 1')));
  btn(dialog,'Close ×').click();assert(!dialog.open);
+ if(c==='Movies'){
+  launcher.click();const sel=find(dialog,e=>e.tag==='select');sel.value='Actual quotes';sel.onchange();assert(find(dialog,e=>e.className==='quoteKind').textContent.includes('ACTUAL'));
+  find(dialog,e=>e.tag==='select').value='Original clues';find(dialog,e=>e.tag==='select').onchange();assert(find(dialog,e=>e.className==='quoteKind').textContent.includes('ORIGINAL'));
+  btn(dialog,'Close ×').click();
+ }
  if(c!=='Movies'){
   launcher.click();const sel=find(dialog,e=>e.tag==='select');sel.value='College';sel.onchange();
   const quote=find(dialog,e=>e.tag==='blockquote').textContent.slice(1,-1);assert(bank.find(q=>q[0]===quote)[6]?.scope==='College');
