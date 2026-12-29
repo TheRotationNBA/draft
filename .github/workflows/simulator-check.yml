@@ -16,6 +16,8 @@ on:
       - 'sports-desk.*'
       - 'stats.html'
       - 'stats-center.*'
+      - 'draft-duel.*'
+      - 'tools/test-draft-duel.py'
       - 'scope-competition.js'
       - 'tools/test-stats-center.py'
       - 'sports-box.js'
@@ -56,3 +58,4 @@ jobs:
       - run: python tools/test-home-hubs.py
       - run: python tools/test-sports-desk.py
       - run: python tools/test-stats-center.py
+      - run: python tools/test-draft-duel.py
