@@ -22,6 +22,8 @@ def check(browser, root, width):
     assert 'Nick Torrey' in page.locator('#scopeAuthor').inner_text()
     assert page.locator('#home > .rd-brand-masthead .seal').get_attribute('src')=='./fullscope-fiesta.svg'
     assert page.locator('#home .arena .lane').count()==2
+    assert page.locator('#home .fsMedia').is_visible()
+    assert page.locator('#home .fsMedia a[href*="view=teams"]').count()==3
     assert page.locator('#home > .nrShelf').is_hidden()
     assert page.locator('#home > #scopeCompetition').count()==0
     assert page.locator('#home > #fantasyLeagues').count()==0
@@ -58,12 +60,14 @@ def check(browser, root, width):
             panel.get_by_role('button',name='Daily Challenge',exact=True).click()
             page.locator('#scDialog[open]').wait_for()
             page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+            page.locator('#scDialog[open]').wait_for(state='hidden')
         if key=='gm-universe':
             assert panel.get_by_role('link',name='NBA rebuild',exact=True).is_visible()
             assert panel.get_by_role('link',name='Franchise Takeover',exact=True).is_visible()
             panel.get_by_role('button',name='GM Legacy Mode',exact=True).click()
             page.locator('#scDialog[open]').wait_for()
             page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+            page.locator('#scDialog[open]').wait_for(state='hidden')
         if key=='our-gm':
             assert panel.get_by_role('link',name='Fantasy Basketball →',exact=True).is_visible()
             assert panel.get_by_role('link',name='Fantasy Football →',exact=True).is_visible()
@@ -118,6 +122,7 @@ def check(browser, root, width):
     page.locator('#scDialog[open]').wait_for()
     assert page.locator('#hubPanel-competition').is_visible()
     page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+            page.locator('#scDialog[open]').wait_for(state='hidden')
     page.go_back()
     page.wait_for_url('**?hub=our-gm#home')
     page.locator('#hubPanel-our-gm').wait_for(state='visible')
