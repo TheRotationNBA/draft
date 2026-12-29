@@ -135,7 +135,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  const gmActions=take(['GM Legacy Mode','Draft Stock Watch','GM War Room']),communityActions=take(['Weekly Fan Poll','Head-to-Head','My Dashboard','Nick’s Hot Takes']);
  const remaining=actions.filter(b=>!gmActions.includes(b)&&!communityActions.includes(b));
  competition.querySelector('.scHeading')?.remove();const oldGrid=competition.querySelector('.scLaunches');oldGrid.replaceChildren(...remaining);oldGrid.classList.add('scopeHubLinks');games.append(competition);
- group(games,'Fan arena',...playLinks(featureGroups.competition));
+ const duel=el('a','Private 1-v-1 Draft Duel');duel.href='./draft-duel.html';group(games,'Fan arena',duel,...playLinks(featureGroups.competition));
  const statDoor=el('a','NBA & NFL Stats Center');statDoor.href='./stats.html';group(games,'League analytics',statDoor);
  shelf(games,trivia);if(quotes)games.append(quotes);
  const corner=home.querySelector('#nickCorner'),weekly=corner?.children[1];
@@ -145,7 +145,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  if(gm){const title=gm.querySelector('h2');if(title)title.textContent='Draft & trade simulators';universe.append(gm)}
  our.append(fantasy);
  group(community,'Members & challenges',...communityActions,...playLinks(featureGroups.community));
- const nbaRoom=el('a','NBA multiplayer draft room'),nflRoom=el('a','NFL multiplayer draft room');nbaRoom.href='./?sport=basketball&fantasy=1';nflRoom.href='./football.html?fantasy=1#draft';group(community,'Draft with friends',nbaRoom,nflRoom);
+ const nbaRoom=el('a','NBA multiplayer draft room'),nflRoom=el('a','NFL multiplayer draft room');nbaRoom.href='./?sport=basketball&fantasy=1';nflRoom.href='./football.html?fantasy=1#draft';const duelRoom=el('a','Private 1-v-1 Draft Duel');duelRoom.href='./draft-duel.html';group(community,'Draft with friends',duelRoom,nbaRoom,nflRoom);
  group(community,'The Rotation interactive',...playLinks(featureGroups.editorial));
  // Keep all original content nodes and their event handlers; route cards are normal links.
  const movies=home.querySelector('#movieStrip');

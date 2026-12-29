@@ -36,9 +36,10 @@ const gameButton=(g)=>btn('Box score',()=>window.rotationShowBox?.(g),'st-logbtn
 const dropdown=(rows,label,value,fn)=>select(label,rows.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.id,t.name]),value,fn);
 function mainStandings(rows,l){
  const groups=new Map();for(const t of rows){if(!groups.has(t.group))groups.set(t.group,[]);groups.get(t.group).push(t)}
- let leaders=Array.from(groups.values()).map(g=>g[0]);const search=E('input');search.type='search';search.placeholder='Search team';search.setAttribute('aria-label','Find a team');search.value=teamFilter;
+ const search=E('input');search.type='search';search.placeholder='Search team';search.setAttribute('aria-label','Find a team');search.value=teamFilter;
  const grid=E('div','','st-grid'),control=put(E('div','','st-controls'),put(E('label','Find a team'),search),btn('Refresh standings',()=>draw(true)));
  const groupSort=g=>g.slice().sort((a,b)=>(numeric(a,'playoffSeed','rank','divisionRank')??999)-(numeric(b,'playoffSeed','rank','divisionRank')??999)||(numeric(b,'winPercent','PCT')??-1)-(numeric(a,'winPercent','PCT')??-1));
+ const leaders=Array.from(groups.values()).map(g=>groupSort(g)[0]);
  function render(){grid.replaceChildren();for(const [name,group] of groups){const g=groupSort(group).filter(t=>(t.name+' '+t.abbr).toLowerCase().includes(teamFilter.toLowerCase()));if(!g.length)continue;
  const headers=l==='NBA'?['#','Team','W','L','PCT','GB','L10','STRK']:['#','Team','W','L','T','PCT','PF','PA','STRK'];
  const lines=g.map(t=>{let click=btn(t.name,()=>{chosen[l]=t.id;navigate(l,'schedule')},'st-logbtn');click.style.padding='4px';click.style.minHeight='34px';click.style.border='0';click.style.background='transparent';click.style.textAlign='left';const team=put(E('span','','st-team'),...(safeAbbr(t.abbr)?[teamLogo(l,t.abbr)]:[]),click);
