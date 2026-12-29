@@ -6,7 +6,7 @@ const slug=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-
 const aliases={'competition':'competition-center','head-to-head':'head-to-head-challenge','our-gm-fantasy-hub':'our-gm-fantasy-hub','competition-center':'competition-center','gm-universe':'gm-universe','our-gm':'our-gm-fantasy-hub','community':'community-hub','nba-gm':'nba-mock-draft-simulator','nfl-gm':'nfl-draft-simulator','nba-multiplayer-draft-room':'nba-fantasy-leagues','nfl-multiplayer-draft-room':'nfl-fantasy-leagues','fantasy-basketball':'nba-fantasy-leagues','fantasy-football':'nfl-fantasy-leagues','basketball':'nba-mock-draft-simulator','football':'nfl-draft-simulator','daily-challenge':'daily-challenge','gm-legacy-mode':'gm-legacy-mode','nicks-hot-takes':'nicks-hot-takes','the-rotation':'the-rotation-magazine','nba-nfl-stats-center':'nba-nfl-stats-center','standings':'nba-nfl-stats-center','daily-leaders':'daily-player-leaders','team-game-log':'team-game-logs','compare-teams':'head-to-head-team-comparisons','stats-center':'nba-nfl-stats-center','scoreboard':'scoreboard-game-calendar','draft-duel':'private-1-v-1-draft-duel','2027-mock-draft-simulator':'nba-mock-draft-simulator','2027-big-board':'nba-prospect-big-board-profiles','trade-machine':'nba-trade-machine','trade-finder':'nba-trade-finder-cpu-negotiations','my-saves':'my-gm-saves-recovery','around-the-leagues':'nba-nfl-stats-center','latest-articles':'latest-articles','meet-nick-torrey':'meet-nick-torrey','our-gm-fantasy':'our-gm-fantasy-hub','movie-trivia':'movie-trivia','nba-standings':'nba-nfl-stats-center','nfl-standings':'nba-nfl-stats-center','nba-gm-universe':'gm-universe','nfl-gm-universe':'gm-universe','draft':'nfl-draft-simulator','big-board':'nfl-prospect-big-board','rosters-cap':'nfl-rosters-cap','front-office':'gm-universe','fan-arena':'competition-center','my-full-scope':'community-hub','end-credit-takes':'end-credit-takes','news':'news-wire','league-analytics':'nba-nfl-stats-center','build-your-league':'our-gm-fantasy-hub','fan-arena':'competition-center','draft-with-friends':'private-1-v-1-draft-duel','gm-modes-draft-stock':'draft-stock-watch','franchise-experiences':'franchise-takeover','members-challenges':'friends-challenges','the-rotation-interactive':'interactive-magazine','interactive-magazine-reader-features':'interactive-magazine','todays-challenge':'daily-challenge','nba-rebuild':'nicks-rebuild','nfl-rebuild':'nicks-rebuild','nba-trivia':'nba-sports-trivia','nfl-trivia':'nfl-sports-trivia','draft-trade-simulators':'gm-universe','nicks-rebuild':'nicks-rebuild','sports-trivia':'nba-sports-trivia','fantasy-basketball':'nba-fantasy-leagues','fantasy-football':'nfl-fantasy-leagues','public-member-profiles':'public-profiles','personalized-team-news':'personalized-news','friends-private-challenges':'friends-challenges','shareable-results-graphics':'shareable-graphics'};
 const E=(t,s='',c='')=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e};
 const lookup=t=>byId.get(slug(t))||byId.get(aliases[slug(t)]);
-function mark(f){const m=E('img','','fsFeatureMark');m.alt='';m.src=f.image;m.loading='lazy';m.decoding='async';m.width=96;m.height=96;return m}
+function mark(f){const m=E('img','','fsFeatureMark');m.alt='';m.src=f.image;m.loading='eager';m.decoding='async';m.width=96;m.height=96;return m}
 function tag(el,f,heading=false){if(!f||el.querySelector(':scope > .fsFeatureMark'))return;el.prepend(mark(f));el.classList.add(heading?'fsFeatureHeading':'fsFeatureGraphic')}
 function link(t,href,secondary=false){const a=E('a',t,secondary?'secondary':'');a.href=href;if(href.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}return a}
 const full='https://thefullscope.substack.com/subscribe',film='https://endcredittakes.substack.com/subscribe';
@@ -42,5 +42,16 @@ function decorate(){
 }
 let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;decorate()})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate,{once:true});else decorate();
-new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+// Mount the static hub controls once, with a second pass after load. Never
+// observe the entire sports desk: its ticker and live score changes must not
+// trigger relayouts while users are clicking or tapping neighboring controls.
+window.addEventListener('load',schedule,{once:true});
+window.addEventListener('hashchange',schedule);
+document.addEventListener('click',()=>setTimeout(schedule,120),{passive:true});
+document.addEventListener('input',()=>setTimeout(schedule,160),{passive:true});
+const work=document.querySelector('#workspace');
+if(work){let timer;new MutationObserver(records=>{
+ if(!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains('fsFeatureMark')&&!n.classList.contains('fsSubRail'))))return;
+ clearTimeout(timer);timer=setTimeout(schedule,220);
+}).observe(work,{childList:true,subtree:true})}
 })();
