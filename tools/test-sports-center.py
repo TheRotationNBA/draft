@@ -44,7 +44,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='☆ Follow team').click()
     page.get_by_role('button',name='★ Following').wait_for()
     page.locator('.sc-player').click()
-    assert page.locator('.sc-hero h1').inner_text()=='Jordan McLaughlin'
+    page.get_by_role('heading',name='Jordan McLaughlin',exact=True).wait_for()
     page.get_by_role('button',name='☆ Follow player').click()
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     page.get_by_text('ESPN roster retrieved now.',exact=False).wait_for()
     assert page.get_by_text('Tom Brady',exact=True).count()==1
     assert page.get_by_text('Ben Brown',exact=True).count()==1
-    assert page.get_by_role('button',name='Box score',exact=True).count()==1 or page.get_by_role('button',name='Box score',exact=True).wait_for() is None
+    page.get_by_role('button',name='Box score',exact=True).wait_for()
     for width in (320,390,1440):
         page.set_viewport_size({'width':width,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), f'Overflow at {width}'
