@@ -16,6 +16,11 @@ on:
       - 'sports-desk.*'
       - 'stats.html'
       - 'stats-center.*'
+      - 'sports-center.*'
+      - 'sports-center-core.js'
+      - 'sports-legends.js'
+      - 'sports-editorial.*'
+      - 'tools/test-sports-center.py'
       - 'draft-duel.*'
       - 'features.html'
       - 'feature-*.js'
@@ -59,6 +64,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tools/test-feature-guide.py
       - run: python tools/test-stats-center.py
+      - run: python tools/test-sports-center.py
       - run: python tools/test-draft-duel.py
       - run: python tests/release_check.py
       - run: python tools/test-playbook-discovery.py
