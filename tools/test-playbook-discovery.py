@@ -39,7 +39,7 @@ def test(browser, root, width):
     assert page.locator('#discoverResults').is_hidden()
     page.locator('#sections').get_by_role('button',name='End Credit Takes',exact=True).click()
     page.locator('.cinema-launch').wait_for()
-    assert page.locator('.cinema-launch').get_attribute('href')=='./football.html?movies=1&quotes=Movies#home'
+    assert page.locator('.cinema-launch').get_attribute('href')==root+'football.html?movies=1&quotes=Movies#home'
     page.wait_for_function("document.querySelector('.cinema-launch img')?.naturalWidth > 0")
     page.locator('#sections').get_by_role('button',name='Fan Arena',exact=True).click()
     assert page.locator('.cinema-launch').count()==0
