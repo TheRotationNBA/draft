@@ -1,0 +1,31 @@
+/* Branded graphical navigation. Original theme, controls and real sports imagery retained. */
+.fsFeatureMark{width:44px;height:44px;flex:0 0 44px;object-fit:contain;vertical-align:middle;border-radius:9px;filter:drop-shadow(0 3px 5px #0005);pointer-events:none}
+.fsFeatureHeading{display:flex!important;align-items:center;gap:10px;min-width:0}
+.fsFeatureHeading .fsFeatureMark{width:42px;height:42px;flex-basis:42px}
+#home .scopeHubLinks :is(button,a).fsFeatureGraphic,#home .scopeHubLinks button.fsFeatureGraphic,#launch .fsFeatureGraphic{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;text-align:left;min-height:60px}
+#home .scopeHubCard .fsFeatureMark{width:48px;height:48px;flex-basis:48px}
+#home .scopeHubCard .scopeHubMark.fsFeatureGraphic{width:auto;height:auto;border:0;background:none}
+#home .scopeHubCard .scopeHubMark.fsFeatureGraphic .fsFeatureMark{width:52px;height:52px}
+.fsFeatureGraphic{gap:8px}.fsFeatureGraphic .fsFeatureMark{max-width:100%;flex-shrink:0}
+#home .scopeTop .pill[href*="/subscribe"],#home .bottom .pill[href*="/subscribe"],#showScope{background:linear-gradient(110deg,#90f4e1,#6cd3bd)!important;color:#082d36!important;border:1px solid #c0fff1!important;font-weight:900;box-shadow:0 4px 18px #64e8cf33}
+.fsSubRail{box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;justify-content:space-between;margin:14px 0 20px;padding:15px 20px;border:1px solid #80ada9;border-left:4px solid #88fbe1;border-radius:13px;color:#f4feff;background:linear-gradient(110deg,#123c44,#112236 65%,#31283d);text-align:left}
+.fsSubRail .fsSubCopy{flex:1;min-width:0}.fsSubRail .fsSubCopy strong{display:block;font:900 clamp(16px,2.3vw,23px)/1.2 system-ui;letter-spacing:-.02em}
+.fsSubRail .fsSubCopy small{display:block;color:#d4e8e8;font:500 13px/1.4 system-ui;margin-top:4px}
+.fsSubRail .fsSubActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fsSubRail a,.fsAuthorActions a,.fsGuideLink{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border-radius:8px;background:#88fbe1;color:#092c38!important;border:1px solid #95ffe8;text-decoration:none!important;font:800 13px/1.2 system-ui;white-space:normal;text-align:center}
+.fsSubRail .secondary,.fsAuthorActions .secondary{color:#d8faf4!important;background:#112d3c;border-color:#719c9d}
+.fsSubRail a:hover,.fsAuthorActions a:hover,.fsGuideLink:hover{filter:brightness(1.12)}
+.fsSubRail a:focus-visible,.fsAuthorActions a:focus-visible,.fsGuideLink:focus-visible{outline:3px solid white;outline-offset:2px}
+#home.scopeDedicated>.fsSubRail[data-scope-show]{display:flex!important}
+#home #scopeAuthor{padding:clamp(16px,3vw,34px);background:linear-gradient(125deg,#0b2534,#1a3443 60%,#3d253e);border:1px solid #76999e;border-radius:18px;text-align:left;overflow:hidden}
+#home #scopeAuthor .fsAuthorIntro{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,220px);align-items:center;gap:clamp(16px,4vw,40px);padding:clamp(15px,2.8vw,30px);border-radius:13px;background:linear-gradient(95deg,#0b1f31 15%,#122b3be5 61%,#2b304a8c),var(--realcourt,#153645) center/cover}
+#home #scopeAuthor .fsAuthorIntro h2{font:italic 950 clamp(32px,5.5vw,59px)/1 system-ui;letter-spacing:-.045em;margin:8px 0 10px;color:#fff}
+#home #scopeAuthor .fsAuthorIntro p{font:500 clamp(15px,1.7vw,19px)/1.5 system-ui;color:#dcecec;max-width:65ch}
+#home #scopeAuthor .fsAuthorIntro img{width:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 8px 14px #0006)}
+#home #scopeAuthor .fsAuthorGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+#home #scopeAuthor .fsAuthorCard{display:flex;align-items:flex-start;gap:11px;border:1px solid #63818e;border-radius:12px;background:#122b3b;padding:14px;min-width:0}
+#home #scopeAuthor .fsAuthorCard strong{font:800 16px/1.25 system-ui;color:#fff;display:block;margin-bottom:5px}
+#home #scopeAuthor .fsAuthorCard p{font:500 13px/1.45 system-ui;color:#d5e7ea;margin:0}
+.fsAuthorActions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 20px}
+#home #scopeAuthor .movieTicket{margin-top:10px}
+@media(max-width:650px){.fsSubRail{flex-wrap:wrap;padding:12px;gap:9px}.fsSubRail .fsSubCopy{flex-basis:calc(100% - 70px)}.fsSubRail .fsSubActions{width:100%}.fsSubRail .fsSubActions a{flex:1 1 130px}.fsFeatureMark{width:38px;height:38px;flex-basis:38px}#home #scopeAuthor .fsAuthorIntro{grid-template-columns:minmax(0,1fr) 88px;padding:14px;gap:8px}#home #scopeAuthor .fsAuthorGrid{grid-template-columns:1fr;gap:8px}#home .scopeHubLinks :is(button,a).fsFeatureGraphic{min-height:56px}#home #scopeAuthor .fsAuthorIntro h2{font-size:clamp(28px,7vw,42px)}}
