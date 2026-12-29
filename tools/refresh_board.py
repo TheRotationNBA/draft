@@ -44,13 +44,30 @@ def names(page,n):
     if n==3: return [(int(r[0]),re.split(r'\s+[–-]\s+',r[1])[0]) for r in page.rows if len(r)>1 and r[0].isdigit()]
     return [(int(m[1]),m[2].strip()) for item in page.headings+[r[0] for r in page.rows if r] if (m:=re.match(r'^(\d+)\.\s+([^|]+)',item))]
 
+# Houston's official 2026–27 media guide confirms Joseph ‘JoJo’ Tugler.
+# https://uhcougars.com/documents/download/2026/11/4/MBB_2627_Complete_Small.pdf
+# Only explicit, verified aliases are allowed: no fuzzy matching or invented prospects.
 def norm(s):
     k=re.sub('(iii|ii|jr|sr)$','',re.sub('[^a-z]','',unicodedata.normalize('NFD',s.lower())))
-    return {'matthewable':'mattable','milonmomcilovic':'milanmomcilovic','junimobley':'johnmobley','nikkhamenia':'nikolaskhamenia'}.get(k,k)
+    return {'matthewable':'mattable','milonmomcilovic':'milanmomcilovic','junimobley':'johnmobley','nikkhamenia':'nikolaskhamenia','josephtugler':'jojotugler'}.get(k,k)
 
 def download(url):
     import subprocess
     return subprocess.check_output(['curl','--fail','--silent','--show-error','--location','--proto','=https','--retry','1','--max-time','35',url],timeout=85).decode()
+
+def add_source(board, rows, label, j):
+    """Require every rank and exact, verified identity before accepting a source."""
+    if [k for k,p in rows]!=list(range(1,61)):
+        raise ValueError(f'{label} incomplete or out of order')
+    mapped=[(k,norm(p),p) for k,p in rows]
+    missing=[p for k,key,p in mapped if key not in board]
+    if missing:
+        raise ValueError(f'{label} needs verified players and positions for: '+', '.join(missing))
+    keys=[key for k,key,p in mapped]
+    if len(set(keys))!=60 or any(board[key][1][j]!=61 for key in keys):
+        raise ValueError(f'{label} duplicate prospect')
+    # Validate all identities before mutating this source's ranking slots.
+    for k,key,p in mapped: board[key][1][j]=k
 
 def main():
     parser=argparse.ArgumentParser()
@@ -73,15 +90,14 @@ def main():
             data=download(url)
         if '2027' not in data: raise ValueError('Unexpected draft year')
         rows=names(Page(data),j)[:60]
-        if [k for k,p in rows]!=list(range(1,61)): raise ValueError(f'{label} incomplete or out of order')
-        for k,p in rows:
-            key=norm(p)
-            if key not in board: raise ValueError(f'{label} needs a verified player and position for {p[:60]}')
-            if board[key][1][j]!=61: raise ValueError('Duplicate prospect')
-            board[key][1][j]=k
+        add_source(board,rows,label,j)
         print(label, '60 verified')
     ranked=sorted(board.values(),key=lambda x:(sum(x[1]),x[0].lower()))
-    if any(min(v)>60 for p,v in ranked): raise ValueError('Prospect dropped from all boards')
+    # All five complete boards have now been checked. Keep prior profiles and
+    # Nick’s personal board intact; an absent prospect is explicitly a watchlist
+    # entry, not a ranked consensus player. Reappearing names reconcile normally.
+    for player, ranks in ranked:
+        if all(r == 61 for r in ranks): print('Watchlist (outside all five top 60s):', player)
     if previous==ranked:
         print('Unchanged')
         return

@@ -220,6 +220,7 @@ function ranking(x,full=false){
  const r=rankIndex.get(x)
  if(!r)return ''
  const carson=publishedRanks.indexOf(x)+1
+ if(r.ranks.every(n=>n===61))return full?'<h3>Prospect watchlist</h3><p>Outside the top 60 on all five source boards. Kept available for personal rankings and custom simulations.</p>'+boardSources.map(([name,link])=>'<div class="item"><a target="_blank" rel="noopener" href="'+link+'">'+name+'</a><b>Outside top 60</b></div>').join(''):'<div class="salary">Watchlist · 0/5 boards'+(carson?' · Nick #'+carson:'')+'</div>'
  if(!full)return '<div class="salary">Avg '+r.avg+' · '+r.ranks.filter(n=>n<=60).length+'/5 boards'+(carson?' · Nick #'+carson:'')+'</div>'
  return '<h3>Consensus #'+r.place+' · Average '+r.avg+'</h3>'+boardSources.map(([name,link],j)=>'<div class="item"><a target="_blank" rel="noopener" href="'+link+'">'+name+'</a><b>'+(r.ranks[j]===61?'Outside top 60':'#'+r.ranks[j])+'</b></div>').join('')+'<p>('+r.ranks.join(' + ')+') ÷ 5 = '+r.avg+'<br>Outside the top 60 counts as 61. Ties go alphabetically.</p>'
 }
@@ -418,7 +419,7 @@ function nbaPickScore(p){
 function pickNote(p){
  const n=s.players.indexOf(p.player)+1,delta=p.n-n,r=rankIndex.get(p.player)
  const note=delta===0?'Matched the board':Math.abs(delta)+' spot'+(Math.abs(delta)===1?'':'s')+(delta>0?' later than projected':' earlier than projected')
- return '<p><b>#'+p.n+' · '+esc(p.player)+' · '+grade(nbaPickScore(p))+'</b><br>'+note+' · Board #'+n+(r?' · Five-board average '+r.avg:'')+'</p>'
+ return '<p><b>#'+p.n+' · '+esc(p.player)+' · '+grade(nbaPickScore(p))+'</b><br>'+note+' · Board #'+n+(r?r.ranks.every(n=>n===61)?' · Watchlist':' · Five-board average '+r.avg:'')+'</p>'
 }
 function reportDraft(){
  const rows=T.map(t=>{
@@ -774,7 +775,7 @@ function editRanks(){
   try{editor=JSON.parse(localStorage.getItem('rotation-editor')||'[]')}catch{}
   if(!validBoard(editor))editor=rankRows.map(x=>x[0])
  }
- $('editorRows').innerHTML=editor.map((x,j)=>'<div class="item"><span>'+(j+1)+'. '+esc(x)+'<br><small>Consensus #'+(rankIndex.get(x)?.place??'—')+'</small></span><label>Move to <input aria-label="Rank for '+esc(x)+'" type="number" style="width:72px" value="'+(j+1)+'" min="1" max="'+editor.length+'" onchange="moveRank('+j+',this.value)"></label></div>').join('')
+ $('editorRows').innerHTML=editor.map((x,j)=>'<div class="item"><span>'+(j+1)+'. '+esc(x)+'<br><small>'+(rankIndex.get(x)?.ranks.every(n=>n===61)?'Watchlist':'Consensus #'+(rankIndex.get(x)?.place??'—'))+'</small></span><label>Move to <input aria-label="Rank for '+esc(x)+'" type="number" style="width:72px" value="'+(j+1)+'" min="1" max="'+editor.length+'" onchange="moveRank('+j+',this.value)"></label></div>').join('')
 }
 function validBoard(a){return Array.isArray(a)&&a.length===rankIndex.size&&new Set(a).size===a.length&&(a.every(x=>rankIndex.has(x))||a.every(x=>!["Sebastian Rancik — PF","Gavin Placide — PF"].includes(x)&&(rankIndex.has(x)||["Amani Hansberry — PF","Kanon Catchings — SF"].includes(x))))}
 function moveRank(j,n){

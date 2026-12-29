@@ -17,7 +17,7 @@ def clean(x):
 def money(x):
     return int(x.replace(',','').replace('$',''))
 
-def read_sheet(source):
+def read_sheet(source, team=None):
     if '2026-27' not in source: raise ValueError('Wrong season')
     summary=' '.join(re.sub('<[^>]*>',' ',source).split())
     amounts=[money(re.search(label+r'\s*:\s*(-?\$[\d,]+)',summary)[1]) for label in ['CAP HIT','CAP ROOM','LUXURY TAX ROOM','1ST APRON ROOM','2ND APRON ROOM']]
@@ -27,16 +27,26 @@ def read_sheet(source):
     for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',source,re.S):
         cells=re.findall(r'<td\b[^>]*>(.*?)</td>',tr,re.S)
         if len(cells)!=12 or clean(cells[1]) not in ('Roster','Two-Way','Inactive List'): continue
-        key=canonical(' '.join(reversed(clean(cells[0]).split(', '))))
+        name=' '.join(reversed(clean(cells[0]).split(', ')))
+        status=clean(cells[1])
+        key=canonical(name)
         if key in players:raise ValueError('Name collision '+key)
         years=[]
         for cell in cells[6:]:
             val=clean(cell).replace(',','')
             m=re.match(r'^([PT]?)\$(\d+)',val)
             if m: val=m[1]+m[2]
-            elif val not in ('','UFA','RFA','UFA (WAIVED)'): raise ValueError('Unknown contract status')
+            elif val not in ('','UFA','RFA','UFA (WAIVED)'): raise ValueError(f'{name} ({status}): unknown contract status {val!r}')
             years.append(val)
-        if not re.fullmatch('[TP]?[0-9]+',years[0]):raise ValueError('No current salary')
+        # Verified Chicago waiver (2026-12-24); SalarySwish retains a stale
+        # "Roster" row marked UFA. The published roster already excludes him.
+        # https://www.nba.com/bulls/news/bulls-waive-drew-peterson
+        # Do not bypass any active charge or any other player's missing salary.
+        if team == 'CHI' and key == 'drewpeterson' and status == 'Roster' and years[0] in ('UFA','UFA (WAIVED)') and not any(years[1:]):
+            print('CHI: excluded verified waived Peterson from active contracts; team cap summary retained.')
+            continue
+        if not re.fullmatch('[TP]?[0-9]+',years[0]):
+            raise ValueError(f'{name} ({status}): no current salary; sheet lists {years[0]!r}, future columns {years[1:]!r}')
         players[key]=years
     return amounts,hard,players
 import argparse
@@ -123,14 +133,40 @@ def main():
             source=(args.cache.parent/'sheets'/url.split('/')[-1]).read_text()
         else:
             source=download(url)
-        return code,read_sheet(source)
+        return code,read_sheet(source, code)
+    # Report every rejected team, not only the first failed thread. Never write a
+    # partial payroll or suppress the failure: all 30 sheets must reconcile.
+    sheets, failures = {}, []
     with ThreadPoolExecutor(max_workers=3) as pool:
-        sheets=dict(pool.map(team_pay,clubs))
+        futures={code:pool.submit(team_pay,code) for code in clubs}
+        for code,future in futures.items():
+            try:
+                verified_code, row = future.result()
+                sheets[verified_code]=row
+            except Exception as exc:
+                failures.append(f'{code}: {type(exc).__name__}: {exc}')
+    if failures:
+        for issue in failures: print('::error::Salary sheet rejected: '+issue)
+        raise SystemExit(f'{len(failures)} NBA salary sheets require review; existing payroll unchanged.')
     rawclubs=html.split('const clubs=')[1].split(',book=')[0]
     rawhard=html.split('const existingCaps=')[1].splitlines()[0]
     hard={k:int(v) for k,v in re.findall('([A-Z]{3}):([12])',rawhard)}
+    # ESPN may lag a signing or omit a player away from his team. Only retain
+    # these two specifically verified memberships when the current salary sheet
+    # independently agrees, and only during this short review window.
+    # https://www.nba.com/jazz/news/utah-jazz-sign-chucky-hepburn-to-two-way-contract
+    # https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_00PM.pdf
+    from datetime import date, datetime, timezone
+    today=datetime.now(timezone.utc).date()
+    if reader is alternate and today <= date(2027,1,4):
+        for name, code in [('Chucky Hepburn','UTA'),('DeMar DeRozan','DEN')]:
+            if name in saved and name not in current and saved[name] == code and canonical(name) in sheets[code][2]:
+                row=next(p for p in book if p[1]==name)
+                current[name]=(code,row[2],row[3])
+                print('::warning::Retained verified membership from official Dec 26–28 records and live contract sheet:',name,code)
+    changes = sorted(n for n in current.keys() | saved.keys() if saved.get(n) != current.get(n, (None,))[0])
     if set(current)!=set(saved):
-        raise SystemExit('New or removed players require identity, contract and eligibility checks.')
+        raise SystemExit('New or removed players require identity, contract and eligibility checks: '+', '.join(sorted(set(current)^set(saved))))
     if len(changes)>16:
         raise SystemExit('Review unusually large transaction batch.')
     special=set(json.loads(html.split('const bonusContracts=new Map(Object.entries(')[1].split('))')[0]))
@@ -142,17 +178,6 @@ def main():
         total=sum(int(v[0].lstrip('PT')) for v in players.values())
         if amounts[0]+amounts[1]!=164961000 or total>amounts[0]+5000000 or not 60000000<amounts[0]<450000000:
             raise ValueError(f'{team} cap reconciliation failed')
-        # The simulator models Peterson separately from Chicago's listed cap hit.
-        # Exclude his listed hit from both totals so teamTotal adds the model once.
-        if team == 'CHI':
-            listed = players.get(canonical('Drew Peterson'))
-            if listed != ['1689256', 'RFA', '', '', '', '']:
-                raise SystemExit('Review Drew Peterson contract and Chicago payroll estimate.')
-            amounts = amounts.copy()
-            amounts[0] -= int(listed[0])
-            for i in range(1, len(amounts)):
-                amounts[i] += int(listed[0])
-            total -= int(listed[0])
         clubs[team][3:5]=[amounts,total]
         if flag:hard[team]=flag
         else:hard.pop(team,None)
@@ -161,8 +186,6 @@ def main():
         if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
             raise ValueError('Invalid roster metadata')
         years=sheets[team][2][canonical(row[1])]
-        if row[1] == 'Drew Peterson':
-            years = ['1750000', *years[1:]]
         if row[1] in special and (years!=row[4:] or team!=row[0]):
             raise SystemExit('Special salary terms need a new allocation check for '+row[1])
         row[0]=team
