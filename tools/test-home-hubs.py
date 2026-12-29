@@ -77,7 +77,7 @@ def check(browser, root, width):
         print('PASS destination',key,width,flush=True)
         page.wait_for_url('**/football.html#home')
         assert page.locator('.scopeHubGrid').is_visible()
-        assert page.locator('.fsScores').is_visible()
+        assert page.locator('#home .fsScores').is_visible()
     # Legacy cinema URL and the storefront keep all games, including Script Flip.
     page.get_by_role('link',name='Explore movie games & cinema challenges →',exact=True).click()
     page.wait_for_url('**?hub=cinema#home')
