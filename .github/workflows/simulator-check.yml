@@ -5,6 +5,15 @@ on:
     paths:
       - 'index.html'
       - 'support.html'
+      - 'playbook*.html'
+      - 'playbook*.css'
+      - 'playbook*.js'
+      - 'playbook-data.json'
+      - 'competition-core.js'
+      - 'clubhouse.js'
+      - 'tools/test-playbook*'
+      - 'tools/test-competition.cjs'
+      - 'tools/test-quote-games.cjs'
       - 'tests/**'
       - 'rotation-worker.js'
       - '.github/workflows/simulator-check.yml'
@@ -25,9 +34,11 @@ jobs:
         with:
           node-version: 24
       - run: node --test tests/simulator.test.cjs
+      - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/release_check.py
+      - run: python tools/test-playbook-discovery.py

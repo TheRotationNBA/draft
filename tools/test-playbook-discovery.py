@@ -1,0 +1,60 @@
+"""Real Chromium checks for the Playbook discovery panel, no live writes."""
+import os, threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+
+def test(browser, root, width):
+    page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
+    errors=[]
+    page.on('pageerror',lambda err: errors.append(str(err)))
+    page.route('https://**',lambda route:route.abort())
+    page.goto(root+'playbook.html')
+    page.locator('#workspace h2').wait_for()
+    page.get_by_role('button',name='Take control of San Antonio Spurs').wait_for()
+    assert page.locator('.hero-games img').count()==2
+    assert page.locator('.hero-games img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+    assert page.locator('.hero-games a').nth(0).get_attribute('href').endswith('?quotes=NBA#home')
+    assert page.locator('.hero-games a').nth(1).get_attribute('href').endswith('?quotes=NFL#home')
+    assert page.locator('#discoverResults').is_hidden()
+    page.get_by_role('button',name='All experiences',exact=True).click()
+    assert page.locator('.discover-result').count()==35
+    field=page.get_by_role('searchbox',name='Search Playbook experiences')
+    field.fill('historical redraft')
+    assert page.locator('.discover-result').count()==1
+    page.get_by_role('button',name='Save Historical Redraft',exact=True).click()
+    page.get_by_role('button',name='Open Historical Redraft',exact=True).click()
+    page.locator('#workspace h2').filter(has_text='Historical Redraft').wait_for()
+    assert page.locator('#discoverResults').is_hidden()
+    page.reload()
+    assert page.locator('#discoverPin').get_attribute('aria-pressed')=='true'
+    page.get_by_role('button',name='Saved (1)',exact=True).click()
+    assert page.locator('.discover-result').count()==1
+    page.get_by_role('button',name='Remove saved Historical Redraft',exact=True).click()
+    assert page.locator('.discover-result').count()==0
+    page.get_by_role('button',name='Recent',exact=True).click()
+    assert page.locator('.discover-result').count()>=2
+    field.fill('nonexistent-game-123')
+    assert page.get_by_text('No matching experiences. Try another search.').is_visible()
+    field.press('Escape')
+    assert page.locator('#discoverResults').is_hidden()
+    page.locator('#sections').get_by_role('button',name='End Credit Takes',exact=True).click()
+    page.locator('.cinema-launch').wait_for()
+    assert page.locator('.cinema-launch').get_attribute('href')=='./football.html?movies=1&quotes=Movies#home'
+    page.wait_for_function("document.querySelector('.cinema-launch img')?.naturalWidth > 0")
+    page.locator('#sections').get_by_role('button',name='Fan Arena',exact=True).click()
+    assert page.locator('.cinema-launch').count()==0
+    field.fill('draft')
+    assert page.locator('.discover-result').count()>=2
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    assert not errors, errors
+    page.close()
+    print('PASS discovery, all 35 links, search, favorites persistence, recents, mobile artwork, cinema placement:',width)
+
+if __name__=='__main__':
+    server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        for width in (320,390,1440):test(browser,f'http://127.0.0.1:{server.server_port}/',width)
+        browser.close()
+    server.shutdown()

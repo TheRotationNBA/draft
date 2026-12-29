@@ -38,8 +38,54 @@ function href(view,extras={}){let p=new URLSearchParams({view,...extras});return
 function result(title,detail,score){S.last={title,detail,score:String(score??''),date:day()};S.activity??=[];if(!S.activity.some(x=>x.title===title&&x.detail===detail&&x.score===S.last.score&&x.date===S.last.date))S.activity.unshift(S.last);S.activity=S.activity.slice(0,100);save()}
 async function share(view=current,extras={}){let url=new URL(href(view,extras),location.href).href;if(navigator.share)try{await navigator.share({title:'The Full Scope · '+view,url});return}catch(e){if(e.name==='AbortError')return};await copy(url)}
 async function copy(text){try{await navigator.clipboard.writeText(text);root.append(msg('Copied.'))}catch{let [l,x]=area('Copy this text',text,2000);root.append(l);x.select()}}
-function menus(){nav.replaceChildren(...Object.keys(groups).map(k=>B(k,()=>{section=k;current=groups[k][0];open(current)},section===k?'on':'')));launch.replaceChildren(...groups[section].map(k=>B(k,()=>open(k),current===k?'on':'')))}
-async function open(view,scroll=true){if(!views.includes(view))view=views[0];current=view;section=Object.keys(groups).find(k=>groups[k].includes(view));menus();clearInterval(timer);const v=++serial;const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url);root.replaceChildren(E('h2',view),E('p','Loading…'));if(scroll)root.scrollIntoView({block:'start',behavior:'instant'});try{await R[view](v)}catch(e){if(v===serial)root.replaceChildren(E('h2',view),msg(e.message||'Feature unavailable.',true),B('Try again',()=>open(view)))}}
+const discover=document.querySelector('#discover'),DISCOVER='scopePlaybookDiscoverV1';
+let savedViews=[],recentViews=[],discoverMode='all',searchValue='',discoveryOpen=false;
+try {const d=JSON.parse(localStorage.getItem(DISCOVER)||'{}');const safe=a=>Array.isArray(a)?[...new Set(a.filter(x=>views.includes(x)))]:[];savedViews=safe(d.saved);recentViews=safe(d.recent).slice(0,8)}catch{}
+function storeDiscovery(){try{localStorage.setItem(DISCOVER,JSON.stringify({saved:savedViews,recent:recentViews}));return true}catch{return false}}
+function toggleSaved(view){if(!views.includes(view))return;const has=savedViews.includes(view);savedViews=has?savedViews.filter(x=>x!==view):[view,...savedViews];const kept=storeDiscovery();renderDiscovery();discover.querySelector('#discoverStatus').textContent=kept?(has?'Removed from saved experiences.':'Saved on this device.'):'Changed for this session; device storage is unavailable.'}
+function rememberView(view){recentViews=[view,...recentViews.filter(x=>x!==view)].slice(0,8);storeDiscovery()}
+const categoryOf=view=>Object.keys(groups).find(k=>groups[k].includes(view));
+function control(txt,fn,active){let b=B(txt,fn,active?'on':'');b.setAttribute('aria-pressed',String(active));return b}
+function renderDiscovery(){
+ if(!discover)return;
+ const field=discover.querySelector('#discoverFind');
+ if(!field)return;
+ const buttons=discover.querySelector('#discoverModes'),results=discover.querySelector('#discoverResults'),pin=discover.querySelector('#discoverPin');
+ buttons.replaceChildren(...[['all','All experiences'],['saved','Saved ('+savedViews.length+')'],['recent','Recent']].map(([k,n])=>control(n,()=>{discoverMode=k;discoveryOpen=true;renderDiscovery()},discoveryOpen&&discoverMode===k)));
+ pin.textContent=savedViews.includes(current)?'★ Saved: '+current:'☆ Save: '+current;pin.setAttribute('aria-pressed',String(savedViews.includes(current)));
+ const term=searchValue.trim().toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+ let pool=discoverMode==='saved'?savedViews:discoverMode==='recent'?recentViews:views;
+ if(term.length){pool=pool.filter(v=>term.every(t=>(v+' '+categoryOf(v)).toLowerCase().replace(/[^a-z0-9 ]/g,' ').includes(t)));}
+ results.hidden=!discoveryOpen&&!term.length;
+ if(results.hidden){results.replaceChildren();return}
+ const info=E('p',pool.length+' '+(pool.length===1?'experience':'experiences'),'discover-count');info.setAttribute('role','status');
+ const grid=E('div','','discover-grid');
+ for(const view of pool){
+  const launchButton=B(view,()=>{searchValue='';field.value='';discoveryOpen=false;open(view)},'discover-result');launchButton.setAttribute('aria-label','Open '+view);
+  const item=put(E('div','','discover-item'),put(E('div','','discover-text'),E('small',categoryOf(view)),launchButton));
+  const bookmark=B(savedViews.includes(view)?'★':'☆',()=>{toggleSaved(view);const target=[...discover.querySelectorAll('.discover-star')].find(b=>b.getAttribute?.('aria-label')===(savedViews.includes(view)?'Remove saved ':'Save ')+view);target?.focus()},'discover-star');bookmark.setAttribute('aria-label',(savedViews.includes(view)?'Remove saved ':'Save ')+view);bookmark.setAttribute('aria-pressed',String(savedViews.includes(view)));item.append(bookmark);grid.append(item);
+ }
+ results.replaceChildren(info,pool.length?grid:E('p',discoverMode==='saved'&&!term.length?'Save an experience to find it here.':discoverMode==='recent'&&!term.length?'Open an experience to see it here.':'No matching experiences. Try another search.'),B('Close results',()=>{searchValue='';field.value='';discoveryOpen=false;renderDiscovery()},'discover-close'));
+}
+function initDiscovery(){
+ if(!discover)return;
+ const field=E('input');field.id='discoverFind';field.type='search';field.placeholder='Search draft, movies, rankings…';field.setAttribute('aria-label','Search Playbook experiences');field.setAttribute('aria-controls','discoverResults');
+ field.oninput=()=>{searchValue=field.value;discoverMode='all';discoveryOpen=true;renderDiscovery()};
+ field.onkeydown=e=>{if(e.key==='Escape'){searchValue='';field.value='';discoveryOpen=false;renderDiscovery()}if(e.key==='Enter'){const matches=discover.querySelectorAll('.discover-result');if(matches.length===1){e.preventDefault();matches[0].click()}}};
+ const modes=E('div','','discover-modes');modes.id='discoverModes';
+ const pin=B('',()=>toggleSaved(current),'discover-pin');pin.id='discoverPin';
+ const status=E('p','','discover-status');status.id='discoverStatus';status.setAttribute('aria-live','polite');
+ const results=E('div');results.id='discoverResults';results.hidden=true;
+ discover.append(put(E('div','','discover-top'),put(E('div'),E('h2','Find your next challenge'),E('p','Search all '+views.length+' Playbook experiences or save your favorites.','muted')),pin),put(E('div','','discover-controls'),field,modes),status,results);
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){e.preventDefault();field.focus()}});
+}
+function menus(){
+ nav.replaceChildren(...Object.keys(groups).map(k=>control(k,()=>{section=k;current=groups[k][0];open(current)},section===k)));
+ launch.replaceChildren(...groups[section].map(k=>control(k,()=>open(k),current===k)));
+ if(section==='End Credit Takes'&&discover){const game=A('','./football.html?movies=1&quotes=Movies#home','cinema-launch');const image=E('img');image.src='./assets/script-flip.webp';image.alt='Script Flip movie trivia';game.append(image,E('span','Play Script Flip'));launch.append(game)}
+ renderDiscovery()
+}
+async function open(view,scroll=true){if(!views.includes(view))view=views[0];current=view;section=categoryOf(view);if(discover)rememberView(view);menus();clearInterval(timer);const v=++serial;const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url);root.replaceChildren(E('h2',view),E('p','Loading…'));if(scroll)root.scrollIntoView({block:'start',behavior:'instant'});try{await R[view](v)}catch(e){if(v===serial)root.replaceChildren(E('h2',view),msg(e.message||'Feature unavailable.',true),B('Try again',()=>open(view)))}}
 const teamOpts=(sport,none=false)=>[...(none?[['','Choose a team']]:[]),...Object.entries(data[sport].teams).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,v])=>[k,v.name])];
 let sport='NBA',team='SAS',filter='';
 function sportTeam(draw,showTeam=true){let [l]=choice('Sport',['NBA','NFL'],sport,v=>{sport=v;team=sport==='NBA'?'SAS':'NE';filter='';draw()});let [t]=choice('Franchise',teamOpts(sport),team,v=>{team=v;filter='';draw()});return showTeam?row(l,t):row(l)}
@@ -215,6 +261,7 @@ R['Shareable Graphics']=async v=>{heading('Shareable Results Graphics','Generate
 const featureList=['Historical Redraft','Start, Bench, Cut','Guess the Movie','Sports Connections','$15 Dream Team','Trade Deadline Frenzy','Blind Player Rankings'];
 function dailyFeature(){return featureList[Math.floor(Date.parse(day())/86400000)%featureList.length]}
 feature.append(A('Featured today: '+dailyFeature(),href(dailyFeature())),A('Ranked daily challenge','./football.html?competition=Daily%20Challenge#home'));
+initDiscovery();
 let initial=new URLSearchParams(location.search).get('view')||'Franchise Takeover';if(!views.includes(initial))initial=views[0];open(initial,false);
 window.scopePlaybookViews=views;
 })();
