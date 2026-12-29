@@ -15,7 +15,7 @@ const safeNews=x=>x&&['nba','nfl'].includes(x.league)&&typeof x.title==='string'
 const desks=[]
 let games,news,newsFailed=false,scoreFailed=false,scoreLoading=false,newsLoading=false
 const filtered=(scope)=> (games||[]).filter(g=>!scope||g.s===scope).sort((a,b)=>{
- const rank=g=>hot(g)?0:g.phase==='in'?1:g.phase==='pre'?2:3
+ const rank=g=>hot(g)?0:g.phase==='in'?1:g.phase==='post'?2:3
  return rank(a)-rank(b)||(a.phase==='pre'?1:-1)*(Date.parse(a.tip)-Date.parse(b.tip))
 })
 function token(){
@@ -99,9 +99,9 @@ function desk(parent,scope,placement){
  actions.append(button(legacy?'All games & picks':'All games',()=>allGames(scope),'rd-all'),back,next)
  head.append(title,tabs,actions)
  const wire=el('div','','rd-wire'),wireTag=el('span','NEWS','rd-wire-tag'),story=link('Loading headlines…','https://www.espn.com/',true),wireControls=el('div','','rd-wire-controls')
- story.className='rd-story'
+ story.className='rd-story';const storyText=el('span','Checking headlines…','rd-story-text');story.replaceChildren(storyText)
  let index=0,paused=reduced.matches,storyKey='',lastNewsCount=0
- const prevNews=button('‹',()=>{index--;drawNews()},'rd-arrow'),nextNews=button('›',()=>{index++;drawNews()},'rd-arrow'),pause=button(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',pause.textContent+' headlines')})
+ const prevNews=button('‹',()=>{index--;drawNews()},'rd-arrow'),nextNews=button('›',()=>{index++;drawNews()},'rd-arrow'),pause=button(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',pause.textContent+' headlines');tickerMotion()})
  prevNews.setAttribute('aria-label','Previous headline');nextNews.setAttribute('aria-label','Next headline');pause.setAttribute('aria-label',pause.textContent+' headlines')
  wireControls.append(prevNews,pause,nextNews,button('All news',()=>allNews(scope),'rd-all'));wire.append(wireTag,story,wireControls)
  root.append(head,rail,meta,wire)
@@ -114,7 +114,7 @@ function desk(parent,scope,placement){
   if(root.dataset.gamesKey===key)return
   root.dataset.gamesKey=key
   rail.replaceChildren()
-  rows.forEach(g=>rail.append(gameCard(g)))
+  rows.slice(0,24).forEach(g=>rail.append(gameCard(g)))
   if(!rows.length){
    const empty=el('div','','rd-empty');empty.append(el('p',games?'No recent or upcoming games for this league.':scoreFailed?'Score feed temporarily unavailable.':'Checking latest scores…'))
    if(!games||scoreFailed){const a=link('NBA scores ↗','https://www.espn.com/nba/scoreboard',true),b=link('NFL scores ↗','https://www.espn.com/nfl/scoreboard',true);empty.append(a,b)}
@@ -126,10 +126,16 @@ function desk(parent,scope,placement){
   time.textContent=latest?'ESPN · '+(Date.now()-latest>=300000?'Last reported ':'Updated ')+date(new Date(latest).toISOString(),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':scoreFailed?'Score feed unavailable · ESPN links available':'Scores refresh every minute when available'
   arrows()
  }
+ function tickerMotion(){
+  const travel=Math.max(0,storyText.scrollWidth-story.clientWidth)
+  story.style.setProperty('--rd-travel',(-travel)+'px')
+  story.classList.toggle('rd-scroll',!paused&&!reduced.matches&&window.innerWidth>700&&travel>8)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(tickerMotion).observe(story)
  function drawNews(){
   const rows=newsRows(scope);lastNewsCount=rows.length
-  if(rows.length){index=(index%rows.length+rows.length)%rows.length;const x=rows[index];if(storyKey!==x.link){storyKey=x.link;story.textContent=String(x.publisher||x.league.toUpperCase())+' · '+x.title;story.href=x.link;story.title=story.textContent;story.classList.remove('rd-news-in');void story.offsetWidth;story.classList.add('rd-news-in')}}
-  else{storyKey='';story.href='https://www.espn.com/'+(scope?scope.toLowerCase()+'/':'');story.textContent=(newsFailed||news?'Latest headlines unavailable · Browse ESPN ↗':'Checking headlines…');story.title=story.textContent}
+  if(rows.length){index=(index%rows.length+rows.length)%rows.length;const x=rows[index];if(storyKey!==x.link){storyKey=x.link;storyText.textContent=String(x.publisher||x.league.toUpperCase())+' · '+x.title;story.href=x.link;story.title=storyText.textContent;story.classList.remove('rd-news-in','rd-scroll');void story.offsetWidth;story.classList.add('rd-news-in');tickerMotion()}}
+  else{storyKey='';story.href='https://www.espn.com/'+(scope?scope.toLowerCase()+'/':'');storyText.textContent=(newsFailed||news?'Latest headlines unavailable · Browse ESPN ↗':'Checking headlines…');story.title=storyText.textContent;story.classList.remove('rd-scroll')}
   prevNews.disabled=nextNews.disabled=pause.disabled=rows.length<2
  }
  for(const [code,name] of [['','All'],['NBA','NBA'],['NFL','NFL']]){
@@ -142,8 +148,8 @@ function desk(parent,scope,placement){
 }
 const home=document.getElementById('home'),app=document.getElementById('app'),main=document.querySelector('main')
 if(home){const anchor=home.querySelector('.scopeTop');if(anchor)desk(home,'',root=>anchor.after(root))}
-if(app){const anchor=app.querySelector('header');if(anchor)desk(app,'NFL',root=>anchor.after(root))}
-else if(legacy){const anchor=document.querySelector('body > header');if(anchor)desk(document.body,'NBA',root=>anchor.after(root))}
+if(app){const anchor=app.querySelector('.fsRail')||app.querySelector('header');if(anchor)desk(app,'NFL',root=>anchor.after(root))}
+else if(legacy){const anchor=document.querySelector('body > .fsRail')||document.querySelector('body > header');if(anchor)desk(document.body,'NBA',root=>anchor.after(root))}
 else if(main){const scope=location.pathname.endsWith('standings.html')?'NBA':'';desk(main,scope,root=>main.prepend(root))}
 if(!desks.length)return
 // Retain original scores/picks, alerts, news menus and simulation logic; replace only their duplicated, visible strips.

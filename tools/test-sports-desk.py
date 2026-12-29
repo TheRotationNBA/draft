@@ -45,6 +45,7 @@ def check(browser, root, width):
         d.get_by_role('button',name='NBA',exact=True).click()
         assert d.locator('.rd-game').count()==2,path
         assert d.locator('.rd-game[data-league="NFL"]').count()==0
+        assert d.locator('.rd-game').first.get_attribute('data-phase')=='post'
         assert d.get_by_role('button',name='Box score DEN at BOS').is_visible()
         if path in ('football.html#home','playbook.html?view=Franchise%20Takeover'):
             d.get_by_role('button',name='Box score DEN at BOS').click()

@@ -75,3 +75,10 @@ html body .rd-dialog .rd-games-grid{display:grid;grid-template-columns:repeat(au
  html body .rotationDesk .rd-meta small{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html body .rotationDesk .rd-news-in{animation:none}}
+
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ html body .rotationDesk .rd-story-text{display:inline-block;width:max-content;max-width:none}
+ html body .rotationDesk .rd-story.rd-scroll .rd-story-text{animation:rdTicker 7.2s 1s linear both}
+ html body .rotationDesk .rd-story.rd-scroll:is(:hover,:focus-visible) .rd-story-text{animation-play-state:paused}
+ @keyframes rdTicker{0%{transform:translateX(0)}85%,100%{transform:translateX(var(--rd-travel,0px))}}
+}
