@@ -43,6 +43,7 @@ def check(browser, root, width):
         assert page.locator('.scopeHubGrid').is_hidden()
         assert page.locator('.scopeDestinationHero h1').is_visible()
         assert page.locator('nav.scopeDestinationNav a[aria-current=page]').count()==1
+        assert page.locator('nav.scopeDestinationNav a').first.evaluate("e=>getComputedStyle(e,':after').content==='none' && e.getBoundingClientRect().height < 60")
         for sel in ['.arena','.wire','.fsScores','#magazines','.stories','#scopeAuthor','.scopeQuickFeature','.scopeStats']:
             assert page.locator('#home '+sel).is_hidden(),(key,sel)
         assert panel.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),key
@@ -69,7 +70,7 @@ def check(browser, root, width):
             assert panel.get_by_role('link',name='Friends & Challenges',exact=True).is_visible()
             page.reload()
             assert panel.is_visible()
-        page.locator('nav.scopeDestinationNav').get_by_role('link',name='← Home',exact=True).click()
+        page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
         page.wait_for_url('**/football.html#home')
         assert page.locator('.scopeHubGrid').is_visible()
         assert page.locator('.fsScores').is_visible()
@@ -96,7 +97,7 @@ def check(browser, root, width):
     assert page.locator('#endCredit').is_visible()
     assert page.locator('.arena').is_hidden()
     fits()
-    page.locator('nav.scopeDestinationNav').get_by_role('link',name='← Home',exact=True).click()
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
     page.locator('#home [data-fantasy]').click()
     assert page.locator('#hubPanel-our-gm').is_visible()
     page.goto(url+'?hub=competition&competition=Daily%20Challenge#home')

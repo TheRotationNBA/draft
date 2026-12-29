@@ -7,7 +7,7 @@ const css=el('style');css.textContent=`
 .scopePlaybookLink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #54838e;border-radius:10px;background:#163749;color:#edfdff!important;font:750 14px/1.25 system-ui;padding:10px;text-decoration:none;white-space:normal;text-align:center;box-sizing:border-box}
 .scopePlaybookLink:hover{background:#22645f}
 .scopePlaybookMovie{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.scopePlaybookMovie a{flex:1 1 150px}.scopePlaybookNav{font-size:12px;min-height:34px;padding:5px 8px}
-#home .scopeHubs{max-width:1332px;margin:14px auto 20px;color:#f5fbff}
+#home .scopeHubs{max-width:1332px;margin:14px auto 20px;color:#f5fbff;border:0;background:none;padding:0}
 #home .scopeHubGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #home .scopeHubCard{--hub:#83f7e0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;min-width:0;min-height:146px;padding:18px;text-align:left;border:1px solid var(--hub);border-radius:16px;background:linear-gradient(110deg,var(--panel),#0b1824e8 64%,#0a1526ab),var(--photo) center/cover,#102333;color:white;box-shadow:0 9px 22px #0004;cursor:pointer;font:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
 #home .scopeHubCard:after{content:"";position:absolute;inset:0 0 auto;width:100%;height:3px;background:var(--hub);z-index:-1;opacity:.85}
@@ -45,8 +45,9 @@ const css=el('style');css.textContent=`
 #home .scopeHubs[hidden],#home .scopeHubGrid[hidden],#home .scopeDestinationNav[hidden],#home .scopeDestinationHero[hidden],#home .scopeHomeOnly[hidden]{display:none!important}
 #home.scopeDedicated > :not(.scopeTop):not(.scopeHubs):not(.bottom):not(.credits):not([data-scope-show]){display:none!important}
 #home .scopeDestinationNav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 15px;padding:0;list-style:none}
-#home .scopeDestinationNav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid #496175;background:#102132;border-radius:8px;font:750 13px system-ui;color:#eaf6fa}
-#home .scopeDestinationNav a[aria-current=page]{border-color:#84f8e5;background:#22474a;color:#b5ffef}
+#home nav.scopeDestinationNav a{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;width:auto;aspect-ratio:auto;min-height:42px;padding:8px 13px;border:1px solid #496175;background:#102132;border-radius:8px;font:750 13px system-ui;color:#eaf6fa;letter-spacing:normal;text-shadow:none;white-space:nowrap}
+#home nav.scopeDestinationNav a:after{content:none}
+#home nav.scopeDestinationNav a[aria-current=page]{border-color:#84f8e5;background:#22474a;color:#b5ffef}
 #home .scopeDestinationHero{--dest-accent:#84fae7;--dest-photo:var(--realcourt);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(145px,17vw,225px);border:1px solid #688b9b;border-bottom:4px solid var(--dest-accent);border-radius:15px;padding:clamp(20px,3.5vw,42px);overflow:hidden;background:linear-gradient(100deg,#091728 8%,#10293be8 53%,#16203170),var(--dest-photo) center/cover,#0d2332;box-shadow:0 7px 25px #0004}
 #home .scopeDestinationHero[data-hub=gm-universe]{--dest-photo:var(--crowd)}
 #home .scopeDestinationHero[data-hub=competition]{--dest-accent:#ffb77e;--dest-photo:var(--realcourt)}
@@ -79,9 +80,9 @@ const css=el('style');css.textContent=`
 #home .scopeStat time{display:block;font-size:11px;color:#bec8d9;margin-top:3px}
 #home .scopeStats p{color:#bdcddd;font-size:12px;margin:8px 0 0}
 #home .scopeHubCard:hover{transform:translateY(-2px)}
-@media(max-width:740px){#home .scopeStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .scopeDestinationNav{gap:5px}#home .scopeDestinationNav a{padding:8px 9px;font-size:12px}#home .scopeDestinationHero{min-height:130px;gap:8px;padding:16px}#home .scopeDestinationHero img{width:82px}#home .scopeQuickFeature{padding:12px}#home.scopeDedicated .scopeHubLinks :is(button,a){min-height:53px}}
+@media(max-width:740px){#home .scopeStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .scopeDestinationNav{gap:5px;flex-wrap:nowrap;overflow:auto;padding:3px 2px 7px;scrollbar-width:thin}#home nav.scopeDestinationNav a{flex:none;padding:8px 9px;font-size:12px}#home .scopeDestinationHero{min-height:130px;gap:8px;padding:16px}#home .scopeDestinationHero img{width:82px}#home .scopeQuickFeature{padding:12px}#home.scopeDedicated .scopeHubLinks :is(button,a){min-height:53px}}
 @media(max-width:390px){#home .scopeStats{padding:12px 9px}#home .scopeStat{padding:9px 7px}#home .scopeDestinationHero img{width:64px}}
-@media(prefers-reduced-motion:reduce){#home .scopeHubCard{transition:none}}
+@media(prefers-reduced-motion:reduce){#home .scopeHubCard{transition:none;transform:none}}
 `;document.head.append(css);
 
 const home=document.querySelector('#home'),arena=home?.querySelector(':scope > .arena'),competition=home?.querySelector(':scope > #scopeCompetition'),nr=home?.querySelector(':scope > .nrShelf'),quotes=home?.querySelector(':scope > .scopeQuotes:not(.movieQuotes)'),fantasy=home?.querySelector('#fantasyLeagues'),gm=home?.querySelector(':scope > .gm');
@@ -107,7 +108,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  const destinations=[...categories,['magazines','📚','The Rotation','Magazines, articles & interactive features'],['cinema','🎬','End Credit Takes','Movies, TV & cinema games'],['about','👤','Meet Nick Torrey','Creator of The Full Scope']];
  const path=key=>'./football.html'+(key?'?hub='+encodeURIComponent(key):'')+'#home';
  const pageLink=(name,key,cls='')=>{const a=el('a',name,cls);a.href=path(key);return a};
- const subnav=el('nav','','scopeDestinationNav');subnav.setAttribute('aria-label','Explore The Full Scope');subnav.append(pageLink('← Home',''));
+ const subnav=el('nav','','scopeDestinationNav');subnav.setAttribute('aria-label','Explore The Full Scope');const homeLink=pageLink('← Home','');homeLink.setAttribute('aria-label','Return to homepage');subnav.append(homeLink);
  for(const [key,,title] of destinations)subnav.append(pageLink(title,key));
  const hero=el('section','','scopeDestinationHero'),heroText=el('div'),heroTitle=el('h1'),heroDesc=el('p'),heroLogo=el('img');
  heroLogo.alt='';heroLogo.src='./fullscope-fiesta.svg';heroText.append(el('small','THE FULL SCOPE'),heroTitle,heroDesc);hero.append(heroText,heroLogo);
@@ -198,7 +199,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  function stat(label,teams,date,fallback){
   const cell=el('div','','scopeStat');cell.append(el('small',label));
   if(teams.length){
-   cell.append(el('strong',teams.map(t=>t.name).join(' / ')),el('em',teams[0].record));const t=el('time','As of '+date);t.dateTime=date;cell.append(t);
+   const sameRecord=teams.every(t=>t.record===teams[0].record);if(sameRecord)cell.append(el('strong',teams.map(t=>t.name).join(' / ')),el('em',teams[0].record));else for(const team of teams)cell.append(el('strong',team.name),el('em',team.record));const t=el('time','As of '+date);t.dateTime=date;cell.append(t);
   }else{cell.append(el('strong','Records unavailable'),el('p',fallback))}
   table.append(cell);
  }
