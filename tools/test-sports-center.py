@@ -15,6 +15,11 @@ def feed(route):
     elif '/teams?limit=' in url:
         l='nba' if '/nba/' in url else 'nfl'
         obj={'sports':[{'leagues':[{'teams':[{'team':{'id':'24','abbreviation':'SA' if l=='nba' else 'NE','displayName':'San Antonio Spurs' if l=='nba' else 'New England Patriots'}}]}]}]}
+    elif '/types/2/teams/' in url and url.endswith('/leaders'):
+        nba='/nba/' in url
+        obj={'categories':[{'name':'pointsPerGame' if nba else 'totalTackles','leaders':[{'athlete':{'id':'99999' if nba else '4362890'},'team':{'id':'24' if nba else '17'},'value':17.5 if nba else 12}]}]}
+    elif '/athletes/99999/stats' in url:
+        obj={'categories':[{'name':'averages','displayName':'Regular Season Averages','names':['avgPoints'],'labels':['PTS'],'displayNames':['Points Per Game'],'statistics':[{'teamId':'24','teamSlug':'san-antonio-spurs','season':{'year':2027,'displayName':'2026-27'},'stats':['17.5']}],'totals':['12.4']}]}
     elif '/teams/24/roster' in url:
         obj={'athletes':[{'position':'Guard','items':[{'id':'99999','displayName':'Jordan McLaughlin','position':{'abbreviation':'G'},'jersey':'0','age':30,'displayHeight':'6 ft 0 in','headshot':{'href':'https://a.espncdn.com/i/headshots/nba/players/full/99999.png'}}]}]} if '/nba/' in url else {'athletes':[{'id':'4362890','displayName':'Ben Brown','position':{'abbreviation':'C'},'jersey':'66','age':28}]}
     elif '/teams/24/schedule' in url:
@@ -40,6 +45,12 @@ with sync_playwright() as p:
     assert page.locator('.sc-hero h1').inner_text()=='San Antonio Spurs'
     assert page.locator('.sc-legend').get_by_text('Tim Duncan',exact=True).count()==1
     assert page.locator('.sc-player .sc-avatar img').count()==1
+    page.locator('#sc-team-stats .sc-season-stat').first.wait_for()
+    assert page.locator('#sc-team-stats .sc-season-stat').count()>=10
+    assert 'League standing' in page.locator('#sc-team-stats').inner_text()
+    page.locator('#sc-player-stats .sc-stat-table').wait_for()
+    assert '17.5' in page.locator('#sc-player-stats .sc-stat-table').inner_text()
+    assert 'Jordan McLaughlin' in page.locator('#sc-player-stats .sc-stat-table').inner_text()
     assert page.locator('.sc-legend-photo').count()==4
     assert page.locator('.sc-record').count()==5
     assert page.locator('.sc-history-metrics .sc-metric').first.locator('b').inner_text()=='5'
@@ -53,6 +64,8 @@ with sync_playwright() as p:
     page.get_by_role('button',name='★ Following').wait_for()
     page.locator('.sc-player').click()
     page.get_by_role('heading',name='Jordan McLaughlin',exact=True).wait_for()
+    page.get_by_role('table',name='Career Regular Season Averages').wait_for()
+    assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
     page.get_by_role('button',name='☆ Follow player').click()
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
@@ -63,8 +76,13 @@ with sync_playwright() as p:
     page.locator('.sc-team-link').click()
     page.get_by_text('ESPN roster retrieved now.',exact=False).wait_for()
     assert page.locator('.sc-legend').get_by_text('Tom Brady',exact=True).count()==1
-    assert page.get_by_text('Ben Brown',exact=True).count()==1
+    assert page.locator('#sc-roster').get_by_text('Ben Brown',exact=True).count()==1
     assert page.locator('.sc-record').count()==4
+    page.locator('#sc-team-stats .sc-season-stat').first.wait_for()
+    assert 'Net yards/game' in page.locator('#sc-team-stats').inner_text()
+    page.locator('#sc-player-stats').get_by_role('button',name='Defense',exact=True).wait_for()
+    page.locator('#sc-player-stats').get_by_role('button',name='Defense',exact=True).click()
+    assert 'Ben Brown' in page.locator('#sc-player-stats .sc-stat-table').inner_text()
     assert page.locator('.sc-history-metrics .sc-metric').first.locator('b').inner_text()=='6'
     assert page.locator('.sc-legend-photo').count()>=2
     page.get_by_role('button',name='Box score',exact=True).wait_for()
@@ -118,8 +136,11 @@ with sync_playwright() as p:
     visit('sports-center.html?view=team&league=NBA&team=SAS')
     page.get_by_text('Live roster unavailable.',exact=False).wait_for()
     assert page.locator('.sc-player').count()>10
+    page.locator('#sc-team-stats').get_by_text('Published ESPN snapshot',exact=False).wait_for()
+    assert page.locator('#sc-team-stats .sc-season-stat').count()>=10
     assert page.locator('.sc-legend').get_by_text('Tim Duncan',exact=True).count()==1
     browser.close()
 server.shutdown()
 print('PASS: 62 franchise listings, live and fallback roster, headshots, legends, box scores, profile and favorites, mobile/desktop, history archive, championship filters, team scoreboard fallback, rankings')
+
 

@@ -62,6 +62,22 @@ def check(browser, root, width):
     page.locator('.st-hero').get_by_role('button',name='NFL',exact=True).click()
     content.get_by_role('table',name='Top 20 Passing yards').wait_for()
     assert '315' in content.get_by_role('table',name='Top 20 Passing yards').inner_text()
+    # Explicitly block the season statistics API, to verify the published fallback.
+    page.route('https://sports.core.api.espn.com/**/types/2/leaders',lambda r:r.fulfill(status=503,json={}))
+    page.get_by_role('button',name='Season leaders',exact=True).click()
+    content.get_by_role('table',name='Season Passing yards').wait_for()
+    assert 'Passing yards' in content.inner_text()
+    content.get_by_label('Season stat category').select_option('receivingYards')
+    content.get_by_role('table',name='Season Receiving yards').wait_for()
+    assert content.get_by_role('table',name='Season Receiving yards').locator('tbody tr').count()==20
+    content.locator('[data-season-source="snapshot"][data-season-state="ready"]').wait_for()
+    # A controlled successful regular-season source must be labeled live.
+    def season_response(r):
+        r.fulfill(json={'categories':[{'name':'receivingYards','leaders':[{'athlete':{'id':'4430878'},'team':{'id':'26'},'value':4321}]}]},headers={'access-control-allow-origin':'*'})
+    page.route('https://sports.core.api.espn.com/**/types/2/leaders',season_response)
+    content.get_by_role('button',name='Refresh',exact=True).click()
+    content.locator('[data-season-source="live"][data-season-state="ready"]').wait_for()
+    assert '4,321' in content.get_by_role('table',name='Season Receiving yards').inner_text()
     page.get_by_role('button',name='Standings',exact=True).click()
     content.get_by_role('button',name='Dallas Cowboys',exact=True).wait_for()
     assert page.evaluate('document.documentElement.scrollWidth')<=width
@@ -80,3 +96,4 @@ if __name__=='__main__':
         for width in [320,390,1440]:check(browser,f'http://127.0.0.1:{server.server_port}/',width)
         browser.close()
     server.shutdown()
+

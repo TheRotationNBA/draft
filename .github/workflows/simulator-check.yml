@@ -20,6 +20,8 @@ on:
       - 'sports-center-core.js'
       - 'sports-legends.js'
       - 'sports-editorial.*'
+      - 'sports-season.js'
+      - 'sports-season-snapshot.json'
       - 'tools/test-sports-center.py'
       - 'draft-duel.*'
       - 'features.html'
@@ -55,7 +57,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs
       - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
