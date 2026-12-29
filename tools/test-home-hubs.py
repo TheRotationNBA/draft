@@ -1,76 +1,128 @@
-"""Exercise the real homepage navigation at phone and desktop widths."""
+"""Check dedicated destinations, the homepage media surface, and legacy deep links."""
 import os, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 def check(browser, root, width):
-    page = browser.new_page(viewport={'width': width, 'height': 900}, has_touch=width < 600)
-    page.route('https://**', lambda r: r.abort())
-    errors = []
-    page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto(root+'football.html#home')
+    page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
+    page.set_default_timeout(12000)
+    page.route('https://**',lambda r:r.abort())
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    url=root+'football.html'
+    page.goto(url+'#home')
     page.locator('#scopeHubs').wait_for()
     cards=page.locator('.scopeHubCard')
     assert cards.count()==4
     assert cards.locator('strong').all_text_contents()==['Competition Center','GM Universe','Our GM','Community']
     assert cards.locator('small').all_text_contents()==['Games & rankings','Career & franchise modes','Fantasy leagues','Members & challenges']
     assert page.locator('.scopeHubPanel:visible').count()==0
+    for sel in ['.arena','.wire','.fsScores','#nickCorner','#magazines','.stories','#scopeAuthor','#endCredit','.scopeQuickFeature','.scopeStats']:
+        assert page.locator('#home '+sel).is_visible(),sel
+    assert 'Nick Torrey' in page.locator('#scopeAuthor').inner_text()
+    assert page.locator('#home .arena .seal').get_attribute('src')=='./fullscope-fiesta.svg'
+    assert page.locator('#home .arena .lane').count()==2
     assert page.locator('#home > .nrShelf').is_hidden()
-    assert page.locator('#home > .scopeQuotes').count()==0
     assert page.locator('#home > #scopeCompetition').count()==0
     assert page.locator('#home > #fantasyLeagues').count()==0
     assert page.locator('#home > .gm').count()==0
-    assert page.locator('#scopeHubs').evaluate('(e)=>e.getBoundingClientRect().right<=innerWidth && e.scrollWidth<=e.clientWidth+1')
-    keys=['competition','gm-universe','our-gm','community']
-    for key in keys:
-        card=page.locator('#hubCard-'+key)
-        card.click()
+    assert page.locator('#home .scopeStat').count()==4 or page.locator('#home .scopeStatsGrid').is_visible()
+    page.wait_for_function("document.querySelectorAll('#home .scopeStat time').length===4")
+    assert page.locator('.scopeStats').get_by_role('link',name='NBA standings ↗').is_visible()
+    assert page.locator('#scopeHubs a[href*="playbook.html?view="]').count()==35
+    def fits():
+        assert page.evaluate('document.documentElement.scrollWidth')<=width, (width,page.url,page.evaluate('document.documentElement.scrollWidth'))
+        assert page.locator('#scopeHubs').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), (width,page.url)
+    fits()
+    destinations=['competition','gm-universe','our-gm','community']
+    for key in destinations:
+        page.locator('#hubCard-'+key).click()
+        page.wait_for_url('**?hub='+key+'#home')
         panel=page.locator('#hubPanel-'+key)
+        panel.wait_for(state='visible')
         assert panel.is_visible()
-        assert card.get_attribute('aria-expanded')=='true'
         assert page.locator('.scopeHubPanel:visible').count()==1
-        assert panel.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'), key
-        assert 'hub='+key in page.url
-    community=page.locator('#hubPanel-community')
-    assert community.get_by_role('button',name='Head-to-Head',exact=True).is_visible()
-    assert community.get_by_role('link',name='Friends & Challenges',exact=True).is_visible()
-    assert page.locator('#scopeHubs a[href*="playbook.html?view="]').count()==29
+        assert page.locator('.scopeHubGrid').is_hidden()
+        assert page.locator('.scopeDestinationHero h1').is_visible()
+        assert page.locator('nav.scopeDestinationNav a[aria-current=page]').count()==1
+        assert page.locator('nav.scopeDestinationNav a').first.evaluate("e=>getComputedStyle(e,':after').content==='none' && e.getBoundingClientRect().height < 60")
+        for sel in ['.arena','.wire','.fsScores','#magazines','.stories','#scopeAuthor','.scopeQuickFeature','.scopeStats']:
+            assert page.locator('#home '+sel).is_hidden(),(key,sel)
+        assert panel.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),key
+        fits()
+        if key=='competition':
+            assert panel.get_by_role('button',name='Daily Challenge',exact=True).is_visible()
+            assert panel.locator('.quoteCard').count()==2
+            assert panel.get_by_role('link',name='NBA trivia',exact=True).is_visible()
+            panel.get_by_role('button',name='Daily Challenge',exact=True).click()
+            page.locator('#scDialog[open]').wait_for()
+            page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+        if key=='gm-universe':
+            assert panel.get_by_role('link',name='NBA rebuild',exact=True).is_visible()
+            assert panel.get_by_role('link',name='Franchise Takeover',exact=True).is_visible()
+            panel.get_by_role('button',name='GM Legacy Mode',exact=True).click()
+            page.locator('#scDialog[open]').wait_for()
+            page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+        if key=='our-gm':
+            assert panel.get_by_role('link',name='Fantasy Basketball →',exact=True).is_visible()
+            assert panel.get_by_role('link',name='Fantasy Football →',exact=True).is_visible()
+            assert panel.locator('#myGMdoor').is_visible()
+        if key=='community':
+            assert panel.get_by_role('button',name='Head-to-Head',exact=True).is_visible()
+            assert panel.get_by_role('link',name='Friends & Challenges',exact=True).is_visible()
+            page.reload()
+            panel.wait_for(state='visible')
+        home_link=page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True)
+        assert home_link.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}'),home_link.bounding_box()
+        home_link.click()
+        print('PASS destination',key,width,flush=True)
+        page.wait_for_url('**/football.html#home')
+        page.locator('.scopeHubGrid').wait_for(state='visible')
+        assert page.locator('#home .fsScores').is_visible()
+    # Legacy cinema URL and the storefront keep all games, including Script Flip.
+    page.get_by_role('link',name='Explore movie games & cinema challenges →',exact=True).click()
+    page.wait_for_url('**?hub=cinema#home')
+    page.locator('#hubPanel-cinema').wait_for(state='visible')
     assert page.locator('#movieStrip a[href*="playbook.html?view="]').count()==6
     assert page.locator('#movieStrip .movieQuotes button').count()==1
-    assert page.locator('#scopeHubs .movieQuotes').count()==0
-    page.reload()
-    assert page.locator('#hubPanel-community').is_visible()
-    page.get_by_role('button',name='Close Community',exact=True).click()
-    assert page.locator('.scopeHubPanel:visible').count()==0 and 'hub=' not in page.url
-    page.locator('#hubCard-competition').click()
-    comp=page.locator('#hubPanel-competition')
-    assert comp.get_by_role('button',name='Daily Challenge',exact=True).is_visible()
-    assert comp.locator('.quoteCard').count()==2
-    assert comp.get_by_role('link',name='NBA trivia',exact=True).is_visible()
-    comp.get_by_role('button',name='Daily Challenge',exact=True).click()
-    page.locator('#scDialog[open]').wait_for()
-    page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
-    page.locator('#hubCard-gm-universe').click()
-    gm=page.locator('#hubPanel-gm-universe')
-    assert gm.get_by_role('button',name='GM Legacy Mode',exact=True).is_visible()
-    assert gm.get_by_role('link',name='NBA rebuild',exact=True).is_visible()
-    assert gm.get_by_role('link',name='Franchise Takeover',exact=True).is_visible()
-    gm.get_by_role('button',name='GM Legacy Mode',exact=True).click()
-    page.locator('#scDialog[open]').wait_for()
-    page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+    assert page.locator('#movieStart').is_visible()
+    assert page.locator('.scopeDestinationHero img').get_attribute('src')=='./end-credit-takes.svg'
+    fits()
+    page.goto(url+'?movies=1#home')
+    page.locator('#hubPanel-cinema').wait_for(state='visible')
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
+    page.locator('.scopeTop').get_by_role('link',name='Movies',exact=True).click()
+    page.wait_for_url('**?hub=cinema#home')
+    page.locator('#hubPanel-cinema').wait_for(state='visible')
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='The Rotation',exact=True).click()
+    page.wait_for_url('**?hub=magazines#home')
+    page.locator('.scopeDestinationHero h1').filter(has_text='The Rotation').wait_for(state='visible')
+    assert page.locator('#magazines').is_visible()
+    assert page.locator('.stories').is_visible()
+    assert page.locator('#scopeHubs').get_by_role('link',name='Interactive Magazine',exact=True).is_visible()
+    assert page.locator('#home .arena').is_hidden()
+    fits()
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='Meet Nick Torrey',exact=True).click()
+    page.wait_for_url('**?hub=about#home')
+    page.locator('.scopeDestinationHero h1').filter(has_text='Meet Nick Torrey').wait_for(state='visible')
+    assert page.locator('#scopeAuthor').is_visible()
+    assert page.locator('#endCredit').is_visible()
+    assert page.locator('#home .arena').is_hidden()
+    fits()
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
     page.locator('#home [data-fantasy]').click()
-    our=page.locator('#hubPanel-our-gm')
-    assert our.is_visible()
-    assert our.get_by_role('link',name='Fantasy Basketball →',exact=True).is_visible()
-    assert our.get_by_role('link',name='Fantasy Football →',exact=True).is_visible()
-    assert our.locator('#myGMdoor').is_visible()
-    assert page.locator('.scopeHubPanel:visible').count()==1
-    assert page.locator('#home #magazines').is_visible()
-    assert page.locator('#home #endCredit').is_visible()
-    assert page.locator('#scopeHubs').evaluate('(e)=>e.getBoundingClientRect().right<=innerWidth && e.scrollWidth<=e.clientWidth+1')
+    page.wait_for_url('**?hub=our-gm#home')
+    page.locator('#hubPanel-our-gm').wait_for(state='visible')
+    page.goto(url+'?hub=competition&competition=Daily%20Challenge#home')
+    page.locator('#scDialog[open]').wait_for()
+    assert page.locator('#hubPanel-competition').is_visible()
+    page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
+    page.go_back()
+    page.wait_for_url('**?hub=our-gm#home')
+    page.locator('#hubPanel-our-gm').wait_for(state='visible')
     assert not errors,errors
     page.close()
-    print('PASS homepage four hubs, 35 Playbook links, original competition/rebuild/fantasy handlers, direct links, single-panel layout:',width)
+    print('PASS dedicated hubs, home sports wire/scores/stats/branding, 35 Playbook routes, deep links, original handlers, cinema, magazines, About:',width)
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
