@@ -142,7 +142,7 @@ function desk(parent,scope,placement){
  prevDay.setAttribute('aria-label','Previous game day');nextDay.setAttribute('aria-label','Next game day')
  calendar.onchange=()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(calendar.value)&&Number.isFinite(Date.parse(calendar.value)))jump(calendar.value)}
  dateBar.append(calendarLabel,prevDay,todayBtn,nextDay)
- const meta=el('div','','rd-meta'),time=el('small','Loading latest games…'),stats=link('Standings & stats ↗','./standings.html')
+ const meta=el('div','','rd-meta'),time=el('small','Loading latest games…'),stats=link('Standings & stats ↗','./stats.html'+(scope?'?league='+scope:''))
  stats.className='rd-stat-link';meta.append(time,stats)
  const back=button('‹',()=>pan(-1),'rd-arrow'),next=button('›',()=>pan(1),'rd-arrow')
  back.setAttribute('aria-label','Scroll to previous games');next.setAttribute('aria-label','Scroll to future games')
@@ -208,7 +208,7 @@ function desk(parent,scope,placement){
   prevNews.disabled=nextNews.disabled=pause.disabled=rows.length<2
  }
  for(const [code,name] of [['','All'],['NBA','NBA'],['NFL','NFL']]){
-  const b=button(name,()=>{scope=code;index=0;storyKey='';tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.league===scope)));jump(viewDate);drawNews()})
+  const b=button(name,()=>{scope=code;stats.href='./stats.html'+(scope?'?league='+scope:'');index=0;storyKey='';tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.league===scope)));jump(viewDate);drawNews()})
   b.dataset.league=code;b.setAttribute('aria-pressed',String(code===scope));tabs.append(b)
  }
  tabs.setAttribute('aria-label','Filter sports')
@@ -216,7 +216,12 @@ function desk(parent,scope,placement){
  drawGames(true);drawNews();if(root.getClientRects().length)loadDays(scope,[center,shiftDay(center,-1),shiftDay(center,1)])
 }
 const home=document.getElementById('home'),app=document.getElementById('app'),main=document.querySelector('main')
-if(home){const anchor=home.classList.contains('scopeDedicated')?home.querySelector('.scopeDestinationHero')||home.querySelector('.scopeTop'):home.querySelector('.scopeTop');if(anchor)desk(home,'',root=>anchor.after(root))}
+if(home){
+ const dedicated=home.classList.contains('scopeDedicated'),menu=home.querySelector('.scopeTop'),arena=home.querySelector('.arena.scopeHeroFirst'),brand=arena?.querySelector('.scopeHeroBrand');
+ let anchor=dedicated?home.querySelector('.scopeDestinationHero')||menu:menu;
+ if(!dedicated&&brand&&menu){brand.classList.add('rd-brand-masthead');menu.after(brand);arena.classList.add('rd-sports-gateways');anchor=brand}
+ if(anchor)desk(home,'',root=>anchor.after(root))
+}
 function simulatorDesk(container,sport){
  const masthead=container.querySelector(':scope > header')||container.querySelector('header'),nav=container.querySelector(':scope > .fsRail')
  // Put the main branding immediately after sport navigation; keep the existing header and controls.
@@ -225,7 +230,7 @@ function simulatorDesk(container,sport){
 }
 if(app)simulatorDesk(app,'NFL')
 else if(legacy)simulatorDesk(document.body,'NBA')
-else if(main){const scope=location.pathname.endsWith('standings.html')?'NBA':'';desk(main,scope,root=>main.prepend(root))}
+else if(main){const scope=location.pathname.endsWith('standings.html')?'NBA':location.pathname.endsWith('stats.html')&&leagues.includes(new URLSearchParams(location.search).get('league'))?new URLSearchParams(location.search).get('league'):'';desk(main,scope,root=>main.prepend(root))}
 if(!desks.length)return
 // Retain original scores/picks, alerts, news menus and simulation logic; replace only their duplicated, visible strips.
 document.documentElement.classList.add('rd-mounted')
