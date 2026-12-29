@@ -1,0 +1,108 @@
+/* A single, compact sports broadcast panel; preserve The Full Scope palette and team logos. */
+html.rd-mounted body :is(#home > .wire,#home > .fsScores,#gmTicker,.fsScores){display:none!important}
+html body .rotationDesk,html body .rd-dialog{--rd-mint:#8ef8e3;--rd-gold:#ffb480;--rd-ink:#071524;--rd-text:#f6faff;--rd-muted:#adbed3;box-sizing:border-box;color:var(--rd-text);font:500 14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;text-align:left;min-width:0}
+html body .rotationDesk{isolation:isolate;position:relative;display:block;max-width:1332px;width:100%;margin:12px auto 18px;padding:13px 14px 0;border:1px solid #416075;border-top:3px solid var(--rd-mint);border-radius:13px;background:radial-gradient(ellipse at 95% 0,#46213a 0,transparent 43%),linear-gradient(120deg,#102e3f,#0b1728 56%,#111a2d);box-shadow:0 10px 34px #0005;overflow:hidden}
+html body > .rotationDesk{width:min(96%,1332px)}
+html body .rotationDesk *,html body .rd-dialog *{box-sizing:border-box;min-width:0}
+html body .rotationDesk .rd-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+html body .rotationDesk .rd-title{flex:0 0 auto;font:950 italic clamp(20px,2.2vw,29px)/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.04em;color:#fff;margin:0;text-shadow:0 1px 16px #72fbe720}
+html body .rotationDesk .rd-tabs,html body .rotationDesk .rd-actions,html body .rotationDesk .rd-wire-controls{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+html body .rotationDesk .rd-actions{margin-left:auto}
+html body .rotationDesk button,html body .rd-dialog button,html body .rd-dialog select{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:36px;max-width:none;padding:7px 10px;margin:0;border:1px solid #496277;border-radius:7px;background:#13283b;color:var(--rd-text);font:750 13px/1.25 system-ui;text-transform:none;letter-spacing:0;box-shadow:none;cursor:pointer;white-space:nowrap}
+html body .rotationDesk button:hover,html body .rd-dialog button:hover{background:#1e4752;border-color:var(--rd-mint);color:white;transform:none}
+html body .rotationDesk button:focus-visible,html body .rotationDesk a:focus-visible,html body .rd-dialog :is(button,a,select):focus-visible{outline:2px solid #ffba89;outline-offset:2px}
+html body .rotationDesk button:disabled{opacity:.35;cursor:default;transform:none}
+html body .rotationDesk .rd-tabs button[aria-pressed=true],html body .rotationDesk .rd-all{background:var(--rd-mint);border-color:var(--rd-mint);color:#07222b}
+html body .rotationDesk .rd-tabs button[aria-pressed=true]:hover,html body .rotationDesk .rd-all:hover{background:white;color:#071524}
+html body .rotationDesk .rd-arrow{font-size:22px;line-height:1;padding:0 11px;min-height:36px}
+html body .rotationDesk .rd-rail{display:flex;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#50717e #0b1827;max-width:100%;padding:2px 0 7px;overscroll-behavior-inline:contain}
+html body :is(.rotationDesk,.rd-dialog) .rd-game{flex:0 0 178px;min-width:0;display:flex;flex-direction:column;gap:1px;padding:8px 9px 7px;border:1px solid #36516c;border-radius:10px;background:linear-gradient(145deg,#1a3044,#0d1a2c 75%);scroll-snap-align:start;margin:0;box-shadow:0 3px 9px #0003}
+html body :is(.rotationDesk,.rd-dialog) .rd-game[data-league=NBA]{border-top:2px solid #ffb480}
+html body :is(.rotationDesk,.rd-dialog) .rd-game[data-league=NFL]{border-top:2px solid #8ef8e3}
+html body :is(.rotationDesk,.rd-dialog) .rd-game-status{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:18px;color:var(--rd-muted);font:700 10px/1.25 system-ui;margin-bottom:3px}
+html body :is(.rotationDesk,.rd-dialog) .rd-league{font:900 10px/1 system-ui;letter-spacing:.06em;color:var(--rd-gold)}
+html body :is(.rotationDesk,.rd-dialog) [data-league=NFL] .rd-league{color:var(--rd-mint)}
+html body :is(.rotationDesk,.rd-dialog) .rd-live{color:#ff96b3}
+html body :is(.rotationDesk,.rd-dialog) .rd-live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff78a5;margin-right:4px;box-shadow:0 0 8px #ff78a5}
+html body :is(.rotationDesk,.rd-dialog) .rd-team{display:flex;align-items:center;gap:7px;color:white;min-height:29px;font:800 14px/1.15 system-ui}
+html body :is(.rotationDesk,.rd-dialog) .rd-team img{position:static;display:block;width:27px;height:27px;max-width:27px;max-height:27px;object-fit:contain;flex:none;border:0;border-radius:0;padding:0;margin:0;background:none;box-shadow:none;transform:none}
+html body :is(.rotationDesk,.rd-dialog) .rd-team strong{flex:1}
+html body :is(.rotationDesk,.rd-dialog) .rd-score{font:900 19px/1.05 system-ui;font-variant-numeric:tabular-nums;color:white}
+html body :is(.rotationDesk,.rd-dialog) .rd-game .rd-box{display:flex;align-items:center;justify-content:center;border:1px solid #426873;background:#102b38;color:var(--rd-mint);padding:7px 4px;margin-top:6px;min-height:34px;border-radius:6px;text-decoration:none;font:800 12px/1.1 system-ui;text-align:center}
+html body :is(.rotationDesk,.rd-dialog) .rd-game .rd-box:hover{background:#215258;color:#fff}
+html body .rotationDesk .rd-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;color:var(--rd-muted)}
+html body .rotationDesk .rd-meta small{color:var(--rd-muted);font:600 11px/1.4 system-ui;letter-spacing:0;text-transform:none}
+html body .rotationDesk .rd-stat-link{color:var(--rd-mint);font:750 12px/1.4 system-ui;text-decoration:none;flex:none}
+html body .rotationDesk .rd-wire{display:flex;align-items:center;gap:10px;border-top:1px solid #496276;margin:0 -14px;padding:8px 14px;background:#0a1929a8;min-height:49px}
+html body .rotationDesk .rd-wire-tag{display:inline-flex;align-items:center;align-self:center;background:#ffb480;color:#321926;border-radius:5px;padding:5px 7px;font:950 12px/1 system-ui;letter-spacing:.07em;white-space:nowrap}
+html body .rotationDesk .rd-story{flex:1;min-width:0;display:block;color:white;font:680 14px/1.45 system-ui;text-decoration:none;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+html body .rotationDesk .rd-story:hover,html body .rotationDesk .rd-story:focus-visible{color:var(--rd-mint);text-decoration:underline}
+html body .rotationDesk .rd-news-in{animation:rdNews .35s ease-out}
+@keyframes rdNews{from{opacity:.2;translate:8px 0}to{opacity:1;translate:0 0}}
+html body .rotationDesk .rd-empty{min-height:82px;flex:1;padding:12px;border:1px dashed #4b657a;border-radius:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html body .rotationDesk .rd-empty p{margin:0;color:var(--rd-muted)}
+html body .rotationDesk .rd-empty a,html body .rd-dialog a{color:var(--rd-mint);text-decoration:none;font-weight:750}
+html body .rd-dialog{max-height:88dvh;width:min(740px,94vw);max-width:94vw;padding:0;margin:auto;border:1px solid #547d91;border-radius:15px;background:#0a1828;overflow:auto;overscroll-behavior:contain}
+html body .rd-dialog::backdrop{background:#030912d9;backdrop-filter:blur(5px)}
+html body .rd-dialog .rd-dialog-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(110deg,#203850,#103941);border:0}
+html body .rd-dialog .rd-dialog-head h2{color:white;font:850 21px/1.2 system-ui;margin:0}
+html body .rd-dialog .rd-dialog-body{padding:15px}
+html body .rd-dialog .rd-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+html body .rd-dialog .rd-filter select{max-width:100%;white-space:normal}
+html body .rd-dialog .rd-news-list article{margin:0;padding:13px 0;border-bottom:1px solid #34465c;background:none}
+html body .rd-dialog .rd-news-list small{display:block;color:var(--rd-muted);font:650 12px/1.5 system-ui;margin-bottom:3px}
+html body .rd-dialog .rd-news-list a{display:block;color:#f8fbff;font:750 16px/1.45 system-ui;overflow-wrap:anywhere}
+html body .rd-dialog .rd-games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+@media(max-width:700px){
+ html body .rotationDesk{padding:10px 9px 0;margin:8px auto 14px}
+ html body .rotationDesk .rd-head{gap:6px;margin-bottom:7px}
+ html body .rotationDesk .rd-title{font-size:21px}
+ html body .rotationDesk .rd-actions{margin-left:auto}
+ html body .rotationDesk .rd-actions .rd-all{font-size:11px;padding:6px}
+ html body .rotationDesk .rd-head button{min-height:34px;padding-inline:7px}
+ html body .rotationDesk .rd-game{flex-basis:150px;padding:7px}
+ html body .rotationDesk .rd-wire{margin-inline:-9px;padding:7px 9px;gap:6px;flex-wrap:wrap}
+ html body .rotationDesk .rd-wire .rd-story{flex:1 1 calc(100% - 70px);white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:13px;line-height:1.35}
+ html body .rotationDesk .rd-wire-controls{margin-left:auto}
+ html body .rotationDesk .rd-wire-controls button{min-height:34px}
+}
+@media(max-width:420px){
+ html body .rotationDesk .rd-head .rd-actions{margin-left:0;width:100%;justify-content:flex-end}
+ html body .rotationDesk .rd-head .rd-all{margin-right:auto}
+ html body .rotationDesk .rd-head .rd-tabs{margin-left:auto}
+ html body .rotationDesk .rd-meta{gap:5px}
+ html body .rotationDesk .rd-stat-link{font-size:11px}
+ html body .rotationDesk .rd-meta small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html body .rotationDesk .rd-news-in{animation:none}}
+
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+ html body .rotationDesk .rd-story-text{display:inline-block;width:max-content;max-width:none}
+ html body .rotationDesk .rd-story.rd-scroll .rd-story-text{animation:rdTicker 7.2s 1s linear both}
+ html body .rotationDesk .rd-story.rd-scroll:is(:hover,:focus-visible) .rd-story-text{animation-play-state:paused}
+ @keyframes rdTicker{0%{transform:translateX(0)}85%,100%{transform:translateX(var(--rd-travel,0px))}}
+}
+/* Date timeline: past on the left, today initially aligned, upcoming on the right. */
+html body .rotationDesk .rd-calendar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-1px 0 9px}
+html body .rotationDesk .rd-calendar label{display:flex;align-items:center;gap:7px;color:var(--rd-muted);font:700 12px/1 system-ui;margin:0;padding:0;min-width:0;white-space:nowrap}
+html body .rotationDesk .rd-calendar input[type=date]{color-scheme:dark;width:auto;max-width:100%;min-width:0;background:#13283b;color:white;border:1px solid #496277;border-radius:7px;padding:7px 8px;margin:0;font:750 13px/1.2 system-ui;min-height:36px}
+html body .rotationDesk .rd-calendar button[aria-pressed=true]{color:var(--rd-mint);border-color:var(--rd-mint)}
+html body .rotationDesk .rd-rail{position:relative;scroll-snap-type:none;gap:12px;align-items:stretch}
+html body .rotationDesk .rd-day{display:flex;flex-direction:column;flex:0 0 auto;min-width:min(320px,100%);width:max-content;max-width:none;padding:0 10px 0 0;border-right:1px solid #536a7d;margin:0;text-align:left;background:none;box-shadow:none}
+html body .rotationDesk .rd-day:last-child{border-right:0}
+html body .rotationDesk .rd-day-label{display:block;position:sticky;left:0;width:max-content;max-width:100%;font:850 13px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--rd-mint);margin:0 0 7px}
+html body .rotationDesk .rd-day-cards{display:flex;gap:7px;flex:1;align-items:stretch}
+html body .rotationDesk .rd-day-cards .rd-game{flex:0 0 178px;width:178px;scroll-snap-align:none}
+html body .rotationDesk .rd-day-empty{display:flex;align-items:center;justify-content:center;min-height:112px;min-width:150px;width:100%;max-width:320px;padding:10px;color:var(--rd-muted);border:1px dashed #4d697f;border-radius:9px;text-align:center;font:700 13px/1.35 system-ui}
+@media(max-width:700px){
+ html body .rotationDesk .rd-calendar{gap:5px}
+ html body .rotationDesk .rd-calendar label,html body .rotationDesk .rd-calendar input[type=date]{font-size:12px}
+ html body .rotationDesk .rd-calendar button{padding:6px 7px;min-height:34px;font-size:12px}
+ html body .rotationDesk .rd-day{min-width:min(280px,100%);padding-right:7px}
+ html body .rotationDesk .rd-day-cards .rd-game{flex-basis:150px;width:150px}
+}
+@media(max-width:370px){
+ html body .rotationDesk .rd-calendar label{width:100%;justify-content:space-between}
+ html body .rotationDesk .rd-calendar label input{flex:1}
+ html body .rotationDesk .rd-calendar button{flex:1}
+}

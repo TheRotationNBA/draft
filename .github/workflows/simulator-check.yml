@@ -11,6 +11,12 @@ on:
       - 'playbook-data.json'
       - 'competition-core.js'
       - 'clubhouse.js'
+      - 'football.html'
+      - 'standings.html'
+      - 'sports-desk.*'
+      - 'sports-box.js'
+      - 'desk-api.js'
+      - 'tools/test-sports-desk.py'
       - 'tools/test-playbook*'
       - 'tools/test-home-hubs.py'
       - 'tools/test-competition.cjs'
@@ -44,3 +50,4 @@ jobs:
       - run: python tests/release_check.py
       - run: python tools/test-playbook-discovery.py
       - run: python tools/test-home-hubs.py
+      - run: python tools/test-sports-desk.py
