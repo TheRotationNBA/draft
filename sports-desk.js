@@ -62,6 +62,17 @@ async function loadDay(league,day){
  return task
 }
 function loadDays(scope,dates){return Promise.all(dates.flatMap(day=>scopedLeagues(scope).map(l=>loadDay(l,day))))}
+// Share the same dated scoreboard cache with franchise pages. Never invent games.
+window.rotationDeskTeamGames=async function(league,abbr,range=7){
+ if(!leagues.includes(league)||!(/^[A-Z0-9]{2,4}$/.test(abbr)))return {games:[],reportedDays:0,days:0}
+ const n=Math.min(7,Math.max(0,Number.isInteger(range)?range:7)),center=today(),dates=[center]
+ for(let i=1;i<=n;i++)dates.push(shiftDay(center,-i),shiftDay(center,i))
+ const normal=a=>window.ScopeSports?.key(league,a)||a
+ let timeout;await Promise.race([Promise.all([refreshScores(),loadDays(league,dates)]),new Promise(resolve=>timeout=setTimeout(resolve,8000))]);clearTimeout(timeout)
+ const found=new Map()
+ for(const d of dates)for(const g of onDay(league,d)){let a=normal(g.a),b=normal(g.b);if(a===abbr||b===abbr)found.set(String(g.id),{...g,a,b})}
+ return {games:[...found.values()].sort((a,b)=>Date.parse(a.tip)-Date.parse(b.tip)),reportedDays:dates.filter(d=>dayCache.get(dayKey(league,d))?.ok).length,days:dates.length,from:shiftDay(center,-n),to:shiftDay(center,n)}
+}
 function token(){
  try{let t=localStorage.getItem('scopeManager');if(!/^[a-f0-9]{64}$/.test(t||'')){t=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');localStorage.setItem('scopeManager',t)}return t}catch{return null}
 }
@@ -241,3 +252,4 @@ setInterval(()=>{if(!document.hidden){refreshScores();desks.forEach(d=>{d.drawGa
 setInterval(()=>{if(!document.hidden)refreshNews()},600000)
 setInterval(()=>{if(!document.hidden)desks.forEach(d=>d.cycle())},8500)
 })()
+
