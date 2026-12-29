@@ -27,16 +27,19 @@ def read_sheet(source):
     for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',source,re.S):
         cells=re.findall(r'<td\b[^>]*>(.*?)</td>',tr,re.S)
         if len(cells)!=12 or clean(cells[1]) not in ('Roster','Two-Way','Inactive List'): continue
-        key=canonical(' '.join(reversed(clean(cells[0]).split(', '))))
+        name=' '.join(reversed(clean(cells[0]).split(', ')))
+        status=clean(cells[1])
+        key=canonical(name)
         if key in players:raise ValueError('Name collision '+key)
         years=[]
         for cell in cells[6:]:
             val=clean(cell).replace(',','')
             m=re.match(r'^([PT]?)\$(\d+)',val)
             if m: val=m[1]+m[2]
-            elif val not in ('','UFA','RFA','UFA (WAIVED)'): raise ValueError('Unknown contract status')
+            elif val not in ('','UFA','RFA','UFA (WAIVED)'): raise ValueError(f'{name} ({status}): unknown contract status {val!r}')
             years.append(val)
-        if not re.fullmatch('[TP]?[0-9]+',years[0]):raise ValueError('No current salary')
+        if not re.fullmatch('[TP]?[0-9]+',years[0]):
+            raise ValueError(f'{name} ({status}): no current salary; sheet lists {years[0]!r}, future columns {years[1:]!r}')
         players[key]=years
     return amounts,hard,players
 import argparse
@@ -124,8 +127,20 @@ def main():
         else:
             source=download(url)
         return code,read_sheet(source)
+    # Report every rejected team, not only the first failed thread. Never write a
+    # partial payroll or suppress the failure: all 30 sheets must reconcile.
+    sheets, failures = {}, []
     with ThreadPoolExecutor(max_workers=3) as pool:
-        sheets=dict(pool.map(team_pay,clubs))
+        futures={code:pool.submit(team_pay,code) for code in clubs}
+        for code,future in futures.items():
+            try:
+                verified_code, row = future.result()
+                sheets[verified_code]=row
+            except Exception as exc:
+                failures.append(f'{code}: {type(exc).__name__}: {exc}')
+    if failures:
+        for issue in failures: print('::error::Salary sheet rejected: '+issue)
+        raise SystemExit(f'{len(failures)} NBA salary sheets require review; existing payroll unchanged.')
     rawclubs=html.split('const clubs=')[1].split(',book=')[0]
     rawhard=html.split('const existingCaps=')[1].splitlines()[0]
     hard={k:int(v) for k,v in re.findall('([A-Z]{3}):([12])',rawhard)}

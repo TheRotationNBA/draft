@@ -1,0 +1,46 @@
+name: Data ingestion preflight (read-only)
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'tools/check_rosters.py'
+      - 'tools/refresh_board.py'
+      - 'tools/refresh_consensus.py'
+      - 'tools/test-data-ingestion.py'
+      - '.github/workflows/data-ingestion-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: data-ingestion-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python tools/test-data-ingestion.py
+      - name: Check all five public prospect boards
+        id: board
+        continue-on-error: true
+        run: python tools/refresh_board.py --apply
+      - name: Check all 30 team salary sheets and memberships
+        id: salaries
+        continue-on-error: true
+        run: python tools/check_rosters.py --apply
+      - name: Test proposed local changes (never publish)
+        run: node --test tests/simulator.test.cjs
+      - name: Block unverified data release
+        if: steps.board.outcome == 'failure' || steps.salaries.outcome == 'failure'
+        run: |
+          echo 'One or more live sources need review; no production data was modified.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
