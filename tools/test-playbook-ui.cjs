@@ -19,5 +19,33 @@ let query=reload.discover.querySelector('#discoverFind');query.value='no such ex
 query.onkeydown({key:'Escape'});assert(reload.discover.querySelector('#discoverResults').hidden);
 btn(reload.nav,'End Credit Takes').click();await settle();assert(reload.launch.querySelector('.cinema-launch').href.includes('movies=1&quotes=Movies'));
 btn(reload.nav,'Fan Arena').click();await settle();assert(!reload.launch.querySelector('.cinema-launch'));
-console.log('PASS all 35 searchable routes, saved favorites and recents after reload, empty query, and cinema-only Script Flip placement.');}
+console.log('PASS all 35 searchable routes, saved favorites and recents after reload, empty query, and cinema-only Script Flip placement.');
+for(const sport of ['NBA','NFL']){
+ const team=sport==='NBA'?'SAS':'NE',s=C.start(data,sport,team),storage=new Map([['scopePlaybookV1',JSON.stringify({takeover:s})]]);
+ const f=fixture('Franchise Takeover',true,storage);await settle();
+ assert(f.root.textContent.includes('Franchise outlook'));
+ assert(f.root.textContent.includes('Explore five-season comparison and depth'));
+ assert.equal(f.root.querySelectorAll('.gm-season').length,5);
+ assert.equal(f.root.querySelectorAll('.gm-depth-item').length,sport==='NBA'?3:9);
+ assert(f.root.textContent.includes('Before you commit'));
+ const select=f.root.querySelectorAll('select');
+ const trade=f.root.querySelector('.gm-preview'),parent=f.root.querySelectorAll('.card').find(x=>x.textContent.startsWith('Trade desk'));
+ const fields=parent.querySelectorAll('select'),send=fields[1],receive=fields[2],initial=storage.get('scopePlaybookV1'),button=btn(parent,'Execute modeled trade');
+ // Select an eligible trade and verify the preview matches the actual action.
+ const partner=fields[0].value,offers=C.offers(data,s,partner);let pair;
+ for(const out of s.roster.filter(p=>C.charge(p,0)!=null)){
+  const incoming=offers.find(p=>C.previewTrade(s,out.id,p).ok);
+  if(incoming){pair=[out.id,incoming.id];break}
+ }
+ assert(pair,'expected a valid trade for '+sport);
+ send.value=pair[0];send.onchange();receive.value=pair[1];receive.onchange();
+ assert(trade.textContent.includes('nothing saved yet'));assert(!button.disabled);
+ assert.equal(storage.get('scopePlaybookV1'),initial);
+ assert(trade.textContent.includes('Known charges'));
+ button.click();await settle();const live=JSON.parse(storage.get('scopePlaybookV1')).takeover;
+ assert(live.roster.some(p=>p.id===pair[1]));assert(!live.roster.some(p=>p.id===pair[0]));
+ assert.equal(live.moves.filter(m=>m.kind==='trade').length,1);
+ console.log('PASS '+sport+' trade selection preview, explicit execution, outlook and position coverage.');
+}
+}
 test().catch(e=>{console.error(e);process.exit(1)});

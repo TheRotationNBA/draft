@@ -8,3 +8,32 @@ for(let sp of ['NBA','NFL']){let a=[];for(let [p,n] of Object.entries(C.roles[sp
 let bracket=C.bracket(['A','B','C','D','E','F','G','H'],'test');while(!bracket.done)C.bracketPick(bracket,0);assert.equal(bracket.champion,'A');assert.equal(bracket.history.length,7);
 assert.equal(D.movies.length,203);assert.equal(C.historical.length,7);for(let a of C.historical){assert.equal(a.players.length,new Set(a.players.map(x=>x[0])).size);assert(a.source.startsWith('https://'))}
 console.log('PASS:',franchises,'real-roster franchises,',seasons,'modeled seasons,',validTrades,'valid trades,',validDrafts,'rookie drafts; cap checks, repeat prevention, deterministic outcomes, lineups, bracket, historical source links, 203 reused scene clues.');
+
+// Decision preview and five-season comparison never mutate persisted saves.
+let checkedPreviews=0;
+for(const sport of ['NBA','NFL'])for(const team of Object.keys(D[sport].teams)){
+ const s=C.start(D,sport,team),initial=JSON.stringify(s),depth=C.depth(s),outlook=C.outlook(D,s);
+ assert.equal(outlook.length,5);assert(outlook.every(r=>!r.played&&JSON.stringify(r.current)===JSON.stringify(r.baseline)));
+ assert.equal(JSON.stringify(s),initial);
+ assert(depth.every(r=>r.filled<=r.target&&r.gap+r.filled===r.target&&r.starters.length===r.filled));
+ const partner=Object.keys(D[sport].teams).find(k=>k!==team),offers=C.offers(D,s,partner);
+ const out=s.roster.find(p=>C.charge(p,0)!=null);
+ assert(!C.previewTrade(s,'missing',offers[0]).ok);
+ for(const offer of offers.slice(0,12)){
+  const preview=C.previewTrade(s,out.id,offer),copy=C.clone(s);
+  assert.equal(JSON.stringify(s),initial);
+  if(preview.ok){
+   C.trade(copy,out.id,offer);
+   assert.deepEqual(preview.after,C.stats(copy));assert.deepEqual(preview.afterDepth,C.depth(copy));
+   const projected=C.outlook(D,copy);assert.equal(projected.length,5);
+   assert.deepEqual(projected,C.outlook(D,copy));
+  }else assert.throws(()=>C.trade(copy,out.id,offer),Error);
+  checkedPreviews++;
+ }
+ C.advance(s);const advanced=JSON.stringify(s),after=C.outlook(D,s);
+ assert(after[0].played&&!after[1].played);assert.deepEqual(after[0].current,s.history[0]);
+ assert.equal(JSON.stringify(s),advanced);
+ while(!s.finished)C.advance(s);
+ assert(C.outlook(D,s).every(r=>r.played));assert(!C.previewTrade(s,out.id,offers[0]).ok);
+}
+console.log('PASS: '+checkedPreviews+' trade previews across 62 franchises, deterministic 5-season comparison, completed-season retention, position coverage, no mutation on preview.');
