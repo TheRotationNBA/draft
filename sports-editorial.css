@@ -1,0 +1,22 @@
+#home .fsMedia{border:1px solid #45616e;border-radius:16px;background:linear-gradient(125deg,#182c3c,#0c1928 72%);padding:clamp(12px,2vw,24px);max-width:1332px;margin:18px auto 24px;text-align:left}
+#home .fsMediaHead{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 16px;margin:0 0 15px}
+#home .fsMediaEyebrow{grid-column:1/-1;letter-spacing:.14em;color:#f8ca83;font-size:11px;font-weight:850}
+#home .fsMediaHead h2{margin:0;font-size:clamp(23px,3vw,35px);color:#f6fdff;line-height:1.05}
+#home .fsMediaAction{color:#64e1cf;font-weight:750;font-size:13px}
+#home .fsMediaCols{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+#home .fsMediaTeams{display:grid;gap:8px;align-content:start;min-width:0}
+#home .fsMediaTeam{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:10px;border:1px solid #3c5664;background:#203544;padding:10px;color:white}
+#home .fsMediaTeam img{width:52px;height:52px;object-fit:contain}
+#home .fsMediaTeam strong{display:block;font-size:17px;line-height:1.2}
+#home .fsMediaTeam span{display:block;color:#bacdd5;font-size:12px;line-height:1.4}
+#home .fsMediaShortcuts{display:flex;flex-wrap:wrap;gap:7px}
+#home .fsMediaShortcuts a{border:1px solid #395966;border-radius:6px;padding:6px 9px;font-size:12px;color:#bce4e6;font-weight:700}
+#home .fsMediaNews{min-width:0;border-left:1px solid #38525c;padding-left:17px}
+#home .fsMediaNewsHead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:white}
+#home .fsMediaNewsHead a{font-size:12px;color:#64e1cf}
+#home .fsMediaList{display:grid;gap:4px;color:#aabec8}
+#home .fsMediaStory{display:block;padding:8px 0;border-bottom:1px solid #ffffff14;color:#e4f0f5;overflow-wrap:anywhere}
+#home .fsMediaStory span{display:block;font-size:11px;color:#c4a36c;line-height:1.3;font-weight:700}
+#home .fsMediaStory strong{font-size:14px;line-height:1.35}
+#home .fsMediaNav{color:#6fe5d9!important;font-weight:800}
+@media(max-width:700px){#home .fsMediaCols{grid-template-columns:1fr;gap:13px}#home .fsMediaNews{padding-left:0;border-left:none;border-top:1px solid #38525c;padding-top:10px}#home .fsMediaHead{grid-template-columns:minmax(0,1fr) auto}#home .fsMediaAction{font-size:11px}#home .fsMediaTeam strong{font-size:15px}}
