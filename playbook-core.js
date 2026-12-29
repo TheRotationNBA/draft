@@ -25,11 +25,38 @@ function group(sport,p){let x=String(p).toUpperCase().split(/[-/]/)[0].trim();if
 const charge=(p,i)=>p.hits[i]??null;
 function value(sport,p,i){let h=charge(p,i);if(h===null)return 54;if(p.id.startsWith('rook-'))return p.model||68;return clamp(60+11*Math.log2(1+h/1e6)+(sport==='NFL'&&group(sport,p.pos)==='QB'?5:0),60,99)}
 function payroll(s){return sum(s.roster.map(p=>charge(p,s.year)||0))}
-function stats(s){let on=s.roster.filter(p=>charge(p,s.year)!==null),by={};for(let p of on){let k=group(s.sport,p.pos);(by[k]??=[]).push(value(s.sport,p,s.year))}let slots=s.sport==='NBA'?{G:2,F:2,C:1}:{QB:1,RB:1,WR:2,TE:1,OL:5,DL:4,LB:3,DB:4,ST:1};let values=Object.entries(slots).flatMap(([k,n])=>Array.from({length:n},(_,i)=>(by[k]||[]).sort((a,b)=>b-a)[i]||50));let quality=round(sum(values)/values.length);return {payroll:payroll(s),budget:s.budgets[s.year],room:s.budgets[s.year]-payroll(s),unknown:s.roster.length-on.length,quality,coverage:Object.keys(by).length+'/'+Object.keys(slots).length,picks:s.rights.filter(x=>!x.used&&x.year>=2027+s.year&&!x.locked).length,grade:quality>=89?'A':quality>=82?'B':quality>=75?'C':quality>=68?'D':'F'}}
+const startingSlots=sport=>sport==='NBA'?{G:2,F:2,C:1}:{QB:1,RB:1,WR:2,TE:1,OL:5,DL:4,LB:3,DB:4,ST:1};
+function depth(s){
+ const slots=startingSlots(s.sport),players=s.roster.filter(p=>charge(p,s.year)!==null);
+ return Object.entries(slots).map(([position,target])=>{
+  const ranked=players.filter(p=>group(s.sport,p.pos)===position).map(p=>({name:p.name,value:round(value(s.sport,p,s.year))})).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name));
+  return {position,target,known:ranked.length,filled:Math.min(target,ranked.length),gap:Math.max(0,target-ranked.length),starters:ranked.slice(0,target)};
+ });
+}
+function stats(s){let on=s.roster.filter(p=>charge(p,s.year)!==null),by={};for(let p of on){let k=group(s.sport,p.pos);(by[k]??=[]).push(value(s.sport,p,s.year))}let slots=startingSlots(s.sport);let values=Object.entries(slots).flatMap(([k,n])=>Array.from({length:n},(_,i)=>(by[k]||[]).sort((a,b)=>b-a)[i]||50));let quality=round(sum(values)/values.length);return {payroll:payroll(s),budget:s.budgets[s.year],room:s.budgets[s.year]-payroll(s),unknown:s.roster.length-on.length,quality,coverage:Object.keys(by).length+'/'+Object.keys(slots).length,picks:s.rights.filter(x=>!x.used&&x.year>=2027+s.year&&!x.locked).length,grade:quality>=89?'A':quality>=82?'B':quality>=75?'C':quality>=68?'D':'F'}}
 function start(data,sport,team){const d=data[sport],t=d?.teams[team];if(!t)throw Error('Choose a franchise.');let roster=t.roster.map(p=>({...clone(p),id:team+'-'+p.id,team}));let base=sum(roster.map(p=>p.hits[0]||0));let budget=sport==='NBA'?Math.max(base,d.ceiling-(t.other||0)):base+Math.max(0,t.space||0);
 return {v:1,sport,team,year:0,roster,rights:t.rights.map((x,i)=>({...x,id:'pick-'+i,locked:x.locked||sport==='NBA'&&!/^[HI][A-Z]*$/.test(x.term)})),budgets:Array.from({length:5},(_,i)=>Math.round(budget*1.05**i)),history:[],moves:[],used:[],signed:[],drafted:[],scheme:sport==='NBA'?'Balanced':'Balanced',finished:false,initial:base}}
 function offers(data,s,team){if(team===s.team||!data[s.sport].teams[team])return [];return data[s.sport].teams[team].roster.map(p=>({...clone(p),id:team+'-'+p.id,team})).filter(p=>charge(p,s.year)!==null&&!s.used.includes(p.id)&&!s.roster.some(x=>x.name===p.name))}
 function trade(s,out,incoming){if(s.finished||s.moves.filter(m=>m.year===s.year&&m.kind==='trade').length>=3)throw Error('Trade window closed.');let p=s.roster.find(x=>x.id===out);if(!p||charge(p,s.year)===null||charge(incoming,s.year)===null||s.used.includes(incoming.id)||s.roster.some(x=>x.name===incoming.name))throw Error('Select valid known-charge players.');let after=payroll(s)-charge(p,s.year)+charge(incoming,s.year);if(after>s.budgets[s.year]&&after>payroll(s))throw Error('Modeled budget would be exceeded.');let delta=round(value(s.sport,incoming,s.year)-value(s.sport,p,s.year));if(delta>13)throw Error('Counterparty rejects: proposed upgrade is too large for a one-player deal.');s.roster=s.roster.filter(x=>x.id!==out).concat(clone(incoming));s.used.push(incoming.id,p.id);s.moves.push({year:s.year,kind:'trade',out:p.name,in:incoming.name,delta});return s}
+// Run the exact sandbox rule engine against a clone. Do not write moves or
+// change a saved roster until the manager explicitly executes the trade.
+function previewTrade(s,out,incoming){
+ const before=stats(s),beforeDepth=depth(s);
+ try{
+  if(!incoming)throw Error('Choose an available incoming player.');
+  const copy=clone(s);
+  trade(copy,out,incoming);
+  return {ok:true,before,after:stats(copy),beforeDepth,afterDepth:depth(copy)};
+ }catch(e){return {ok:false,before,beforeDepth,reason:e.message||'Trade unavailable.'}}
+}
+// Compare identical seasons against the original published snapshot. Both
+// scenarios assume no additional moves; this is not a real league forecast.
+function outlook(data,s){
+ const current=clone(s),baseline=start(data,s.sport,s.team);
+ while(!current.finished)advance(current);
+ while(!baseline.finished)advance(baseline);
+ return current.history.map((r,i)=>({season:r.season,played:i<s.history.length,current:r,baseline:baseline.history[i]}));
+}
 function draft(data,s,pickId,name){if(s.finished)throw Error('Career finished.');let p=s.rights.find(x=>x.id===pickId&&!x.locked&&!x.used&&x.year===2027+s.year);let q=data[s.sport].board.find(x=>x.name===name);if(!p||!q||s.drafted.includes(name)||s.roster.some(x=>x.name===name)||s.year!==0)throw Error('Use an unencumbered 2027 pick and available prospect. Future classes are not verified.');let hit=(s.sport==='NBA'?2e6:1e6)+Math.round(1e6*10/(q.rank+5));if(payroll(s)+hit>s.budgets[s.year])throw Error('Not enough modeled room.');p.used=true;s.drafted.push(name);s.roster.push({id:'rook-'+hash(name),name,pos:q.pos||'F',hits:[hit,hit,hit,hit,null],team:s.team,model:clamp(82-q.rank*.4,60,82),projected:true});s.moves.push({year:s.year,kind:'draft',in:name});return s}
 function advance(s){if(s.finished)throw Error('Five-season career completed.');let m=stats(s),r=rng(s.sport+s.team+s.year+JSON.stringify(s.moves));let games=s.sport==='NBA'?82:17;let wins=clamp(Math.round(games*(.18+(m.quality-50)*.013)+(r()-.5)*games*.20),0,games);let rounds=wins/games>.54?Math.min(s.sport==='NBA'?4:4,Math.floor((m.quality-65)/8+r()*2)):0;rounds=clamp(rounds,0,4);let row={season:2026+s.year,wins,losses:games-wins,rounds,title:rounds===4,grade:m.grade,quality:m.quality,payroll:m.payroll,room:m.room};s.history.push(row);if(s.year===4){s.finished=true;return s}let expired=s.roster.filter(p=>charge(p,s.year+1)===null);s.roster=s.roster.filter(p=>charge(p,s.year+1)!==null);s.year++;s.moves.push({year:s.year,kind:'advance',expired:expired.length});return s}
 function sign(s,p){if(s.finished||s.roster.some(x=>x.name===p.name)||!p||s.signed.filter(x=>x.year===s.year).length>=3)throw Error('Signing limit or duplicate.');const hit=charge(p,s.year);if(hit===null||payroll(s)+hit>s.budgets[s.year])throw Error('Known charge and budget required.');s.roster.push({...clone(p),projected:true});s.used.push(p.id);s.signed.push({year:s.year,name:p.name});s.moves.push({year:s.year,kind:'sign',in:p.name});return s}
@@ -38,5 +65,5 @@ let fit=clamp(round((strengths[scheme]||0)*9+(against===scheme?5:0)),0,100);retu
 function bracket(arr,seed,choice){if(arr.length<2||(arr.length&(arr.length-1)))throw Error('Use a power of two.');let state={round:1,remaining:[...arr],winners:[],history:[],seed,done:false};return state}
 function bracketPick(s,index){if(s.done||![0,1].includes(index))throw Error('Invalid matchup.');let [a,b]=s.remaining.splice(0,2);let win=[a,b][index];s.winners.push(win);s.history.push({round:s.round,a,b,win});if(!s.remaining.length){if(s.winners.length===1){s.done=true;s.champion=s.winners[0]}else{s.round++;s.remaining=s.winners;s.winners=[]}}return s}
 const letter=n=>n>=95?'A+':n>=90?'A':n>=85?'B':n>=75?'C':'D';
-return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,lineup,start,stats,payroll,value,offers,trade,draft,advance,sign,coach,bracket,bracketPick,letter,charge,round}
+return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,lineup,start,stats,payroll,value,offers,trade,previewTrade,depth,outlook,draft,advance,sign,coach,bracket,bracketPick,letter,charge,round}
 });

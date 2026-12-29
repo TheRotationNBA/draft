@@ -94,11 +94,43 @@ function localSave(k,v){S[k]=v;save()}
 function gameShare(title,detail,score){result(title,detail,score);return row(B('Share results graphic',()=>open('Shareable Graphics'),'primary'),B('Copy challenge link',handle(()=>share(current))))}
 let takeoverTradeTeam='',takeoverOut='',takeoverIn='';
 function tradePanel(s,draw,deadline=false){
- let p=card('Trade desk',deadline?'Three trades maximum before time expires.':'Up to three one-for-one trades this season. Counterparty rejects extreme proxy-value upgrades. No real CBA approval implied.');
+ let p=card('Trade desk',deadline?'Three trades maximum before time expires.':'Up to three one-for-one trades this season. No real CBA approval implied.');
  let options=teamOpts(s.sport).filter(x=>x[0]!==s.team);if(!options.some(x=>x[0]===takeoverTradeTeam))takeoverTradeTeam=options[0][0];
  let outgoing=s.roster.filter(x=>C.charge(x,s.year)!==null),incoming=C.offers(data,s,takeoverTradeTeam).sort((a,b)=>C.value(s.sport,b,s.year)-C.value(s.sport,a,s.year));if(!outgoing.some(x=>x.id===takeoverOut))takeoverOut=outgoing[0]?.id||'';if(!incoming.some(x=>x.id===takeoverIn))takeoverIn=incoming[0]?.id||'';
- const pl=x=>x.name+' · '+x.pos+' · '+dollars(C.charge(x,s.year));const [l]=choice('Trade partner',options,takeoverTradeTeam,v=>{takeoverTradeTeam=v;takeoverIn='';draw()});const [o]=choice('Send',outgoing.map(x=>[x.id,pl(x)]),takeoverOut,v=>takeoverOut=v);const [i]=choice('Receive',incoming.map(x=>[x.id,pl(x)]),takeoverIn,v=>takeoverIn=v);
- p.append(row(l,o,i),B('Execute modeled trade',handle(()=>{if(deadline&&Date.now()>=S.frenzy.until)throw Error('Deadline expired.');let x=incoming.find(x=>x.id===takeoverIn);if(!x)throw Error('Choose a player.');C.trade(s,takeoverOut,x);save();draw()},p),'primary',!outgoing.length||!incoming.length||s.finished));return p
+ const pl=x=>x.name+' · '+x.pos+' · '+dollars(C.charge(x,s.year));
+ const [l]=choice('Trade partner',options,takeoverTradeTeam,v=>{takeoverTradeTeam=v;takeoverIn='';draw()});
+ const [o]=choice('Send',outgoing.map(x=>[x.id,pl(x)]),takeoverOut,v=>{takeoverOut=v;preview()});
+ const [i]=choice('Receive',incoming.map(x=>[x.id,pl(x)]),takeoverIn,v=>{takeoverIn=v;preview()});
+ const panel=E('div','','gm-preview');panel.setAttribute('aria-live','polite');
+ const commit=B('Execute modeled trade',handle(()=>{if(deadline&&Date.now()>=S.frenzy.until)throw Error('Deadline expired.');let x=incoming.find(x=>x.id===takeoverIn);if(!x)throw Error('Choose a player.');C.trade(s,takeoverOut,x);save();draw()},p),'primary');
+ function preview(){
+  const r=C.previewTrade(s,takeoverOut,incoming.find(x=>x.id===takeoverIn));
+  commit.disabled=!r.ok||s.finished||!outgoing.length||!incoming.length;
+  panel.replaceChildren(E('h4','Before you commit'),msg(r.ok?'Eligible in this sandbox · nothing saved yet':r.reason,!r.ok));
+  if(!r.ok)return;
+  const a=r.before,b=r.after,delta=(x,y,fmt=String)=>(y-x>0?'+':y-x<0?'−':'')+fmt(Math.abs(y-x));
+  function tile(label,x,y,fmt,unit){
+   const box=put(E('div','','gm-kpi'),E('small',label),E('strong',fmt(x)+' → '+fmt(y)),E('span',delta(x,y,unit), 'gm-delta'));return box;
+  }
+  panel.append(put(E('div','','gm-metrics'),tile('Known charges',a.payroll,b.payroll,money,dollars),tile('Modeled room',a.room,b.room,money,dollars),tile('Quality proxy',a.quality,b.quality,x=>x,x=>C.round(x))));
+  const changes=r.afterDepth.filter(x=>x.known!==r.beforeDepth.find(y=>y.position===x.position).known);
+  panel.append(E('p',changes.length?changes.map(x=>{const prev=r.beforeDepth.find(y=>y.position===x.position);return x.position+': '+prev.known+' → '+x.known+' known-charge players'+(x.gap?' ('+x.gap+' modeled starter slots open)':'')}).join(' · '):'Positional depth unchanged.','muted'));
+ }
+ p.append(row(l,o,i),panel,commit);preview();return p
+}
+function gmOutlook(s){
+ const p=card('Franchise outlook','Compare your career with the original roster if neither scenario makes further moves. Model results, not actual win predictions or CBA cap figures.');
+ const details=E('details','','gm-outlook');details.append(E('summary','Explore five-season comparison and depth'));
+ const records=C.outlook(data,s),model=C.depth(s),labels=s.sport==='NBA'?{G:'Guards',F:'Forwards',C:'Centers'}:{QB:'Quarterback',RB:'Running back',WR:'Wide receiver',TE:'Tight end',OL:'Offensive line',DL:'Defensive line',LB:'Linebacker',DB:'Defensive backs',ST:'Special teams'};
+ const plot=E('div','','gm-season-list'),games=s.sport==='NBA'?82:17;
+ for(const r of records){
+  const line=(label,v,cls)=>{const meter=E('div','','gm-bar');const fill=E('span','','gm-bar-fill '+cls);fill.style.width=(100*v.wins/games)+'%';meter.append(fill);return put(E('div','','gm-scenario'),E('span',label),put(E('div','','gm-barbox'),meter,E('small',v.wins+'–'+v.losses+' · '+money(v.room)+' room · '+v.grade)),E('strong',String(v.wins)))};
+  plot.append(put(E('div','','gm-season'),put(E('div','','gm-season-label'),E('strong',r.season+'–'+String(r.season+1).slice(-2)),E('small',r.played?'Simulated':'What-if')),
+  line('Your plan',r.current,'current'),line('Original',r.baseline,'baseline')));
+ }
+ const depth=E('div','','gm-depth');for(const v of model){const fill=E('span','','gm-bar-fill current');fill.style.width=(100*v.filled/v.target)+'%';const meter=put(E('div','','gm-bar'),fill);depth.append(put(E('div','','gm-depth-item'),E('strong',labels[v.position]||v.position),E('small',v.filled+'/'+v.target+' starter slots · '+v.known+' known charges'),meter,E('small',v.starters.length?v.starters.map(x=>x.name).join(' · '):'No known-charge players')))}
+ details.append(E('h4','Modeled season outcomes'),plot,E('h4','Current position coverage'),depth,E('p','Future charges use the fixed published roster snapshot and modeled 5% annual budget increase. Expiring known charges roll off; unsigned players, future signings and real contract exceptions are not assumed.','muted'));
+ p.append(details);return p
 }
 function drawTakeover(){heading('Franchise Takeover','Five-season roster and contract sandbox using the existing 2026–27 NBA/NFL snapshot. Only known charges are included; options, dead money, guarantees, future cap and legal trade exceptions require separate verification in the real trade machine. Ratings are a contract-value proxy, not scouting grades.');
  let s=S.takeover;if(!s){root.append(sportTeam(drawTakeover),B('Take control of '+data[sport].teams[team].name,()=>{S.takeover=C.start(data,sport,team);save();drawTakeover()},'primary'));return}
@@ -106,7 +138,7 @@ function drawTakeover(){heading('Franchise Takeover','Five-season roster and con
  const history=card('Franchise history',s.history.length?'Modeled season results':'No seasons simulated.');s.history.forEach(r=>history.append(listRow(r.season+' · '+r.wins+'–'+r.losses,r.title?'Champion':r.rounds+' playoff rounds · grade '+r.grade+' · '+dollars(r.payroll))));
  const rights=card('Draft-rights ledger','Snapshot terms, not guaranteed future ownership. Conditional/owed or disputed picks are locked. Available prospects use the published 2027 mock board.');let rightList=E('div','','scroll-list');for(const q of s.rights.filter(x=>x.year>=2027+s.year))rightList.append(listRow(q.year+' · R'+q.round,q.term+(q.locked?' · REVIEW / LOCKED':q.used?' · USED':' · available')));rights.append(rightList);let available=s.rights.filter(x=>!x.used&&!x.locked&&x.year===2027+s.year);if(s.year===0&&available.length){const [a,x]=choice('2027 right',available.map(q=>[q.id,q.year+' R'+q.round+' · '+q.term]));const pool=data[s.sport].board.filter(q=>!s.drafted.includes(q.name));const [b,y]=choice('Prospect',pool.map(q=>[q.name,'#'+q.rank+' '+q.name+' · '+q.pos]));rights.append(row(a,b),B('Draft prospect',handle(()=>{C.draft(data,s,x.value,y.value);save();drawTakeover()},rights),'primary'))}
  let roster=card('Roster & contracts','Known annual charges · scroll to explore');let [l,x]=input('Find player','','search');let rows=E('div','','scroll-list');function fill(){let q=x.value.toLowerCase();rows.replaceChildren(...s.roster.filter(p=>p.name.toLowerCase().includes(q)||p.pos.toLowerCase().includes(q)).sort((a,b)=>(C.charge(b,s.year)||0)-(C.charge(a,s.year)||0)).map(p=>listRow(p.name+' · '+p.pos,p.projected?'Modeled addition · '+dollars(C.charge(p,s.year)):p.hits.slice(s.year).map(dollars).join(' / '))));}x.oninput=fill;fill();roster.append(l,rows);
- root.append(grid(history,rights),roster);if(!s.finished){root.append(tradePanel(s,drawTakeover));let lookup=card('Hypothetical offseason signing','Sign a known-charge player from another team’s snapshot in this what-if model. This is not proof of free-agent status.');let market=Object.values(data[s.sport].teams).flatMap(t=>t.roster).filter(p=>!s.roster.some(x=>x.name===p.name)&&C.charge(p,s.year)!==null).sort((a,b)=>(C.charge(a,s.year)||0)-(C.charge(b,s.year)||0)).slice(0,100);let [l2,x2]=choice('Market candidates',market.map((p,i)=>[String(i),p.name+' · '+p.pos+' · '+dollars(C.charge(p,s.year))]));lookup.append(l2,B('Sign in sandbox',handle(()=>{let p=market[+x2.value];C.sign(s,{...p,id:'sig-'+C.hash(p.name),team:s.team});save();drawTakeover()},lookup),'primary'));root.append(lookup,B('Simulate season and advance',handle(()=>{C.advance(s);save();const r=s.history.at(-1);result('Franchise Takeover',title+' '+r.season+' · '+r.wins+'–'+r.losses,r.grade);drawTakeover()}),'primary'));}else root.append(msg('Five-season career completed.'),gameShare('Franchise Takeover',title+' · '+s.history.filter(x=>x.title).length+' modeled titles',m.grade));
+ root.append(gmOutlook(s),grid(history,rights),roster);if(!s.finished){root.append(tradePanel(s,drawTakeover));let lookup=card('Hypothetical offseason signing','Sign a known-charge player from another team’s snapshot in this what-if model. This is not proof of free-agent status.');let market=Object.values(data[s.sport].teams).flatMap(t=>t.roster).filter(p=>!s.roster.some(x=>x.name===p.name)&&C.charge(p,s.year)!==null).sort((a,b)=>(C.charge(a,s.year)||0)-(C.charge(b,s.year)||0)).slice(0,100);let [l2,x2]=choice('Market candidates',market.map((p,i)=>[String(i),p.name+' · '+p.pos+' · '+dollars(C.charge(p,s.year))]));lookup.append(l2,B('Sign in sandbox',handle(()=>{let p=market[+x2.value];C.sign(s,{...p,id:'sig-'+C.hash(p.name),team:s.team});save();drawTakeover()},lookup),'primary'));root.append(lookup,B('Simulate season and advance',handle(()=>{C.advance(s);save();const r=s.history.at(-1);result('Franchise Takeover',title+' '+r.season+' · '+r.wins+'–'+r.losses,r.grade);drawTakeover()}),'primary'));}else root.append(msg('Five-season career completed.'),gameShare('Franchise Takeover',title+' · '+s.history.filter(x=>x.title).length+' modeled titles',m.grade));
  root.append(row(A('Open official-data trade room',s.sport==='NBA'?'./?sport=basketball#trade':'./football.html#trade'),A('Roster source',data[s.sport].teams[s.team].link),A('Contract source',data[s.sport].teams[s.team].capSource),B('New franchise',()=>{if(confirm('Replace your saved Playbook franchise?')){delete S.takeover;save();drawTakeover()}})))
 }
 R['Franchise Takeover']=async v=>{await getData();if(v===serial)drawTakeover()};

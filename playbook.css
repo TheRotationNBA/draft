@@ -34,3 +34,27 @@
 .cinema-launch img{max-width:88px;border-radius:6px}
 .cinema-launch span{flex:1;font-size:13px}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.hero-games{max-width:450px}.hero-games img{max-height:150px}.discover-top{align-items:stretch}.discover-pin{width:100%}.discover-modes{width:100%}.discover-modes button{flex:1 1 auto;text-align:center}.discover-controls input{flex-basis:100%}.discover-grid{grid-template-columns:1fr}.cinema-launch{grid-column:1/-1}}
+
+/* Front Office decision tools, using the existing Full Scope palette. */
+.gm-preview{margin:14px 0;padding:14px;border:1px solid #385e72;border-radius:13px;background:#0b1d2e;min-width:0}
+.gm-preview h4,.gm-outlook h4{margin:0 0 10px;color:#ecf5ff;font-size:16px}
+.gm-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.gm-kpi{min-width:0;border:1px solid #35576b;border-radius:10px;padding:10px;background:#132b3d;display:grid;gap:5px}
+.gm-kpi small,.gm-season small,.gm-depth small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.gm-kpi strong{font-size:15px;overflow-wrap:anywhere;color:#eaf8ff}
+.gm-delta{color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums}
+.gm-outlook summary{cursor:pointer;font-weight:700;color:var(--mint);padding:12px 0}
+.gm-outlook[open] summary{margin-bottom:8px}
+.gm-season-list{display:grid;gap:9px;margin:0 0 20px}
+.gm-season{display:grid;grid-template-columns:100px 1fr 1fr;gap:12px;align-items:center;padding:12px;border:1px solid #35576b;border-radius:10px;background:#0b1d2e}
+.gm-season-label{display:grid;gap:4px}
+.gm-scenario{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12px;min-width:0}
+.gm-scenario>span{grid-column:1/-1;color:var(--muted)}
+.gm-scenario>strong{font-size:18px;align-self:start;font-variant-numeric:tabular-nums}
+.gm-barbox{display:grid;gap:5px;min-width:0}
+.gm-bar{height:7px;background:#2c475a;border-radius:6px;overflow:hidden}
+.gm-bar-fill{height:100%;display:block;background:#8ce7c8;border-radius:6px}
+.gm-bar-fill.baseline{background:#a2bbce}
+.gm-depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-bottom:12px}
+.gm-depth-item{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid #35576b;background:#0b1d2e;border-radius:10px}
+@media(max-width:620px){.gm-season{grid-template-columns:1fr 1fr;gap:8px}.gm-season-label{grid-column:1/-1;display:flex;justify-content:space-between}.gm-preview{padding:10px}.gm-scenario>strong{font-size:16px}}
