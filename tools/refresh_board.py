@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import urlopen
 from urllib.parse import urlsplit
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 class Page(HTMLParser):
     def __init__(self, html):
@@ -69,6 +71,17 @@ def add_source(board, rows, label, j):
     # Validate all identities before mutating this source's ranking slots.
     for k,key,p in mapped: board[key][1][j]=k
 
+def checked_note(html, when=None):
+    """Update the public freshness label only after all five sources verified."""
+    when=when or datetime.now(ZoneInfo('America/New_York'))
+    stamp=f'{when.strftime("%b")} {when.day}, {when.year}'
+    note=(f'Five-board average · 2027 projection · All five top-60 boards checked {stamp} (ET). '
+          'Watchlist denotes prospects outside every source top 60. '
+          'Inclusion does not confirm eligibility or entry. Select any prospect for the five rankings.')
+    updated,count=re.subn(r'<p id="consensusChecked">[^<]*</p>',lambda _:f'<p id="consensusChecked">{note}</p>',html)
+    if count != 1: raise ValueError('Missing or duplicate public consensus freshness label')
+    return updated
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--cache',type=Path)
@@ -98,11 +111,10 @@ def main():
     # entry, not a ranked consensus player. Reappearing names reconcile normally.
     for player, ranks in ranked:
         if all(r == 61 for r in ranks): print('Watchlist (outside all five top 60s):', player)
-    if previous==ranked:
-        print('Unchanged')
-        return
-    if args.apply:
-        path.write_text(html.replace('const rankRows='+original,'const rankRows='+json.dumps(ranked,ensure_ascii=False,separators=(',',':')),1))
-    else:print('New rankings available')
+    updated=checked_note(html.replace('const rankRows='+original,'const rankRows='+json.dumps(ranked,ensure_ascii=False,separators=(',',':')),1))
+    if previous==ranked: print('Rankings unchanged; all five refreshed.')
+    else: print('New verified rankings available')
+    if args.apply and updated!=html:
+        path.write_text(updated,encoding='utf-8')
 
 if __name__=='__main__': main()
