@@ -1,6 +1,6 @@
 """Focused regression tests; no network or production writes."""
 import unittest
-from refresh_board import add_source, norm
+from refresh_board import add_source, norm, checked_note
 from check_rosters import read_sheet
 
 class Consensus(unittest.TestCase):
@@ -24,6 +24,12 @@ class Consensus(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate prospect'):
             add_source(self.board,self.rows,'CBS',2)
         self.assertTrue(all(row[1]==[61]*5 for row in self.board.values()))
+    def test_freshness_label_is_exact_and_requires_marker(self):
+        from datetime import datetime
+        html='<p id="consensusChecked">Old date</p>'
+        self.assertIn('checked Dec 28, 2026 (ET)',checked_note(html,datetime(2026,12,28)))
+        with self.assertRaisesRegex(ValueError,'freshness label'):
+            checked_note('<p>Other data</p>',datetime(2026,12,28))
     def test_incomplete_rankings_rejected(self):
         with self.assertRaisesRegex(ValueError,'incomplete'):
             add_source(self.board,self.rows[:-1],'CBS',2)
