@@ -45,6 +45,8 @@ def check(browser, root, width):
     content.get_by_role('table',name='Completed games').wait_for()
     assert 'W 101–98' in content.inner_text()
     page.get_by_role('button',name='Compare teams',exact=True).click()
+    content.get_by_label('Team A').select_option('11')
+    content.get_by_label('Team B').select_option('12')
     content.get_by_text('Compare DEN vs BOS',exact=True).wait_for()
     content.get_by_label('Team A').select_option('12')
     content.get_by_text('Compare BOS vs BOS',exact=True).wait_for()
