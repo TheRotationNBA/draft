@@ -58,3 +58,5 @@
 .gm-depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-bottom:12px}
 .gm-depth-item{display:grid;gap:8px;align-content:start;padding:12px;border:1px solid #35576b;background:#0b1d2e;border-radius:10px}
 @media(max-width:620px){.gm-season{grid-template-columns:1fr 1fr;gap:8px}.gm-season-label{grid-column:1/-1;display:flex;justify-content:space-between}.gm-preview{padding:10px}.gm-scenario>strong{font-size:16px}}
+
+.pbTournamentGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:center}.pbTournamentRound{display:grid;gap:10px;min-width:0}.pbTournamentRound h3{color:#8ef8e3;font-weight:900;margin:8px 0}.pbTournamentRound .card{margin:0;border-top:3px solid #75f4de}.pbTournamentRound .listrow{gap:5px}.pbTournamentRound .pbWinner{background:#194e45;border:1px solid #8ef8e3;border-radius:8px;padding:8px}.pbTournamentRound .listrow b{overflow-wrap:anywhere}@media(max-width:760px){.pbTournamentGrid{grid-template-columns:1fr;gap:10px}}
