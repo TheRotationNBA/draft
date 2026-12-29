@@ -42,3 +42,20 @@ assert.equal(D.NBA.teams.DEN.roster.some(p=>p.name==='DeMar DeRozan'),false);
 assert.equal(D.NBA.teams.DEN.other,4449421);
 assert.equal(D.NBA.teams.DEN.teamHit,210176798);
 console.log('PASS Denver reported release and retained charges in new GM careers.');
+let futureDrafts=0, extensions=0;
+for(const sport of ['NBA','NFL'])for(const team of Object.keys(D[sport].teams)){
+ const s=C.start(D,sport,team);
+ let candidates=C.extensionOptions(s);
+ for(const p of candidates){
+  const before=JSON.stringify(s),plan=C.previewExtension(s,p.id,2,10);
+  assert.equal(JSON.stringify(s),before);
+  const c=C.clone(s);if(plan.ok){C.extend(c,p.id,2,10);extensions++;assert(plan.schedule.every(q=>C.charge(c.roster.find(x=>x.id===p.id),q.index)===q.hit));}else assert.throws(()=>C.extend(c,p.id,2,10));
+  if(extensions>100)break;
+ }
+ C.advance(s);
+ const board=C.draftClass(D,s);assert(board.length>=60&&board.every(p=>p.fictional&&p.name.startsWith('2028 ')));assert.deepEqual(board,C.draftClass(D,s));
+ const rights=s.rights.find(p=>!p.locked&&!p.used&&p.year===2028);
+ if(rights&&C.stats(s).room>=4e6){C.draft(D,s,rights.id,board[0].name);const p=s.roster.find(p=>p.name===board[0].name);assert(p.fictional&&p.hits[0]===null&&p.hits[1]>0);assert(C.value(s.sport,p,2)>=C.value(s.sport,p,1));assert.throws(()=>C.draft(D,s,rights.id,board[0].name));futureDrafts++}
+}
+assert(futureDrafts>0&&extensions>0);
+console.log('PASS: '+futureDrafts+' future-class drafts, '+extensions+' contract extensions, deterministic archetypes, year-indexed charges, preview immutability and budget constraints.');
