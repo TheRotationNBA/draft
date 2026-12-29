@@ -543,3 +543,13 @@ assert.equal(teamTotal('IND'),207890648)
 assert.equal(clubs.LAC[3][0]-clubs.LAC[4],2291688)
 `))
 
+
+
+test('Unranked former prospects remain usable but are labeled watchlist',()=>run(`
+const p=rankRows.at(-1)[0],old=rankIndex.get(p)
+rankIndex.set(p,{...old,ranks:[61,61,61,61,61],avg:'61.0'})
+assert.match(ranking(p),/Watchlist/)
+assert.match(ranking(p,true),/Prospect watchlist/)
+assert(!ranking(p,true).includes('Consensus #'))
+rankIndex.set(p,old)
+`))

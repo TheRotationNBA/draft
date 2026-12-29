@@ -45,6 +45,13 @@ class SalarySheet(unittest.TestCase):
     def test_unknown_contract_status_rejected(self):
         with self.assertRaisesRegex(ValueError,'unknown contract status'):
             read_sheet(self.sheet('unverified'))
+    def test_confirmed_waiver_exception_is_specific(self):
+        html=self.sheet('UFA',name='Peterson, Drew').replace('P$4,000,000','').replace('<td>RFA</td>','<td></td>')
+        self.assertEqual(read_sheet(html,'CHI')[2],{})
+        with self.assertRaisesRegex(ValueError,'no current salary'):
+            read_sheet(html,'BOS')
+        with self.assertRaisesRegex(ValueError,'no current salary'):
+            read_sheet(self.sheet('UFA',name='Peterson, Drew'),'CHI')
     def test_wrong_season_rejected(self):
         with self.assertRaisesRegex(ValueError,'Wrong season'):
             read_sheet(self.sheet().replace('2026-27','2025-26'))

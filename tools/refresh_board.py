@@ -93,7 +93,11 @@ def main():
         add_source(board,rows,label,j)
         print(label, '60 verified')
     ranked=sorted(board.values(),key=lambda x:(sum(x[1]),x[0].lower()))
-    if any(min(v)>60 for p,v in ranked): raise ValueError('Prospect dropped from all boards')
+    # All five complete boards have now been checked. Keep prior profiles and
+    # Nick’s personal board intact; an absent prospect is explicitly a watchlist
+    # entry, not a ranked consensus player. Reappearing names reconcile normally.
+    for player, ranks in ranked:
+        if all(r == 61 for r in ranks): print('Watchlist (outside all five top 60s):', player)
     if previous==ranked:
         print('Unchanged')
         return
