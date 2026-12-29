@@ -14,6 +14,10 @@ on:
       - 'football.html'
       - 'standings.html'
       - 'sports-desk.*'
+      - 'stats.html'
+      - 'stats-center.*'
+      - 'scope-competition.js'
+      - 'tools/test-stats-center.py'
       - 'sports-box.js'
       - 'desk-api.js'
       - 'tools/test-sports-desk.py'
@@ -51,3 +55,4 @@ jobs:
       - run: python tools/test-playbook-discovery.py
       - run: python tools/test-home-hubs.py
       - run: python tools/test-sports-desk.py
+      - run: python tools/test-stats-center.py
