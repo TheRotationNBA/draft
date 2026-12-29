@@ -25,15 +25,15 @@ def check(browser, root, width):
     assert page.locator('#home .fsMedia').is_visible()
     assert page.locator('#home .fsMedia a[href*="view=teams"]').count()==3
     page.wait_for_function("document.querySelectorAll('#home .fsLeaderItem').length === 6")
-    assert 'Passing yards' in page.locator('#fs-season-leaders').inner_text()
-    assert 'Points per game' in page.locator('#fs-season-leaders').inner_text()
+    assert 'passing yards' in page.locator('.fsLeaderItem[data-category=passingYards]').text_content().casefold()
+    assert 'points per game' in page.locator('.fsLeaderItem[data-category=pointsPerGame]').text_content().casefold()
     assert page.locator('#home .fsDaily').get_attribute('href').endswith('competition=Daily%20Challenge#home')
     first_story=page.locator('.fsFeaturedLink strong').inner_text()
     page.get_by_role('button',name='Next featured story').click()
     assert page.locator('.fsFeaturedLink strong').inner_text()!=first_story
     page.get_by_role('searchbox',name='Find a franchise').fill('Patriots')
     page.locator('.fsSearchResult').wait_for()
-    assert 'New England Patriots' in page.locator('.fsSearchResult').inner_text()
+    assert 'new england patriots' in page.locator('.fsSearchResult').text_content().casefold()
     page.get_by_role('searchbox',name='Find a franchise').fill('')
     page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).click()
     assert page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).get_attribute('aria-pressed')=='true'
