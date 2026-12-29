@@ -62,6 +62,13 @@ def check(browser, root, width):
     page.locator('.st-hero').get_by_role('button',name='NFL',exact=True).click()
     content.get_by_role('table',name='Top 20 Passing yards').wait_for()
     assert '315' in content.get_by_role('table',name='Top 20 Passing yards').inner_text()
+    page.get_by_role('button',name='Season leaders',exact=True).click()
+    content.get_by_role('table',name='Season Passing yards').wait_for()
+    assert 'Passing yards' in content.inner_text()
+    content.get_by_label('Season stat category').select_option('receivingYards')
+    content.get_by_role('table',name='Season Receiving yards').wait_for()
+    assert content.get_by_role('table',name='Season Receiving yards').locator('tbody tr').count()==20
+    assert 'Published ESPN snapshot' in content.inner_text()
     page.get_by_role('button',name='Standings',exact=True).click()
     content.get_by_role('button',name='Dallas Cowboys',exact=True).wait_for()
     assert page.evaluate('document.documentElement.scrollWidth')<=width
@@ -80,3 +87,4 @@ if __name__=='__main__':
         for width in [320,390,1440]:check(browser,f'http://127.0.0.1:{server.server_port}/',width)
         browser.close()
     server.shutdown()
+
