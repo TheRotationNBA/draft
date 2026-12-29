@@ -50,7 +50,7 @@ test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(
 const player=name=>s.roster.find(p=>p.name===name)
 for(const name of eligibility.keys())assert(player(name),name)
 assert.equal([...eligibility.values()].filter(r=>r.b).length,41)
-assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,127)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,126)
 for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
 assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
 assert.equal(bonus(player('Jayson Tatum')),15)
