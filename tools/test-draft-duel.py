@@ -59,7 +59,11 @@ def test(browser,base,league,width):
             for page in [p,other]:
                 page.get_by_role('button',name='Refresh',exact=True).click()
             expect(p.get_by_role('heading',name=f'Round {i//2+1} · You are on the clock')).to_be_visible()
-            expect(other.locator('.duel-player button').first).to_be_disabled()
+            if i==9:
+                expect(other.get_by_text('Your roster is complete. Waiting for the final pick from your opponent.')).to_be_visible()
+                expect(other.locator('.duel-player button')).to_have_count(0)
+            else:
+                expect(other.locator('.duel-player button').first).to_be_disabled()
             p.get_by_label('Search available players').fill('Player')
             p.get_by_label('Filter position').select_option('')
             expect(p.locator('.duel-player button').first).to_be_enabled()
