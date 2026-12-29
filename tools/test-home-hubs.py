@@ -122,7 +122,7 @@ def check(browser, root, width):
     page.locator('#scDialog[open]').wait_for()
     assert page.locator('#hubPanel-competition').is_visible()
     page.locator('#scDialog').get_by_role('button',name='Close ×',exact=True).click()
-            page.locator('#scDialog[open]').wait_for(state='hidden')
+    page.locator('#scDialog[open]').wait_for(state='hidden')
     page.go_back()
     page.wait_for_url('**?hub=our-gm#home')
     page.locator('#hubPanel-our-gm').wait_for(state='visible')
