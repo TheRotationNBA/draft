@@ -1,0 +1,80 @@
+"""Exercise live/finished/scheduled game cards, news, shared boxscore and all public surfaces."""
+import os, threading
+from datetime import datetime, timedelta, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+
+def check(browser, root, width):
+    now=datetime.now(timezone.utc)
+    stamp=now.isoformat()
+    def game(id,s,a,b,phase,sa,sb):
+        return dict(id=id,s=s,a=a,b=b,phase=phase,sa=sa,sb=sb,tip=(now+timedelta(hours=2 if phase=='pre' else -2)).isoformat(),checked=stamp,detail='Q3 · 5:12' if phase=='in' else 'Final')
+    games=[game('1001','NBA','DEN','BOS','post',112,106),game('1002','NFL','DAL','PHI','in',21,17),game('1003','NBA','NYK','LAL','pre',None,None)]
+    news=[dict(league='nba',publisher='NBA.com',topic='site:nba.com',title='Denver roster update',link='https://news.google.com/rss/articles/test1',posted=stamp),dict(league='nfl',publisher='NFL.com',topic='site:nfl.com',title='Football injury report',link='https://news.google.com/rss/articles/test2',posted=stamp),dict(league='nba',publisher='ESPN',topic='site:espn.com',title='Basketball preview',link='https://news.google.com/rss/articles/test3',posted=stamp)]
+    page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
+    page.set_default_timeout(12000)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.route('https://**',lambda route:route.abort())
+    def feeds(route):
+        url=route.request.url
+        if url.endswith('/scope_arena'):
+            return route.fulfill(json=dict(date=now.date().isoformat(),games=games,star=None,streak=0,votes=[],leaders=[],me={},tag='TEST'))
+        if url.endswith('/scope_news'):return route.fulfill(json=news)
+        return route.fulfill(status=503,json={'message':'Not part of sports desk fixture'})
+    page.route('https://*.supabase.co/**',feeds)
+    def box(route):
+        id=route.request.url.split('event=')[-1]
+        g=next(x for x in games if x['id']==id)
+        a,b=[dict(team=dict(id=str(i),abbreviation=k),homeAway='away' if i==1 else 'home',score=str(sc),linescores=[dict(displayValue='24')]*4) for i,k,sc in [(1,g['a'],g['sa']),(2,g['b'],g['sb'])]]
+        route.fulfill(json=dict(header=dict(id=id,competitions=[dict(competitors=[a,b],status=dict(type=dict(shortDetail='Final',completed=True)))]),boxscore=dict(teams=[dict(team=a['team'],statistics=[dict(name='rebounds',label='Rebounds',displayValue='42')]),dict(team=b['team'],statistics=[dict(name='rebounds',label='Rebounds',displayValue='39')])],players=[dict(team=a['team'],statistics=[dict(name='player stats',labels=['PTS'],athletes=[dict(athlete=dict(displayName='Test Player'),stats=['24'])])])])))
+    page.route('https://site.api.espn.com/**/summary?event=*',box)
+    paths=['football.html#home','football.html?hub=competition#home','football.html?hub=gm-universe#home','football.html?hub=our-gm#home','football.html?hub=community#home','football.html?hub=cinema#home','index.html?sport=basketball','football.html#draft','playbook.html?view=Franchise%20Takeover','standings.html']
+    # All hubs have their own URL; the 320px home-hub checks cover every dedicated layout as well.
+    if width==320:paths=['football.html#home','playbook.html?view=Franchise%20Takeover','standings.html']
+    for path in paths:
+        page.goto(root+path,wait_until='domcontentloaded')
+        d=page.locator('.rotationDesk:visible')
+        d.wait_for()
+        assert d.count()==1,path
+        d.locator('.rd-game').first.wait_for()
+        assert d.get_by_role('link',name='Standings & stats ↗').is_visible()
+        assert d.get_by_role('button',name='All',exact=True).is_visible()
+        assert d.evaluate('(e)=>e.getBoundingClientRect().top<900'),(path,width)
+        assert page.evaluate('document.documentElement.scrollWidth')<=width,(path,width,page.evaluate('document.documentElement.scrollWidth'))
+        d.get_by_role('button',name='NBA',exact=True).click()
+        assert d.locator('.rd-game').count()==2,path
+        assert d.locator('.rd-game[data-league="NFL"]').count()==0
+        assert d.get_by_role('button',name='Box score DEN at BOS').is_visible()
+        if path in ('football.html#home','playbook.html?view=Franchise%20Takeover'):
+            d.get_by_role('button',name='Box score DEN at BOS').click()
+            bx=page.get_by_role('dialog',name='Game box score')
+            bx.get_by_role('table',name='Score by quarter').wait_for()
+            assert 'DEN 112' in bx.locator('#bxState').inner_text()
+            bx.get_by_role('button',name='DEN players').click()
+            bx.get_by_text('Test Player',exact=True).wait_for()
+            bx.get_by_role('button',name='Close ×').click()
+            d.get_by_role('button',name='All news',exact=True).click()
+            nd=page.get_by_role('dialog',name='News & headlines')
+            nd.get_by_role('link',name='Denver roster update').wait_for()
+            nd.get_by_label('News league').select_option('NFL')
+            nd.get_by_role('link',name='Football injury report').wait_for()
+            nd.get_by_role('button',name='Close ×').click()
+        d.get_by_role('button',name='NFL',exact=True).click()
+        assert d.locator('.rd-game').count()==1
+        assert 'Q3' in d.locator('.rd-game-status').inner_text()
+        d.get_by_role('button',name='All',exact=True).click()
+        assert d.locator('.rd-game').count()==3
+        assert d.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),(path,width)
+        print('PASS sports desk',width,path,flush=True)
+    assert not errors,errors
+    page.close()
+
+if __name__=='__main__':
+    server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        for w in (320,390,1440):check(browser,f'http://127.0.0.1:{server.server_port}/',w)
+        browser.close()
+    server.shutdown()

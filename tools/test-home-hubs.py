@@ -17,7 +17,7 @@ def check(browser, root, width):
     assert cards.locator('strong').all_text_contents()==['Competition Center','GM Universe','Our GM','Community']
     assert cards.locator('small').all_text_contents()==['Games & rankings','Career & franchise modes','Fantasy leagues','Members & challenges']
     assert page.locator('.scopeHubPanel:visible').count()==0
-    for sel in ['.arena','.wire','.fsScores','#nickCorner','#magazines','.stories','#scopeAuthor','#endCredit','.scopeQuickFeature','.scopeStats']:
+    for sel in ['.arena','.rotationDesk','#nickCorner','#magazines','.stories','#scopeAuthor','#endCredit','.scopeQuickFeature','.scopeStats']:
         assert page.locator('#home '+sel).is_visible(),sel
     assert 'Nick Torrey' in page.locator('#scopeAuthor').inner_text()
     assert page.locator('#home .arena .seal').get_attribute('src')=='./fullscope-fiesta.svg'
@@ -41,6 +41,7 @@ def check(browser, root, width):
         panel=page.locator('#hubPanel-'+key)
         panel.wait_for(state='visible')
         assert panel.is_visible()
+        assert page.locator('#home .rotationDesk').is_visible()
         assert page.locator('.scopeHubPanel:visible').count()==1
         assert page.locator('.scopeHubGrid').is_hidden()
         assert page.locator('.scopeDestinationHero h1').is_visible()
@@ -78,7 +79,7 @@ def check(browser, root, width):
         print('PASS destination',key,width,flush=True)
         page.wait_for_url('**/football.html#home')
         page.locator('.scopeHubGrid').wait_for(state='visible')
-        assert page.locator('#home .fsScores').is_visible()
+        assert page.locator('#home .rotationDesk').is_visible()
     # Legacy cinema URL and the storefront keep all games, including Script Flip.
     page.get_by_role('link',name='Explore movie games & cinema challenges →',exact=True).click()
     page.wait_for_url('**?hub=cinema#home')
