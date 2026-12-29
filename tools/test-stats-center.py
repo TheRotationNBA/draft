@@ -17,7 +17,7 @@ def check(browser, root, width):
     nfl=[team(21,'DAL','Dallas Cowboys',9,6),team(22,'PHI','Philadelphia Eagles',10,5)]
     def stands(r):
         group='NFC East' if '/nfl/' in r.request.url else 'League'
-        r.fulfill(json=dict(children=[dict(name=group,standings=dict(entries=nfl if '/nfl/' in r.request.url else nba))]))
+        r.fulfill(json=dict(children=[dict(name=group,standings=dict(entries=list(reversed(nfl)) if '/nfl/' in r.request.url else list(reversed(nba))))]))
     page.route('https://site.api.espn.com/apis/v2/sports/**/standings',stands)
     def game(league='NBA'):
         a,b=(nba if league=='NBA' else nfl)
@@ -35,6 +35,7 @@ def check(browser, root, width):
     page.goto(root+'stats.html?league=NBA',wait_until='domcontentloaded')
     content=page.locator('#st-content')
     content.get_by_role('button',name='Denver Nuggets',exact=True).wait_for()
+    assert 'Denver Nuggets' in content.locator('.st-highlight').inner_text()
     assert page.locator('.rotationDesk').count()==1
     assert page.locator('.st-brand img').get_attribute('src')=='./full-scope.svg'
     content.get_by_label('Find a team').fill('Boston')
