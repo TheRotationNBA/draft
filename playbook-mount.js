@@ -136,6 +136,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  const remaining=actions.filter(b=>!gmActions.includes(b)&&!communityActions.includes(b));
  competition.querySelector('.scHeading')?.remove();const oldGrid=competition.querySelector('.scLaunches');oldGrid.replaceChildren(...remaining);oldGrid.classList.add('scopeHubLinks');games.append(competition);
  group(games,'Fan arena',...playLinks(featureGroups.competition));
+ const statDoor=el('a','NBA & NFL Stats Center');statDoor.href='./stats.html';group(games,'League analytics',statDoor);
  shelf(games,trivia);if(quotes)games.append(quotes);
  const corner=home.querySelector('#nickCorner'),weekly=corner?.children[1];
  if(weekly)games.append(put(el('div','','fsCorner'),weekly));
@@ -144,6 +145,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  if(gm){const title=gm.querySelector('h2');if(title)title.textContent='Draft & trade simulators';universe.append(gm)}
  our.append(fantasy);
  group(community,'Members & challenges',...communityActions,...playLinks(featureGroups.community));
+ const nbaRoom=el('a','NBA multiplayer draft room'),nflRoom=el('a','NFL multiplayer draft room');nbaRoom.href='./?sport=basketball&fantasy=1';nflRoom.href='./football.html?fantasy=1#draft';group(community,'Draft with friends',nbaRoom,nflRoom);
  group(community,'The Rotation interactive',...playLinks(featureGroups.editorial));
  // Keep all original content nodes and their event handlers; route cards are normal links.
  const movies=home.querySelector('#movieStrip');
@@ -192,8 +194,8 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  hubs.after(quick);
  // Display dated, published league snapshots; never substitute fake/live stats.
  const stats=el('section','','scopeStats scopeHomeOnly');stats.hidden=!!active;stats.setAttribute('aria-label','League standings snapshot');
- const nbalink=el('a','NBA standings ↗');nbalink.href='./standings.html';
- const nfllink=el('a','NFL standings ↗');nfllink.href='https://www.espn.com/nfl/standings';nfllink.target='_blank';nfllink.rel='noopener noreferrer';
+ const nbalink=el('a','NBA standings ↗');nbalink.href='./stats.html?league=NBA';
+ const nfllink=el('a','NFL standings ↗');nfllink.href='./stats.html?league=NFL';
  const heading=put(el('div','','scopeStatsHead'),el('h2','Around the leagues'),put(el('div'),nbalink,document.createTextNode('  ·  '),nfllink));
  const table=el('div','','scopeStatsGrid'),note=el('p','Published team records · select a league for full standings.');
  stats.append(heading,table,note);quick.after(stats);
