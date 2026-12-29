@@ -31,7 +31,7 @@ const css=el('style');css.textContent=`
 #scopeCompetition .scLaunches button{min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:12px;background:#12273d;border:1px solid #568994;border-radius:12px;color:#fff;font:800 14px/1.3 system-ui;cursor:pointer}
 #scopeCompetition .scLaunches button:nth-child(3n+1){border-top:3px solid #72f3d9}#scopeCompetition .scLaunches button:nth-child(3n+2){border-top:3px solid #f49f5c}#scopeCompetition .scLaunches button:nth-child(3n){border-top:3px solid #ef70b1}
 #scopeCompetition .scLaunches button:hover{background:#22465a}
-#scDialog{width:min(1050px,95vw);max-width:95vw;max-height:92dvh;padding:clamp(12px,2.4vw,25px);box-sizing:border-box;margin:auto;border:1px solid #65b6b5;border-radius:20px;background:linear-gradient(155deg,#152b3c,#12192c 50%,#24182f);color:#f4f8ff;overflow:auto;text-align:left;font:15px/1.45 system-ui}
+#scDialog{width:min(1050px,95vw);max-width:95vw;max-height:92dvh;padding:clamp(12px,2.4vw,25px);box-sizing:border-box;margin:4dvh auto auto;border:1px solid #65b6b5;border-radius:20px;background:linear-gradient(155deg,#152b3c,#12192c 50%,#24182f);color:#f4f8ff;overflow:auto;text-align:left;font:15px/1.45 system-ui}
 #scDialog::backdrop{background:#03070edc;backdrop-filter:blur(7px)}
 #scDialog h2{margin:10px 0 8px;color:#8cfce3;font:italic 950 clamp(25px,4.5vw,42px)/1.08 system-ui;letter-spacing:-.03em;text-transform:uppercase}
 #scDialog h3{font:850 19px/1.25 system-ui;margin:0 0 7px;color:#fff}
@@ -82,10 +82,11 @@ const dialog=el('dialog');dialog.id='scDialog';dialog.setAttribute('aria-label',
 const views=['Daily Challenge','Leaderboard','Beat Nick','GM Legacy','Achievements','Fan Poll','Draft Stock Watch','Head to Head','My Dashboard','Championship','GM War Room','Hot Takes'];
 let champMonth='',serial=0,body,active='',daily=null,dailyIndex=0,submitting=false,rankMode='All',rankPeriod='Daily',stockMode='NBA',stockFilter='All',stockQuery='',stockCache={},legacySport='NBA',legacyTeam='SAS';
 const labels={'Daily Challenge':'Daily Challenge','Leaderboard':'Leaderboard','Beat Nick':'Beat Nick','GM Legacy':'GM Legacy Mode','Achievements':'Achievements','Fan Poll':'Weekly Fan Poll','Draft Stock Watch':'Draft Stock Watch','Head to Head':'Head-to-Head','My Dashboard':'My Dashboard','Championship':'Full Scope Championship','GM War Room':'GM War Room','Hot Takes':'Nick’s Hot Takes'};
-function open(v){if(!views.includes(v))v='Daily Challenge';event('Competition Center');event(v);active=v;const n=++serial;dialog.replaceChildren(row(button('Close ×',()=>dialog.close()),el('small','THE FULL SCOPE · COMPETITION CENTER')),el('h2',labels[v]));
+function open(v){if(!views.includes(v))v='Daily Challenge';event('Competition Center');event(v);active=v;const n=++serial;dialog.replaceChildren(row(button('Close ×',e=>{e.preventDefault();e.stopPropagation();++serial;active='';if(dialog.open)dialog.close()}),el('small','THE FULL SCOPE · COMPETITION CENTER')),el('h2',labels[v]));
  const nav=el('nav','','scNav');nav.setAttribute('aria-label','Competition sections');for(const x of views)nav.append(button(labels[x],()=>open(x),x===v?'on':''));dialog.append(nav);body=el('div');dialog.append(body);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;const b=body;
  Promise.resolve(renderers[v](b,n)).catch(e=>{if(n===serial)b.replaceChildren(status(e.message||'Could not load. Try again.','bad'),button('Retry',()=>open(v),'primary'))});
 }
+dialog.addEventListener('cancel',()=>{++serial;active=''});
 const renderers={};
 function loading(b){b.replaceChildren(status('Loading…'))}
 const count=n=>Number(n||0).toLocaleString();
