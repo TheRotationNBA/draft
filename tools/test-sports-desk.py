@@ -1,15 +1,24 @@
 """Exercise live/finished/scheduled game cards, news, shared boxscore and all public surfaces."""
 import os, threading
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 def check(browser, root, width):
     now=datetime.now(timezone.utc)
     stamp=now.isoformat()
-    def game(id,s,a,b,phase,sa,sb):
-        return dict(id=id,s=s,a=a,b=b,phase=phase,sa=sa,sb=sb,tip=(now+timedelta(hours=2 if phase=='pre' else -2)).isoformat(),checked=stamp,detail='Q3 · 5:12' if phase=='in' else 'Final')
-    games=[game('1001','NBA','DEN','BOS','post',112,106),game('1002','NFL','DAL','PHI','in',21,17),game('1003','NBA','NYK','LAL','pre',None,None)]
+    today=now.astimezone(ZoneInfo('America/New_York')).date()
+    older=(today-timedelta(days=30)).isoformat()
+    today_s=today.isoformat()
+    yesterday=(today-timedelta(days=1)).isoformat()
+    tomorrow=(today+timedelta(days=1)).isoformat()
+    def game(id,s,a,b,phase,sa,sb,day=today_s):
+        return dict(id=id,s=s,a=a,b=b,phase=phase,sa=sa,sb=sb,tip=day+'T20:00:00Z',checked=stamp,detail='Q3 · 5:12' if phase=='in' else 'Final')
+    games=[game('1001','NBA','DEN','BOS','post',112,106),game('1002','NFL','DAL','PHI','in',21,17),game('1003','NBA','NYK','LAL','pre',None,None,tomorrow)]
+    historical=game('1004','NBA','MIA','ORL','post',105,101,older)
+    previous=game('1005','NBA','DEN','PHX','post',110,107,yesterday)
+    all_data=games+[historical,previous]
     news=[dict(league='nba',publisher='NBA.com',topic='site:nba.com',title='Denver roster update',link='https://news.google.com/rss/articles/test1',posted=stamp),dict(league='nfl',publisher='NFL.com',topic='site:nfl.com',title='Football injury report',link='https://news.google.com/rss/articles/test2',posted=stamp),dict(league='nba',publisher='ESPN',topic='site:espn.com',title='Basketball preview',link='https://news.google.com/rss/articles/test3',posted=stamp)]
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
     page.set_default_timeout(12000)
@@ -25,10 +34,21 @@ def check(browser, root, width):
     page.route('https://*.supabase.co/**',feeds)
     def box(route):
         id=route.request.url.split('event=')[-1]
-        g=next(x for x in games if x['id']==id)
+        g=next(x for x in all_data if x['id']==id)
         a,b=[dict(team=dict(id=str(i),abbreviation=k),homeAway='away' if i==1 else 'home',score=str(sc),linescores=[dict(displayValue='24')]*4) for i,k,sc in [(1,g['a'],g['sa']),(2,g['b'],g['sb'])]]
         route.fulfill(json=dict(header=dict(id=id,competitions=[dict(competitors=[a,b],status=dict(type=dict(shortDetail='Final',completed=True)))]),boxscore=dict(teams=[dict(team=a['team'],statistics=[dict(name='rebounds',label='Rebounds',displayValue='42')]),dict(team=b['team'],statistics=[dict(name='rebounds',label='Rebounds',displayValue='39')])],players=[dict(team=a['team'],statistics=[dict(name='player stats',labels=['PTS'],athletes=[dict(athlete=dict(displayName='Test Player'),stats=['24'])])])])))
     page.route('https://site.api.espn.com/**/summary?event=*',box)
+    def scoreboard(route):
+        url=route.request.url
+        day=url.split('dates=')[1].split('&')[0]
+        sport='NBA' if '/nba/' in url else 'NFL'
+        rows=[g for g in all_data if g['s']==sport and g['tip'][:10].replace('-','')==day]
+        events=[]
+        for g in rows:
+            sides=[dict(homeAway=side,team=dict(abbreviation=k),score=str(sc) if sc is not None else None) for side,k,sc in [('away',g['a'],g['sa']),('home',g['b'],g['sb'])]]
+            events.append(dict(id=g['id'],date=g['tip'],competitions=[dict(date=g['tip'],competitors=sides,status=dict(type=dict(state=g['phase'],completed=g['phase']=='post',shortDetail=g['detail'])))]))
+        route.fulfill(json=dict(events=events))
+    page.route('https://site.api.espn.com/**/scoreboard?*',scoreboard)
     paths=['football.html#home','football.html?hub=competition#home','football.html?hub=gm-universe#home','football.html?hub=our-gm#home','football.html?hub=community#home','football.html?hub=cinema#home','index.html?sport=basketball','football.html#draft','playbook.html?view=Franchise%20Takeover','standings.html']
     # All hubs have their own URL; the 320px home-hub checks cover every dedicated layout as well.
     if width==320:paths=['football.html#home','playbook.html?view=Franchise%20Takeover','standings.html']
@@ -38,14 +58,21 @@ def check(browser, root, width):
         d.wait_for()
         assert d.count()==1,path
         d.locator('.rd-game').first.wait_for()
+        if page.locator('#scopePopup[open]').count():
+            page.locator('#scopePopup #scopeLater').click()
         assert d.get_by_role('link',name='Standings & stats ↗').is_visible()
         assert d.get_by_role('button',name='All',exact=True).is_visible()
         assert d.evaluate('(e)=>e.getBoundingClientRect().top<900'),(path,width)
+        if 'index.html' in path or path=='football.html#draft':
+            assert d.evaluate("(e)=>e.previousElementSibling.tagName==='HEADER'"),path
+        assert d.get_by_label('Game date').input_value()==today_s
+        assert d.locator('.rd-day[data-date="'+yesterday+'"]').count()==1
+        assert d.locator('.rd-day[data-date="'+tomorrow+'"]').count()==1
+        page.wait_for_function("(day)=>{const d=[...document.querySelectorAll('.rotationDesk')].find(e=>e.getClientRects().length);const r=d?.querySelector('.rd-rail'),g=[...r.children].find(e=>e.dataset.date===day);return r&&g&&Math.abs(r.scrollLeft-g.offsetLeft)<4}",arg=today_s)
         assert page.evaluate('document.documentElement.scrollWidth')<=width,(path,width,page.evaluate('document.documentElement.scrollWidth'))
         d.get_by_role('button',name='NBA',exact=True).click()
-        assert d.locator('.rd-game').count()==2,path
         assert d.locator('.rd-game[data-league="NFL"]').count()==0
-        assert d.locator('.rd-game').first.get_attribute('data-phase')=='post'
+        assert d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').first.get_attribute('data-phase')=='post'
         assert d.get_by_role('button',name='Box score DEN at BOS').is_visible()
         if path in ('football.html#home','playbook.html?view=Franchise%20Takeover'):
             d.get_by_role('button',name='Box score DEN at BOS').click()
@@ -61,11 +88,33 @@ def check(browser, root, width):
             nd.get_by_label('News league').select_option('NFL')
             nd.get_by_role('link',name='Football injury report').wait_for()
             nd.get_by_role('button',name='Close ×').click()
+            # Calendar may reach games outside the recent cache, via a real-shaped ESPN response.
+            d.get_by_label('Game date').fill(older)
+            old=d.locator('.rd-day[data-date="'+older+'"]')
+            old.get_by_role('button',name='Box score MIA at ORL').wait_for()
+            old.get_by_role('button',name='Box score MIA at ORL').click()
+            bx=page.get_by_role('dialog',name='Game box score')
+            bx.get_by_role('table',name='Score by quarter').wait_for()
+            assert 'MIA 105' in bx.locator('#bxState').inner_text()
+            bx.get_by_role('button',name='Close ×').click()
+            d.get_by_role('button',name='Today',exact=True).click()
+            d.locator('.rd-day[data-date="'+yesterday+'"]').get_by_role('button',name='Box score DEN at PHX').wait_for()
+            d.get_by_role('button',name='Previous game day',exact=True).click()
+            assert d.get_by_label('Game date').input_value()==yesterday
+            d.get_by_role('button',name='Today',exact=True).click()
+            assert d.get_by_label('Game date').input_value()==today_s
+            # Actual horizontal scroll reveals earlier and later dates.
+            rail=d.locator('.rd-rail')
+            rail.evaluate("(r,day)=>r.scrollLeft=[...r.children].find(e=>e.dataset.date===day).offsetLeft",yesterday)
+            page.wait_for_function("(day)=>[...document.querySelectorAll('.rotationDesk')].find(e=>e.getClientRects().length).querySelector('input[type=date]').value===day",arg=yesterday)
+            rail.evaluate("(r,day)=>r.scrollLeft=[...r.children].find(e=>e.dataset.date===day).offsetLeft",tomorrow)
+            page.wait_for_function("(day)=>[...document.querySelectorAll('.rotationDesk')].find(e=>e.getClientRects().length).querySelector('input[type=date]').value===day",arg=tomorrow)
+            d.get_by_role('button',name='Today',exact=True).click()
         d.get_by_role('button',name='NFL',exact=True).click()
-        assert d.locator('.rd-game').count()==1
+        assert d.locator('.rd-game[data-league="NFL"]').count()==1
         assert 'Q3' in d.locator('.rd-game-status').inner_text()
         d.get_by_role('button',name='All',exact=True).click()
-        assert d.locator('.rd-game').count()==3
+        assert d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').count()==2
         assert d.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),(path,width)
         print('PASS sports desk',width,path,flush=True)
     assert not errors,errors

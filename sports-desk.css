@@ -82,3 +82,27 @@ html body .rd-dialog .rd-games-grid{display:grid;grid-template-columns:repeat(au
  html body .rotationDesk .rd-story.rd-scroll:is(:hover,:focus-visible) .rd-story-text{animation-play-state:paused}
  @keyframes rdTicker{0%{transform:translateX(0)}85%,100%{transform:translateX(var(--rd-travel,0px))}}
 }
+/* Date timeline: past on the left, today initially aligned, upcoming on the right. */
+html body .rotationDesk .rd-calendar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-1px 0 9px}
+html body .rotationDesk .rd-calendar label{display:flex;align-items:center;gap:7px;color:var(--rd-muted);font:700 12px/1 system-ui;margin:0;padding:0;min-width:0;white-space:nowrap}
+html body .rotationDesk .rd-calendar input[type=date]{color-scheme:dark;width:auto;max-width:100%;min-width:0;background:#13283b;color:white;border:1px solid #496277;border-radius:7px;padding:7px 8px;margin:0;font:750 13px/1.2 system-ui;min-height:36px}
+html body .rotationDesk .rd-calendar button[aria-pressed=true]{color:var(--rd-mint);border-color:var(--rd-mint)}
+html body .rotationDesk .rd-rail{position:relative;scroll-snap-type:none;gap:12px;align-items:stretch}
+html body .rotationDesk .rd-day{display:flex;flex-direction:column;flex:0 0 auto;min-width:min(320px,100%);width:max-content;max-width:none;padding:0 10px 0 0;border-right:1px solid #536a7d;margin:0;text-align:left;background:none;box-shadow:none}
+html body .rotationDesk .rd-day:last-child{border-right:0}
+html body .rotationDesk .rd-day-label{display:block;position:sticky;left:0;width:max-content;max-width:100%;font:850 13px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--rd-mint);margin:0 0 7px}
+html body .rotationDesk .rd-day-cards{display:flex;gap:7px;flex:1;align-items:stretch}
+html body .rotationDesk .rd-day-cards .rd-game{flex:0 0 178px;width:178px;scroll-snap-align:none}
+html body .rotationDesk .rd-day-empty{display:flex;align-items:center;justify-content:center;min-height:112px;min-width:150px;width:100%;max-width:320px;padding:10px;color:var(--rd-muted);border:1px dashed #4d697f;border-radius:9px;text-align:center;font:700 13px/1.35 system-ui}
+@media(max-width:700px){
+ html body .rotationDesk .rd-calendar{gap:5px}
+ html body .rotationDesk .rd-calendar label,html body .rotationDesk .rd-calendar input[type=date]{font-size:12px}
+ html body .rotationDesk .rd-calendar button{padding:6px 7px;min-height:34px;font-size:12px}
+ html body .rotationDesk .rd-day{min-width:min(280px,100%);padding-right:7px}
+ html body .rotationDesk .rd-day-cards .rd-game{flex-basis:150px;width:150px}
+}
+@media(max-width:370px){
+ html body .rotationDesk .rd-calendar label{width:100%;justify-content:space-between}
+ html body .rotationDesk .rd-calendar label input{flex:1}
+ html body .rotationDesk .rd-calendar button{flex:1}
+}
