@@ -44,7 +44,7 @@ const css=el('style');css.textContent=`
 /* Distinct destinations share the original simulator and account engine. */
 #home .scopeHubs[hidden],#home .scopeHubGrid[hidden],#home .scopeDestinationNav[hidden],#home .scopeDestinationHero[hidden],#home .scopeHomeOnly[hidden]{display:none!important}
 #home.scopeDedicated > :not(.scopeTop):not(.scopeHubs):not(.bottom):not(.credits):not([data-scope-show]){display:none!important}
-#home .scopeDestinationNav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 15px;padding:0;list-style:none}
+#home .scopeDestinationNav{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap;margin:0 0 15px;padding:0;list-style:none}
 #home nav.scopeDestinationNav a{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;width:auto;aspect-ratio:auto;min-height:42px;padding:8px 13px;border:1px solid #496175;background:#102132;border-radius:8px;font:750 13px system-ui;color:#eaf6fa;letter-spacing:normal;text-shadow:none;white-space:nowrap}
 #home nav.scopeDestinationNav a:after{content:none}
 #home nav.scopeDestinationNav a[aria-current=page]{border-color:#84f8e5;background:#22474a;color:#b5ffef}
@@ -80,7 +80,7 @@ const css=el('style');css.textContent=`
 #home .scopeStat time{display:block;font-size:11px;color:#bec8d9;margin-top:3px}
 #home .scopeStats p{color:#bdcddd;font-size:12px;margin:8px 0 0}
 #home .scopeHubCard:hover{transform:translateY(-2px)}
-@media(max-width:740px){#home .scopeStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .scopeDestinationNav{gap:5px;flex-wrap:nowrap;overflow:auto;padding:3px 2px 7px;scrollbar-width:thin}#home nav.scopeDestinationNav a{flex:none;padding:8px 9px;font-size:12px}#home .scopeDestinationHero{min-height:130px;gap:8px;padding:16px}#home .scopeDestinationHero img{width:82px}#home .scopeQuickFeature{padding:12px}#home.scopeDedicated .scopeHubLinks :is(button,a){min-height:53px}}
+@media(max-width:740px){#home .scopeStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .scopeDestinationNav{gap:5px;flex-wrap:wrap;padding:3px 2px 7px}#home nav.scopeDestinationNav a{flex:none;padding:8px 9px;font-size:12px}#home .scopeDestinationHero{min-height:130px;gap:8px;padding:16px}#home .scopeDestinationHero img{width:82px}#home .scopeQuickFeature{padding:12px}#home.scopeDedicated .scopeHubLinks :is(button,a){min-height:53px}}
 @media(max-width:390px){#home .scopeStats{padding:12px 9px}#home .scopeStat{padding:9px 7px}#home .scopeDestinationHero img{width:64px}}
 @media(prefers-reduced-motion:reduce){#home .scopeHubCard{transition:none;transform:none}}
 `;document.head.append(css);
@@ -155,6 +155,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  }
  const fantasyNav=home.querySelector('[data-fantasy]');if(fantasyNav){fantasyNav.href=path('our-gm');fantasyNav.textContent='Our GM';fantasyNav.onclick=null}
  const competeNav=home.querySelector('.scopeTop .scNavEntry');if(competeNav)competeNav.replaceWith(pageLink('Compete','competition','scNavEntry'));
+ const movieNav=home.querySelector('.scopeTop a[href*="movies=1"]');if(movieNav){movieNav.href=path('cinema');movieNav.onclick=null}
  const aboutNav=home.querySelector('[data-about]');if(aboutNav){aboutNav.href=path('about');aboutNav.onclick=null}
  for(const a of home.querySelectorAll('a[href="#home"]:not([data-about])'))a.href=path('');
  for(const a of home.querySelectorAll('a[href="#draft"]'))a.href='./football.html#draft';

@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 
 def check(browser, root, width):
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
+    page.set_default_timeout(12000)
     page.route('https://**',lambda r:r.abort())
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -70,7 +71,10 @@ def check(browser, root, width):
             assert panel.get_by_role('link',name='Friends & Challenges',exact=True).is_visible()
             page.reload()
             assert panel.is_visible()
-        page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
+        home_link=page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True)
+        assert home_link.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}'),home_link.bounding_box()
+        home_link.click()
+        print('PASS destination',key,width,flush=True)
         page.wait_for_url('**/football.html#home')
         assert page.locator('.scopeHubGrid').is_visible()
         assert page.locator('.fsScores').is_visible()
@@ -84,6 +88,9 @@ def check(browser, root, width):
     assert page.locator('.scopeDestinationHero img').get_attribute('src')=='./end-credit-takes.svg'
     fits()
     page.goto(url+'?movies=1#home')
+    assert page.locator('#hubPanel-cinema').is_visible()
+    page.locator('nav.scopeDestinationNav').get_by_role('link',name='Return to homepage',exact=True).click()
+    page.locator('.scopeTop').get_by_role('link',name='Movies',exact=True).click()
     assert page.locator('#hubPanel-cinema').is_visible()
     page.locator('nav.scopeDestinationNav').get_by_role('link',name='The Rotation',exact=True).click()
     page.wait_for_url('**?hub=magazines#home')
