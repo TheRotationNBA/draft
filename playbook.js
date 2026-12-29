@@ -31,7 +31,7 @@ function save(){try{localStorage.setItem(SAVE,JSON.stringify(S));return true}cat
 function token(){try{let t=localStorage.getItem(KEY);if(/^[0-9a-f]{64}$/.test(t||''))return t;t=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(KEY,t);return t}catch{if(!tempToken)tempToken=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');return tempToken}}
 async function api(op,payload={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,payload,token:token()}),signal:AbortSignal.timeout(20000)});const v=await r.json();if(!r.ok)throw Error(v.error||'Online service unavailable.');return v}
 async function getRemote(){remote=await api('home');return remote}
-async function getData(){if(!data){let r=await fetch('./playbook-data.json',{cache:'force-cache'});if(!r.ok)throw Error('Roster and movie snapshot unavailable.');data=await r.json()}return data}
+async function getData(){if(!data){let r=await fetch('./playbook-data.json',{cache:'no-cache'});if(!r.ok)throw Error('Roster and movie snapshot unavailable.');data=await r.json()}return data}
 function heading(title,body){root.replaceChildren(E('h2',title),E('p',body,'muted'))}
 function handle(fn,where=root){return async()=>{try{await fn()}catch(e){where.append(msg(e.message||'Something went wrong.',true))}}}
 function href(view,extras={}){let p=new URLSearchParams({view,...extras});return './playbook.html?'+p}

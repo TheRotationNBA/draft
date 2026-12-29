@@ -50,7 +50,7 @@ test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(
 const player=name=>s.roster.find(p=>p.name===name)
 for(const name of eligibility.keys())assert(player(name),name)
 assert.equal([...eligibility.values()].filter(r=>r.b).length,41)
-assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,127)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,126)
 for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
 assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
 assert.equal(bonus(player('Jayson Tatum')),15)
@@ -60,7 +60,7 @@ assert.equal(conditions(player('Jalen Green'),false).length,0)
 assert.equal(conditions(player('Jalen Green'),true).length,1)
 s.tradeDate='2026-12-15'
 assert.equal(conditions(player('Bradley Beal')).length,1)
-assert.equal(conditions(player('DeMar DeRozan')).length,0)
+assert.equal(s.roster.some(p=>p.name==='DeMar DeRozan'),false)
 s.tradeDate='2027-02-03'
 assert.equal(conditions(player('Jalen Green')).length,0)
 s.snapshot=false
@@ -519,7 +519,7 @@ assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/
 test('Weekly draw reconciles both rounds and current cap sheets',()=>run(`
 const order=projection.slice(0,30).map(p=>p[1])
 assert.deepEqual(projectedRights(order),projection)
-assert.equal(new Set(s.roster.map(p=>p.name)).size,526)
+assert.equal(new Set(s.roster.map(p=>p.name)).size,525)
 assert.equal(new Set(s.future.map(p=>p.id)).size,s.future.length)
 for(const t of T)assert.equal(teamTotal(t),clubs[t][3][0])
 for(const p of s.roster){assert.equal(sheet(p)[0],p.owner);assert.equal(amount(sheet(p)[4]),p.salary)}
@@ -552,4 +552,14 @@ assert.match(ranking(p),/Watchlist/)
 assert.match(ranking(p,true),/Prospect watchlist/)
 assert(!ranking(p,true).includes('Consensus #'))
 rankIndex.set(p,old)
+`))
+
+
+test('Denver reflects reported DeRozan release without losing the retained cap charge',()=>run(`
+assert.equal(s.roster.some(p=>p.name==='DeMar DeRozan'),false)
+assert.equal(s.roster.filter(p=>p.owner==='DEN').length,17)
+assert.equal(clubs.DEN[4],205727377)
+assert.equal(teamTotal('DEN'),210176798)
+assert.equal(clubs.DEN[3][0]-clubs.DEN[4],4449421)
+assert.equal(clubs.DEN[3][0]+clubs.DEN[3][1],164961000)
 `))

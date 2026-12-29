@@ -151,19 +151,26 @@ def main():
     rawclubs=html.split('const clubs=')[1].split(',book=')[0]
     rawhard=html.split('const existingCaps=')[1].splitlines()[0]
     hard={k:int(v) for k,v in re.findall('([A-Z]{3}):([12])',rawhard)}
-    # ESPN may lag a signing or omit a player away from his team. Only retain
-    # these two specifically verified memberships when the current salary sheet
-    # independently agrees, and only during this short review window.
+    # ESPN may lag the verified Hepburn signing. Only retain him when the
+    # current Utah salary sheet agrees during this short review window.
     # https://www.nba.com/jazz/news/utah-jazz-sign-chucky-hepburn-to-two-way-contract
-    # https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-28_04_00PM.pdf
     from datetime import date, datetime, timezone
     today=datetime.now(timezone.utc).date()
     if reader is alternate and today <= date(2027,1,4):
-        for name, code in [('Chucky Hepburn','UTA'),('DeMar DeRozan','DEN')]:
-            if name in saved and name not in current and saved[name] == code and canonical(name) in sheets[code][2]:
-                row=next(p for p in book if p[1]==name)
-                current[name]=(code,row[2],row[3])
-                print('::warning::Retained verified membership from official Dec 26–28 records and live contract sheet:',name,code)
+        name,code='Chucky Hepburn','UTA'
+        if name in saved and name not in current and saved[name] == code and canonical(name) in sheets[code][2]:
+            row=next(p for p in book if p[1]==name)
+            current[name]=(code,row[2],row[3])
+            print('::warning::Retained verified membership from official Dec 26 record and live contract sheet:',name,code)
+    # AP/Reuters and NBA.com player news report the Dec 28 Denver release.
+    # The current SalarySwish team sheet moves his $2,449,421 charge to dead cap.
+    # The published active roster is already updated. A stale Denver roster
+    # listing is not a new signing; never disregard a different team or a new contract.
+    # https://www.salaryswish.com/teams/nuggets
+    # https://www.nba.com/nuggets/player/201942/demar-derozan
+    if today <= date(2027,1,4) and 'DeMar DeRozan' not in saved and current.get('DeMar DeRozan',(None,))[0]=='DEN' and canonical('DeMar DeRozan') not in sheets['DEN'][2]:
+        current.pop('DeMar DeRozan')
+        print('::warning::Stale Denver roster entry excluded; documented waiver charge retained in team cap.')
     changes = sorted(n for n in current.keys() | saved.keys() if saved.get(n) != current.get(n, (None,))[0])
     if set(current)!=set(saved):
         raise SystemExit('New or removed players require identity, contract and eligibility checks: '+', '.join(sorted(set(current)^set(saved))))

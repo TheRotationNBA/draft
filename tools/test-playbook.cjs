@@ -37,3 +37,8 @@ for(const sport of ['NBA','NFL'])for(const team of Object.keys(D[sport].teams)){
  assert(C.outlook(D,s).every(r=>r.played));assert(!C.previewTrade(s,out.id,offers[0]).ok);
 }
 console.log('PASS: '+checkedPreviews+' trade previews across 62 franchises, deterministic 5-season comparison, completed-season retention, position coverage, no mutation on preview.');
+
+assert.equal(D.NBA.teams.DEN.roster.some(p=>p.name==='DeMar DeRozan'),false);
+assert.equal(D.NBA.teams.DEN.other,4449421);
+assert.equal(D.NBA.teams.DEN.teamHit,210176798);
+console.log('PASS Denver reported release and retained charges in new GM careers.');
