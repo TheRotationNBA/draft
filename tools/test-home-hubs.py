@@ -20,7 +20,7 @@ def check(browser, root, width):
     for sel in ['.arena','.rotationDesk','#nickCorner','#magazines','.stories','#scopeAuthor','#endCredit','.scopeQuickFeature','.scopeStats']:
         assert page.locator('#home '+sel).is_visible(),sel
     assert 'Nick Torrey' in page.locator('#scopeAuthor').inner_text()
-    assert page.locator('#home .arena .seal').get_attribute('src')=='./fullscope-fiesta.svg'
+    assert page.locator('#home > .rd-brand-masthead .seal').get_attribute('src')=='./fullscope-fiesta.svg'
     assert page.locator('#home .arena .lane').count()==2
     assert page.locator('#home > .nrShelf').is_hidden()
     assert page.locator('#home > #scopeCompetition').count()==0

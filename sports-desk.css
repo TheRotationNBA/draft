@@ -106,3 +106,14 @@ html body .rotationDesk .rd-day-empty{display:flex;align-items:center;justify-co
  html body .rotationDesk .rd-calendar label input{flex:1}
  html body .rotationDesk .rd-calendar button{flex:1}
 }
+
+/* Original Full Scope seal is the masthead; sports gateways remain below the desk. */
+#home > .rd-brand-masthead{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:1332px;min-height:96px;padding:6px 14px;margin:0 auto 6px;background:radial-gradient(ellipse at 40% 50%,#273a4d,transparent 64%),#0c1827;border:1px solid #425b6c;border-radius:14px;overflow:hidden}
+#home > .rd-brand-masthead .seal{position:static!important;display:block!important;transform:none!important;width:clamp(83px,10vw,132px)!important;height:auto;max-height:132px;aspect-ratio:1;object-fit:contain;flex:none;mask-image:none}
+#home > .rd-brand-masthead .orbit{display:none!important}
+#home > .rd-brand-masthead .tag{position:static!important;transform:none!important;text-align:left;min-width:0;margin:0!important}
+#home > .rd-brand-masthead .tag h1{font-size:clamp(19px,3vw,37px);line-height:1.1;margin:0}
+#home > .rd-brand-masthead .tag span{font-size:clamp(10px,1.3vw,15px)}
+#home .arena.scopeHeroFirst.rd-sports-gateways{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hoops football";gap:9px;border:0;background:none;overflow:visible}
+#home .arena.scopeHeroFirst.rd-sports-gateways .lane{min-height:clamp(155px,22vw,280px);border-radius:13px}
+@media(max-width:390px){#home > .rd-brand-masthead{gap:7px;padding:5px 7px}#home > .rd-brand-masthead .seal{width:78px!important}#home > .rd-brand-masthead .tag h1{font-size:19px}}

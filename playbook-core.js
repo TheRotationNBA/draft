@@ -23,7 +23,7 @@ function lineup(sport,players,limit){let counts={},cost=0,power=0;for(const p of
 const groups={NBA:['G','F','C'],NFL:['QB','RB','WR','TE','OL','DL','LB','DB','ST']};
 function group(sport,p){let x=String(p).toUpperCase().split(/[-/]/)[0].trim();if(sport==='NBA')return x.includes('C')?'C':x.includes('G')?'G':'F';if(['QB','RB','WR','TE'].includes(x))return x;if(['FB','HB'].includes(x))return 'RB';if(['T','G','C','OL','OT','OG','IOL','LS'].includes(x))return 'OL';if(['DT','DE','DL','EDGE','NT'].includes(x))return 'DL';if(['LB','ILB','OLB'].includes(x))return 'LB';if(['CB','S','DB','FS','SS'].includes(x))return 'DB';return 'ST'}
 const charge=(p,i)=>p.hits[i]??null;
-function value(sport,p,i){let h=charge(p,i);if(h===null)return 54;if(p.id.startsWith('rook-'))return p.model||68;return clamp(60+11*Math.log2(1+h/1e6)+(sport==='NFL'&&group(sport,p.pos)==='QB'?5:0),60,99)}
+function value(sport,p,i){let h=charge(p,i);if(h===null)return 54;if(p.id.startsWith('rook-'))return clamp((p.model||68)+Math.max(0,i-(p.draftYearIndex||0))*2,55,94);return clamp(60+11*Math.log2(1+h/1e6)+(sport==='NFL'&&group(sport,p.pos)==='QB'?5:0),60,99)}
 function payroll(s){return sum(s.roster.map(p=>charge(p,s.year)||0))}
 const startingSlots=sport=>sport==='NBA'?{G:2,F:2,C:1}:{QB:1,RB:1,WR:2,TE:1,OL:5,DL:4,LB:3,DB:4,ST:1};
 function depth(s){
@@ -57,13 +57,45 @@ function outlook(data,s){
  while(!baseline.finished)advance(baseline);
  return current.history.map((r,i)=>({season:r.season,played:i<s.history.length,current:r,baseline:baseline.history[i]}));
 }
-function draft(data,s,pickId,name){if(s.finished)throw Error('Career finished.');let p=s.rights.find(x=>x.id===pickId&&!x.locked&&!x.used&&x.year===2027+s.year);let q=data[s.sport].board.find(x=>x.name===name);if(!p||!q||s.drafted.includes(name)||s.roster.some(x=>x.name===name)||s.year!==0)throw Error('Use an unencumbered 2027 pick and available prospect. Future classes are not verified.');let hit=(s.sport==='NBA'?2e6:1e6)+Math.round(1e6*10/(q.rank+5));if(payroll(s)+hit>s.budgets[s.year])throw Error('Not enough modeled room.');p.used=true;s.drafted.push(name);s.roster.push({id:'rook-'+hash(name),name,pos:q.pos||'F',hits:[hit,hit,hit,hit,null],team:s.team,model:clamp(82-q.rank*.4,60,82),projected:true});s.moves.push({year:s.year,kind:'draft',in:name});return s}
+// Future classes are explicitly fictional archetypes, never claims about real prospects.
+function draftClass(data,s){
+ if(s.year===0)return data[s.sport].board.map(p=>({...p,fictional:false}));
+ const roles=s.sport==='NBA'?['PG','SG','SF','PF','C']:['QB','RB','WR','TE','OT','EDGE','DT','LB','CB','S'];
+ const rngClass=rng(s.sport+':'+(2027+s.year)+':fictional-prospects');
+ return Array.from({length:s.sport==='NBA'?60:100},(_,i)=>{const pos=roles[i%roles.length];return {name:(2027+s.year)+' '+pos+' prospect '+(i+1),rank:i+1,pos,fictional:true,model:clamp(84-i*.24+rngClass()*4,61,88)}});
+}
+function draft(data,s,pickId,name){
+ if(s.finished)throw Error('Career finished.');
+ const p=s.rights.find(x=>x.id===pickId&&!x.locked&&!x.used&&x.year===2027+s.year),q=draftClass(data,s).find(x=>x.name===name);
+ if(!p||!q||s.drafted.includes(name)||s.roster.some(x=>x.name===name))throw Error('Use an unencumbered current-class pick and an available prospect.');
+ const hit=(s.sport==='NBA'?2e6:1e6)+Math.round(1e6*10/(q.rank+5));
+ const hits=Array.from({length:s.budgets.length},(_,i)=>i>=s.year&&i<s.year+4?hit:null);
+ if(payroll(s)+hit>s.budgets[s.year])throw Error('Not enough current modeled room. Future charges remain visible in the outlook.');
+ p.used=true;s.drafted.push(name);s.roster.push({id:'rook-'+hash(name),name,pos:q.pos||'F',hits,team:s.team,model:q.model??clamp(82-q.rank*.4,60,82),draftYearIndex:s.year,projected:true,fictional:q.fictional});s.moves.push({year:s.year,kind:'draft',in:name,fictional:q.fictional});return s
+}
+function extensionOptions(s){
+ if(s.finished||s.year===s.budgets.length-1)return [];
+ return s.roster.filter(p=>charge(p,s.year)!==null&&p.hits.slice(s.year+1).every(x=>x==null));
+}
+function previewExtension(s,id,years,raise){
+ const p=extensionOptions(s).find(x=>x.id===id);
+ if(!p||!Number.isInteger(years)||years<1||years>3||!Number.isFinite(raise)||raise<0||raise>30)throw Error('Choose an eligible model contract and 1–3 additional years at a 0–30% raise.');
+ const remaining=Math.min(years,s.budgets.length-1-s.year),hit=Math.round(charge(p,s.year)*(1+raise/100));
+ const schedule=Array.from({length:remaining},(_,k)=>{const i=s.year+k+1;return {index:i,season:2026+i,hit,room:s.budgets[i]-sum(s.roster.map(x=>charge(x,i)||0))-hit}});
+ return {ok:schedule.every(x=>x.room>=0),schedule,player:p.name,remaining};
+}
+function extend(s,id,years,raise){
+ const plan=previewExtension(s,id,years,raise);
+ if(!plan.ok)throw Error('Extension exceeds a future modeled budget.');
+ const p=s.roster.find(x=>x.id===id);for(const row of plan.schedule)p.hits[row.index]=row.hit;
+ p.projectedExtension=true;s.moves.push({year:s.year,kind:'extend',in:p.name,years:plan.remaining,raise});return s
+}
 function advance(s){if(s.finished)throw Error('Five-season career completed.');let m=stats(s),r=rng(s.sport+s.team+s.year+JSON.stringify(s.moves));let games=s.sport==='NBA'?82:17;let wins=clamp(Math.round(games*(.18+(m.quality-50)*.013)+(r()-.5)*games*.20),0,games);let rounds=wins/games>.54?Math.min(s.sport==='NBA'?4:4,Math.floor((m.quality-65)/8+r()*2)):0;rounds=clamp(rounds,0,4);let row={season:2026+s.year,wins,losses:games-wins,rounds,title:rounds===4,grade:m.grade,quality:m.quality,payroll:m.payroll,room:m.room};s.history.push(row);if(s.year===4){s.finished=true;return s}let expired=s.roster.filter(p=>charge(p,s.year+1)===null);s.roster=s.roster.filter(p=>charge(p,s.year+1)!==null);s.year++;s.moves.push({year:s.year,kind:'advance',expired:expired.length});return s}
-function sign(s,p){if(s.finished||s.roster.some(x=>x.name===p.name)||!p||s.signed.filter(x=>x.year===s.year).length>=3)throw Error('Signing limit or duplicate.');const hit=charge(p,s.year);if(hit===null||payroll(s)+hit>s.budgets[s.year])throw Error('Known charge and budget required.');s.roster.push({...clone(p),projected:true});s.used.push(p.id);s.signed.push({year:s.year,name:p.name});s.moves.push({year:s.year,kind:'sign',in:p.name});return s}
+function sign(s,p){if(s.finished||!p||s.roster.some(x=>x.name===p.name)||s.signed.filter(x=>x.year===s.year).length>=3)throw Error('Signing limit or duplicate.');const hit=charge(p,s.year);if(hit===null||payroll(s)+hit>s.budgets[s.year])throw Error('Known charge and budget required.');s.roster.push({...clone(p),projected:true});s.used.push(p.id);s.signed.push({year:s.year,name:p.name});s.moves.push({year:s.year,kind:'sign',in:p.name});return s}
 function coach(sport,players,scheme,against){let by={};players.forEach(p=>by[group(sport,p.pos)]=(by[group(sport,p.pos)]||0)+1);let cov=Object.keys(by).length;let strengths=sport==='NBA'?{Balanced:cov,'Pace & space':(by.G||0)*1.2+(by.F||0),'Interior defense':(by.C||0)*2+(by.F||0)}:{Balanced:cov,'Pass first':(by.QB||0)*2+(by.WR||0)+(by.OL||0),'Run heavy':(by.RB||0)*2+(by.OL||0),'Pressure defense':(by.DL||0)*1.5+(by.LB||0)+(by.DB||0)};
 let fit=clamp(round((strengths[scheme]||0)*9+(against===scheme?5:0)),0,100);return {coverage:cov,fit,assessment:fit>=75?'Strong fit':fit>=50?'Balanced fit':'Needs positional depth'}}
 function bracket(arr,seed,choice){if(arr.length<2||(arr.length&(arr.length-1)))throw Error('Use a power of two.');let state={round:1,remaining:[...arr],winners:[],history:[],seed,done:false};return state}
 function bracketPick(s,index){if(s.done||![0,1].includes(index))throw Error('Invalid matchup.');let [a,b]=s.remaining.splice(0,2);let win=[a,b][index];s.winners.push(win);s.history.push({round:s.round,a,b,win});if(!s.remaining.length){if(s.winners.length===1){s.done=true;s.champion=s.winners[0]}else{s.round++;s.remaining=s.winners;s.winners=[]}}return s}
 const letter=n=>n>=95?'A+':n>=90?'A':n>=85?'B':n>=75?'C':'D';
-return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,lineup,start,stats,payroll,value,offers,trade,previewTrade,depth,outlook,draft,advance,sign,coach,bracket,bracketPick,letter,charge,round}
+return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,lineup,start,stats,payroll,value,offers,trade,previewTrade,depth,outlook,draftClass,draft,extensionOptions,previewExtension,extend,advance,sign,coach,bracket,bracketPick,letter,charge,round}
 });
