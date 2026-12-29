@@ -38,8 +38,16 @@ with sync_playwright() as p:
     page.locator('.sc-team-link').click()
     page.get_by_text('ESPN roster retrieved now.',exact=False).wait_for()
     assert page.locator('.sc-hero h1').inner_text()=='San Antonio Spurs'
-    assert page.get_by_text('Tim Duncan',exact=True).count()==1
+    assert page.locator('.sc-legend').get_by_text('Tim Duncan',exact=True).count()==1
     assert page.locator('.sc-player .sc-avatar img').count()==1
+    assert page.locator('.sc-legend-photo').count()==4
+    assert page.locator('.sc-record').count()==5
+    assert page.locator('.sc-history-metrics .sc-metric').first.locator('b').inner_text()=='5'
+    assert page.locator('.sc-timeline-row').count()==7
+    page.get_by_role('button',name='Championships',exact=True).click()
+    assert page.locator('.sc-timeline-row').count()==5
+    page.get_by_role('button',name='Runner-up finishes',exact=True).click()
+    assert page.locator('.sc-timeline-row').count()==2
     page.get_by_role('button',name='Box score',exact=True).wait_for()
     page.get_by_role('button',name='☆ Follow team').click()
     page.get_by_role('button',name='★ Following').wait_for()
@@ -54,12 +62,26 @@ with sync_playwright() as p:
     page.get_by_role('searchbox',name='Search teams').fill('Patriots')
     page.locator('.sc-team-link').click()
     page.get_by_text('ESPN roster retrieved now.',exact=False).wait_for()
-    assert page.get_by_text('Tom Brady',exact=True).count()==1
+    assert page.locator('.sc-legend').get_by_text('Tom Brady',exact=True).count()==1
     assert page.get_by_text('Ben Brown',exact=True).count()==1
+    assert page.locator('.sc-record').count()==4
+    assert page.locator('.sc-history-metrics .sc-metric').first.locator('b').inner_text()=='6'
+    assert page.locator('.sc-legend-photo').count()>=2
     page.get_by_role('button',name='Box score',exact=True).wait_for()
     for width in (320,390,1440):
         page.set_viewport_size({'width':width,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), f'Overflow at {width}'
+    for league, count in [('NBA',30),('NFL',32)]:
+        visit('sports-center.html?view=history&league='+league)
+        assert page.locator('.sc-history-team').count()==count
+        page.get_by_role('button',name='No titles',exact=True).click()
+        assert 0<page.locator('.sc-history-team').count()<count
+        page.get_by_role('button',name='All teams',exact=True).click()
+        page.get_by_role('searchbox',name='Search franchise history').fill('Spurs' if league=='NBA' else 'Patriots')
+        assert page.locator('.sc-history-team').count()==1
+        page.locator('.sc-history-team').click()
+        page.locator('#sc-history').wait_for()
+        assert page.evaluate('location.hash')=='#sc-history'
     visit('sports-center.html?view=rankings&league=NBA')
     page.locator('.sc-rankline').first.wait_for()
     assert page.locator('.sc-rankline').count()==30
@@ -67,13 +89,37 @@ with sync_playwright() as p:
     first=page.locator('.sc-rankline').first.inner_text()
     page.locator('.sc-rankline').first.locator('button').last.click()
     assert page.locator('.sc-rankline').first.inner_text()!=first
+    # Direct team feed unavailable: dated shared scoreboard still provides team-only games.
+    page.unroute('https://**/*',feed)
+    today=page.evaluate("new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})").replace('-','')
+    def scoreboard_fallback(route):
+        url=route.request.url
+        if '/nba/scoreboard?dates=' in url:
+            from urllib.parse import urlparse,parse_qs
+            date=parse_qs(urlparse(url).query)['dates'][0]
+            tip=date[:4]+'-'+date[4:6]+'-'+date[6:8]+'T20:00:00Z'
+            def event(id,a,b):
+                return {'id':id,'date':tip,'competitions':[{'competitors':[{'homeAway':'away','team':{'abbreviation':a},'score':'111'},{'homeAway':'home','team':{'abbreviation':b},'score':'104'}],'status':{'type':{'state':'post','completed':True,'shortDetail':'Final'}}}]}
+            route.fulfill(json={'events':[event('56789','SA','BOS'),event('98765','NY','GS')] if date==today else []},headers={'access-control-allow-origin':'*'})
+        elif 'scope_' in url or route.request.resource_type=='image': feed(route)
+        else: route.abort()
+    page.route('https://**/*',scoreboard_fallback)
+    visit('sports-center.html?view=team&league=NBA&team=SAS')
+    page.locator('#sc-schedule').get_by_text('Shared scoreboard window',exact=False).wait_for()
+    assert page.locator('#sc-schedule .sc-game').count()==1
+    assert 'SAS' in page.locator('#sc-schedule .sc-game').inner_text()
+    assert 'BOS' in page.locator('#sc-schedule .sc-game').inner_text()
+    page.locator('#sc-schedule').get_by_role('button',name='Box score',exact=True).wait_for()
+    page.unroute('https://**/*',scoreboard_fallback)
+    page.route('https://**/*',feed)
     # Offline feed must still show the full published snapshot.
     page.unroute('https://**/*',feed)
     page.route('https://**/*',lambda r:r.abort())
     visit('sports-center.html?view=team&league=NBA&team=SAS')
     page.get_by_text('Live roster unavailable.',exact=False).wait_for()
     assert page.locator('.sc-player').count()>10
-    assert page.get_by_text('Tim Duncan',exact=True).count()==1
+    assert page.locator('.sc-legend').get_by_text('Tim Duncan',exact=True).count()==1
     browser.close()
 server.shutdown()
-print('PASS: 62 franchise listings, live and fallback roster, headshots, legends, box scores, profile and favorites, mobile/desktop, rankings')
+print('PASS: 62 franchise listings, live and fallback roster, headshots, legends, box scores, profile and favorites, mobile/desktop, history archive, championship filters, team scoreboard fallback, rankings')
+
