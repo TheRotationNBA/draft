@@ -5,12 +5,13 @@
 - Draft prospect rankings are the published Playbook board rather than an invented live ranking. Watchlists are local.
 - Analysis cards calculate team comparisons and show reported player leaders. They are not AI-generated. The dated ChatGPT-assisted briefing is generated from the published ESPN snapshot, fact-checked and clearly attributed as AI assistance, not Nick's editorial writing. A genuine Gemini briefing appears only with an explicitly reviewed and published `ai-brief.json`.
 
-## Gemini: optional free-tier activation
-1. Use Google AI Studio (https://aistudio.google.com/apikey) to verify free API eligibility on the intended account and create a dedicated API key. Do not enable billing for the free-only rollout. Workspace Gemini access does not itself supply an API key.
-2. Store the key as the repository's GitHub Actions secret `GEMINI_API_KEY`, not in source, browser code, or chat. Optional repository variable `GEMINI_MODEL` must identify an eligible model. Confirm quotas and current availability on https://ai.google.dev/gemini-api/docs/pricing and https://ai.google.dev/gemini-api/docs/rate-limits.
-3. Manually run **Prepare Gemini sports briefing (manual)**. With no secret, it deliberately makes no request. With a key, it makes at most one bounded model request; no automatic retry, no public inference endpoint, no schedule, no personal data.
-4. Download the review artifact, verify all statements against the provided source facts, confirm source date is suitable, and publish a reviewed copy with status `published` to `ai-brief.json` via tested release. Never imply that mock outputs or a generated artifact have been published.
-5. Before enabling per-visitor AI or automated generation, review model terms, quota, data use, abuse protection, and explicit budget. Background email/push alerts also require consent and secure subscriptions.
+## Private adult editorial workflow
+
+The approved Gemini integration is an independent, private adult-only editorial workflow owned by John, not part of the public Full Scope website. Do not add a Gemini key or a public inference endpoint to this repository. Only dated, aggregate public team statistics may be submitted; never send member data or visitor prompts.
+
+The private workflow uses a free-tier project, runs manually with one bounded request and no automatic retries, provides review-required output, and has no automatic access to publish to this website. An adult human editor must check the facts and edit finished content separately before publication. The public app's offline fixture tests use no credential and make no model request. The stats lookup is deterministic and the site remains available to all ages.
+
+For API terms, see https://aistudio.google.com/docs/terms. Do not enable billing or use another model without checking free-tier eligibility. Background email/push alerts still require consent and secure subscriptions.
 
 ## Verification and outstanding work
 - Unit tests cover alert classification/preferences, missing values, comparison season match, depth grouping, earned achievements, and briefing source-reference checks.

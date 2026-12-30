@@ -18,3 +18,9 @@ try:
     raise AssertionError('unknown fact reference accepted')
 except ValueError:pass
 print('PASS: Gemini briefing fact grounding and unsafe-output checks (no model request)')
+
+# The public repository is deliberately offline-only; live model work is private.
+source = Path(__file__).with_name('gemini-brief.py').read_text()
+assert 'urllib.request' not in source and 'generativelanguage.googleapis.com' not in source and 'GEMINI_API_KEY' not in source
+assert "'provider':'Fixture (not Gemini)'" in source
+print('PASS: public editorial validation has no model or key access')
