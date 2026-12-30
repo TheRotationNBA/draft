@@ -35,6 +35,21 @@ def check(browser, root, width):
     assert palette['scoreboard']=='rgb(255, 145, 71)',palette
     assert palette['hq']=='rgb(101, 242, 222)',palette
     assert palette['hubs']==['rgb(255, 145, 71)','rgb(197, 160, 255)','rgb(247, 93, 184)','rgb(169, 232, 121)'],palette
+    # The approved hero treatment must render four illustrated, real routes
+    # beneath the two HQ controls and franchise search, without changing data.
+    coverage=page.locator('#home .fsCoverageCard')
+    assert coverage.count()==4
+    assert coverage.locator('.fsCoverageLabel').all_text_contents()==['NBA','NFL','OUR GM','COMMUNITY']
+    links=coverage.evaluate_all('els=>els.map(e=>e.getAttribute("href"))')
+    assert 'view=news&league=NBA' in links[0] and 'view=news&league=NFL' in links[1],links
+    assert 'hub=our-gm#home' in links[2] and 'hub=community#home' in links[3],links
+    assert coverage.evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundImage.includes('hq-card-backgrounds.webp') && e.getBoundingClientRect().width>100 && e.getBoundingClientRect().height>=85 && getComputedStyle(e, ':after').content==='none')"),width
+    assert page.locator('#home .fsMediaControls button').all_text_contents()==['Top stories','Season leaders']
+    assert page.locator('#home .rd-brand-masthead').evaluate("e=>getComputedStyle(e,'::before').content!=='none' && getComputedStyle(e,'::after').content!=='none'")
+    if width>=1051:
+        assert page.locator('#home .fsCoverage').evaluate("(e)=>new Set([...e.children].map(c=>Math.round(c.getBoundingClientRect().top))).size===1")
+        assert page.locator('#home .fsCoverage').bounding_box()['y']<760
+        assert page.locator('#home > .rd-brand-masthead').bounding_box()['height']<150
     shortcuts=page.locator('#home .fsMediaQuick a')
     assert shortcuts.count()==4
     assert shortcuts.evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height<=80 && getComputedStyle(e, ':after').content==='none')"),width

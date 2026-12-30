@@ -416,3 +416,391 @@ html[data-scope-palette] body #home .fsMediaQuick a::after {
   html[data-scope-palette] body #home .fsMediaQuick button:first-child,
   html[data-scope-palette] body #home .fsMediaQuick button:nth-child(2) {grid-column:span 1;justify-self:stretch;}
 }
+
+/* Full Scope reference finish — luminous color, compact broadcast layout.
+   The desktop proportions follow the approved 1672 x 941 design; the small
+   screen layout keeps native controls, readable type and accessible targets. */
+html[data-scope-palette] body:has(#home:not([hidden])) {
+  background:linear-gradient(101deg,#01383b 0%,#012831 28%,#100e1c 48%,#320a29 72%,#3b0528 100%);
+  background-attachment:fixed;
+  color:#f7fbff;
+}
+html[data-scope-palette] body #home {
+  --ref-mint:#70f5e0;--ref-gold:#ffca2d;--ref-plum:#21121e;--ref-line:#ad6944;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead {
+  background:radial-gradient(ellipse at 4% 102%,#8e165bba,transparent 44%),
+    radial-gradient(ellipse at 96% 105%,#9a3319ad,transparent 45%),
+    linear-gradient(110deg,#231127,#1d1b2b 32%,#321528 65%,#4b102c);
+  border:1px solid #a97796;
+  box-shadow:inset 0 0 30px #0002;
+  position:relative;isolation:isolate;overflow:hidden;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead::before,
+html[data-scope-palette] body #home > .rd-brand-masthead::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  height:3px;width:54%;bottom:11%;transform-origin:center;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead::before {
+  left:-26%;transform:rotate(12deg);
+  background:linear-gradient(90deg,#ff85c9,#ff64b2 55%,#ff4aa658 83%,transparent);
+  box-shadow:0 0 8px #ff6bba,0 0 18px 5px #ff2a91,0 0 36px 9px #c6318585;
+  mask-image:linear-gradient(90deg,black 63%,transparent);
+}
+html[data-scope-palette] body #home > .rd-brand-masthead::after {
+  right:-26%;transform:rotate(-12deg);
+  background:linear-gradient(90deg,transparent,#ff892a85 15%,#ffd276 73%,#ffab4c);
+  box-shadow:0 0 8px #ffbe67,0 0 20px 5px #ff6b17,0 0 36px 11px #ff651275;
+  mask-image:linear-gradient(90deg,transparent,black 37%);
+}
+html[data-scope-palette] body #home > .rd-brand-masthead .seal {
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead .tag h1 {
+  color:#fbfaff;text-shadow:0 3px 8px #0009;letter-spacing:-.04em;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead .tag span {
+  color:#ff63b1;text-shadow:0 0 7px #f75db83b;
+}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=competition"],
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=our-gm"],
+html[data-scope-palette] body #home .scopeTop .links a[href*="sports-center.html"] {color:var(--ref-mint)!important;}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=magazines"] {color:#f7f8fc;}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=cinema"] {color:var(--ref-gold)!important;}
+html[data-scope-palette] body #home .scopeTop .fsGuideLink,
+html[data-scope-palette] body #home .scopeTop .pill[href*="/subscribe"] {
+  background:linear-gradient(110deg,#75f9e4,#9df9e4)!important;
+  color:#052720!important;border:1px solid #afffee!important;
+  box-shadow:0 0 10px #6eead421!important;
+}
+
+/* Scoreboard — dark wine/charcoal rather than blue, crisp aqua team names,
+   orange rims, bright yellow game date and a darker headline bar. */
+html[data-scope-palette] body .rotationDesk {
+  --rd-mint:#70f5e0;--rd-gold:#ffbf30;--rd-muted:#c7bdc8;
+  background:linear-gradient(119deg,#23121e 0%,#1e101b 45%,#230f1e 100%);
+  border:1px solid #b7734c;border-top:3px solid var(--pop-orange);
+  box-shadow:0 9px 22px #0004,inset 0 1px #ffb25a31;
+}
+html[data-scope-palette] body .rotationDesk .rd-game {
+  background:linear-gradient(150deg,#311724,#1d0e1a 72%);
+  border-color:#b76a43;box-shadow:inset 0 0 10px #c66b3012,0 2px 5px #0004;
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NBA"] {
+  border-top:2px solid #ff8e3d;
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NFL"] {
+  background:linear-gradient(150deg,#213625,#101f19 72%);
+  border-color:#819a50;border-top-color:#b1e773;
+}
+html[data-scope-palette] body .rotationDesk .rd-team strong {
+  color:var(--rd-mint);letter-spacing:.035em;text-shadow:0 1px 4px #0006;
+}
+html[data-scope-palette] body .rotationDesk .rd-game .rd-box {
+  color:var(--rd-mint);background:#241b20;border-color:#a8753c;
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NFL"] .rd-box {
+  background:#1b271b;border-color:#779551;
+}
+html[data-scope-palette] body .rotationDesk button {
+  background:#211922;border-color:#7c6c78;color:#f9f5fa;
+}
+html[data-scope-palette] body .rotationDesk .rd-tabs button[aria-pressed="true"],
+html[data-scope-palette] body .rotationDesk .rd-all {
+  background:var(--rd-mint);border-color:#92f7e8;color:#082822;
+}
+html[data-scope-palette] body .rotationDesk .rd-calendar input[type="date"] {
+  background:#251725;border-color:#80616a;color:var(--rd-gold);
+}
+html[data-scope-palette] body .rotationDesk .rd-calendar input::-webkit-calendar-picker-indicator {
+  filter:brightness(0) saturate(100%) invert(84%) sepia(90%) saturate(2200%) hue-rotate(349deg) brightness(104%);
+}
+html[data-scope-palette] body .rotationDesk .rd-calendar [aria-pressed="true"] {
+  background:#392018;color:var(--rd-gold);border-color:#ff982f;
+}
+html[data-scope-palette] body .rotationDesk .rd-day-label,
+html[data-scope-palette] body .rotationDesk .rd-meta small {color:var(--rd-mint);}
+html[data-scope-palette] body .rotationDesk .rd-meta small {letter-spacing:.08em;font-weight:850;}
+html[data-scope-palette] body .rotationDesk .rd-stat-link {color:#e6dfea;}
+html[data-scope-palette] body .rotationDesk .rd-day {border-color:#675360;}
+html[data-scope-palette] body .rotationDesk .rd-rail {scrollbar-color:#776471 #21121c;}
+html[data-scope-palette] body .rotationDesk .rd-wire {
+  background:#180f19;border-color:#69555f;
+}
+html[data-scope-palette] body .rotationDesk .rd-wire-tag {
+  background:#ffbc38;color:#2b1604;
+}
+html[data-scope-palette] body .rotationDesk .rd-wire button:not(.rd-all) {background:#17252c;border-color:#68747d;}
+
+/* HQ: place the reference's four genuinely functional, illustrated routes
+   above the existing Game day, history, personal HQ and subscription links. */
+html[data-scope-palette] body #home .fsMedia {
+  background:radial-gradient(ellipse at 16% 0%,#06434094,transparent 58%),
+    linear-gradient(120deg,#022e2e,#032629 80%);
+  border:1px solid var(--pop-teal);border-top:3px solid var(--pop-teal);
+  box-shadow:0 7px 24px #00171344;
+}
+html[data-scope-palette] body #home .fsMediaHead {
+  margin-bottom:3px;gap:2px 14px;
+}
+html[data-scope-palette] body #home .fsMediaEyebrow {color:var(--ref-gold);font-weight:850;}
+html[data-scope-palette] body #home .fsMediaHead h2 {
+  font:950 italic clamp(26px,2.62vw,43px)/1.04 Arial,system-ui,sans-serif;
+  letter-spacing:-.035em;color:#f7fbff;text-shadow:0 2px 6px #0007;
+}
+html[data-scope-palette] body #home .fsMediaAction {color:var(--ref-mint);}
+html[data-scope-palette] body #home .fsMediaUtilities {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,21%);
+  align-items:center;gap:12px;margin:0 0 clamp(9px,1vw,15px);
+}
+html[data-scope-palette] body #home .fsMediaControls {
+  display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;
+}
+html[data-scope-palette] body #home .fsMediaControls .fsMediaButton {
+  background:#17333d;border-color:#79949b;color:#f3fbfd;
+  padding:6px 11px;min-height:30px;font:750 clamp(11px,.82vw,14px)/1.1 system-ui;
+}
+html[data-scope-palette] body #home .fsMediaSearch {
+  background:#10252c;border:1px solid #81959a;color:#f6ffff;
+  min-height:32px;font-size:clamp(12px,.92vw,15px);padding:7px 10px;
+}
+html[data-scope-palette] body #home .fsCoverage {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.95vw,16px);
+  width:100%;margin:0 0 clamp(12px,1.25vw,21px);align-items:stretch;
+}
+html[data-scope-palette] body #home .fsCoverage .fsCoverageCard {
+  --sprite-x:0%;--sprite-y:0%;--coverage-color:#69e1d6;--coverage-bg:#073c3e;
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:3px;text-align:left;box-sizing:border-box;min-width:0;width:100%;max-width:none;
+  min-height:clamp(92px,6.8vw,114px);aspect-ratio:auto;margin:0;
+  padding:clamp(10px,1.45vw,25px);padding-right:clamp(30px,2.8vw,50px);
+  color:#f9fbff;font:normal 500 13px/1.28 system-ui,sans-serif;letter-spacing:0;
+  border:1px solid var(--coverage-color);border-radius:9px;
+  background-color:var(--coverage-bg);
+  background-image:linear-gradient(90deg,#05091b28 0%,#00000010 55%,#00000009 100%),url("./assets/hq-card-backgrounds.webp");
+  background-size:100% 100%,200% 200%;
+  background-position:center,var(--sprite-x) var(--sprite-y);
+  background-repeat:no-repeat;
+  box-shadow:inset 0 1px 0 #ffffff15;
+  text-shadow:0 1px 5px #000e;overflow:hidden;isolation:isolate;
+}
+html[data-scope-palette] body #home .fsCoverage .fsCoverageCard[data-coverage="nfl"] {
+  --sprite-x:100%;--coverage-color:#ffbc38;--coverage-bg:#492700;
+}
+html[data-scope-palette] body #home .fsCoverage .fsCoverageCard[data-coverage="gm"] {
+  --sprite-y:100%;--coverage-color:#f477d8;--coverage-bg:#431432;
+}
+html[data-scope-palette] body #home .fsCoverage .fsCoverageCard[data-coverage="community"] {
+  --sprite-x:100%;--sprite-y:100%;--coverage-color:#c2ed69;--coverage-bg:#203c16;
+}
+html[data-scope-palette] body #home .fsCoverage .fsCoverageCard::after {content:none!important;}
+html[data-scope-palette] body #home .fsCoverageCard .fsCoverageLabel {
+  color:var(--coverage-color);font:900 clamp(14px,1.23vw,21px)/1.05 system-ui;letter-spacing:-.01em;
+}
+html[data-scope-palette] body #home .fsCoverageCard .fsCoverageTitle {
+  color:#fff;font:850 clamp(13px,1.29vw,22px)/1.15 system-ui;letter-spacing:-.025em;
+  text-shadow:0 1px 4px #0009;
+}
+html[data-scope-palette] body #home .fsCoverageCard .fsCoverageDescription {
+  display:block;margin-top:3px;color:#fcfcff;font:500 clamp(10px,.81vw,14px)/1.25 system-ui;
+  letter-spacing:0;
+}
+html[data-scope-palette] body #home .fsCoverageCard .fsCoverageArrow {
+  position:absolute;right:clamp(10px,1.2vw,20px);bottom:clamp(12px,1.35vw,22px);
+  font:500 clamp(20px,1.85vw,31px)/1 system-ui;color:white;
+  transition:transform .2s;
+}
+html[data-scope-palette] body #home .fsCoverageCard:hover {
+  transform:translateY(-2px);box-shadow:0 0 14px color-mix(in srgb,var(--coverage-color) 35%,transparent);
+}
+html[data-scope-palette] body #home .fsCoverageCard:hover .fsCoverageArrow {transform:translateX(3px);}
+html[data-scope-palette] body #home .fsMediaQuick {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  margin:0 0 12px;align-items:stretch;
+}
+html[data-scope-palette] body #home .fsMediaQuick a {
+  background:linear-gradient(100deg,#15323a,#10202a);color:#f2f8fa;
+  border-color:#597078;min-height:40px;text-shadow:none;
+  font:750 clamp(12px,.9vw,15px)/1.2 system-ui;
+  padding:10px 13px;flex-direction:row;justify-content:flex-start;align-items:center;
+  border-radius:8px;
+}
+html[data-scope-palette] body #home .fsMediaQuick a:first-child {grid-column:1/-1;min-height:45px;}
+html[data-scope-palette] body #home .fsMediaQuick a:nth-child(2) {border-left:2px solid var(--pop-gold);}
+html[data-scope-palette] body #home .fsMediaQuick a:nth-child(3) {border-left:2px solid var(--pop-purple);}
+html[data-scope-palette] body #home .fsMediaQuick .fsMediaSubscribe {border-left:2px solid var(--pop-green);}
+
+/* Reference proportions on desktops; maintain touch-friendly layout on phones. */
+@media(min-width:1051px){
+  html[data-scope-palette] body:has(#home:not([hidden])) main {
+    max-width:1672px;padding:0 clamp(50px,6.1vw,102px);
+  }
+  html[data-scope-palette] body #home .scopeTop {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:clamp(9px,.85vw,14px) 16px;align-items:center;
+    padding:clamp(6px,.5vw,9px) clamp(14px,1.8vw,30px) clamp(10px,.8vw,14px);
+  }
+  html[data-scope-palette] body #home .scopeTop .brand {
+    grid-column:1/-1;font-size:clamp(22px,1.92vw,32px);line-height:1;
+  }
+  html[data-scope-palette] body #home .scopeTop .links {
+    order:initial;width:auto;min-width:0;justify-content:space-between;flex-wrap:nowrap;
+    gap:clamp(7px,1vw,18px);font-size:clamp(10px,.82vw,14px);
+  }
+  html[data-scope-palette] body #home .scopeTop .links > :is(a,button) {
+    white-space:nowrap;font-size:clamp(10px,.82vw,14px);line-height:1.1;
+  }
+  html[data-scope-palette] body #home .scopeTop .links .scopeJump {
+    padding:6px 10px;min-height:clamp(28px,2.2vw,37px);
+  }
+  html[data-scope-palette] body #home .scopeTop .links :is(.scopePlaybookLink,.fsGuideLink) {
+    padding:6px 8px;min-height:clamp(28px,2.2vw,37px);border-radius:6px;
+  }
+  html[data-scope-palette] body #home .scopeTop .pill {
+    padding:8px clamp(10px,1.15vw,19px);
+    font:850 clamp(11px,.83vw,14px)/1.25 system-ui;min-height:clamp(29px,2.2vw,37px);
+  }
+  html[data-scope-palette] body #home > .rd-brand-masthead {
+    max-width:none;min-height:0;height:clamp(108px,8.25vw,138px);
+    padding:3px 10px;gap:clamp(13px,1.05vw,18px);margin:0 auto 0;
+  }
+  html[data-scope-palette] body #home > .rd-brand-masthead .seal {
+    width:clamp(100px,8.05vw,135px)!important;
+    max-height:calc(100% - 2px)!important;height:auto!important;
+  }
+  html[data-scope-palette] body #home > .rd-brand-masthead .tag h1 {
+    font:950 italic clamp(30px,2.52vw,43px)/1.06 Arial,sans-serif;
+    margin:0!important;letter-spacing:-.035em;
+  }
+  html[data-scope-palette] body #home > .rd-brand-masthead .tag span {
+    font-size:clamp(12px,1.1vw,18px);letter-spacing:.25em;line-height:1.5;
+  }
+  html[data-scope-palette] body #home .rotationDesk {
+    max-width:none;border-radius:12px;margin:clamp(10px,.85vw,15px) 0 clamp(12px,1.05vw,18px);
+    padding:clamp(9px,1vw,16px) clamp(13px,1.25vw,21px) 0;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-head {
+    min-height:0;padding:0;margin:0 0 clamp(9px,.75vw,13px);gap:10px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-title {
+    min-height:0;margin:0!important;padding:0!important;
+    font:950 italic clamp(30px,2.7vw,45px)/1 Arial,sans-serif!important;
+    letter-spacing:-.04em;gap:clamp(10px,1.25vw,21px);
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-title .fsFeatureMark {
+    width:clamp(37px,3vw,50px);height:clamp(37px,3vw,50px);flex-basis:clamp(37px,3vw,50px);
+    filter:brightness(1.12) saturate(1.08) drop-shadow(0 2px 4px #0008);
+  }
+  html[data-scope-palette] body #home .rotationDesk button {
+    min-height:clamp(27px,2.05vw,35px);
+    padding:4px clamp(7px,.8vw,13px);font-size:clamp(11px,.84vw,14px);
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-arrow {font-size:clamp(18px,1.3vw,22px);padding:0 10px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-calendar {
+    padding:0;margin:0 0 5px;gap:6px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-calendar label {font-size:clamp(11px,.8vw,13px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-calendar input[type=date] {
+    min-height:clamp(28px,2.05vw,35px);padding:4px 8px;
+    font-size:clamp(11px,.86vw,14px);
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-rail {gap:10px;padding:1px 0 5px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-day {padding-right:10px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-day-label {font-size:clamp(12px,.88vw,15px);margin:0 0 4px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-day-cards {gap:clamp(6px,.65vw,11px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-day-cards .rd-game {
+    width:clamp(145px,12.85vw,215px);flex:0 0 clamp(145px,12.85vw,215px);
+    padding:clamp(5px,.5vw,8px) clamp(7px,.8vw,13px);gap:0;
+    min-height:0;border-radius:10px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-game-status {min-height:15px;font-size:clamp(9px,.66vw,11px);margin:0 0 1px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-league {font-size:clamp(10px,.72vw,12px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-team {
+    min-height:clamp(22px,1.65vw,28px);font-size:clamp(12px,.97vw,16px);gap:7px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-team img {
+    width:clamp(23px,1.8vw,30px);height:clamp(23px,1.8vw,30px);
+    max-width:30px;max-height:30px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-score {font-size:clamp(15px,1.2vw,20px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-game .rd-box {
+    min-height:clamp(25px,1.9vw,32px);margin-top:3px;padding:3px 4px;
+    font-size:clamp(10px,.79vw,13px);
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-meta {margin:0 0 5px;}
+  html[data-scope-palette] body #home .rotationDesk .rd-meta small,
+  html[data-scope-palette] body #home .rotationDesk .rd-stat-link {font-size:clamp(10px,.82vw,14px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-wire {
+    min-height:clamp(35px,2.75vw,46px);margin:0 calc(-1 * clamp(13px,1.25vw,21px));
+    padding:5px clamp(13px,1.25vw,21px);gap:10px;
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-story {font-size:clamp(11px,.88vw,15px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-wire-tag {font-size:clamp(10px,.85vw,14px);padding:5px 8px;}
+  html[data-scope-palette] body #home .fsMedia {
+    max-width:none;padding:clamp(16px,1.4vw,24px);
+    margin:0 0 24px;
+  }
+  html[data-scope-palette] body #home .fsMediaEyebrow {font-size:clamp(10px,.83vw,14px);}
+  html[data-scope-palette] body #home .fsMediaAction {font-size:clamp(12px,.88vw,15px);}
+  html[data-scope-palette] body #home .fsMediaControls {padding-left:21%;}
+}
+@media(max-width:1050px) {
+  html[data-scope-palette] body #home .fsCoverage {grid-template-columns:repeat(2,minmax(0,1fr));}
+  html[data-scope-palette] body #home .fsCoverage .fsCoverageCard {min-height:100px;}
+}
+@media(max-width:760px) {
+  html[data-scope-palette] body #home .fsMediaUtilities {grid-template-columns:minmax(0,1fr);gap:8px;}
+  html[data-scope-palette] body #home .fsMediaControls {justify-content:flex-start;}
+  html[data-scope-palette] body #home .fsMediaControls button {min-height:38px;}
+  html[data-scope-palette] body #home .fsMediaQuick {grid-template-columns:repeat(2,minmax(0,1fr));}
+  html[data-scope-palette] body #home .fsCoverage .fsCoverageCard {padding:10px 24px 10px 10px;min-height:105px;}
+  html[data-scope-palette] body #home .fsCoverageCard .fsCoverageDescription {font-size:11px;}
+  html[data-scope-palette] body #home .fsCoverageCard .fsCoverageArrow {font-size:20px;right:8px;bottom:8px;}
+}
+
+/* A recurring signature light ribbon. The additional streaks live inside
+   selected banners, not over content, controls, photographs or data tables. */
+html[data-scope-palette] body #home :is(#nickCorner,#scopeAuthor,.scopeStats,.scopeDestinationHero),
+html[data-scope-palette="hq"] body .sc-hero,
+html[data-scope-palette="stats"] body .st-hero,
+html[data-scope-palette="features"] body .featureHero,
+html[data-scope-palette="playbook"] body .hero,
+html[data-scope-palette="draft-duel"] body .duel-hero {
+  position:relative;isolation:isolate;overflow:hidden;
+  --ribbon:#64e8d7;
+}
+html[data-scope-palette] body #home #nickCorner {--ribbon:#ff5eb5;}
+html[data-scope-palette] body #home #scopeAuthor {--ribbon:#70eaff;}
+html[data-scope-palette] body #home .scopeStats {--ribbon:#ffc44c;}
+html[data-scope-palette] body #home .scopeDestinationHero {--ribbon:var(--pop-dest,var(--pop-teal));}
+html[data-scope-palette="hq"] body .sc-hero {--ribbon:var(--pop-route,var(--pop-teal));}
+html[data-scope-palette="stats"] body .st-hero {--ribbon:#ffca50;}
+html[data-scope-palette="features"] body .featureHero {--ribbon:#ff65ac;}
+html[data-scope-palette="playbook"] body .hero {--ribbon:#bc8df9;}
+html[data-scope-palette="draft-duel"] body .duel-hero {--ribbon:#ff9b47;}
+html[data-scope-palette] body #home :is(#nickCorner,#scopeAuthor,.scopeStats,.scopeDestinationHero)::before,
+html[data-scope-palette="hq"] body .sc-hero::before,
+html[data-scope-palette="stats"] body .st-hero::before,
+html[data-scope-palette="features"] body .featureHero::before,
+html[data-scope-palette="playbook"] body .hero::before,
+html[data-scope-palette="draft-duel"] body .duel-hero::before {
+  content:"";position:absolute;right:-20%;bottom:18%;width:min(65%,650px);height:2px;
+  pointer-events:none;z-index:-1;transform:rotate(-11deg);
+  background:linear-gradient(90deg,transparent,var(--ribbon));
+  box-shadow:0 0 8px var(--ribbon),0 0 20px 4px color-mix(in srgb,var(--ribbon) 45%,transparent),
+    0 0 38px 8px color-mix(in srgb,var(--ribbon) 25%,transparent);
+  mask-image:linear-gradient(90deg,transparent,black 44%);
+  opacity:.74;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-scope-palette] body #home .fsCoverageCard .fsCoverageArrow {transition:none;}
+}
+@media(min-width:1051px) and (max-width:1190px){
+  html[data-scope-palette] body #home .scopeTop .brand {grid-column:1;}
+  html[data-scope-palette] body #home .scopeTop .pill {grid-column:2;grid-row:1;}
+  html[data-scope-palette] body #home .scopeTop .links {grid-column:1/-1;grid-row:2;flex-wrap:wrap;justify-content:center;}
+}
+@media(min-width:1051px){
+  html[data-scope-palette] body #home .rotationDesk .rd-day-empty {min-height:clamp(90px,6.8vw,113px);}
+}

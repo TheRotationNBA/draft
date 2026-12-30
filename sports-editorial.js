@@ -15,8 +15,23 @@ const arena=home.querySelector('.arena.scopeHeroFirst')||home.querySelector('.ar
 const panel=E('section','','fsMedia');panel.id='sports-hq';panel.setAttribute('aria-label','The Full Scope HQ');
 const head=put(E('div','','fsMediaHead'),E('div','NBA · NFL','fsMediaEyebrow'),E('h2','The Full Scope HQ'),a('Explore all teams ↗',url('teams'),'fsMediaAction'));panel.append(head);
 const search=E('input','','fsMediaSearch');search.type='search';search.placeholder='Find an NBA or NFL team';search.setAttribute('aria-label','Find a franchise');const matches=E('div','','fsMediaMatches');matches.hidden=true;
-const quick=put(E('nav','','fsMediaQuick'),b('Top stories',()=>document.getElementById('fs-top-stories')?.scrollIntoView({block:'start'})),b('Season leaders',()=>document.getElementById('fs-season-leaders')?.scrollIntoView({block:'start'})),a('Game day',url('gameday')),a('Franchise history',url('history')),a('My Full Scope',url('my')),a('Subscribe','https://thefullscope.substack.com/subscribe','fsMediaSubscribe',true));
-panel.append(put(E('div','','fsMediaUtilities'),quick,put(E('div','','fsMediaSearchWrap'),search,matches)));
+const quickControls=put(E('div','','fsMediaControls'),b('Top stories',()=>document.getElementById('fs-top-stories')?.scrollIntoView({block:'start'})),b('Season leaders',()=>document.getElementById('fs-season-leaders')?.scrollIntoView({block:'start'})));
+panel.append(put(E('div','','fsMediaUtilities'),quickControls,put(E('div','','fsMediaSearchWrap'),search,matches)));
+const coverage=E('nav','','fsCoverage');coverage.setAttribute('aria-label','Explore sports and fan communities');
+for(const [key,label,title,desc,href] of [
+ ['nba','NBA','League coverage','Analysis, news & game breakdowns',url('news','NBA')],
+ ['nfl','NFL','Season updates','News, analysis & playoff outlook',url('news','NFL')],
+ ['gm','OUR GM','','Sim, strategy & league news','./football.html?hub=our-gm#home'],
+ ['community','COMMUNITY','','Debate, rankings & fan talk','./football.html?hub=community#home']
+]){
+ const card=a('',href,'fsCoverageCard');card.dataset.coverage=key;
+ const arrow=E('span','→','fsCoverageArrow');arrow.setAttribute('aria-hidden','true');
+ card.append(E('span',label,'fsCoverageLabel'),...(title?[E('strong',title,'fsCoverageTitle')]:[]),E('span',desc,'fsCoverageDescription'),arrow);
+ coverage.append(card);
+}
+panel.append(coverage);
+const quick=put(E('nav','','fsMediaQuick'),a('Game day',url('gameday')),a('Franchise history',url('history')),a('My Full Scope',url('my')),a('Subscribe','https://thefullscope.substack.com/subscribe','fsMediaSubscribe',true));
+quick.setAttribute('aria-label','More Full Scope HQ shortcuts');panel.append(quick);
 const cols=E('div','','fsMediaCols'),feature=E('div','','fsFeatured'),news=E('div','','fsMediaNews');news.id='fs-top-stories';
 /* Rotate Nick's actual published articles and the exact artwork already in his site. */
 const original=[...home.querySelectorAll('.stories a.tile')].map(card=>({title:card.querySelector('b')?.textContent?.replace(/\s*→\s*$/,'')||'',href:card.href,img:card.querySelector('img')?.getAttribute('src'),date:card.querySelector('small')?.textContent||''})).filter(x=>x.title&&x.href&&x.img);
