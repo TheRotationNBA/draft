@@ -39,11 +39,43 @@ const storyItems=original.length?original:[{title:'Read Nick’s latest sports c
 const heroLink=a('',storyItems[0].href,'fsFeaturedLink',true),featureControl=E('div','','fsFeaturedControls'),pause=b(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused))}),status=E('span','','fsFeaturedCount');
 function drawFeature(){let x=storyItems[current];heroLink.href=x.href;heroLink.replaceChildren(photo(x.img,'','fsFeaturedPhoto'),put(E('div','','fsFeaturedCopy'),E('small','NICK’S CORNER · '+x.date),E('strong',x.title),E('span','Read the story ↗')));status.textContent=(current+1)+' / '+storyItems.length}
 featureControl.append(b('‹',()=>{current=(current+storyItems.length-1)%storyItems.length;drawFeature()},'fsMediaButton fsSlidePrevious'),status,b('›',()=>{current=(current+1)%storyItems.length;drawFeature()},'fsMediaButton fsSlideNext'),pause);featureControl.firstChild.setAttribute('aria-label','Previous featured story');featureControl.children[2].setAttribute('aria-label','Next featured story');pause.setAttribute('aria-pressed',String(paused));feature.append(heroLink,featureControl);drawFeature();if(storyItems.length>1)setInterval(()=>{if(!paused&&!document.hidden&&panel.isConnected&&feature.offsetWidth&&!feature.matches(':hover,:focus-within')){current=(current+1)%storyItems.length;drawFeature()}},8500);
-const newsHead=put(E('div','','fsMediaNewsHead'),E('h3','Top stories'),a('News & moves ↗',url('news'))),newsFilters=E('div','','fsMediaFilters'),list=E('div','Checking reported headlines…','fsMediaList'),topics=E('div','','fsTopicList');let sport='ALL',topic='',stories=[];
+const newsHead=put(E('div','','fsMediaNewsHead'),E('h3','Top stories')),newsFilters=E('div','','fsMediaFilters'),list=E('div','Checking reported headlines…','fsMediaList'),topics=E('div','','fsTopicList');let sport='ALL',topic='',stories=[];
+const reducedStories=matchMedia('(prefers-reduced-motion: reduce)');
+let storiesPaused=reducedStories.matches,manualUntil=0;
+const newsPause=b('',()=>{storiesPaused=!storiesPaused;syncNewsPause()},'fsMediaButton fsNewsPause');
+function syncNewsPause(){
+ newsPause.textContent=storiesPaused?'Play':'Pause';
+ newsPause.setAttribute('aria-label',storiesPaused?'Play top stories':'Pause top stories');
+ newsPause.setAttribute('aria-pressed',String(storiesPaused));
+}
+newsPause.hidden=true;syncNewsPause();
+newsHead.append(put(E('div','','fsMediaNewsActions'),newsPause,a('News & moves ↗',url('news'))));
+list.setAttribute('role','region');list.setAttribute('aria-label','Scrollable top stories');list.tabIndex=0;
+function sizeStoryRail(){
+ const rows=list.querySelectorAll('.fsMediaStory');
+ if(rows.length>5){
+  const height=Math.ceil(rows[4].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);
+  if(height>0)list.style.maxHeight=height+'px';
+ }else list.style.maxHeight='';
+ newsPause.hidden=rows.length<=5||list.scrollHeight<=list.clientHeight+2;
+}
+reducedStories.addEventListener?.('change',e=>{if(e.matches){storiesPaused=true;syncNewsPause()}});
+for(const event of ['wheel','touchstart','pointerdown','keydown'])list.addEventListener(event,()=>{manualUntil=Date.now()+10000},{passive:true});
+let resizeQueued=false;
+window.addEventListener('resize',()=>{if(!resizeQueued){resizeQueued=true;requestAnimationFrame(()=>{resizeQueued=false;sizeStoryRail()})}});
+setInterval(()=>{
+ if(storiesPaused||document.hidden||!list.isConnected||list.matches(':hover,:focus-within')||Date.now()<manualUntil||document.querySelector('dialog[open]'))return;
+ const rect=list.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight||!rect.height||list.scrollHeight-list.clientHeight<3)return;
+ const rows=[...list.querySelectorAll('.fsMediaStory')];if(rows.length<=5)return;
+ const atEnd=list.scrollTop+list.clientHeight>=list.scrollHeight-3;
+ const next=rows.find(e=>e.getBoundingClientRect().top>rect.top+3);
+ list.scrollTo({top:atEnd?0:next?list.scrollTop+next.getBoundingClientRect().top-rect.top:list.scrollHeight,behavior:reducedStories.matches?'auto':'smooth'});
+},5000);
 const categoryRules=[['Trades & signings',/\b(trade|trades|signing|signs|signed|waived|free agent|extension)\b/i],['Injuries',/\b(injury|injuries|injured|questionable|out|concussion|surgery)\b/i],['Game coverage',/\b(win|wins|beat|beats|loss|defeat|defeats|score|game|final)\b/i],['Draft & prospects',/\b(draft|prospect|rookie|lottery)\b/i],['Playoff race',/\b(playoff|playoffs|seed|postseason|wild card)\b/i]];
 const filterButtons=['ALL','NBA','NFL'].map(l=>{let x=b(l==='ALL'?'All sports':l,()=>{sport=l;topic='';paintNews()});newsFilters.append(x);return[l,x]});
 function paintNews(){filterButtons.forEach(([l,x])=>x.setAttribute('aria-pressed',String(l===sport)));const base=stories.filter(x=>sport==='ALL'||String(x.league).toUpperCase()===sport),rule=categoryRules.find(x=>x[0]===topic)?.[1],selected=rule?base.filter(x=>rule.test(x.title)):base;
-list.replaceChildren();for(let x of selected.slice(0,5)){let link=a('',x.link,'fsMediaStory',true);link.append(E('span',String(x.league).toUpperCase()+' · '+(x.publisher?x.publisher+' · ':'')+date(x.posted)),E('strong',x.title));list.append(link)}if(!list.children.length)list.append(E('p',stories.length?'No matching headlines.':'Headlines feed temporarily unavailable.'),a('Read Nick’s coverage ↗','https://thefullscope.substack.com/archive','',true));
+list.replaceChildren();list.style.maxHeight='';list.scrollTop=0;for(let x of selected.slice(0,18)){let link=a('',x.link,'fsMediaStory',true);link.append(E('span',String(x.league).toUpperCase()+' · '+(x.publisher?x.publisher+' · ':'')+date(x.posted)),E('strong',x.title));list.append(link)}if(!list.children.length)list.append(E('p',stories.length?'No matching headlines.':'Headlines feed temporarily unavailable.'),a('Read Nick’s coverage ↗','https://thefullscope.substack.com/archive','',true));
+sizeStoryRail();requestAnimationFrame(sizeStoryRail);
 topics.replaceChildren();let counts=categoryRules.map(([name,re])=>[name,base.filter(x=>re.test(x.title)).length]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(counts.length){topics.append(E('strong','Trending in headlines'));counts.slice(0,4).forEach(([name,n])=>{let x=b(name+' · '+n,()=>{topic=topic===name?'':name;paintNews()},'fsTopicButton');x.setAttribute('aria-pressed',String(topic===name));topics.append(x)});if(topic)topics.append(b('Clear topic',()=>{topic='';paintNews()},'fsTopicButton'))}}
 news.append(newsHead,newsFilters,list,topics);cols.append(feature,news);panel.append(cols);
 const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';leadersSection.append(put(E('div','','fsLeaderHeading'),E('h3','Season leaders'),a('Full Stats Center ↗','./stats.html?view=season&league=NBA')));let leaderGrid=E('div','','fsLeaderGrid');leadersSection.append(leaderGrid);panel.append(leadersSection);

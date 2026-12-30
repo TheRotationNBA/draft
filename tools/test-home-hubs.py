@@ -1,5 +1,6 @@
 """Check dedicated destinations, the homepage media surface, and legacy deep links."""
 import os, threading
+from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
@@ -7,6 +8,9 @@ def check(browser, root, width):
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
     page.set_default_timeout(12000)
     page.route('https://**',lambda r:r.abort())
+    headlines=[{'league':'nba' if n%2 else 'nfl','title':f'Fixture headline {n}: validated team coverage for a new game','publisher':'Fixture',
+                'posted':datetime.now(timezone.utc).isoformat(),'link':f'https://news.google.com/rss/articles/fixture{n}'} for n in range(1,15)]
+    page.route('**/rest/v1/rpc/scope_news',lambda r:r.fulfill(json=headlines,headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'apikey, authorization, content-type, x-client-info'}))
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     url=root+'football.html'
@@ -68,6 +72,15 @@ def check(browser, root, width):
     page.locator('.fsSearchResult').wait_for()
     assert 'new england patriots' in page.locator('.fsSearchResult').text_content().casefold()
     page.get_by_role('searchbox',name='Find a franchise').fill('')
+    storyrail=page.locator('#fs-top-stories .fsMediaList')
+    storyrail.locator('.fsMediaStory').nth(5).wait_for(state='attached')
+    assert storyrail.evaluate('e=>e.scrollHeight>e.clientHeight && e.clientHeight>0')
+    pause=page.get_by_role('button',name='Pause top stories',exact=True)
+    pause.click();assert page.get_by_role('button',name='Play top stories',exact=True).is_visible()
+    storyrail.evaluate('e=>e.scrollTop=e.scrollHeight')
+    assert storyrail.evaluate('e=>e.scrollTop>0')
+    page.get_by_role('button',name='Play top stories',exact=True).click()
+    assert pause.is_visible()
     page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).click()
     assert page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).get_attribute('aria-pressed')=='true'
     assert page.locator('#home > .nrShelf').is_hidden()
