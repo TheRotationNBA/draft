@@ -1,4 +1,4 @@
-import functools, http.server, json, os, threading
+import functools, http.server, json, os, threading, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent.parent if Path(__file__).resolve().parent.name=='tools' else Path(__file__).resolve().parent
@@ -83,7 +83,16 @@ with sync_playwright() as p:
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
     page.get_by_role('button',name='☆ Follow player').click()
     page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeCompetitionTokenV1','b'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
-    page.context.grant_permissions(['notifications'],origin=base)
+    # Headless CI does not offer a reliable OS notification service. Exercise
+    # the browser API boundary with a deterministic permission-request adapter.
+    page.add_init_script(script="""(() => {
+      class TestNotification {
+        static permission='default';
+        static async requestPermission() { TestNotification.permission='granted'; return 'granted'; }
+        constructor(title, options) { window.__lastTestNotification={title,options}; }
+      }
+      Object.defineProperty(window,'Notification',{configurable:true,value:TestNotification});
+    })()""")
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
     page.get_by_text('Jordan McLaughlin',exact=True).wait_for()
@@ -99,10 +108,13 @@ with sync_playwright() as p:
     page.get_by_text('Spurs report: team news',exact=True).wait_for()
     page.get_by_role('button',name='Mark all read').click()
     assert page.locator('.sc-exp-unread').count()==0
-    page.get_by_role('button',name='Enable browser alerts').click()
-    page.get_by_role('button',name='Disable browser alerts').wait_for()
+    notification_buttons=page.get_by_role('button',name=re.compile('browser alerts',re.I))
+    assert notification_buttons.count()==1, page.locator('#sc-content').inner_text()[:4000]
+    assert notification_buttons.inner_text()=='Enable browser alerts', notification_buttons.inner_text()
+    page.get_by_role('button',name='Enable browser alerts').click(timeout=5000)
+    page.get_by_role('button',name='Disable browser alerts').wait_for(timeout=5000)
     page.get_by_role('button',name='Disable browser alerts').click()
-    page.get_by_role('button',name='Enable browser alerts').wait_for()
+    page.get_by_role('button',name='Enable browser alerts').wait_for(timeout=5000)
     visit('sports-center.html?view=compare&league=NBA&team=SAS')
     page.get_by_role('combobox',name='Second team',exact=True).select_option('BOS')
     page.locator('.sc-compare-row').first.wait_for()
