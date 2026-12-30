@@ -33,3 +33,7 @@
 #home .fsMediaList:focus-visible{outline:2px solid #87eed9;outline-offset:2px;border-radius:6px}
 #home .fsMediaList .fsMediaStory{min-width:0;}
 @media(max-width:420px){#home .fsMediaNewsActions{gap:5px}#home .fsMediaNewsActions .fsNewsPause{min-height:32px}}
+
+/* Keep the existing three leader rows in view; extra verified categories scroll. */
+#home .fsLeaderRows{overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#628c89 #10252a;grid-auto-rows:max-content;align-content:start}
+#home .fsLeaderRows:focus-visible{outline:2px solid #87eed9;outline-offset:2px;border-radius:6px}

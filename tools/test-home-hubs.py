@@ -61,7 +61,18 @@ def check(browser, root, width):
     assert page.locator('#home .fsMedia').get_by_role('heading',name='The Full Scope HQ',exact=True).is_visible()
     assert page.get_by_role('link',name='Full Scope HQ',exact=True).is_visible()
     assert page.locator('#home .fsMedia a[href*="view=teams"]').count()==3
-    page.wait_for_function("document.querySelectorAll('#home .fsLeaderItem').length === 6")
+    page.wait_for_function("document.querySelectorAll('#home .fsLeaderItem').length >= 18")
+    for league in ('NBA','NFL'):
+        leaderrail=page.get_by_role('region',name='Scrollable '+league+' season leaders')
+        assert leaderrail.evaluate('e=>e.scrollHeight>e.clientHeight && e.clientHeight>0')
+        assert leaderrail.locator('.fsLeaderItem').count()>=8
+    leaderpause=page.get_by_role('button',name='Pause season leaders',exact=True)
+    leaderpause.click()
+    assert page.get_by_role('button',name='Play season leaders',exact=True).is_visible()
+    leaderrail.evaluate('e=>e.scrollTop=e.scrollHeight')
+    assert leaderrail.evaluate('e=>e.scrollTop>0')
+    page.get_by_role('button',name='Play season leaders',exact=True).click()
+    assert leaderpause.is_visible()
     assert 'passing yards' in page.locator('.fsLeaderItem[data-category=passingYards]').text_content().casefold()
     assert 'points per game' in page.locator('.fsLeaderItem[data-category=pointsPerGame]').text_content().casefold()
     assert page.locator('#home .fsDaily').get_attribute('href').endswith('competition=Daily%20Challenge#home')

@@ -147,6 +147,8 @@ function desk(parent,scope,placement){
  const head=el('div','','rd-head'),title=el('h2','Scoreboard','rd-title'),tabs=el('div','','rd-tabs'),actions=el('div','','rd-actions')
  const rail=el('div','','rd-rail');rail.setAttribute('aria-label','Game scores: previous days to the left, future games to the right');rail.tabIndex=0
  let center=today(),viewDate=center,lastWidth=0,scrollTimer,restoring=false
+ let scorePaused=reduced.matches,scoreHoldUntil=0,autoAnchor=center
+ const holdScores=()=>{scoreHoldUntil=Date.now()+12000}
  const dateBar=el('div','','rd-calendar'),calendar=el('input'),calendarLabel=el('label','Game date'),todayBtn=button('Today',()=>jump(today()))
  calendar.type='date';calendar.min='1900-01-01';calendar.max='2100-12-31';calendar.value=center;calendar.setAttribute('aria-label','Game date');calendarLabel.append(calendar)
  const prevDay=button('‹ Day',()=>jump(shiftDay(viewDate,-1))),nextDay=button('Day ›',()=>jump(shiftDay(viewDate,1)))
@@ -157,7 +159,10 @@ function desk(parent,scope,placement){
  stats.className='rd-stat-link';meta.append(time,stats)
  const back=button('‹',()=>pan(-1),'rd-arrow'),next=button('›',()=>pan(1),'rd-arrow')
  back.setAttribute('aria-label','Scroll to previous games');next.setAttribute('aria-label','Scroll to future games')
- actions.append(button('All games',()=>allGames(scope,viewDate),'rd-all'),back,next)
+ const scorePause=button('',()=>{scorePaused=!scorePaused;syncScorePause();if(!scorePaused)scoreHoldUntil=Date.now()+1000},'rd-arrow rd-score-pause')
+ function syncScorePause(){scorePause.textContent=scorePaused?'▶':'Ⅱ';scorePause.title=scorePaused?'Play scoreboard':'Pause scoreboard';scorePause.setAttribute('aria-label',scorePause.title);scorePause.setAttribute('aria-pressed',String(scorePaused))}
+ syncScorePause();reduced.addEventListener?.('change',e=>{if(e.matches){scorePaused=true;syncScorePause()}})
+ actions.append(button('All games',()=>allGames(scope,viewDate),'rd-all'),back,scorePause,next)
  head.append(title,tabs,actions)
  const wire=el('div','','rd-wire'),wireTag=el('span','NEWS','rd-wire-tag'),story=link('Loading headlines…','https://www.espn.com/',true),wireControls=el('div','','rd-wire-controls')
  story.className='rd-story';const storyText=el('span','Checking headlines…','rd-story-text');story.replaceChildren(storyText)
@@ -173,20 +178,35 @@ function desk(parent,scope,placement){
   if(!rail.clientWidth||restoring)return
   const group=groupAt();if(!group?.dataset.date)return
   const value=group.dataset.date
-  if(value!==viewDate){viewDate=value;calendar.value=value;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>loadDays(scope,[viewDate]),180)}
+  if(value!==viewDate){viewDate=value;if(Date.now()<scoreHoldUntil)autoAnchor=value;calendar.value=value;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>loadDays(scope,[viewDate]),180)}
   todayBtn.setAttribute('aria-pressed',String(viewDate===today()))
  }
  function align(day,offset=0){const group=groupOf(day);if(group&&rail.clientWidth){restoring=true;rail.scrollLeft=group.offsetLeft+offset;requestAnimationFrame(()=>{restoring=false;syncDate()})}}
  function jump(day){
-  center=viewDate=day;calendar.value=day;todayBtn.setAttribute('aria-pressed',String(day===today()));drawGames(true)
+  holdScores();center=viewDate=autoAnchor=day;calendar.value=day;todayBtn.setAttribute('aria-pressed',String(day===today()));drawGames(true)
   loadDays(scope,[day,shiftDay(day,-1),shiftDay(day,1)])
  }
  function pan(dir){
+  holdScores()
   if(dir<0&&rail.scrollLeft<3){jump(shiftDay(center,-3));return}
   if(dir>0&&rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-3){jump(shiftDay(center,5));return}
   rail.scrollBy({left:dir*Math.max(180,rail.clientWidth*.74),behavior:reduced.matches?'instant':'smooth'})
  }
+ for(const event of ['wheel','touchstart','pointerdown','keydown'])root.addEventListener(event,holdScores,{passive:true})
  rail.addEventListener('scroll',syncDate,{passive:true})
+ // Advance one game at a time in the selected day and the next loaded day.
+ // Manual date jumps, arrows, keyboard/touch scrolling and box scores still work.
+ function cycleScores(){
+  if(scorePaused||document.hidden||restoring||Date.now()<scoreHoldUntil||!root.isConnected||(root.matches(':hover')||rail.matches(':focus-within')||(root.contains(document.activeElement)&&document.activeElement!==scorePause))||document.querySelector('dialog[open]'))return
+  const rect=rail.getBoundingClientRect();if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight)return
+  const first=groupOf(autoAnchor),following=groupOf(shiftDay(autoAnchor,1));if(!first)return
+  const cards=[...first.querySelectorAll('.rd-game'),...(following?.querySelectorAll('.rd-game')||[])];if(!cards.length)return
+  const start=first.offsetLeft, end=Math.max(start,Math.min(rail.scrollWidth-rail.clientWidth,rail.scrollLeft+cards.at(-1).getBoundingClientRect().right-rect.right))
+  if(end-start<8||rail.scrollLeft<start-3||rail.scrollLeft>end+4)return
+  const nextCard=cards.find(c=>c.getBoundingClientRect().left>rect.left+8)
+  const target=rail.scrollLeft>=end-3?start:Math.min(end,nextCard?rail.scrollLeft+nextCard.getBoundingClientRect().left-rect.left:end)
+  rail.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'})
+ }
  if('ResizeObserver' in window)new ResizeObserver(()=>{if(rail.clientWidth&&rail.clientWidth!==lastWidth){const initial=!lastWidth;lastWidth=rail.clientWidth;if(initial)align(viewDate);else syncDate();if(root.getClientRects().length)loadDays(scope,[viewDate])}}).observe(rail)
  function drawGames(reset=false){
   const dates=Array.from({length:9},(_,i)=>shiftDay(center,i-3)),groups=dates.map(d=>[d,onDay(scope,d),statusFor(scope,d)])
@@ -223,7 +243,7 @@ function desk(parent,scope,placement){
   b.dataset.league=code;b.setAttribute('aria-pressed',String(code===scope));tabs.append(b)
  }
  tabs.setAttribute('aria-label','Filter sports')
- desks.push({root,drawGames,drawNews,refreshDates:()=>{if(root.getClientRects().length)loadDays(scope,[viewDate,shiftDay(viewDate,-1),shiftDay(viewDate,1)])},cycle:()=>{if(!paused&&lastNewsCount>1&&root.getClientRects().length&&!root.closest('[hidden]')&&!root.matches(':hover,:focus-within')&&!document.querySelector('dialog[open]')){index++;drawNews()}}})
+ desks.push({root,drawGames,drawNews,cycleScores,refreshDates:()=>{if(root.getClientRects().length)loadDays(scope,[viewDate,shiftDay(viewDate,-1),shiftDay(viewDate,1)])},cycle:()=>{if(!paused&&lastNewsCount>1&&root.getClientRects().length&&!root.closest('[hidden]')&&!root.matches(':hover,:focus-within')&&!document.querySelector('dialog[open]')){index++;drawNews()}}})
  drawGames(true);drawNews();if(root.getClientRects().length)loadDays(scope,[center,shiftDay(center,-1),shiftDay(center,1)])
 }
 const home=document.getElementById('home'),app=document.getElementById('app'),main=document.querySelector('main')
@@ -251,5 +271,6 @@ if(legacy){setTimeout(()=>{if(!games){scoreFailed=true;desks.forEach(d=>d.drawGa
 setInterval(()=>{if(!document.hidden){refreshScores();desks.forEach(d=>{d.drawGames();d.refreshDates()})}},60000)
 setInterval(()=>{if(!document.hidden)refreshNews()},600000)
 setInterval(()=>{if(!document.hidden)desks.forEach(d=>d.cycle())},8500)
+setInterval(()=>{if(!document.hidden)desks.forEach(d=>d.cycleScores())},5000)
 })()
 

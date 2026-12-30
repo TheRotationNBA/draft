@@ -62,6 +62,7 @@ def check(browser, root, width):
             page.locator('#scopePopup #scopeLater').click()
         assert d.get_by_role('link',name='Standings & stats ↗').is_visible()
         assert d.get_by_role('button',name='All',exact=True).is_visible()
+        assert d.get_by_role('button',name='Pause scoreboard',exact=True).is_visible()
         assert d.evaluate('(e)=>e.getBoundingClientRect().top<900'),(path,width)
         if 'index.html' in path or path=='football.html#draft':
             assert d.evaluate("(e)=>e.previousElementSibling.tagName==='HEADER'"),path
@@ -117,6 +118,24 @@ def check(browser, root, width):
         assert d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').count()==2
         assert d.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),(path,width)
         print('PASS sports desk',width,path,flush=True)
+    if width==1440:
+        # Enough actual-shaped fixtures to overflow the wide scoreboard.
+        # Verify autonomous movement, pause, and the reduced-motion default.
+        more=[game(str(1100+i),'NBA','SAS','HOU','pre',None,None) for i in range(12)]
+        games.extend(more);all_data.extend(more)
+        page.goto(root+'football.html#home',wait_until='domcontentloaded')
+        d=page.locator('.rotationDesk:visible')
+        d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').nth(10).wait_for(state='attached')
+        page.mouse.move(0,0)
+        rail=d.locator('.rd-rail')
+        rail.scroll_into_view_if_needed()
+        page.wait_for_function("(day)=>{const r=document.querySelector('#home .rotationDesk .rd-rail'),g=[...r.children].find(e=>e.dataset.date===day);return r.scrollLeft>g.offsetLeft+8}",arg=today_s,timeout=12000)
+        d.get_by_role('button',name='Pause scoreboard',exact=True).click()
+        assert d.get_by_role('button',name='Play scoreboard',exact=True).get_attribute('aria-pressed')=='true'
+        page.emulate_media(reduced_motion='reduce')
+        page.reload(wait_until='domcontentloaded')
+        assert page.locator('.rotationDesk:visible').get_by_role('button',name='Play scoreboard',exact=True).is_visible()
+        print('PASS scoreboard auto-scroll, pause, reduced motion',flush=True)
     assert not errors,errors
     page.close()
 

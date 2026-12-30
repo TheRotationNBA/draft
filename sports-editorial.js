@@ -78,9 +78,50 @@ list.replaceChildren();list.style.maxHeight='';list.scrollTop=0;for(let x of sel
 sizeStoryRail();requestAnimationFrame(sizeStoryRail);
 topics.replaceChildren();let counts=categoryRules.map(([name,re])=>[name,base.filter(x=>re.test(x.title)).length]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(counts.length){topics.append(E('strong','Trending in headlines'));counts.slice(0,4).forEach(([name,n])=>{let x=b(name+' · '+n,()=>{topic=topic===name?'':name;paintNews()},'fsTopicButton');x.setAttribute('aria-pressed',String(topic===name));topics.append(x)});if(topic)topics.append(b('Clear topic',()=>{topic='';paintNews()},'fsTopicButton'))}}
 news.append(newsHead,newsFilters,list,topics);cols.append(feature,news);panel.append(cols);
-const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';leadersSection.append(put(E('div','','fsLeaderHeading'),E('h3','Season leaders'),a('Full Stats Center ↗','./stats.html?view=season&league=NBA')));let leaderGrid=E('div','','fsLeaderGrid');leadersSection.append(leaderGrid);panel.append(leadersSection);
-const keys={NBA:['pointsPerGame','reboundsPerGame','assistsPerGame'],NFL:['passingYards','rushingYards','receivingYards']},boxes={};function drawLeaders(l,result){const box=boxes[l];if(!box)return;if(!result){box.body.replaceChildren(E('p','Season statistics unavailable.','fsMediaMuted'));return}box.stamp.textContent=result.season+' regular season · '+(result.source==='live'?'ESPN source · retrieved '+date(result.checked):'ESPN snapshot · '+date(result.checked));box.body.replaceChildren();for(let k of keys[l]){const lead=result.groups[k]?.[0];if(!lead)continue;const link=a('',statUrl(l,k),'fsLeaderItem');link.dataset.category=k;link.dataset.league=l;link.append(photo(lead.photo,'','fsLeaderPhoto'),put(E('div','','fsLeaderText'),E('small',Q.categoryLabel(l,k)),E('strong',lead.name),E('span',lead.team||'')),E('b',Q.valFormat(lead.value)));box.body.append(link)}if(!box.body.children.length)box.body.append(E('p','No leaders reported.', 'fsMediaMuted'))}
-for(let l of ['NBA','NFL']){let box=E('div','','fsLeaderBox'),stamp=E('p','Loading season statistics…','fsMediaMuted'),body=E('div','','fsLeaderRows');box.append(put(E('div','','fsLeaderLeague'),E('strong',l),a('View all ↗',statUrl(l))),stamp,body);leaderGrid.append(box);boxes[l]={stamp,body}}
+const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';
+const leaderHead=put(E('div','','fsLeaderHeading'),E('h3','Season leaders')),leaderActions=E('div','','fsMediaNewsActions');
+let leadersPaused=reducedStories.matches;
+const leaderPause=b('',()=>{leadersPaused=!leadersPaused;syncLeaderPause()},'fsMediaButton fsNewsPause');
+function syncLeaderPause(){leaderPause.textContent=leadersPaused?'Play':'Pause';leaderPause.setAttribute('aria-label',leadersPaused?'Play season leaders':'Pause season leaders');leaderPause.setAttribute('aria-pressed',String(leadersPaused))}
+leaderPause.hidden=true;syncLeaderPause();leaderActions.append(leaderPause,a('Full Stats Center ↗','./stats.html?view=season&league=NBA'));leaderHead.append(leaderActions);leadersSection.append(leaderHead);
+const leaderGrid=E('div','','fsLeaderGrid');leadersSection.append(leaderGrid);panel.append(leadersSection);
+const keys={NBA:['pointsPerGame','reboundsPerGame','assistsPerGame','stealsPerGame','blocksPerGame','3PointsMadePerGame','points','doubleDouble'],NFL:['passingYards','rushingYards','receivingYards','passingTouchdowns','rushingTouchdowns','receivingTouchdowns','receptions','sacks','totalTackles','interceptions','totalTouchdowns','totalPoints']},boxes={};
+function sizeLeaders(){
+ let overflow=false;
+ for(const {body} of Object.values(boxes)){
+  const rows=body.querySelectorAll('.fsLeaderItem');
+  if(rows.length>3){const height=Math.ceil(rows[2].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);if(height>0)body.style.maxHeight=height+'px';overflow=overflow||body.scrollHeight>body.clientHeight+2}
+  else body.style.maxHeight='';
+ }
+ leaderPause.hidden=!overflow;
+}
+function drawLeaders(l,result){
+ const box=boxes[l];if(!box)return;
+ if(!result){box.body.replaceChildren(E('p','Season statistics unavailable.','fsMediaMuted'));sizeLeaders();return}
+ box.stamp.textContent=result.season+' regular season · '+(result.source==='live'?'ESPN source · retrieved '+date(result.checked):'ESPN snapshot · '+date(result.checked));
+ const oldTop=box.body.scrollTop;box.body.replaceChildren();
+ for(let k of keys[l]){const lead=result.groups[k]?.[0];if(!lead)continue;const link=a('',statUrl(l,k),'fsLeaderItem');link.dataset.category=k;link.dataset.league=l;link.append(photo(lead.photo,'','fsLeaderPhoto'),put(E('div','','fsLeaderText'),E('small',Q.categoryLabel(l,k)),E('strong',lead.name),E('span',lead.team||'')),E('b',Q.valFormat(lead.value)));box.body.append(link)}
+ if(!box.body.children.length)box.body.append(E('p','No leaders reported.', 'fsMediaMuted'));
+ sizeLeaders();box.body.scrollTop=oldTop;requestAnimationFrame(sizeLeaders)
+}
+for(const l of ['NBA','NFL']){
+ const box=E('div','','fsLeaderBox'),stamp=E('p','Loading season statistics…','fsMediaMuted'),body=E('div','','fsLeaderRows');
+ body.tabIndex=0;body.setAttribute('role','region');body.setAttribute('aria-label','Scrollable '+l+' season leaders');
+ boxes[l]={stamp,body,holdUntil:0};
+ for(const event of ['wheel','touchstart','pointerdown','keydown'])body.addEventListener(event,()=>{boxes[l].holdUntil=Date.now()+12000},{passive:true});
+ box.append(put(E('div','','fsLeaderLeague'),E('strong',l),a('View all ↗',statUrl(l))),stamp,body);leaderGrid.append(box);
+}
+window.addEventListener('resize',sizeLeaders);
+reducedStories.addEventListener?.('change',e=>{if(e.matches){leadersPaused=true;syncLeaderPause()}});
+setInterval(()=>{
+ if(leadersPaused||document.hidden||!leaderGrid.isConnected||document.querySelector('dialog[open]'))return;
+ for(const box of Object.values(boxes)){
+  const {body,holdUntil}=box;if(Date.now()<holdUntil||body.matches(':hover,:focus-within'))continue;
+  const rect=body.getBoundingClientRect();if(!rect.height||rect.bottom<0||rect.top>innerHeight||body.scrollHeight-body.clientHeight<3)continue;
+  const rows=[...body.querySelectorAll('.fsLeaderItem')],atEnd=body.scrollTop+body.clientHeight>=body.scrollHeight-3,next=rows.find(e=>e.getBoundingClientRect().top>rect.top+3);
+  body.scrollTo({top:atEnd?0:next?body.scrollTop+next.getBoundingClientRect().top-rect.top:body.scrollHeight,behavior:reducedStories.matches?'auto':'smooth'});
+ }
+},6500);
 /* Existing destinations: keep the four hubs and direct GM routes intact. */
 const lower=E('div','','fsMediaTeams');for(let [l,code,title,desc] of [['NBA','SAS','NBA Team Center','30 franchises · stats, rosters, history'],['NFL','NE','NFL Team Center','32 franchises · stats, rosters, history']]){let card=a('',url('teams',l),'fsMediaTeam');card.append(photo(S.logo(l,code),''),put(E('div'),E('strong',title),E('span',desc)),E('span','↗'));lower.append(card)}
 const challenge=a('Play today’s Daily Challenge →','./football.html?hub=competition&competition=Daily%20Challenge#home','fsDaily');lower.append(challenge);panel.append(lower);
