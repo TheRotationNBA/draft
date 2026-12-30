@@ -1,5 +1,18 @@
 'use strict'
-;(()=>{
+/* Export only staff-visible aggregate metrics, never account or league identifiers. */
+const ScopeAnalyticsExport=(()=>{
+ const cell=value=>{let v=String(value??'');if(typeof value==='string'&&/^[\s]*[=+@-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const csv=rows=>[['period','metric','segment','value'],...rows].map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+ const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+ const toRows=(period,metric,segment,v)=>valid(v)?[[period,metric,segment,v]]:[];
+ const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+ const site=data=>csv((data.days||[]).filter(x=>day(x.day)).flatMap(x=>[['browsers','Browser-days'],['drafts','Completed drafts'],['trades','Trades']].flatMap(([k,m])=>toRows(x.day,m,'All',x[k]))).concat(toRows('Last 30 days','Game center choices','All',data.votes),toRows('Last 30 days','Weekly entries','All',data.entries)));
+ const competition=data=>csv((data.days||[]).filter(x=>day(x.day)).flatMap(x=>toRows(x.day,'Ranked entries','All',x.entries).concat(toRows(x.day,'Ranked points','All',x.points))).concat((data.features||[]).filter(x=>typeof x.feature==='string').flatMap(x=>toRows('Last 30 days','Feature browser-days',x.feature,x.browser_days).concat(toRows('Last 30 days','Distinct browsers',x.feature,x.browsers))),(data.subscribers||[]).filter(x=>day(x.day)).flatMap(x=>toRows(x.day,'Confirmed subscribers','Substack',x.total))));
+ return {site,competition};
+})();
+if(typeof module==='object'&&module.exports)module.exports=ScopeAnalyticsExport;
+
+if(typeof document!=='undefined')(()=>{
 const $=id=>document.getElementById(id), root=$('content')
 const api='https://ttgtgkurnnfimdwaknsb.supabase.co',key='sb_publishable_AjIGZqCtPEHAzMN4bxMlQQ_Jm7TIXwh'
 const h=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -10,6 +23,10 @@ const options=(arr,v)=>arr.map(x=>'<option '+(v===x?'selected':'')+'>'+h(x)+'</o
 const field=(id,label,value='',type='text',max=180)=>'<label>'+label+'<input id="'+id+'" type="'+type+'" maxlength="'+max+'" value="'+h(value)+'"></label>'
 const kinds=['Article','Magazine','Banner','Prediction','Rebuild','Ranking','Trivia'],channels=['Both','NBA','NFL','Movies']
 const tabs=['Library','New post','Leagues','Analytics','Access']
+function downloadAggregate(csv,filename){
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 let invite=new URLSearchParams(location.hash.slice(1)).get('invite'),session,model,admin,dirty=false,locked=false,view='Library',refreshing,resetTimer
 if(window!==window.top){document.body.replaceChildren();return}
 if(invite){
@@ -147,6 +164,8 @@ function dashboard(data,i){
  }else{
  const sum=k=>data.days.reduce((v,d)=>v+d[k],0),max=Math.max(1,...data.days.map(d=>d.browsers))
  root.innerHTML='<small>Last 30 days · '+data.days.length+' reporting days</small><h1>Site activity</h1><div class="grid">'+[['Browser days',sum('browsers')],['Completed drafts',sum('drafts')],['Trades',sum('trades')],['Game center choices',data.votes],['Weekly entries',data.entries],['Leagues shown',data.leagues.length]].map(([k,n])=>'<article><small>'+k+'</small><div class="big">'+Number(n).toLocaleString()+'</div></article>').join('')+'</div><p>Browser days add the daily browser counts. A returning browser may count on several days. Opted-out visits are excluded.</p><div class="panel"><h2>Daily browsers</h2>'+data.days.map(d=>'<div class="line"><time>'+h(d.day)+'</time><div class="bar" style="width:'+100*d.browsers/max+'%"></div><b>'+h(d.browsers)+'</b></div>').join('')+'</div>'
+  root.insertAdjacentHTML('beforeend','<p>Export aggregate site activity for the last 30 days. No visitor identities or league details are included.</p>'+btn('downloadSiteActivity','Download site activity CSV'));
+  $('downloadSiteActivity').onclick=()=>downloadAggregate(ScopeAnalyticsExport.site(data),'full-scope-site-activity.csv');
   competitionAdmin();
  }
 }
@@ -162,6 +181,8 @@ async function competitionAdmin(){
  const data=await competitionCall('admin_stats');if(!panel.isConnected||view!=='Analytics')return;
  const sums=data.days.reduce((n,d)=>n+Number(d.entries),0),sub=data.subscribers[0],first=data.subscribers.at(-1);
  panel.innerHTML='<h2>Competition analytics & publishing</h2><div class="grid"><article><small>Ranked entries · last 30 days</small><div class="big">'+sums+'</div></article><article><small>Subscription link browser-days</small><div class="big">'+Number(data.features.find(x=>x.feature==='Subscribe click')?.browser_days||0)+'</div></article><article><small>Latest confirmed subscribers</small><div class="big">'+(sub?Number(sub.total).toLocaleString():'Not recorded')+'</div><p>'+(sub&&first&&sub.day!==first.day?'Change since '+h(first.day)+': '+(sub.total-first.total):'Record actual Substack totals below.')+'</p></article></div><p>Anonymous browser-days, counted once per feature per Eastern day. Privacy opt-outs excluded. Subscribe clicks are not confirmed subscriptions.</p><h3>Popular features · last 30 days</h3>'+ (data.features.length?data.features.map(x=>'<p><b>'+h(x.feature)+'</b> · '+h(x.browser_days)+' browser-days · '+h(x.browsers)+' distinct browsers</p>').join(''):'<p>Awaiting engagement.</p>')+'<h3>Daily challenge entries</h3>'+ (data.days.length?data.days.map(x=>'<p>'+h(x.day)+' · '+h(x.entries)+' entries · '+h(x.points)+' points</p>').join(''):'<p>No ranked entries yet.</p>')+'<hr><h3>Nick’s official benchmark</h3><p>Nick plays the daily challenge, then copy his public GM code from My Dashboard. Link the recorded score to the correct date; no entry is manufactured.</p>'+field('compNickCode','Nick’s 12-character GM code','','text',12)+'<label>Challenge date<input type="date" id="compNickDay" value="'+new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})+'"></label>'+btn('compNickLink','Publish Nick’s recorded score','primary')+data.targets.map(t=>'<p>'+h(t.day)+' · '+h(t.score)+' / 600 · GM '+h(t.code)+'</p>').join('')+'<hr><h3>Publish Nick’s Hot Take</h3><p>Write a yes/no prediction that can be resolved objectively. It appears publicly immediately. Do not invent an opinion from Nick without his authorization.</p>'+field('compTakeTitle','Prediction (yes/no statement)','','text',180)+'<label>Details<textarea id="compTakeBody" maxlength="1500"></textarea></label><label>Channel<select id="compTakeSport">'+options(['NBA','NFL','Movies','Both'],'NBA')+'</select></label><label>Voting closes<input id="compTakeClose" type="datetime-local"></label>'+btn('compTakePublish','Publish Hot Take','primary')+'<h3>Published predictions</h3>'+ (data.takes.length?data.takes.map((t,i)=>'<article><small>'+h(t.sport)+' · '+h(date(t.closes))+'</small><h3>'+h(t.title)+'</h3><p>'+h(t.outcome?'Resolved: '+t.outcome:'Open / awaiting result')+'</p>'+(!t.outcome?'<label>Outcome<select id="compOutcome'+i+'"><option value="yes">Yes — correct</option><option value="no">No — incorrect</option><option value="void">Void prediction</option></select></label>'+btn('compResolve'+i,'Record outcome'):'')+'</article>').join(''):'<p>No Hot Takes yet.</p>')+'<hr><h3>Subscriber count</h3><p>Enter the actual subscriber total shown in Nick’s Substack dashboard. No automated subscriber access is assumed.</p>'+field('compSubs','Actual total','','number',9)+btn('compSubsSave','Save subscriber snapshot')+data.subscribers.map(t=>'<p>'+h(t.day)+' · '+h(t.total)+' subscribers</p>').join('')
+ panel.insertAdjacentHTML('beforeend','<hr><h3>Aggregate analytics export</h3><p>Daily challenge totals, feature engagement and recorded subscriber totals. No GM identifiers, session data or personal records are exported.</p>'+btn('downloadCompetitionActivity','Download competition analytics CSV'));
+ $('downloadCompetitionActivity').onclick=()=>downloadAggregate(ScopeAnalyticsExport.competition(data),'full-scope-competition-analytics.csv');
  const refresh=async()=>{panel.remove();await competitionAdmin()}
  $('compNickLink').onclick=()=>run(async()=>{const code=$('compNickCode').value.trim().toLowerCase(),day=$('compNickDay').value;if(!/^[a-f0-9]{12}$/.test(code)||!day)throw Error('Enter Nick’s actual public GM code and date.');if(!confirm('Publish Nick’s real recorded score for '+day+'?'))return;await competitionCall('admin_target',{code,day});await refresh();message('Nick’s benchmark published.')})
  $('compTakePublish').onclick=()=>run(async()=>{const title=$('compTakeTitle').value.trim(),body=$('compTakeBody').value.trim(),sport=$('compTakeSport').value,closes=$('compTakeClose').value;if(!title||!body||!closes)throw Error('Complete the prediction and closing date.');if(!confirm('Publish this Hot Take under Nick’s editorial section?'))return;await competitionCall('admin_take',{title,body,sport,closes:new Date(closes).toISOString()});await refresh();message('Hot Take published.')})

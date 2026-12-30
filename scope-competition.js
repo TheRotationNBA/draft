@@ -118,8 +118,11 @@ async function rankView(b,n,champ=false){loading(b);const data=await api('ranks'
  if(top.length){const podium=el('div','','scPodium');top.forEach((x,i)=>{const card=el('article','','scPanel');card.append(el('small',['Leader','2nd place','3rd place'][i]),el('b','GM '+x.code+(x.mine?' · You':'')),el('strong',count(x.points)),el('small',x.entries+' entries'));podium.append(card)});b.append(podium)}
  if(mine>=0)b.append(status('Your rank: #'+(mine+1)+' · '+count(data.leaders[mine].points)+' points'));
  b.append(row(button('Refresh rankings',()=>open(champ?'Championship':'Leaderboard')),button('Weekly bracket',()=>{location.href='./playbook.html?view=Full%20Scope%20Tournament'})));
- const table=el('div','','scPanel');table.append(rankRow(['#','GM code','Points','Entries']));data.leaders.forEach((x,i)=>table.append(rankRow([i+1,x.code+(x.mine?' · You':''),count(x.points),x.entries],x.mine)));
- if(!data.leaders.length)table.append(el('p','No ranked entries yet. Be the first to complete today’s challenge.'));b.append(table)
+ const finder=el('input');finder.type='search';finder.maxLength=15;finder.placeholder='Public GM code';finder.setAttribute('aria-label','Find public GM code');
+ const self=el('input');self.type='checkbox';const selfLabel=el('label');selfLabel.append(self,document.createTextNode(' Only my entry'));const table=el('div','','scPanel'),feedback=status('');
+ function drawRank(){const rows=C.filterRanked(data.leaders,finder.value,self.checked);table.replaceChildren(rankRow(['#','GM code','Points','Entries']));rows.forEach(({entry:x,rank})=>table.append(rankRow([rank,x.code+(x.mine?' · You':''),count(x.points),x.entries],x.mine)));feedback.textContent=rows.length+' of '+data.leaders.length+' displayed entries';if(!data.leaders.length)table.append(el('p','No ranked entries yet. Be the first to complete today’s challenge.'));else if(!rows.length)table.append(el('p','No matching entry in the displayed top 50. Clear filters or change the ranking period.'))}
+ finder.addEventListener('input',drawRank);self.addEventListener('change',drawRank);
+ b.append(row(finder,selfLabel,button('Clear filters',()=>{finder.value='';self.checked=false;drawRank()})),feedback,table);drawRank()
 }
 function rankRow(items,mine=false){let r=el('div','','scRank'+(mine?' mine':''));items.forEach((x,i)=>r.append(el(i===1?'b':'span',String(x))));return r}
 renderers.Leaderboard=(b,n)=>rankView(b,n);

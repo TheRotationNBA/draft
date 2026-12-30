@@ -33,6 +33,7 @@ on:
       - 'sports-season.js'
       - 'sports-season-snapshot.json'
       - 'tools/test-sports-center.py'
+      - 'tools/test-gm-reports.py'
       - 'draft-duel.*'
       - 'features.html'
       - 'feature-*.js'
@@ -68,7 +69,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs
       - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
@@ -80,6 +81,7 @@ jobs:
       - run: python tools/test-feature-guide.py
       - run: python tools/test-stats-center.py
       - run: python tools/test-sports-center.py
+      - run: python tools/test-gm-reports.py
       - run: python tools/test-draft-duel.py
       - run: python tests/release_check.py
       - run: python tools/test-playbook-discovery.py

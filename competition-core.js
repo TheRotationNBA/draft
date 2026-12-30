@@ -60,5 +60,9 @@
  function badges(profile,legacy){const run=streak(profile.history||[],profile.day),titles=legacy?.history?.filter(x=>x.title).length||0;return [
   ['First whistle',profile.played>=1,'Complete a ranked challenge'],['Perfect six',profile.perfect>=1,'Score 600 without hints'],['Three-peat',run>=3,'Three consecutive challenge days'],['Weekly warrior',run>=7,'Seven consecutive challenge days'],['Century club',profile.points>=1000,'Earn 1,000 ranked points'],['Film scout',profile.history?.some(x=>x.breakdown?.Movies===100),'Perfect Script Flip daily question'],['Pro scout',profile.history?.some(x=>x.breakdown?.NBA===100&&x.breakdown?.NFL===100),'Perfect NBA and NFL questions on one day'],['The architect',(legacy?.history?.length||0)>=3,'Complete three Legacy seasons'],['Champion',titles>=1,'Win a Legacy title'],['Hot hands',(profile.takes?.correct||0)>=3,'Correct on three resolved Hot Takes']
  ]}
- return {teams,roles,start,offers,act,metrics,simulate,ensure,streak,badges,minRoster}
+ function filterRanked(leaders,query='',mine=false){
+  const q=String(query).trim().toLowerCase().replace(/^gm\s+/,'');
+  return (Array.isArray(leaders)?leaders:[]).map((entry,i)=>({entry,rank:i+1})).filter(({entry})=>(!mine||entry.mine===true)&&(!q||String(entry.code||'').toLowerCase().includes(q)));
+ }
+ return {teams,roles,start,offers,act,metrics,simulate,ensure,streak,badges,minRoster,filterRanked}
 });

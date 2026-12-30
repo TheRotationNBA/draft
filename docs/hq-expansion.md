@@ -17,3 +17,6 @@ All 21 HQ destinations now have individual feature cards, branded marks and stab
 
 ## GM report history
 Finalized periods remain selectable, with tied league ranks, median, head-to-head results, playoff bye and missing-data labels. Private report cards export locally as PNG or CSV; spreadsheet formula-like strings are escaped. No automatic email, live model request, or real-user account changes are introduced.
+
+## Competition and Media Studio
+Ranked leaderboards can filter the displayed top 50 by public GM code or the current manager, retaining original server ordering and position. An absent code does not imply any particular rank outside the displayed results. Staff analytics now provides separate site activity and competition CSVs with aggregate counters only, excluding league IDs, GM codes, account credentials and session records. Formula-like text is escaped.
