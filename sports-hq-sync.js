@@ -14,5 +14,18 @@ async function seal(v,raw){const {access,key}=await derive(v),iv=crypto.getRando
 async function unseal(v,payload){if(typeof payload!=='string'||payload.length<40||payload.length>250000||!/^[A-Za-z0-9+/=]+$/.test(payload))throw Error('Invalid encrypted dashboard backup.');const {key}=await derive(v),a=decode(payload),raw=JSON.parse(decoder.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12),additionalData:encoder.encode('FullScopeHQ:v1')},key,a.slice(12))));if(raw?.version!==1)throw Error('Unsupported dashboard backup version.');return C.dashboard(raw)}
 function local(storage){const read=(k,def)=>{try{return JSON.parse(storage.getItem(k)||'null')??def}catch{return def}};return C.dashboard({prefs:read('scopeSportsPrefs',{}),alerts:read('scopeSportsAlertsV1',{}),watches:{NBA:read('scopeProspectWatchV1:NBA',[]),NFL:read('scopeProspectWatchV1:NFL',[])}})}
 function restore(storage,raw){const v=C.dashboard(raw),next={'scopeSportsPrefs':JSON.stringify(v.prefs),'scopeSportsAlertsV1':JSON.stringify(v.alerts),'scopeProspectWatchV1:NBA':JSON.stringify(v.watches.NBA),'scopeProspectWatchV1:NFL':JSON.stringify(v.watches.NFL)},previous={};for(let k of Object.keys(next))previous[k]=storage.getItem(k);try{for(let [k,val] of Object.entries(next))storage.setItem(k,val)}catch(e){for(let [k,val] of Object.entries(previous)){try{if(val===null)storage.removeItem(k);else storage.setItem(k,val)}catch{}}throw Error('Browser storage is unavailable. Current dashboard was not replaced.')}return v}
-return {code,derive,seal,unseal,local,restore}
+/* Local-first, explicit merge: never infer a deletion from another device. */
+function merge(device,cloud){
+ const a=C.dashboard(device),b=C.dashboard(cloud),union=(x,y)=>[...new Set([...x,...y])];
+ const players=[],ids=new Set(),names=new Set();
+ for(const p of [...a.prefs.players,...b.prefs.players]){
+  const id=p.id?p.league+':'+p.id:'',name=p.league+':'+C.norm(p.name);
+  if((id&&ids.has(id))||names.has(name))continue;
+  if(id)ids.add(id);names.add(name);players.push(p)
+ }
+ const ranks={},watches={};
+ for(const l of C.leagues){ranks[l]=a.prefs.ranks[l].length?a.prefs.ranks[l]:b.prefs.ranks[l];watches[l]=union(a.watches[l],b.watches[l])}
+ return C.dashboard({prefs:{teams:union(a.prefs.teams,b.prefs.teams),players,ranks,sport:a.prefs.sport},alerts:{...a.alerts,seen:union(b.alerts.seen,a.alerts.seen)},watches})
+}
+return {code,derive,seal,unseal,local,restore,merge}
 });

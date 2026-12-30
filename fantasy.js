@@ -1,4 +1,29 @@
-(()=>{
+/* Pure, private report calculations from finalized league score records. */
+;((root)=>{
+ const finite=n=>typeof n==='number'&&Number.isFinite(n),round=n=>Math.round(n*100)/100;
+ function periodReport({me,participants,scoring,format,pointTotals={},matches=[],medianEnabled=false,eliminated=false,playoff=false,starterScores=[]}){
+  const ids=[...new Set((participants||[]).filter(i=>Number.isInteger(i)&&i>0))];
+  if(!ids.includes(me))return {available:false,reason:'Your team was not participating in this finalized period.'};
+  if(!['Points','Categories'].includes(scoring))return {available:false,reason:'The scoring format is unavailable.'};
+  const rows=(matches||[]).filter(x=>Array.isArray(x)&&x.length>=4&&ids.includes(x[0])&&ids.includes(x[1])&&x[0]!==x[1]&&finite(x[2])&&finite(x[3]));
+  if(format!=='Guillotine'&&!rows.some(x=>x[0]===me||x[1]===me))return {available:false,reason:'No completed head-to-head result was recorded for your team.'};
+  const byTeam=new Map(ids.map(i=>[i,[]]));
+  for(const [a,b,x,y] of rows){byTeam.get(a).push({opponent:b,score:x,against:y});byTeam.get(b).push({opponent:a,score:y,against:x})}
+  const scores=ids.map(i=>{const team=byTeam.get(i);const score=scoring==='Points'?pointTotals[i]:team.length?round(team.reduce((s,x)=>s+x.score,0)/team.length):null;return {i,score}});
+  if(scores.some(x=>!finite(x.score)))return {available:false,reason:'The finalized league score breakdown is incomplete.'};
+  scores.sort((a,b)=>b.score-a.score||a.i-b.i);
+  const score=scores.find(x=>x.i===me).score,rank=1+scores.filter(x=>x.score>score).length,tied=scores.filter(x=>x.score===score).length>1,record={wins:0,losses:0,ties:0};
+  for(const x of byTeam.get(me))record[x.score>x.against?'wins':x.score<x.against?'losses':'ties']++;
+  const ordered=scores.map(x=>x.score).sort((a,b)=>a-b),middle=Math.floor(ordered.length/2),median=medianEnabled&&scoring==='Points'&&!playoff?round(ordered.length%2?ordered[middle]:(ordered[middle-1]+ordered[middle])/2):null;
+  const starters=scoring==='Points'?starterScores.filter(x=>typeof x?.name==='string'&&finite(x.score)).map(x=>({name:x.name,score:round(x.score)})).sort((a,b)=>b.score-a.score).slice(0,3):[];
+  return {available:true,score,rank,tied,field:scores.length,grade:['A','B','C','D'][Math.min(3,Math.floor(4*(rank-1)/scores.length))],unit:scoring==='Points'?'fantasy points':'categories won per opponent',record,matches:byTeam.get(me),median,medianResult:median===null?null:score>median?'Win':score<median?'Loss':'Tie',starters,eliminated:Boolean(eliminated),playoff:Boolean(playoff),format};
+ }
+ function csvCell(value){let x=String(value??'');if(typeof value==='string'&&(/^[\s]*[=+@-]/.test(x)||/^[\t\r\n]/.test(x)))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}
+ function historyCSV(reports){const head=['Period','Status','Rank','Field','Grade','Score','Units','Wins','Losses','Ties','Median result'];return [head,...reports.map(({label,report:r})=>r.available?[label,'Finalized',r.rank,r.field,r.grade,r.score,r.unit,r.record.wins,r.record.losses,r.record.ties,r.medianResult||'']: [label,r.reason])].map(x=>x.map(csvCell).join(',')).join('\r\n')}
+ const api={periodReport,historyCSV};if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeGMReports=api
+})(typeof window!=='undefined'?window:globalThis);
+
+if(typeof document!=='undefined')(()=>{
 'use strict'
 const $=id=>document.getElementById(id),fb=!!$('app'),sport=fb?'NFL':'NBA',period=fb?'Week':'Matchup',key='scLeagues'+sport
 if(!$('fanControls'))return
@@ -578,6 +603,46 @@ function cycleUI(a,j){
  on('sign'+i,()=>call('sign',{id:x.id,decision:'accept'}));on('reject'+i,()=>call('sign',{id:x.id,decision:'decline'}))
  })
 }
+/* Each report is computed only from the existing authenticated, finalized history. */
+let reportSelection=null;
+function attachReportHistory(container,count){
+ const engine=window.ScopeGMReports;
+ if(!engine)return;
+ const panel=document.createElement('details');panel.className='tile';panel.id='gmReportHistory';panel.open=count>0;
+ panel.innerHTML='<summary>My GM report cards · finalized history</summary><p>Automatically available after each finalized '+period.toLowerCase()+'. Your report uses the league’s recorded scores and rules. It is private to this league view; downloads stay on this device.</p>';
+ container.append(panel);
+ if(!count){panel.insertAdjacentHTML('beforeend','<p>No finalized periods yet. The first report arrives after scoring is finalized.</p>');return}
+ const reports=d.past.map((rec,j)=>{
+  const cfg=d.rules.config,mode=d.rules.mode,isPlayoff=playoff(j),elimination=cfg.format==='Guillotine',label=period+' '+(j+1);
+  try{
+   const matches=elimination?[]:results(rec,j),participants=elimination?survivors(j).alive:[...new Set(matches.flatMap(x=>x.slice(0,2)))];
+   const pointTotals=mode==='Points'?Object.fromEntries(participants.map(i=>[i,points(rec,i,j)])):{};
+   const starterScores=mode==='Points'&&participants.includes(me)?activeFor(rec,me,j).map(name=>({name,score:sum(rawScore(rec,name,j))})):[];
+   return {label,report:engine.periodReport({me,participants,scoring:mode,format:cfg.format,pointTotals,matches,medianEnabled:withMedian()&&!isPlayoff,eliminated:elimination&&survivors(j+1).dropped.includes(me)&&participants.includes(me),playoff:isPlayoff,starterScores})}
+  }catch{return {label,report:{available:false,reason:'The finalized score breakdown is unavailable.'}}}
+ });
+ let prior=reportSelection&&reportSelection.room===room&&reportSelection.season===(d.yr||1)?reportSelection.index:reports.length-1;
+ if(prior<0||prior>=reports.length)prior=reports.length-1;
+ panel.insertAdjacentHTML('beforeend','<label>Finalized '+period.toLowerCase()+' '+sel('reportPeriod',reports.map((x,i)=>[i,x.label]).reverse(),prior)+'</label><div id="reportContents" role="status"></div><div class="flex">'+btn('pngF','Download report card')+btn('reportCSV','Download full report history (CSV)')+'</div>');
+ const picked=() => reports[Number($('reportPeriod').value)];
+ function draw(){
+  const {label,report:r}=picked(),body=$('reportContents');
+  $('pngF').disabled=!r.available;
+  if(!r.available){body.textContent=r.reason;return}
+  const outcome=r.format==='Guillotine'?(r.eliminated?'Eliminated this period':'Survived this period'):r.record.wins+'–'+r.record.losses+'–'+r.record.ties+' head-to-head';
+  body.innerHTML='<div class="xpBanner"><strong>'+esc(label)+' · Grade '+esc(r.grade)+'</strong><p>#'+r.rank+(r.tied?' (tie)':'')+' of '+r.field+' participating teams · '+r.score+' '+esc(r.unit)+'</p><p>'+esc(outcome)+(r.medianResult?' · League median '+esc(r.medianResult)+' ('+r.median+')':'')+'</p></div>'+r.matches.map(x=>'<p>'+team(x.opponent)+' · '+x.score+' – '+x.against+'</p>').join('')+(r.starters.length?'<h3>Top scoring starters</h3>'+r.starters.map(x=>'<p>'+esc(x.name)+' · '+x.score+' pts</p>').join(''):'')+'<small>Grade reflects rank within the participating field, not a prediction. Category leagues compare average categories won per opponent; playoff ties follow your league’s separate tiebreaker rules.</small>';
+ }
+ $('reportPeriod').onchange=()=>{const idx=Number($('reportPeriod').value);reportSelection=idx===reports.length-1?null:{room,season:d.yr||1,index:idx};draw()};draw();
+ on('pngF',()=>{
+  const {label,report:r}=picked();if(!r.available)return;
+  const lines=['OUR GM / '+sport,d.title,d.names[me-1],label+' · Grade '+r.grade,'#'+r.rank+' of '+r.field+(r.tied?' (tie)':'')+' · '+r.score+' '+r.unit,'THE FULL SCOPE · FINALIZED'];
+  const pic=document.createElement('canvas');pic.width=1080;pic.height=720;const ctx=pic.getContext('2d');if(!ctx)return;
+  const g=ctx.createLinearGradient(0,0,1080,720);g.addColorStop(0,'#073947');g.addColorStop(1,'#5d133e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,720);
+  lines.forEach((s,i)=>{ctx.fillStyle=i%3?'white':'#8ffff0';ctx.font='bold '+(i===2?68:48)+'px system-ui';ctx.fillText(String(s),60,100+i*105,958)});
+  const a=document.createElement('a');a.download='Our-GM-'+sport+'-'+label.replace(/[^a-z0-9]+/gi,'-')+'.png';a.href=pic.toDataURL();a.click()
+ });
+ on('reportCSV',()=>{const a=document.createElement('a');a.download='Our-GM-'+sport+'-report-history.csv';a.href=URL.createObjectURL(new Blob([engine.historyCSV(reports)],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
+}
 const costOf=i=>sum(rosterOf(i).map(playerCost))
 function hub(a,j,open){
  const c=d.rules.config,final=d.stage==='final',bb=c.format==='Best ball',mine=rosterOf(me),best=lineup(mine,c),ch=d.challenges?.[j],out=d.reserve?.[me]
@@ -593,12 +658,8 @@ function hub(a,j,open){
  }
  const rankNow=teamIds().map(i=>({i,total:sum(rosterOf(i).map(estimate))})).sort((a,b)=>b.total-a.total)
  v.insertAdjacentHTML('beforeend','<details class=tile><summary>Roster grades & player tracker</summary><p>Relative roster depth using per-game estimates for the full current roster, including bench players. Grades change with roster moves.</p>'+rankNow.map(({i,total},n)=>'<p><strong>'+['A','B','C','D'][Math.floor(n*4/d.size)]+'</strong> · '+team(i)+' · '+total+'</p>').join('')+'<h3>My starters</h3>'+activeFor(d,me,j).map(p=>'<p>'+note(p)+' · '+(d.stats[p]?sum(rawScore(d,p,j))+' reported points':'Pending')+'</p>').join('')+'</details>')
- if(j){
- const last=d.past[j-1],order=teamIds().map(i=>[i,d.rules.mode==='Points'?points(last,i,j-1):sum(results(last,j-1).map(([u,w,x,y])=>u===i?x:w===i?y:0))]).sort((a,b)=>b[1]-a[1]),val=order.find(([i])=>i===me)[1],rank=order.findIndex(x=>x[1]===val)+1
- const lines=['OUR GM / '+sport,d.title,d.names[me-1],period+' '+j+'  •  Grade '+['A','B','C','D'][Math.floor(4*(rank-1)/d.size)],'#'+rank+'  /  '+val+(d.rules.mode==='Points'?' points':' category wins'),final?'Champion • '+d.names[hall()-1]:'THE FULL SCOPE']
- v.insertAdjacentHTML('beforeend','<p>'+esc(lines.slice(3,5).join(' · '))+'</p>'+btn('pngF','Download report card'))
- on('pngF',()=>{const pic=document.createElement('canvas');pic.width=1080;pic.height=720;const ctx=pic.getContext('2d'),g=ctx.createLinearGradient(0,0,1080,720);g.addColorStop(0,'#073947');g.addColorStop(1,'#5d133e');ctx.fillStyle=g;ctx.fillRect(0,0,1080,720);lines.forEach((s,i)=>{ctx.fillStyle=i%3?'white':'#8ffff0';ctx.font='bold '+(i===2?80:50)+'px system-ui';ctx.fillText(s,60,100+i*108,958)});const link=document.createElement('a');link.download='Our-GM-'+sport+'-'+j+'.png';link.href=pic.toDataURL();link.click()})
- }
+ attachReportHistory(v,j);
+
  if(final){
  v.insertAdjacentHTML('beforeend',(c.keep?'<h3>Keep '+c.keep+' · '+Object.keys(d.keepers||{}).length+' confirmed</h3>'+mine.map((p,i)=>'<label><input type=checkbox id=kp'+i+' '+(d.keepers?.[me]?.includes(p)?'checked':'')+'>'+esc(p)+'</label>').join('')+btn('keepF','Confirm keepers'):'')+(me===1?btn('renew','Archive and begin next draft'):''))
  on('keepF',()=>call('keep',{list:mine.filter((p,i)=>$('kp'+i).checked)}));on('renew',()=>confirm('Archive this season and start the next draft?')&&call('renew'));return

@@ -30,7 +30,8 @@ def feed(route):
         if 'body' in data:
             assert re.fullmatch(r'[A-Za-z0-9+/=]+',data['body'])
             current=locker.get(data['access_key'])
-            assert data['expected']==(current['rev'] if current else 0)
+            if data['expected']!=(current['rev'] if current else 0):
+                route.fulfill(status=409,json={'message':'Version conflict'},headers={'access-control-allow-origin':'*'}); return
             locker[data['access_key']]={'body':data['body'],'rev':data['expected']+1}
         obj=locker.get(data['access_key'])
     elif '/rpc/rotation_remove' in url:
@@ -288,6 +289,41 @@ with sync_playwright() as p:
     assert page.evaluate("localStorage.getItem('scopeCompetitionTokenV1')")== 'b'*64
     page.get_by_role('button',name='Save changes to cloud').click()
     page.get_by_text('Encrypted cloud version 2 saved.').wait_for()
+    # A separate browser context simulates another device with private storage.
+    device2=browser.new_page(viewport={'width':390,'height':844})
+    device2.route('https://**/*',feed)
+    device2.goto(base+'/sports-center.html?view=sync&league=NFL',wait_until='domcontentloaded')
+    device2.get_by_role('heading',name='My Full Scope Sync',exact=True).wait_for()
+    device2.evaluate('''() => {localStorage.setItem('scopeSportsPrefs',JSON.stringify({sport:'NFL',teams:['NFL:NE']}));localStorage.setItem('scopeSportsAlertsV1',JSON.stringify({trade:false}));localStorage.setItem('scopeManager','device2-fixture-secret');localStorage.setItem('scopeCompetitionTokenV1','device2-fixture-token');}''')
+    device2.get_by_label('Private HQ sync code').fill(code)
+    device2.get_by_role('button',name='Connect and preview').click()
+    device2.get_by_role('heading',name='Cloud preference preview').wait_for()
+    assert device2.get_by_role('button',name='Save changes to cloud').is_disabled()
+    device2.get_by_role('button',name='Merge cloud and device').click()
+    device2.get_by_text('Dashboard preferences merged on this device.',exact=False).wait_for()
+    assert device2.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NBA:SAS')")
+    assert device2.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NFL:NE')")
+    assert device2.evaluate("JSON.parse(localStorage.getItem('scopeSportsAlertsV1')).trade") is False
+    assert device2.evaluate("localStorage.getItem('scopeManager')")=='device2-fixture-secret'
+    assert device2.evaluate("localStorage.getItem('scopeCompetitionTokenV1')")=='device2-fixture-token'
+    device2.get_by_role('button',name='Save changes to cloud').click()
+    device2.get_by_text('Encrypted cloud version 3 saved.').wait_for()
+    # Device 1 now has a stale revision. It must not overwrite the newer copy.
+    page.evaluate("localStorage.setItem('scopeSportsPrefs',JSON.stringify({teams:['NBA:SAS','NBA:BOS']}))")
+    page.get_by_role('button',name='Save changes to cloud').click()
+    page.get_by_text('Cloud save was not confirmed.',exact=False).wait_for()
+    assert page.get_by_role('button',name='Save changes to cloud').is_disabled()
+    assert page.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NBA:BOS')")
+    page.get_by_role('button',name='Merge cloud and device').click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NFL:NE')")
+    assert page.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NBA:BOS')")
+    page.get_by_role('button',name='Save changes to cloud').click()
+    page.get_by_text('Encrypted cloud version 4 saved.').wait_for()
+    device2.get_by_role('button',name='Refresh cloud preview').click()
+    device2.get_by_role('heading',name='Cloud preference preview').wait_for()
+    device2.get_by_role('button',name='Keep this device only').click()
+    assert not device2.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NBA:BOS')")
+    device2.close()
     for v in ['explore','scope360','warroom','vault','awards','daily','ask','sync','community','media']:
         visit('sports-center.html?view='+v+'&league=NBA')
         for width in [320,390,1440]:
