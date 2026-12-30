@@ -48,8 +48,10 @@ with sync_playwright() as p:
     page.route('https://**/*',feed)
     def visit(path):
         page.goto(base+'/'+path,wait_until='domcontentloaded')
-        page.locator('.sc-hero h1').filter(has_not_text='Sports Center').wait_for()
+        page.locator('.sc-hero h1').filter(has_not_text='The Full Scope HQ').wait_for()
     visit('sports-center.html?view=teams&league=NBA')
+    assert page.title()=='The Full Scope HQ | NBA & NFL'
+    assert page.locator('.sc-brand span').inner_text()=='SPORTS HQ'
     assert page.locator('.sc-team-link').count()==30
     page.get_by_role('searchbox',name='Search teams').fill('spurs')
     assert page.locator('.sc-team-link').count()==1

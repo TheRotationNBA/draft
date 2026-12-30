@@ -23,6 +23,8 @@ def check(browser, root, width):
     assert page.locator('#home > .rd-brand-masthead .seal').get_attribute('src')=='./fullscope-fiesta.svg'
     assert page.locator('#home .arena .lane').count()==2
     assert page.locator('#home .fsMedia').is_visible()
+    assert page.locator('#home .fsMedia').get_by_role('heading',name='The Full Scope HQ',exact=True).is_visible()
+    assert page.get_by_role('link',name='Full Scope HQ',exact=True).is_visible()
     assert page.locator('#home .fsMedia a[href*="view=teams"]').count()==3
     page.wait_for_function("document.querySelectorAll('#home .fsLeaderItem').length === 6")
     assert 'passing yards' in page.locator('.fsLeaderItem[data-category=passingYards]').text_content().casefold()
