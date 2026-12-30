@@ -14,4 +14,14 @@
   if(!r.ok)throw Error('Fantasy membership unavailable');
   return r.json();
  }
+ // Independent encrypted preference locker. Never pass an account or fantasy key.
+ window.rotationHQCloud=async(action,params)=>{
+  if(!['read','save','remove'].includes(action)||!params||typeof params.access_key!=='string'||!/^[a-f0-9]{64}$/.test(params.access_key))throw Error('Invalid cloud request');
+  const body={access_key:params.access_key};let op='rotation_sync';
+  if(action!=='read'){if(!Number.isInteger(params.expected)||params.expected<0||params.expected>2147483647)throw Error('Invalid cloud version');body.expected=params.expected}
+  if(action==='save'){if(typeof params.body!=='string'||params.body.length<40||params.body.length>250000||!/^[A-Za-z0-9+/=]+$/.test(params.body))throw Error('Invalid ciphertext');body.body=params.body}
+  if(action==='remove'){if(body.expected===0)throw Error('Invalid cloud version');op='rotation_remove'}
+  const r=await fetch(base+op,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('Encrypted locker unavailable or version conflict');return r.json();
+ }
 })()

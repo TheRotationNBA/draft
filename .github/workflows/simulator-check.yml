@@ -19,6 +19,10 @@ on:
       - 'sports-center.*'
       - 'sports-center-core.js'
       - 'sports-experience*.js'
+      - 'sports-hq-*.js'
+      - 'sports-hq-*.css'
+      - 'admin.html'
+      - 'control.js'
       - 'ai-brief.json'
       - 'tools/gemini-brief.py'
       - 'tools/test-gemini-brief.py'
@@ -62,7 +66,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs
       - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
