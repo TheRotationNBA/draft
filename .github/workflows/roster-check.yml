@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,19 +32,13 @@ jobs:
         run: python3 tools/check_rosters.py --apply
       - run: node --test tests/simulator.test.cjs
       - name: Publish validated data changes
-        if: github.ref == 'refs/heads/main'
+        id: publish
+        run: python3 tools/publish_snapshot.py index.html 'Refresh verified Rotation data'
+      - name: Request GitHub Pages rebuild
+        if: steps.publish.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          if ! git diff --quiet -- index.html; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.html
-            git commit -m "Refresh verified Rotation data"
-            git push origin HEAD:main
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          fi
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Flag incomplete checks
         if: steps.rankings.outcome == 'failure' || steps.rosters.outcome == 'failure'
         run: |
