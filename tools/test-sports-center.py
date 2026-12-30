@@ -266,6 +266,13 @@ with sync_playwright() as p:
     assert page.get_by_role('button',name='Vote for Fixture Player A').is_disabled()
     visit('sports-center.html?view=daily&league=NBA')
     page.get_by_text('Spurs report: team news',exact=True).wait_for()
+    page.get_by_label('Daily reminder time',exact=True).fill('09:15')
+    with page.expect_download() as reminder:
+        page.get_by_role('button',name='Download calendar reminder (.ics)').click()
+    assert reminder.value.suggested_filename=='The-Daily-Scope-NBA.ics'
+    ics=reminder.value.path().read_text()
+    assert 'RRULE:FREQ=DAILY' in ics and 'T091500' in ics and 'BEGIN:VALARM' in ics
+    page.get_by_text('Import it into your calendar',exact=False).wait_for()
     visit('sports-center.html?view=ask&league=NBA')
     page.get_by_text('Enter a question to begin.').wait_for()
     page.get_by_role('searchbox',name='Sports question').fill('Spurs record')

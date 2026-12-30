@@ -36,5 +36,11 @@ function matchQuestion(q,snapshot,l,labels){
  return null;
 }
 function validCode(s){return typeof s==='string'&&/^HQ-[A-Za-z0-9_-]{43}$/.test(s)}
-return {leagues,norm,day,validDay,shift,dashboard,phaseRows,vault,searchVault,matchQuestion,validCode}
+function dailyReminder(league,date,time,now=new Date()){
+ if(!leagues.includes(league)||!validDay(date)||typeof time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!(now instanceof Date)||!Number.isFinite(+now))throw Error('Choose a valid reminder time.');
+ const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const start=date.replace(/-/g,'')+'T'+time.replace(':','')+'00';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Full Scope//Daily Scope Reminder//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:daily-scope-'+league.toLowerCase()+'@therotationnba.github.io','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:The Daily Scope ('+league+')','DESCRIPTION:Open The Full Scope for your daily sports briefing.','URL:https://therotationnba.github.io/draft/sports-center.html?view=daily&league='+league,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Read The Daily Scope','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+}
+return {leagues,norm,day,validDay,shift,dashboard,phaseRows,vault,searchVault,matchQuestion,validCode,dailyReminder}
 });

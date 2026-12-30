@@ -15,3 +15,5 @@ test('merge caps preference lists at the existing allowlist limits',()=>{
  const m=Sync.merge({prefs:{teams},watches:{NBA:watches}},{prefs:{teams:['NFL:NE']},watches:{NBA:['Extra']}});
  assert.equal(m.prefs.teams.length,62);assert.equal(m.watches.NBA.length,100);
 });
+
+test('calendar reminder is recurring, local-time, consent-only and validates inputs',()=>{const value=C.dailyReminder('NBA','2026-12-31','08:30',new Date('2026-12-30T12:00:00Z'));assert.match(value,/DTSTART:20261231T083000\r\n/);assert.match(value,/RRULE:FREQ=DAILY/);assert.match(value,/BEGIN:VALARM/);assert.doesNotMatch(value,/ATTENDEE|ORGANIZER/);assert.throws(()=>C.dailyReminder('NBA','2026-02-30','08:30'));assert.throws(()=>C.dailyReminder('NFL','2026-12-31','24:00'))});
