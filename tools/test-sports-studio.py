@@ -29,8 +29,8 @@ def check(browser,root,width):
         route.fulfill(json={'header':{'id':'1001','competitions':[{'competitors':sides}]},'leaders':[],'injuries':[]},headers=headers)
     page.route('https://site.api.espn.com/**/summary?event=*',summary)
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-    def visit(v,extra=''):
-        page.goto(root+'sports-studio.html?view='+v+'&league=NBA'+extra,wait_until='domcontentloaded')
+    def visit(v,extra='',league='NBA'):
+        page.goto(root+'sports-studio.html?view='+v+'&league='+league+extra,wait_until='domcontentloaded')
         page.locator('.ss-hero h1').wait_for()
         assert page.evaluate('document.documentElement.scrollWidth')<=width,(v,width,page.evaluate('document.documentElement.scrollWidth'))
     visit('home')
@@ -47,6 +47,8 @@ def check(browser,root,width):
     opt=page.get_by_label('Outcome HOU at MIA')
     opt.select_option('HOU')
     assert '1 selected outcomes' in page.locator('#ss-content').inner_text()
+    expect(page.get_by_role('table', name='Western Conference scenario standings')).to_contain_text('Direct playoff')
+    expect(page.get_by_role('table', name='Eastern Conference scenario standings')).to_contain_text('Play-in')
     visit('draft')
     page.get_by_label('Find prospect').fill('Tyran Stokes')
     expect(page.get_by_role('table',name='Draft stock')).to_contain_text('Tyran Stokes')
@@ -61,6 +63,21 @@ def check(browser,root,width):
     page.get_by_role('button',name='Load rivalry').click()
     expect(page.get_by_text('1 completed meetings',exact=False)).to_be_visible()
     visit('franchise')
+    page.get_by_label('Dynasty team').select_option('HOU')
+    page.get_by_label('Simulated seasons').select_option('2')
+    page.get_by_label('Season 1 strategy').select_option('develop')
+    page.get_by_role('button',name='Run dynasty simulation').click()
+    expect(page.get_by_role('table',name='Dynasty results')).to_contain_text('Develop young talent')
+    expect(page.get_by_role('table',name='Simulated postseason bracket')).to_contain_text('Championship')
+    page.get_by_label('Inspect simulated season').select_option('2')
+    expect(page.get_by_role('heading',name='Season 2 · postseason bracket')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    page.get_by_role('button',name='Save simulation setup').click()
+    expect(page.get_by_text('Simulation setup saved on this device.')).to_be_visible()
+    if width>=1000:
+        with page.expect_download() as event:
+            page.get_by_role('button',name='Export simulation').click()
+        assert event.value.suggested_filename.endswith('-dynasty.json')
     page.get_by_label('Custom franchise name').fill('Fixture Franchise')
     page.get_by_role('button',name='Save dynasty plan').click()
     expect(page.get_by_text('Plan saved on this device.')).to_be_visible()
@@ -81,6 +98,17 @@ def check(browser,root,width):
     visit('personal')
     page.get_by_role('button',name='Follow',exact=True).first.click()
     expect(page.get_by_text('Preferences saved.')).to_be_visible()
+    visit('playoff',league='NFL')
+    expect(page.get_by_role('table',name='American Football Conference scenario standings')).to_contain_text('Division lead')
+    expect(page.get_by_role('table',name='National Football Conference scenario standings')).to_contain_text('Wild card')
+    visit('franchise',league='NFL')
+    page.get_by_label('Dynasty team').select_option('DAL')
+    page.get_by_label('Simulated seasons').select_option('1')
+    page.get_by_role('button',name='Run dynasty simulation').click()
+    expect(page.get_by_role('table',name='Dynasty results')).to_be_visible()
+    expect(page.get_by_role('table',name='Simulated postseason bracket')).to_contain_text('Divisional round')
+    assert page.get_by_role('table',name='Simulated postseason bracket').locator('tbody tr').count()==13
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
     assert not errors,errors
     page.close()
     print('PASS studio game data, scenarios, draft watch, picks, planning, history, media, fan, share and mobile',width,flush=True)
