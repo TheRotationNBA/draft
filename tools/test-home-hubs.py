@@ -23,6 +23,18 @@ def check(browser, root, width):
     assert page.locator('#home > .rd-brand-masthead .seal').get_attribute('src')=='./fullscope-fiesta.svg'
     assert page.locator('#home .arena .lane').count()==2
     assert page.locator('#home .fsMedia').is_visible()
+    # Color accents must be distinct, while the original full-width dark canvas is retained.
+    palette=page.evaluate("""() => ({
+        canvas:getComputedStyle(document.body).backgroundColor,
+        htmlCanvas:getComputedStyle(document.documentElement).backgroundColor,
+        scoreboard:getComputedStyle(document.querySelector('#home .rotationDesk')).borderTopColor,
+        hq:getComputedStyle(document.querySelector('#home .fsMedia')).borderTopColor,
+        hubs:[...document.querySelectorAll('.scopeHubCard')].map(e=>getComputedStyle(e).borderTopColor)
+    })""")
+    assert palette['canvas']!='rgb(255, 255, 255)' and palette['htmlCanvas']!='rgb(255, 255, 255)',palette
+    assert palette['scoreboard']=='rgb(255, 145, 71)',palette
+    assert palette['hq']=='rgb(101, 242, 222)',palette
+    assert palette['hubs']==['rgb(255, 145, 71)','rgb(197, 160, 255)','rgb(247, 93, 184)','rgb(169, 232, 121)'],palette
     assert page.locator('#home .fsMedia').get_by_role('link',name='Explore HQ',exact=True).is_visible()
     assert page.locator('#home .fsMedia').get_by_role('heading',name='The Full Scope HQ',exact=True).is_visible()
     assert page.get_by_role('link',name='Full Scope HQ',exact=True).is_visible()

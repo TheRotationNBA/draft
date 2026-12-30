@@ -1,0 +1,372 @@
+/* The Full Scope — broadcast palette. Dedicated accents, unchanged outer canvas,
+   existing logos and team colors, no layout, navigation, or scoring changes. */
+html[data-scope-palette] {
+  --pop-orange:#ff9147;
+  --pop-gold:#ffd36a;
+  --pop-teal:#65f2de;
+  --pop-cyan:#6edcff;
+  --pop-pink:#f75db8;
+  --pop-purple:#c5a0ff;
+  --pop-green:#a9e879;
+  --pop-ink:#11151d;
+}
+
+/* Home masthead: logo colors as understated colored light, not a blue panel. */
+html[data-scope-palette] body #home > .rd-brand-masthead {
+  background:
+    radial-gradient(ellipse at 0% 100%, #c12b756b 0%, transparent 45%),
+    radial-gradient(ellipse at 100% 100%, #d958236f 0%, transparent 45%),
+    linear-gradient(115deg,#23152a,#161523 51%,#362031);
+  border-color:#a75a91;
+  box-shadow:inset 0 -2px #f75db86b,0 8px 24px #0004;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead .tag span {
+  color:var(--pop-pink);
+}
+
+/* Shared live scoreboard: warm plum/charcoal surface, orange and gold details,
+   mint actions, and separate football green. The schedule and team marks stay intact. */
+html[data-scope-palette] body .rotationDesk {
+  --rd-mint:var(--pop-teal);
+  --rd-gold:var(--pop-gold);
+  --rd-ink:#211522;
+  background:radial-gradient(ellipse at 99% 0%,#57283d80,transparent 52%),
+    linear-gradient(125deg,#211523,#17121f 56%,#251724);
+  border-color:#b46940;
+  border-top-color:var(--pop-orange);
+  box-shadow:0 12px 32px #0005,inset 0 1px #ff914750;
+}
+html[data-scope-palette] body .rotationDesk .rd-game {
+  background:linear-gradient(155deg,#33202d,#211724 66%);
+  border-color:#91583c;
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NBA"] {
+  border-top-color:var(--pop-orange);
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NFL"] {
+  background:linear-gradient(155deg,#193c34,#172821 65%);
+  border-color:#5d8965;
+  border-top-color:var(--pop-green);
+}
+html[data-scope-palette] body .rotationDesk [data-league="NFL"] .rd-league {
+  color:var(--pop-green);
+}
+html[data-scope-palette] body .rotationDesk .rd-game .rd-box {
+  background:#231b26;
+  border-color:#a67349;
+  color:var(--pop-teal);
+}
+html[data-scope-palette] body .rotationDesk .rd-game[data-league="NFL"] .rd-box {
+  background:#182920;
+  border-color:#6f9b6e;
+}
+html[data-scope-palette] body .rotationDesk .rd-game .rd-box:hover {
+  background:#44302c;
+  border-color:var(--pop-orange);
+  color:white;
+}
+html[data-scope-palette] body .rotationDesk .rd-calendar input[type="date"] {
+  color:var(--pop-gold);border-color:#a76c4a;background:#211724;
+}
+html[data-scope-palette] body .rotationDesk .rd-calendar [aria-pressed="true"] {
+  background:#3a251d;color:var(--pop-gold);border-color:var(--pop-orange);
+}
+html[data-scope-palette] body .rotationDesk .rd-tabs button[aria-pressed="true"],
+html[data-scope-palette] body .rotationDesk .rd-all {
+  background:var(--pop-teal); color:#0a2323;border-color:var(--pop-teal);
+}
+html[data-scope-palette] body .rotationDesk .rd-live {color:#ff8fc9;}
+
+/* The HQ front page: teal sports hub, a rose editorial story, orange NFL,
+   gold leaders, purple dashboard controls, and emerald subscription/community. */
+html[data-scope-palette] body #home .fsMedia {
+  background:radial-gradient(ellipse at 0% 0%,#14615b66,transparent 58%),
+    linear-gradient(145deg,#103735,#0c2228 76%);
+  border-color:var(--pop-teal);
+  box-shadow:0 10px 28px #0003,inset 0 2px #65f2de55;
+}
+html[data-scope-palette] body #home .fsMediaQuick :is(a,button) {
+  --quick-accent:var(--pop-teal);--quick-bg:#153b3a;
+  color:var(--quick-accent);background:var(--quick-bg);border-color:var(--quick-accent);
+}
+html[data-scope-palette] body #home .fsMediaQuick button:first-child {
+  --quick-accent:var(--pop-pink);--quick-bg:#3a1b35;
+}
+html[data-scope-palette] body #home .fsMediaQuick button:nth-child(2) {
+  --quick-accent:var(--pop-gold);--quick-bg:#392d1a;
+}
+html[data-scope-palette] body #home .fsMediaQuick a[href*="view=gameday"] {
+  --quick-accent:var(--pop-orange);--quick-bg:#41291e;
+}
+html[data-scope-palette] body #home .fsMediaQuick a[href*="view=history"] {
+  --quick-accent:var(--pop-gold);--quick-bg:#382e1d;
+}
+html[data-scope-palette] body #home .fsMediaQuick a[href*="view=my"] {
+  --quick-accent:var(--pop-purple);--quick-bg:#322343;
+}
+html[data-scope-palette] body #home .fsMediaQuick .fsMediaSubscribe {
+  --quick-accent:var(--pop-green);--quick-bg:#223f28;
+}
+html[data-scope-palette] body #home .fsMediaQuick :is(a,button):hover {
+  color:#fff;background:color-mix(in srgb,var(--quick-accent) 23%,#15151e);
+}
+html[data-scope-palette] body #home .fsFeaturedLink {
+  border-color:#c25b9e;
+  background-color:#29172b;
+}
+html[data-scope-palette] body #home .fsFeaturedLink:after {
+  background:linear-gradient(0deg,#32182ff5,#371c3ac2 30%,#24122900 82%);
+}
+html[data-scope-palette] body #home .fsFeaturedCopy small {color:var(--pop-pink);}
+html[data-scope-palette] body #home .fsMediaNews h3 {color:var(--pop-pink);}
+html[data-scope-palette] body #home .fsMediaStory span {color:#f2bf97;}
+html[data-scope-palette] body #home .fsLeaderHeading h3 {color:var(--pop-gold);}
+html[data-scope-palette] body #home .fsMediaTeam[href*="league=NBA"],
+html[data-scope-palette] body #home .fsLeaderBox:has(a[href*="league=NBA"]) {
+  background:linear-gradient(135deg,#174e49,#152b2d);
+  border-color:#5cc7bb;
+}
+html[data-scope-palette] body #home .fsMediaTeam[href*="league=NFL"],
+html[data-scope-palette] body #home .fsLeaderBox:has(a[href*="league=NFL"]) {
+  background:linear-gradient(135deg,#53351f,#2c251c);
+  border-color:var(--pop-orange);
+}
+html[data-scope-palette] body #home .fsLeaderBox:has(a[href*="league=NFL"]) .fsLeaderLeague strong {
+  color:var(--pop-orange);
+}
+
+/* Actual home destinations retain their original sports photography and links.
+   Distinct surfaces and border tones make the four main areas recognizable. */
+html[data-scope-palette] body #home .scopeHubCard[data-hub="competition"] {
+  --hub:var(--pop-orange);--panel:#593019;
+}
+html[data-scope-palette] body #home .scopeHubCard[data-hub="gm-universe"] {
+  --hub:var(--pop-purple);--panel:#402653;
+}
+html[data-scope-palette] body #home .scopeHubCard[data-hub="our-gm"] {
+  --hub:var(--pop-pink);--panel:#531e45;
+}
+html[data-scope-palette] body #home .scopeHubCard[data-hub="community"] {
+  --hub:var(--pop-green);--panel:#284a22;
+}
+html[data-scope-palette] body #home .scopeHubCard {
+  background:linear-gradient(110deg,var(--panel),color-mix(in srgb,var(--panel) 65%,#14141b) 53%,#10141b9c),
+    var(--photo) center/cover,#161a20;
+  border-color:var(--hub);
+}
+html[data-scope-palette] body #home .scopeHubCard strong {color:var(--hub);}
+html[data-scope-palette] body #home .scopeHubCard:hover,
+html[data-scope-palette] body #home .scopeHubCard:focus-visible {
+  box-shadow:0 0 0 1px var(--hub),0 10px 25px #0006;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="competition"],
+html[data-scope-palette] body #home[data-scope-page="competition"] .scopeHubPanel {
+  --pop-dest:var(--pop-orange);--pop-dest-bg:#51301d;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="gm-universe"],
+html[data-scope-palette] body #home[data-scope-page="gm-universe"] .scopeHubPanel {
+  --pop-dest:var(--pop-purple);--pop-dest-bg:#402a54;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="our-gm"],
+html[data-scope-palette] body #home[data-scope-page="our-gm"] .scopeHubPanel {
+  --pop-dest:var(--pop-pink);--pop-dest-bg:#522443;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="community"],
+html[data-scope-palette] body #home[data-scope-page="community"] .scopeHubPanel {
+  --pop-dest:var(--pop-green);--pop-dest-bg:#2c482a;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="cinema"],
+html[data-scope-palette] body #home[data-scope-page="cinema"] .scopeHubPanel {
+  --pop-dest:var(--pop-gold);--pop-dest-bg:#493526;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="magazines"],
+html[data-scope-palette] body #home[data-scope-page="magazines"] .scopeHubPanel {
+  --pop-dest:var(--pop-pink);--pop-dest-bg:#482442;
+}
+html[data-scope-palette] body #home .scopeDestinationHero[data-hub="about"],
+html[data-scope-palette] body #home[data-scope-page="about"] .scopeHubPanel {
+  --pop-dest:var(--pop-cyan);--pop-dest-bg:#1d3c48;
+}
+html[data-scope-palette] body #home .scopeDestinationHero {
+  --dest-accent:var(--pop-dest,var(--pop-teal));
+  background:linear-gradient(120deg,var(--pop-dest-bg,#21403b),#1b1722 68%);
+  border-color:var(--dest-accent);
+}
+html[data-scope-palette] body #home .scopeHubPanel {
+  background:linear-gradient(140deg,var(--pop-dest-bg,#253d3a),#171923 76%);
+  border-color:var(--pop-dest,var(--pop-teal));
+}
+html[data-scope-palette] body #home .scopeHubGroup h3 {color:var(--pop-dest,var(--pop-teal));}
+html[data-scope-palette] body #home .scopeHubLinks :is(a,button) {
+  background:color-mix(in srgb,var(--pop-dest,var(--pop-teal)) 13%,#161722);
+  border-color:color-mix(in srgb,var(--pop-dest,var(--pop-teal)) 72%,#33313b);
+}
+
+/* Editorial, magazine, cinema, author and league snapshots have separate voices. */
+html[data-scope-palette] body #home #nickCorner,
+html[data-scope-palette] body #home .stories .tile {
+  background-color:#322035;
+  border-color:#bc579a;
+}
+html[data-scope-palette] body #home #nickCorner {
+  background:linear-gradient(115deg,#49213c,#251b2f 68%);
+}
+html[data-scope-palette] body #home #nickCorner :is(small,h2),
+html[data-scope-palette] body #home #magazines small {color:var(--pop-pink);}
+html[data-scope-palette] body #home #magazines {border-top-color:var(--pop-pink);}
+html[data-scope-palette] body #home #magazines .shelf a {
+  border-color:#b95d99;
+  background-color:#321b33;
+}
+html[data-scope-palette] body #home #scopeAuthor {
+  background:linear-gradient(125deg,#203b32,#2e2439 65%,#44233c);
+  border-color:var(--pop-cyan);
+}
+html[data-scope-palette] body #home #scopeAuthor .fsAuthorCard:nth-child(1) {border-color:var(--pop-teal);background:#173a38;}
+html[data-scope-palette] body #home #scopeAuthor .fsAuthorCard:nth-child(2) {border-color:var(--pop-orange);background:#3d2d21;}
+html[data-scope-palette] body #home #scopeAuthor .fsAuthorCard:nth-child(3) {border-color:var(--pop-purple);background:#362540;}
+html[data-scope-palette] body #home #endCredit {border-color:var(--pop-gold);}
+html[data-scope-palette] body #home .scopeStats {
+  background:linear-gradient(120deg,#40331d,#242421 75%);
+  border-color:#bd995a;
+}
+html[data-scope-palette] body #home .scopeStat {border-color:#b99556;}
+html[data-scope-palette] body #home .rd-sports-gateways .lane:first-child {border-color:var(--pop-teal);}
+html[data-scope-palette] body #home .rd-sports-gateways .lane:nth-child(2) {border-color:var(--pop-orange);}
+html[data-scope-palette] body #home .fsDaily {border-color:var(--pop-gold);background:linear-gradient(115deg,#f0b35c,#f6d87f);color:#2a200e;}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=competition"] {color:var(--pop-orange);}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=our-gm"] {color:var(--pop-pink);}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=cinema"] {color:var(--pop-gold);}
+html[data-scope-palette] body #home .scopeTop .links a[href*="hub=magazines"] {color:var(--pop-purple);}
+
+/* NBA and NFL simulators: keep franchise/team accents and approvals/rejections.
+   Add a second accent to sections rather than changing team branding. */
+html[data-scope-palette] .fsStudio.fsHoops {--pop-sport:var(--pop-teal);--pop-sport-dark:#173b3b;}
+html[data-scope-palette] .fsStudio.fsGridiron {--pop-sport:var(--pop-orange);--pop-sport-dark:#422c22;}
+html[data-scope-palette] .fsStudio .fsAction a {
+  border-bottom-color:var(--pop-sport,var(--pop-teal));
+}
+html[data-scope-palette] .fsStudio .fsAction a:nth-child(2) {
+  background:linear-gradient(110deg,#40213b,#1b1925 68%);border-color:#c05c9e;
+}
+html[data-scope-palette] .fsStudio #fsDesk {
+  border-top-color:var(--pop-sport,var(--pop-teal));
+}
+html[data-scope-palette] .fsStudio :is(#mock,#draft,#bigBoard,#desk) {
+  border-color:color-mix(in srgb,var(--pop-sport,var(--pop-teal)) 68%,#3b5561);
+}
+html[data-scope-palette] .fsStudio :is(#mock,#draft,#bigBoard,#desk) > h2 {color:var(--pop-sport,var(--pop-teal));}
+
+/* Fantasy and competition: purple/rose for GM management; gold for podiums;
+   green for community and positive achievement badges only. */
+html[data-scope-palette] body #fantasyRoom .tile {
+  background:linear-gradient(145deg,#30213c,#1c192c 72%);
+  border-color:#8f659d;
+}
+html[data-scope-palette] body #fantasyRoom details > summary {color:#e7b1ff;}
+html[data-scope-palette] body #fantasyRoom .xpBanner {border-color:var(--pop-pink);}
+html[data-scope-palette] body #scopeCompetition {
+  background:radial-gradient(ellipse at 0% 0%,#784b245c,transparent 50%),#25201f;
+  border-color:var(--pop-orange);
+}
+html[data-scope-palette] body #scopeCompetition .scLaunches button:nth-child(4n+1) {
+  background:#392b1f;border-color:#d39055;
+}
+html[data-scope-palette] body #scopeCompetition .scLaunches button:nth-child(4n+2) {
+  background:#223c36;border-color:#61caba;
+}
+html[data-scope-palette] body #scopeCompetition .scLaunches button:nth-child(4n+3) {
+  background:#38253d;border-color:#c482d8;
+}
+html[data-scope-palette] body #scopeCompetition .scLaunches button:nth-child(4n+4) {
+  background:#2f4026;border-color:#a0cc70;
+}
+html[data-scope-palette] body #scDialog .scPanel {
+  background:#211d2c;border-color:#79658d;
+}
+html[data-scope-palette] body #scDialog .scPodium .scPanel:nth-child(1) {
+  background:linear-gradient(145deg,#553e1f,#27201b);border-color:var(--pop-gold);
+}
+html[data-scope-palette] body #scDialog .scPodium .scPanel:nth-child(2) {
+  background:linear-gradient(145deg,#24443f,#1c282b);border-color:var(--pop-teal);
+}
+html[data-scope-palette] body #scDialog .scPodium .scPanel:nth-child(3) {
+  background:linear-gradient(145deg,#593620,#2c201b);border-color:var(--pop-orange);
+}
+
+/* HQ routes: each feature's heading and surfaces use its function's color. */
+html[data-scope-palette="hq"] body {--pop-route:var(--pop-teal);--pop-route-bg:#21413c;}
+html[data-scope-palette="hq"] body:has(#sc-sports a[aria-current="page"][href*="league=NFL"]) {
+  --pop-route:var(--pop-orange);--pop-route-bg:#4a3121;
+}
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=rankings"]),
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=history"]) {
+  --pop-route:var(--pop-gold);--pop-route-bg:#46371e;
+}
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=compare"]),
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=my"]) {
+  --pop-route:var(--pop-purple);--pop-route-bg:#36284b;
+}
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=nick"]),
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=news"]) {
+  --pop-route:var(--pop-pink);--pop-route-bg:#48243c;
+}
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=analysis"]) {
+  --pop-route:var(--pop-cyan);--pop-route-bg:#20404b;
+}
+html[data-scope-palette="hq"] body:has(#sc-tabs [aria-current="page"][href*="view=prospects"]) {
+  --pop-route:var(--pop-green);--pop-route-bg:#344829;
+}
+html[data-scope-palette="hq"] body .sc-hero {
+  background:linear-gradient(120deg,var(--pop-route-bg),#191d28 68%);
+  border-color:var(--pop-route);
+}
+html[data-scope-palette="hq"] body .sc-section > h2,
+html[data-scope-palette="hq"] body .sc-kicker {color:var(--pop-route);}
+html[data-scope-palette="hq"] body .sc-section :is(.sc-card,.sc-team-link,.sc-player,.sc-legend,.sc-exp-card) {
+  background:linear-gradient(140deg,color-mix(in srgb,var(--pop-route-bg) 55%,#191a25),#1b1e28);
+  border-color:color-mix(in srgb,var(--pop-route) 52%,#444752);
+}
+html[data-scope-palette="hq"] body #sc-tabs [aria-current="page"] {border-color:var(--pop-route);color:var(--pop-route);}
+html[data-scope-palette="hq"] body .sc-hq-tile {--tile-color:var(--pop-teal);--tile-bg:#23443e;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=scope360"],
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=warroom"] {--tile-color:var(--pop-orange);--tile-bg:#4c2e22;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=vault"],
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=awards"] {--tile-color:var(--pop-gold);--tile-bg:#453521;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=daily"],
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=media"] {--tile-color:var(--pop-pink);--tile-bg:#442640;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=sync"] {--tile-color:var(--pop-purple);--tile-bg:#35274b;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=ask"] {--tile-color:var(--pop-cyan);--tile-bg:#223e4b;}
+html[data-scope-palette="hq"] body .sc-hq-tile[href*="view=community"] {--tile-color:var(--pop-green);--tile-bg:#334728;}
+html[data-scope-palette="hq"] body .sc-hq-tile {
+  background:linear-gradient(125deg,var(--tile-bg),#1b1e27 84%);
+  border-color:var(--tile-color);
+}
+html[data-scope-palette="hq"] body .sc-hq-tile :is(strong,span) {color:var(--tile-color);}
+
+/* Other public feature areas: sports statistics = gold, Playbook = violet,
+   draft duels = orange, feature guide = its existing per-feature accent. */
+html[data-scope-palette="stats"] body .st-hero,
+html[data-scope-palette="features"] body .featureHero {
+  background:linear-gradient(125deg,#443522,#211d29 64%);
+  border-color:var(--pop-gold);
+}
+html[data-scope-palette="stats"] body .st-card {background:#302b22;border-color:#a38551;}
+html[data-scope-palette="features"] body .featureCard {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent,#65f2de) 17%,#151821),#191a25 78%);
+  border-color:var(--accent,var(--pop-teal));
+}
+html[data-scope-palette="playbook"] body .hero {
+  background:linear-gradient(120deg,#352548,#201d2c 65%);
+  border-color:var(--pop-purple);
+}
+html[data-scope-palette="playbook"] body .discover {background:linear-gradient(140deg,#332744,#1c1c29);border-color:#ae84e1;}
+html[data-scope-palette="playbook"] body .card {background:#211e30;border-color:#795d97;}
+html[data-scope-palette="playbook"] body .gm-preview {background:#233a30;border-color:#78b18c;}
+html[data-scope-palette="playbook"] body .gm-kpi {background:#2e3b2a;border-color:#80ae69;}
+html[data-scope-palette="playbook"] body .pbTournamentRound .card {border-top-color:var(--pop-gold);}
+html[data-scope-palette="playbook"] body .pbTournamentRound h3 {color:var(--pop-gold);}
+html[data-scope-palette="draft-duel"] body .duel-hero {background:linear-gradient(125deg,#553221,#261f29);border-color:var(--pop-orange);}
+html[data-scope-palette="draft-duel"] body .duel-roster {background:linear-gradient(145deg,#3c2922,#211e28);border-color:#c08c55;}
+html[data-scope-palette="draft-duel"] body .duel-winner {border-color:var(--pop-gold);}
+html[data-scope-palette="standings"] body main h2 {color:var(--pop-gold);}
