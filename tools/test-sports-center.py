@@ -83,6 +83,7 @@ with sync_playwright() as p:
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
     page.get_by_role('button',name='☆ Follow player').click()
     page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeCompetitionTokenV1','b'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
+    page.context.grant_permissions(['notifications'],origin=base)
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
     page.get_by_text('Jordan McLaughlin',exact=True).wait_for()
@@ -98,7 +99,6 @@ with sync_playwright() as p:
     page.get_by_text('Spurs report: team news',exact=True).wait_for()
     page.get_by_role('button',name='Mark all read').click()
     assert page.locator('.sc-exp-unread').count()==0
-    page.context.grant_permissions(['notifications'])
     page.get_by_role('button',name='Enable browser alerts').click()
     page.get_by_role('button',name='Disable browser alerts').wait_for()
     page.get_by_role('button',name='Disable browser alerts').click()
