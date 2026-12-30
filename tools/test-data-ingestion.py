@@ -1,7 +1,7 @@
 """Focused regression tests; no network or production writes."""
 import unittest
 from refresh_board import add_source, norm, checked_note
-from check_rosters import read_sheet
+from check_rosters import read_sheet, contract_review, membership_review
 
 class Consensus(unittest.TestCase):
     def setUp(self):
@@ -61,6 +61,32 @@ class SalarySheet(unittest.TestCase):
     def test_wrong_season_rejected(self):
         with self.assertRaisesRegex(ValueError,'Wrong season'):
             read_sheet(self.sheet().replace('2026-27','2025-26'))
+
+class ReviewDiagnostics(unittest.TestCase):
+    def test_special_changes_all_reported_without_mutation(self):
+        import copy
+        years=['3000000','P4000000','RFA','','','']
+        book=[['BOS','Test Player','G','5']+years,
+              ['BOS','Second Player','F','9']+years,
+              ['NYK','Plain Player','C','1']+years]
+        current={'Test Player':('BOS','G','5'),'Second Player':('NYK','F','9'),'Plain Player':('NYK','C','1')}
+        updated=['3000000','5000000','P6000000','UFA','','']
+        sheets={'BOS':([],0,{'testplayer':updated}),
+                'NYK':([],0,{'secondplayer':years,'plainplayer':updated})}
+        before=copy.deepcopy((book,current,sheets))
+        issues=contract_review(book,current,sheets,{'Test Player','Second Player'})
+        self.assertEqual(len(issues),2)
+        self.assertIn("saved BOS",issues[0])
+        self.assertIn("5000000",issues[0])
+        self.assertIn("source NYK",issues[1])
+        self.assertEqual((book,current,sheets),before)
+        self.assertEqual(contract_review(book,current,sheets,set()),[])
+    def test_membership_reports_both_sides_and_duplicate_keys(self):
+        self.assertIsNone(membership_review('BOS',['one'],{'one':[]}))
+        msg=membership_review('BOS',['one','two'],{'one':[],'three':[]})
+        self.assertIn("['two']",msg)
+        self.assertIn("['three']",msg)
+        self.assertIsNotNone(membership_review('BOS',['one','one'],{'one':[]}))
 
 if __name__=='__main__':
     unittest.main()

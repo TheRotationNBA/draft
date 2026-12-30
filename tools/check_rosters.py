@@ -11,6 +11,27 @@ def canonical(n):
             'yanghansen':'hansenyang','svimykhailiuk':'sviatoslavmykhailiuk','yanickonanniederhauser':'yanicniederhauser',
             'camchristie':'cameronchristie','davidjonesgarcia':'davidjones'}.get(key,key)
 
+def contract_review(book, current, sheets, special):
+    """Report every special-contract discrepancy before writing any rows."""
+    issues = []
+    for row in book:
+        name = row[1]
+        if name not in special:
+            continue
+        team = current[name][0]
+        years = sheets[team][2][canonical(name)]
+        if years != row[4:] or team != row[0]:
+            issues.append(f'{name}: saved {row[0]} {row[4:]!r}; source {team} {years!r}')
+    return issues
+
+def membership_review(team, names, players):
+    """Return exact discrepancies, using canonical keys rather than guesses."""
+    missing = sorted(set(names) - set(players))
+    extra = sorted(set(players) - set(names))
+    if not missing and not extra and len(names) == len(players):
+        return None
+    return f'{team}: missing salary rows {missing!r}; unmatched salary rows {extra!r}; roster {len(names)}, contracts {len(players)}'
+
 def clean(x):
     return ' '.join(markup.unescape(re.sub('<[^>]+>', '', x)).split())
 
@@ -102,7 +123,7 @@ def main():
         for player in data['athletes']:
             old=names.get(canonical(player['displayName']))
             if old is None:
-                print(f'::warning::{code} has an additional ESPN listing. No addition without a matching NBA record and salary sheet.')
+                print(f'::warning::{code} has an additional ESPN listing: {ascii(player["displayName"])}. No addition without a matching NBA record and salary sheet.')
                 continue
             matched.append((old[1],(code,old[2],old[3])))
         return matched
@@ -178,10 +199,21 @@ def main():
         raise SystemExit('Review unusually large transaction batch.')
     special=set(json.loads(html.split('const bonusContracts=new Map(Object.entries(')[1].split('))')[0]))
     special.update(json.loads(html.split('const partialBase=new Map(Object.entries(')[1].split('))')[0]))
-    for team,(amounts,flag,players) in sheets.items():
+    membership_issues=[]
+    for team,(_,_,players) in sheets.items():
         names=[canonical(n) for n,(t,_,_) in current.items() if t==team]
-        if set(names)!=set(players) or len(names)!=len(players):
-            raise ValueError(f'{team} roster and contracts disagree')
+        issue=membership_review(team,names,players)
+        if issue: membership_issues.append(issue)
+    if membership_issues:
+        for issue in membership_issues:
+            print('::error::Roster and contracts disagree: '+issue)
+        raise SystemExit(f'{len(membership_issues)} team memberships require review; existing payroll unchanged.')
+    special_issues=contract_review(book,current,sheets,special)
+    if special_issues:
+        for issue in special_issues:
+            print('::error::Special salary allocation review: '+issue)
+        raise SystemExit(f'{len(special_issues)} special salary terms need new allocation checks; existing payroll unchanged.')
+    for team,(amounts,flag,players) in sheets.items():
         total=sum(int(v[0].lstrip('PT')) for v in players.values())
         if amounts[0]+amounts[1]!=164961000 or total>amounts[0]+5000000 or not 60000000<amounts[0]<450000000:
             raise ValueError(f'{team} cap reconciliation failed')
@@ -193,8 +225,6 @@ def main():
         if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
             raise ValueError('Invalid roster metadata')
         years=sheets[team][2][canonical(row[1])]
-        if row[1] in special and (years!=row[4:] or team!=row[0]):
-            raise SystemExit('Special salary terms need a new allocation check for '+row[1])
         row[0]=team
         row[2:]=[pos,num]+years
     def encode(o):return json.dumps(o,ensure_ascii=False,separators=(',',':'))
