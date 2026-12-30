@@ -1,7 +1,7 @@
 """Focused regression tests; no network or production writes."""
 import unittest
 from refresh_board import add_source, norm, checked_note
-from check_rosters import read_sheet, contract_review, membership_review
+from check_rosters import read_sheet, contract_review, membership_review, tracked_special_hold, mark_roster_status, report_roster_state, TRACKED_SPECIAL_REVIEW
 
 class Consensus(unittest.TestCase):
     def setUp(self):
@@ -88,5 +88,54 @@ class ReviewDiagnostics(unittest.TestCase):
         self.assertIn("['three']",msg)
         self.assertIsNotNone(membership_review('BOS',['one','one'],{'one':[]}))
 
+class TrackedReview(unittest.TestCase):
+    def issues(self):
+        return [
+            f'{name}: saved {old_team} {old_years!r}; source {new_team} {new_years!r}'
+            for name,(old_team,old_years,new_team,new_years) in TRACKED_SPECIAL_REVIEW.items()
+        ]
+    def test_only_exact_known_discrepancies_are_temporary_holds(self):
+        from datetime import date
+        issues=self.issues()
+        self.assertTrue(tracked_special_hold(issues,date(2026,12,30)))
+        self.assertTrue(tracked_special_hold(issues[:1],date(2027,1,3)))
+        self.assertFalse(tracked_special_hold(issues,date(2027,1,4)))
+        self.assertFalse(tracked_special_hold(issues,date(2026,12,29)))
+        self.assertFalse(tracked_special_hold([],date(2026,12,30)))
+        self.assertFalse(tracked_special_hold(issues+[issues[0]],date(2026,12,30)))
+        self.assertFalse(tracked_special_hold(issues+['New player change'],date(2026,12,30)))
+        self.assertFalse(tracked_special_hold([issues[0].replace('60892857','60892858')],date(2026,12,30)))
+        self.assertFalse(tracked_special_hold([issues[1].replace('source WAS','source BOS')],date(2026,12,30)))
+    def test_hold_status_does_not_rewrite_player_data_and_is_idempotent(self):
+        from datetime import date
+        import re
+        source='<p>Last verified contract snapshot</p><details><summary>Contract data · 2026–27</summary></details><script>const clubs={"GSW":1},book=[["GSW","Draymond Green","27678571"]];const existingCaps={GSW:1};</script>'
+        held=mark_roster_status(source,date(2026,12,30),'held')
+        self.assertIn('refresh on hold',held)
+        self.assertIn('last verified payroll remains in use',held)
+        self.assertEqual(re.sub(r'<p id="rosterDataStatus" role="status">.*?</p>','',held),source)
+        self.assertEqual(held,mark_roster_status(held,date(2026,12,30),'held'))
+        verified=mark_roster_status(held,date(2027,1,1),'verified')
+        self.assertEqual(verified.count('id="rosterDataStatus"'),1)
+        self.assertIn('refresh verified',verified)
+        self.assertNotIn('refresh on hold',verified)
+        with self.assertRaises(ValueError):
+            mark_roster_status('<p>Unknown template</p>',date(2026,12,30),'held')
+        with self.assertRaises(ValueError):
+            mark_roster_status(held+held,date(2026,12,30),'held')
+    def test_held_workflow_output_is_not_verified(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            output=Path(tmp)/'output'
+            summary=Path(tmp)/'summary'
+            with patch.dict('os.environ',{'GITHUB_OUTPUT':str(output),'GITHUB_STEP_SUMMARY':str(summary)}):
+                report_roster_state('held')
+            self.assertEqual(output.read_text(),'roster_status=held\n')
+            self.assertIn('NOT REFRESHED',summary.read_text())
+            self.assertNotIn('payroll: VERIFIED',summary.read_text())
+
 if __name__=='__main__':
     unittest.main()
+

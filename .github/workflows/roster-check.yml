@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test data review safeguards
+        run: python3 tools/test-data-ingestion.py
       - name: Check five boards and update verified ranks
         id: rankings
         continue-on-error: true
@@ -29,18 +31,22 @@ jobs:
       - name: Check NBA team rosters and salary sheets
         id: rosters
         continue-on-error: true
-        run: python3 tools/check_rosters.py --apply
+        run: python3 tools/check_rosters.py --apply --allow-tracked-hold
       - run: node --test tests/simulator.test.cjs
       - name: Publish validated data changes
         id: publish
-        run: python3 tools/publish_snapshot.py index.html 'Refresh verified Rotation data'
+        run: python3 tools/publish_snapshot.py index.html 'Refresh validated Rotation data and roster review status'
       - name: Request GitHub Pages rebuild
         if: steps.publish.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report unresolved NBA payroll review
+        if: steps.rosters.outputs.roster_status == 'held'
+        run: echo '::warning::NBA payroll is on a documented review hold; this run did not refresh player or cap data. Any new discrepancies will still fail the workflow.'
       - name: Flag incomplete checks
         if: steps.rankings.outcome == 'failure' || steps.rosters.outcome == 'failure'
         run: |
           echo "::error::An incomplete source or changed player identity needs review. See the corresponding check."
           exit 1
+

@@ -2,6 +2,8 @@
 import re
 import html as markup
 import unicodedata
+from datetime import date, datetime, timezone
+import os
 
 def canonical(n):
     key = re.sub('[^a-z]', '', unicodedata.normalize('NFD',n.lower()))
@@ -23,6 +25,76 @@ def contract_review(book, current, sheets, special):
         if years != row[4:] or team != row[0]:
             issues.append(f'{name}: saved {row[0]} {row[4:]!r}; source {team} {years!r}')
     return issues
+
+# These exact source contradictions were independently reviewed on Dec 30.
+# SalarySwish labels Towns' new deal unconfirmed; reporting identifies a final-year
+# option. The Warriors/Wizards transaction was still awaiting league approval.
+# Do not change the saved option, move a player, or partially publish any payroll.
+# https://www.salaryswish.com/players/karl-anthony-towns
+# https://basketball.realgm.com/wiretap/289114/Karl-Anthony-Towns-Extension-Starts-At-Lowest-Salary-For-Next-Season
+# https://www.cbsnews.com/sanfrancisco/news/warriors-wizards-trade-anthony-davis-draymond-green/
+TRACKED_SPECIAL_REVIEW = {
+    'Karl-Anthony Towns': (
+        'NYK', ['57078728','49107143','53035714','56964286','P60892857','UFA'],
+        'NYK', ['57078728','49107143','53035714','56964286','60892857','UFA']),
+    'Draymond Green': (
+        'GSW', ['27678571','UFA','','','',''],
+        'WAS', ['27678571','UFA','','','','']),
+}
+REVIEW_START = date(2026,12,30)
+REVIEW_END = date(2027,1,3)
+
+def tracked_special_hold(issues, checked):
+    """A short-lived known hold, not a reconciliation or a change to eligibility.
+
+    Any unexpected detail, extra issue, empty list, or expired review is a failure.
+    This is opt-in in the scheduled production workflow; preflight stays strict.
+    """
+    expected = {
+        f'{name}: saved {old_team} {old_years!r}; source {new_team} {new_years!r}'
+        for name,(old_team,old_years,new_team,new_years) in TRACKED_SPECIAL_REVIEW.items()
+    }
+    return (REVIEW_START <= checked <= REVIEW_END and bool(issues)
+            and len(set(issues)) == len(issues) and set(issues) <= expected)
+
+def mark_roster_status(source, checked, state):
+    """Only update the visitor-facing review label; do not edit any roster data."""
+    if state not in ('held','verified') or type(checked) is not date:
+        raise ValueError('Invalid roster review state')
+    stamp = checked.strftime('%b %d, %Y').replace(' 0',' ')
+    text = (
+        '<strong>NBA roster and salary refresh on hold.</strong> '
+        'Last checked '+stamp+' (UTC). The last verified payroll remains in use; '
+        'reported transactions and disputed contract terms are not applied until reconciled.'
+        if state == 'held' else
+        '<strong>NBA roster and salary refresh verified.</strong> '
+        'All team salary sheets and modeled roster memberships reconciled '+stamp+' (UTC). '
+        'Future transactions and contracts may change.'
+    )
+    paragraph='<p id="rosterDataStatus" role="status">'+text+' <a href="https://github.com/TheRotationNBA/draft/actions/workflows/roster-check.yml" target="_blank" rel="noopener">Data review history</a>.</p>'
+    pattern=r'<p id="rosterDataStatus" role="status">.*?</p>'
+    marker='<details><summary>Contract data · 2026–27</summary>'
+    matches=list(re.finditer(pattern,source,flags=re.S))
+    if len(matches)>1 or (not matches and source.count(marker)!=1):
+        raise ValueError('NBA roster review label marker is missing or duplicated')
+    if matches:
+        return re.sub(pattern,lambda _:paragraph,source,count=1,flags=re.S)
+    return source.replace(marker,paragraph+marker,1)
+
+def report_roster_state(state):
+    if state not in ('held','verified'):
+        raise ValueError('Invalid roster review state')
+    output=os.environ.get('GITHUB_OUTPUT')
+    if output:
+        with open(output,'a',encoding='utf-8') as f:
+            f.write('roster_status='+state+'\n')
+    summary=os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        with open(summary,'a',encoding='utf-8') as f:
+            if state=='held':
+                f.write('## NBA payroll: HELD — NOT REFRESHED\nLast verified payroll retained. The known special-contract source disagreements are unresolved; no roster, player-option, cap or eligibility data was published. The scheduled check will retry sources; new discrepancies or an expired review fail the workflow.\n')
+            else:
+                f.write('## NBA payroll: VERIFIED\nAll 30 team salary sheets and modeled roster memberships reconciled.\n')
 
 def membership_review(team, names, players):
     """Return exact discrepancies, using canonical keys rather than guesses."""
@@ -86,6 +158,8 @@ def main():
     parser.add_argument("--cache", type=Path, help="Read local NBA team pages named by team code")
     parser.add_argument("--apply", action="store_true", help="Refresh reconciled rosters and salaries")
     parser.add_argument('--espn',action='store_true',help='Use ESPN for membership and retain verified player metadata')
+    parser.add_argument('--allow-tracked-hold',action='store_true',help='Scheduled production only: publish a dated hold notice without modifying payroll when all special discrepancies exactly match the active reviewed hold')
+
     args = parser.parse_args()
     page = Path("index.html")
     html = page.read_text(encoding="utf-8")
@@ -175,7 +249,6 @@ def main():
     # ESPN may lag the verified Hepburn signing. Only retain him when the
     # current Utah salary sheet agrees during this short review window.
     # https://www.nba.com/jazz/news/utah-jazz-sign-chucky-hepburn-to-two-way-contract
-    from datetime import date, datetime, timezone
     today=datetime.now(timezone.utc).date()
     if reader is alternate and today <= date(2027,1,4):
         name,code='Chucky Hepburn','UTA'
@@ -208,11 +281,6 @@ def main():
         for issue in membership_issues:
             print('::error::Roster and contracts disagree: '+issue)
         raise SystemExit(f'{len(membership_issues)} team memberships require review; existing payroll unchanged.')
-    special_issues=contract_review(book,current,sheets,special)
-    if special_issues:
-        for issue in special_issues:
-            print('::error::Special salary allocation review: '+issue)
-        raise SystemExit(f'{len(special_issues)} special salary terms need new allocation checks; existing payroll unchanged.')
     for team,(amounts,flag,players) in sheets.items():
         total=sum(int(v[0].lstrip('PT')) for v in players.values())
         if amounts[0]+amounts[1]!=164961000 or total>amounts[0]+5000000 or not 60000000<amounts[0]<450000000:
@@ -220,6 +288,26 @@ def main():
         clubs[team][3:5]=[amounts,total]
         if flag:hard[team]=flag
         else:hard.pop(team,None)
+    # Validate all team caps and roster metadata before allowing any tracked hold.
+    for name,(team,pos,num) in current.items():
+        if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
+            raise ValueError('Invalid roster metadata')
+    special_issues=contract_review(book,current,sheets,special)
+    if special_issues:
+        if args.apply and args.allow_tracked_hold and tracked_special_hold(special_issues,today):
+            for issue in special_issues:
+                print('::warning::Tracked, unresolved special salary review: '+issue)
+            # This only inserts/replaces one dated notice; the book, clubs and hard-cap
+            # variables in the input HTML are untouched. No model payroll is written.
+            held=mark_roster_status(html,today,'held')
+            if held!=html:
+                page.write_text(held,encoding='utf-8')
+            report_roster_state('held')
+            print('KNOWN HOLD: NBA payroll NOT REFRESHED. Last verified data retained.')
+            return
+        for issue in special_issues:
+            print('::error::Special salary allocation review: '+issue)
+        raise SystemExit(f'{len(special_issues)} special salary terms need new allocation checks; existing payroll unchanged.')
     for row in book:
         team,pos,num=current[row[1]]
         if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
@@ -231,6 +319,9 @@ def main():
     updated=html.replace(',book='+raw,',book='+encode(book),1).replace('const clubs='+rawclubs,'const clubs='+encode(clubs),1)
     updated=updated.replace('const existingCaps='+rawhard,'const existingCaps={'+','.join(f'{k}:{v}' for k,v in hard.items())+'}',1)
     print(f'{len(book)} active players and {len(clubs)} team sheets reconciled.')
+    if args.apply:
+        updated=mark_roster_status(updated,today,'verified')
+        report_roster_state('verified')
     if updated==html:
         print('No updates required.')
     elif args.apply:
@@ -239,3 +330,4 @@ def main():
 
 if __name__=='__main__':
     main()
+
