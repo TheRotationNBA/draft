@@ -10,10 +10,10 @@ const url=(view,league='NBA',extra={})=>'./sports-center.html?'+new URLSearchPar
 const statUrl=(league,stat)=>'./stats.html?'+new URLSearchParams({league,view:'season',...(stat?{stat}:{})});
 const photo=(src,alt='',cls='')=>{let i=E('img','',cls);i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';i.onerror=()=>{i.hidden=true};return i};
 const date=x=>Number.isFinite(Date.parse(x))?new Date(x).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'}):'Date unavailable';
-const nav=home.querySelector('.scopeTop .links');if(nav&&!nav.querySelector('a[href*="sports-center.html"]'))nav.append(a('Sports Center',url('teams'),'fsMediaNav'));
+const nav=home.querySelector('.scopeTop .links');if(nav&&!nav.querySelector('a[href*="sports-center.html"]'))nav.append(a('Full Scope HQ',url('teams'),'fsMediaNav'));
 const arena=home.querySelector('.arena.scopeHeroFirst')||home.querySelector('.arena');if(!arena)return;
-const panel=E('section','','fsMedia');panel.id='sports-hq';panel.setAttribute('aria-label','Sports headquarters');
-const head=put(E('div','','fsMediaHead'),E('div','THE FULL SCOPE · SPORTS CENTER','fsMediaEyebrow'),E('h2','Sports headquarters'),a('Explore all teams ↗',url('teams'),'fsMediaAction'));panel.append(head);
+const panel=E('section','','fsMedia');panel.id='sports-hq';panel.setAttribute('aria-label','The Full Scope HQ');
+const head=put(E('div','','fsMediaHead'),E('div','NBA · NFL','fsMediaEyebrow'),E('h2','The Full Scope HQ'),a('Explore all teams ↗',url('teams'),'fsMediaAction'));panel.append(head);
 const search=E('input','','fsMediaSearch');search.type='search';search.placeholder='Find an NBA or NFL team';search.setAttribute('aria-label','Find a franchise');const matches=E('div','','fsMediaMatches');matches.hidden=true;
 const quick=put(E('nav','','fsMediaQuick'),b('Top stories',()=>document.getElementById('fs-top-stories')?.scrollIntoView({block:'start'})),b('Season leaders',()=>document.getElementById('fs-season-leaders')?.scrollIntoView({block:'start'})),a('Game day',url('gameday')),a('Franchise history',url('history')),a('My Full Scope',url('my')),a('Subscribe','https://thefullscope.substack.com/subscribe','fsMediaSubscribe',true));
 panel.append(put(E('div','','fsMediaUtilities'),quick,put(E('div','','fsMediaSearchWrap'),search,matches)));
