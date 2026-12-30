@@ -50,7 +50,7 @@ $('gate').onsubmit=e=>{
  if(invite){
   if(data.password!==$('confirmPw').value)throw Error('The passwords do not match.')
   await call('activate',{...data,invite});invite=null
-  $('intro').textContent='Password saved. Sign in with the new password.';$('again').hidden=true;$('login').textContent='Sign in';$('welcome').textContent='Control Center'
+  $('intro').textContent='Password saved. Sign in with the new password.';$('again').hidden=true;$('login').textContent='Sign in';$('welcome').textContent='The Full Scope Media Studio'
  }
  session=await send('/auth/v1/token?grant_type=password',data)
  await load();$('gate').reset();$('gate').hidden=true;$('out').hidden=false;$('desk').hidden=false;library()

@@ -7,15 +7,37 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
+locker={}
+award_vote=None
 def feed(route):
+    global award_vote
     url=route.request.url
     obj=None
     if '/functions/v1/scope-playbook' in url:
         assert route.request.post_data_json.get('token')=='b'*64
-        obj={'weekly':41,'score':139,'entries':5,'predictions':8}
+        payload=route.request.post_data_json
+        if payload.get('op')=='vote':
+            assert payload['payload']['id']==123 and payload['payload']['choice']==0
+            award_vote=0
+            obj={'ok':True}
+        else: obj={'weekly':41,'score':139,'entries':5,'predictions':8,'cards':[{'id':123,'kind':'Awards','title':'Fixture award ballot','body':'Choose your player','choices':['Fixture Player A','Fixture Player B'],'closed':False,'resolved':None,'vote':award_vote,'counts':{'0':3+(award_vote==0),'1':2}}]}
     elif '/functions/v1/scope-competition' in url:
         assert route.request.post_data_json.get('token')=='b'*64
         obj={'leaders':[{'code':'FixtureOther','points':99,'mine':False},{'code':'FixtureMine','points':41,'mine':True}]}
+    elif '/rpc/rotation_sync' in url:
+        data=route.request.post_data_json
+        assert re.fullmatch(r'[a-f0-9]{64}',data['access_key'])
+        if 'body' in data:
+            assert re.fullmatch(r'[A-Za-z0-9+/=]+',data['body'])
+            current=locker.get(data['access_key'])
+            assert data['expected']==(current['rev'] if current else 0)
+            locker[data['access_key']]={'body':data['body'],'rev':data['expected']+1}
+        obj=locker.get(data['access_key'])
+    elif '/rpc/rotation_remove' in url:
+        data=route.request.post_data_json
+        current=locker.get(data['access_key'])
+        obj=bool(current and current['rev']==data['expected'])
+        if obj: del locker[data['access_key']]
     elif 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}]
     elif 'scope_home' in url:
         assert route.request.post_data_json.get('secret')=='a'*64
@@ -37,7 +59,7 @@ def feed(route):
         obj={'athletes':[{'position':'Guard','items':[{'id':'99999','displayName':'Jordan McLaughlin','position':{'abbreviation':'G'},'jersey':'0','age':30,'displayHeight':'6 ft 0 in','headshot':{'href':'https://a.espncdn.com/i/headshots/nba/players/full/99999.png'}}]}]} if '/nba/' in url else {'athletes':[{'id':'4362890','displayName':'Ben Brown','position':{'abbreviation':'C'},'jersey':'66','age':28}]}
     elif '/teams/24/schedule' in url:
         obj={'events':[{'id':'12345','date':'2026-12-28T23:00:00Z','competitions':[{'competitors':[{'homeAway':'away','team':{'abbreviation':'SA' if '/nba/' in url else 'NE','id':'24'},'score':{'value':102}},{'homeAway':'home','team':{'abbreviation':'BOS' if '/nba/' in url else 'BUF','id':'2'},'score':{'value':100}}],'status':{'type':{'state':'post','completed':True,'shortDetail':'Final'}}}]}]}
-    if obj is not None: route.fulfill(json=obj,headers={'access-control-allow-origin':'*'})
+    if obj is not None or '/rpc/rotation_sync' in url: route.fulfill(json=obj,headers={'access-control-allow-origin':'*'})
     elif route.request.resource_type=='image': route.fulfill(status=200,content_type='image/svg+xml',body='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="30" fill="#4bddd0"/></svg>')
     else: route.abort()
 with sync_playwright() as p:
@@ -48,7 +70,7 @@ with sync_playwright() as p:
     page.route('https://**/*',feed)
     def visit(path):
         page.goto(base+'/'+path,wait_until='domcontentloaded')
-        page.locator('.sc-hero h1').filter(has_not_text='The Full Scope HQ').wait_for()
+        page.locator('.sc-hero h1').filter(has_not_text=re.compile(r'^The Full Scope HQ$')).wait_for()
     visit('sports-center.html?view=teams&league=NBA')
     assert page.title()=='The Full Scope HQ | NBA & NFL'
     assert page.locator('.sc-brand span').inner_text()=='SPORTS HQ'
@@ -83,6 +105,8 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='Jordan McLaughlin',exact=True).wait_for()
     page.get_by_role('table',name='Career Regular Season Averages').wait_for()
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
+    assert page.get_by_label('Player trend statistic').is_visible()
+    assert page.locator('.sc-hq-chart-row').count()==1
     page.get_by_role('button',name='☆ Follow player').click()
     page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeCompetitionTokenV1','b'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
     # Headless CI does not offer a reliable OS notification service. Exercise
@@ -209,8 +233,67 @@ with sync_playwright() as p:
     assert 'SAS' in page.locator('#sc-schedule .sc-game').inner_text()
     assert 'BOS' in page.locator('#sc-schedule .sc-game').inner_text()
     page.locator('#sc-schedule').get_by_role('button',name='Box score',exact=True).wait_for()
+    visit('sports-center.html?view=scope360&league=NBA')
+    page.locator('.sc-game').first.wait_for()
+    assert page.locator('.sc-game').count()==2
+    page.get_by_role('checkbox',name='Followed teams only').check()
+    assert page.locator('.sc-game').count()==1
+    page.get_by_role('button',name='Previous day').click()
+    page.get_by_text('No games reported for this date.').wait_for()
+    page.get_by_role('button',name='Today',exact=True).click()
+    page.locator('.sc-game').first.wait_for()
     page.unroute('https://**/*',scoreboard_fallback)
     page.route('https://**/*',feed)
+    visit('sports-center.html?view=explore&league=NBA')
+    assert page.locator('.sc-hq-tile').count()==9
+    visit('sports-center.html?view=warroom&league=NBA&team=SAS')
+    page.get_by_label('Franchise plan').fill('Fixture rebuild')
+    page.get_by_role('button',name='Save plan').click()
+    page.get_by_text('Franchise plan saved to this device.').wait_for()
+    page.get_by_label('Wins so far').fill('20')
+    page.get_by_label('Games remaining').fill('42')
+    page.get_by_label('Target wins').fill('45')
+    page.get_by_text('25 wins needed in 42 remaining games',exact=False).wait_for()
+    visit('sports-center.html?view=vault&league=NBA')
+    page.get_by_role('searchbox',name='Search history').fill('Tim Duncan')
+    page.get_by_text('Tim Duncan',exact=True).first.wait_for()
+    assert page.locator('.sc-hq-archive').count()>=1
+    visit('sports-center.html?view=awards&league=NBA')
+    page.get_by_role('heading',name='Fixture award ballot').wait_for()
+    page.get_by_role('button',name='Vote for Fixture Player A').click()
+    page.get_by_text('4 votes · Your vote',exact=True).wait_for()
+    assert page.get_by_role('button',name='Vote for Fixture Player A').is_disabled()
+    visit('sports-center.html?view=daily&league=NBA')
+    page.get_by_text('Spurs report: team news',exact=True).wait_for()
+    visit('sports-center.html?view=ask&league=NBA')
+    page.get_by_text('Enter a question to begin.').wait_for()
+    page.get_by_role('searchbox',name='Sports question').fill('Spurs record')
+    page.get_by_role('button',name='Look up stats').click()
+    page.get_by_role('heading',name='Team record and league rank').wait_for()
+    assert page.locator('.sc-hq-leader').get_by_text('San Antonio Spurs',exact=True).is_visible()
+    visit('sports-center.html?view=sync&league=NBA')
+    page.get_by_role('button',name='Create encrypted sync code').click()
+    page.get_by_text('Encrypted cloud version 1 created.',exact=False).wait_for()
+    code=page.get_by_label('Private HQ sync code').input_value()
+    assert code.startswith('HQ-') and len(code)==46
+    page.get_by_role('button',name='Disconnect',exact=True).click()
+    page.evaluate("localStorage.setItem('scopeSportsPrefs',JSON.stringify({teams:['NFL:NE']}))")
+    page.get_by_label('Private HQ sync code').fill(code)
+    page.get_by_role('button',name='Connect and preview').click()
+    page.get_by_role('heading',name='Cloud preference preview').wait_for()
+    page.get_by_role('button',name='Restore to this device').click()
+    page.get_by_text('Dashboard preferences restored.',exact=False).wait_for()
+    assert page.evaluate("JSON.parse(localStorage.getItem('scopeSportsPrefs')).teams.includes('NBA:SAS')")
+    assert page.evaluate("localStorage.getItem('scopeManager')")== 'a'*64
+    assert page.evaluate("localStorage.getItem('scopeCompetitionTokenV1')")== 'b'*64
+    page.get_by_role('button',name='Save changes to cloud').click()
+    page.get_by_text('Encrypted cloud version 2 saved.').wait_for()
+    for v in ['explore','scope360','warroom','vault','awards','daily','ask','sync','community','media']:
+        visit('sports-center.html?view='+v+'&league=NBA')
+        for width in [320,390,1440]:
+            page.set_viewport_size({'width':width,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(v,width)
+    page.set_viewport_size({'width':390,'height':844})
     # Offline feed must still show the full published snapshot.
     page.unroute('https://**/*',feed)
     page.route('https://**/*',lambda r:r.abort())
