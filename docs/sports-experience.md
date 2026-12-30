@@ -1,9 +1,9 @@
 # Sports experience rollout
 - Sports Center provides team comparisons, same-season player comparisons, local depth-chart planning, Game Day, prospect watchlists, a source-backed Analysis Desk, and Nick's editorial destination.
 - The dashboard uses browser-local follow/alert choices and read/unread state. It shows actual membership from the existing private fantasy manager RPC only when the browser already has a valid manager identity. It never prints or transmits that identity to Gemini. Fantasy recovery and profile access remain existing features.
-- Browser dashboard alerts refresh upon opening, manual refresh, and while visible. They are not email or background push. Reported headlines and published transactions are marked separately. Schedule preview is restricted to eight followed franchises to avoid excessive requests.
+- Browser dashboard alerts refresh upon opening, manual refresh, and while visible. The optional browser-notification toggle requires visitor consent and only reports new items while the dashboard is open. These are not email or background push. Reported headlines and published transactions are marked separately. Schedule preview is restricted to eight followed franchises to avoid excessive requests.
 - Draft prospect rankings are the published Playbook board rather than an invented live ranking. Watchlists are local.
-- Analysis cards calculate team comparisons and show reported player leaders. They are not AI-generated. A genuine Gemini briefing appears only with an explicitly reviewed and published `ai-brief.json`.
+- Analysis cards calculate team comparisons and show reported player leaders. They are not AI-generated. The dated ChatGPT-assisted briefing is generated from the published ESPN snapshot, fact-checked and clearly attributed as AI assistance, not Nick's editorial writing. A genuine Gemini briefing appears only with an explicitly reviewed and published `ai-brief.json`.
 
 ## Gemini: optional free-tier activation
 1. Use Google AI Studio (https://aistudio.google.com/apikey) to verify free API eligibility on the intended account and create a dedicated API key. Do not enable billing for the free-only rollout. Workspace Gemini access does not itself supply an API key.
