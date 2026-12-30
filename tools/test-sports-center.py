@@ -52,11 +52,11 @@ def feed(route):
     elif '/athletes/88888/stats' in url:
         obj={'categories':[{'name':'averages','displayName':'Regular Season Averages','names':['avgPoints'],'labels':['PTS'],'displayNames':['Points Per Game'],'statistics':[{'teamId':'2','teamSlug':'boston-celtics','season':{'year':2027,'displayName':'2026-27'},'stats':['22.0']}],'totals':['18.0']}]}
     elif '/teams/bos/roster' in url:
-        obj={'athletes':[{'id':'88888','displayName':'Fixture Boston Guard','position':{'abbreviation':'G'}}]}
+        obj={'athletes':[{'id':'88888','displayName':'Derrick White','position':{'abbreviation':'G'}}]}
     elif '/athletes/99999/stats' in url:
         obj={'categories':[{'name':'averages','displayName':'Regular Season Averages','names':['avgPoints'],'labels':['PTS'],'displayNames':['Points Per Game'],'statistics':[{'teamId':'24','teamSlug':'san-antonio-spurs','season':{'year':2027,'displayName':'2026-27'},'stats':['17.5']}],'totals':['12.4']}]}
     elif '/teams/24/roster' in url:
-        obj={'athletes':[{'position':'Guard','items':[{'id':'99999','displayName':'Jordan McLaughlin','position':{'abbreviation':'G'},'jersey':'0','age':30,'displayHeight':'6 ft 0 in','headshot':{'href':'https://a.espncdn.com/i/headshots/nba/players/full/99999.png'}}]}]} if '/nba/' in url else {'athletes':[{'id':'4362890','displayName':'Ben Brown','position':{'abbreviation':'C'},'jersey':'66','age':28}]}
+        obj={'athletes':[{'position':'Guard','items':[{'id':'99999','displayName':'Jordan McLaughlin','position':{'abbreviation':'G'},'jersey':'0','age':30,'displayHeight':'6 ft 0 in','headshot':{'href':'https://a.espncdn.com/i/headshots/nba/players/full/99999.png'}},{'id':'98765','displayName':'Unverified Roster Addition','position':{'abbreviation':'G'}}]}]} if '/nba/' in url else {'athletes':[{'id':'4362890','displayName':'Ben Brown','position':{'abbreviation':'C'},'jersey':'66','age':28}]}
     elif '/teams/24/schedule' in url:
         obj={'events':[{'id':'12345','date':'2026-12-28T23:00:00Z','competitions':[{'competitors':[{'homeAway':'away','team':{'abbreviation':'SA' if '/nba/' in url else 'NE','id':'24'},'score':{'value':102}},{'homeAway':'home','team':{'abbreviation':'BOS' if '/nba/' in url else 'BUF','id':'2'},'score':{'value':100}}],'status':{'type':{'state':'post','completed':True,'shortDetail':'Final'}}}]}]}
     if obj is not None or '/rpc/rotation_sync' in url: route.fulfill(json=obj,headers={'access-control-allow-origin':'*'})
@@ -81,7 +81,11 @@ with sync_playwright() as p:
     page.get_by_text('ESPN roster retrieved now.',exact=False).wait_for()
     assert page.locator('.sc-hero h1').inner_text()=='San Antonio Spurs'
     assert page.locator('.sc-legend').get_by_text('Tim Duncan',exact=True).count()==1
-    assert page.locator('.sc-player .sc-avatar img').count()==1
+    assert page.locator('#sc-roster .sc-player').count()>10
+    assert page.locator('#sc-roster .sc-player').get_by_text('Unverified Roster Addition',exact=True).count()==0
+    assert page.locator('#sc-roster').get_by_text('Pending verification:',exact=False).count()==1
+    assert page.locator('#sc-roster .sc-player').get_by_text('Victor Wembanyama',exact=True).count()==1
+    assert page.locator('#sc-roster .sc-player').filter(has_text='Jordan McLaughlin').locator('.sc-avatar img').count()==1
     page.locator('#sc-team-stats .sc-season-stat').first.wait_for()
     assert page.locator('#sc-team-stats .sc-season-stat').count()>=10
     assert 'League standing' in page.locator('#sc-team-stats').inner_text()
@@ -101,7 +105,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Box score',exact=True).wait_for()
     page.get_by_role('button',name='☆ Follow team').click()
     page.get_by_role('button',name='★ Following').wait_for()
-    page.locator('.sc-player').click()
+    page.locator('#sc-roster .sc-player').filter(has_text='Jordan McLaughlin').click()
     page.get_by_role('heading',name='Jordan McLaughlin',exact=True).wait_for()
     page.get_by_role('table',name='Career Regular Season Averages').wait_for()
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
@@ -119,6 +123,8 @@ with sync_playwright() as p:
       }
       Object.defineProperty(window,'Notification',{configurable:true,value:TestNotification});
     })()""")
+    visit('sports-center.html?view=player&league=NBA&team=SAS&name=Unverified%20Roster%20Addition&id=98765')
+    page.get_by_role('heading',name='Player not on published roster').wait_for()
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
     page.get_by_text('Jordan McLaughlin',exact=True).wait_for()

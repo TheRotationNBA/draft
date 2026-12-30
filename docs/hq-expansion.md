@@ -14,3 +14,6 @@ Unit tests cover date/filter behavior, exact snapshot lookup, data allowlisting,
 
 ## Feature guide
 All 21 HQ destinations now have individual feature cards, branded marks and stable magazine landing URLs (`features.html?feature=hq-…`). Existing QR URLs and the earlier feature catalog entries remain unchanged. The HQ and guide link to one another. No new model request, staff access, preference or membership action is introduced by the guide.
+
+## Verified roster membership
+Franchise and player pages, depth planning, and comparison selection use the same published roster membership as the simulators. ESPN can enrich matched player details only. Unmatched live listings and absent published members are labeled as feed discrepancies, not transactions; direct links to a non-verified team assignment offer the published profile if known. News remains separate. Never alter confirmed membership or salary ownership based solely on a reported roster feed.
