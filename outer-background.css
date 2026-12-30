@@ -1,0 +1,34 @@
+/* Reversible white outer canvas trial — retain the original dark content and brand palettes. */
+html[data-scope-canvas] {
+  background: #fff;
+  --scope-content-color: #081421;
+  --scope-content-surface: var(--scope-content-color);
+}
+html[data-scope-canvas="nba"] { --scope-content-color: #08090d; }
+html[data-scope-canvas="football"] { --scope-content-color: #050b19; }
+html[data-scope-canvas="hq"] { --scope-content-color: #081621; --scope-content-surface: radial-gradient(ellipse at 70% -20%, #193f50 0%, #081621 50%); }
+html[data-scope-canvas="playbook"] { --scope-content-color: #081321; --scope-content-surface: radial-gradient(ellipse at 0 0, #0d5659aa 0, transparent 45%), radial-gradient(ellipse at 100% 0, #761d4c88, transparent 42%), #081321; }
+html[data-scope-canvas="standings"] { --scope-content-color: #090a0f; }
+html[data-scope-canvas="support"] { --scope-content-color: #090b12; }
+
+/* The canvas alone changes. Keep all existing content panels, text, artwork,
+   gradients, navigation, dialogs and interactive controls in their dark theme. */
+html[data-scope-canvas] body { background: #fff !important; }
+html[data-scope-canvas] body > main { background: var(--scope-content-surface); }
+html[data-scope-canvas] body > footer,
+html[data-scope-canvas="hq"] body > .sc-header,
+html[data-scope-canvas="playbook"] body > .top {
+  background-color: var(--scope-content-color);
+}
+/* Move the original home-page gradient from the outside canvas to the
+   content area, preserving its original four color stops. */
+html[data-scope-canvas="football"] body:has(#home:not([hidden])) > main {
+  background: radial-gradient(ellipse at 2% 0%, #007d7b, transparent 48%),
+    radial-gradient(ellipse at 97% 12%, #9c0a51, transparent 46%),
+    radial-gradient(ellipse at 15% 108%, #a13b06, transparent 44%),
+    linear-gradient(130deg, #03131b, #100a18 58%, #00383d);
+}
+/* Show the white exterior on wide screens without narrowing phones. */
+@media (min-width: 768px) {
+  html[data-scope-canvas] body { padding-inline: clamp(12px, 1.6vw, 24px); }
+}
