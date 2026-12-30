@@ -240,7 +240,7 @@ with sync_playwright() as p:
     assert page.locator('.sc-game').count()==1
     page.get_by_role('button',name='Previous day').click()
     page.get_by_text('No games reported for this date.').wait_for()
-    page.get_by_role('button',name='Today',exact=True).click()
+    page.locator('#sc-content').get_by_role('button',name='Today',exact=True).click()
     page.locator('.sc-game').first.wait_for()
     page.unroute('https://**/*',scoreboard_fallback)
     page.route('https://**/*',feed)
