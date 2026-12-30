@@ -21,11 +21,27 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(95)
+    expect(page.locator('.featureList .featureCard')).to_have_count(116)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==97 and len(set(x['id'] for x in rows))==97
+    assert len(rows)==118 and len(set(x['id'] for x in rows))==118
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
     assert all(x['group']!='Staff only' for x in page.evaluate("[...document.querySelectorAll('.featureList .meta')].map(x=>({group:x.innerText}))"))
+    hq=page.evaluate("window.FullScopeFeatures.filter(f=>f.group==='Full Scope HQ').map(({id,name,route,image,url})=>({id,name,route,image,url}))")
+    expected={'explore','teams','players','history','my','news','rankings','compare','gameday','prospects','analysis','nick','scope360','warroom','vault','awards','daily','ask','sync','community','media'}
+    assert len(hq)==21 and len({f['image'] for f in hq})==21
+    from urllib.parse import urlparse, parse_qs
+    assert {parse_qs(urlparse(f['route']).query)['view'][0] for f in hq}==expected
+    assert all(urlparse(f['route']).path=='sports-center.html' for f in hq)
+    page.get_by_label('Filter features').select_option('Full Scope HQ')
+    expect(page.locator('.featureList .featureCard')).to_have_count(21)
+    page.get_by_label('Search features').fill('Ask The Scope')
+    expect(page.locator('.featureList .featureCard')).to_have_count(1)
+    page.get_by_role('link',name='Feature details',exact=True).click()
+    expect(page.locator('.featureFocus h2')).to_have_text('Ask The Scope')
+    assert page.locator('.featureFocus a',has_text='Open feature').get_attribute('href')=='sports-center.html?view=ask&league=NBA'
+    assert page.locator('.featureFocus img').evaluate('(im)=>im.complete&&im.naturalWidth===96')
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    page.goto(root+'features.html',wait_until='domcontentloaded')
     page.get_by_label('Search features').fill('Private 1-v-1 Draft Duel')
     expect(page.locator('.featureList .featureCard')).to_have_count(1)
     page.get_by_role('link',name='Feature details',exact=True).click()
@@ -36,7 +52,7 @@ def check(browser,root,width):
     expect(page.locator('.featureFocus p',has_text='Staff use only.')).to_be_visible()
     assert page.locator('.featureFocus a',has_text='Open staff sign-in').get_attribute('href')=='admin.html'
     assert not errors,errors
-    page.close();print('PASS original feature marks, publication CTAs, biography, 97 distinct scan destinations (95 public), responsive guide and staff distinction',width,flush=True)
+    page.close();print('PASS original feature marks, publication CTAs, biography, 118 distinct scan destinations (116 public), responsive guide and staff distinction',width,flush=True)
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)

@@ -11,3 +11,6 @@
 
 ## Verification
 Unit tests cover date/filter behavior, exact snapshot lookup, data allowlisting, encryption authentication and identity isolation. Browser CI checks the new routes, actual UI flow with encrypted locker and ballot fixtures, and existing draft, trade, fantasy, stats and navigation regression suite. Production ballot votes are not made during testing.
+
+## Feature guide
+All 21 HQ destinations now have individual feature cards, branded marks and stable magazine landing URLs (`features.html?feature=hq-…`). Existing QR URLs and the earlier feature catalog entries remain unchanged. The HQ and guide link to one another. No new model request, staff access, preference or membership action is introduced by the guide.
