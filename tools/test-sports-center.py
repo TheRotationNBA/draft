@@ -11,6 +11,9 @@ def feed(route):
     url=route.request.url
     obj=None
     if 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}]
+    elif 'scope_home' in url:
+        assert route.request.post_data_json.get('secret')=='a'*64
+        obj={'teams':[{'sport':'NBA','title':'Fixture Fantasy League','name':'Fixture GM','stage':'season','period':4,'lock':'2026-12-30T23:00:00Z','offers':2,'activity':[]}]}
     elif 'scope_arena' in url: obj={'games':[]}
     elif '/teams?limit=' in url:
         l='nba' if '/nba/' in url else 'nfl'
@@ -18,6 +21,10 @@ def feed(route):
     elif '/types/2/teams/' in url and url.endswith('/leaders'):
         nba='/nba/' in url
         obj={'categories':[{'name':'pointsPerGame' if nba else 'totalTackles','leaders':[{'athlete':{'id':'99999' if nba else '4362890'},'team':{'id':'24' if nba else '17'},'value':17.5 if nba else 12}]}]}
+    elif '/athletes/88888/stats' in url:
+        obj={'categories':[{'name':'averages','displayName':'Regular Season Averages','names':['avgPoints'],'labels':['PTS'],'displayNames':['Points Per Game'],'statistics':[{'teamId':'2','teamSlug':'boston-celtics','season':{'year':2027,'displayName':'2026-27'},'stats':['22.0']}],'totals':['18.0']}]}
+    elif '/teams/bos/roster' in url:
+        obj={'athletes':[{'id':'88888','displayName':'Fixture Boston Guard','position':{'abbreviation':'G'}}]}
     elif '/athletes/99999/stats' in url:
         obj={'categories':[{'name':'averages','displayName':'Regular Season Averages','names':['avgPoints'],'labels':['PTS'],'displayNames':['Points Per Game'],'statistics':[{'teamId':'24','teamSlug':'san-antonio-spurs','season':{'year':2027,'displayName':'2026-27'},'stats':['17.5']}],'totals':['12.4']}]}
     elif '/teams/24/roster' in url:
@@ -51,6 +58,8 @@ with sync_playwright() as p:
     page.locator('#sc-player-stats .sc-stat-table').wait_for()
     assert '17.5' in page.locator('#sc-player-stats .sc-stat-table').inner_text()
     assert 'Jordan McLaughlin' in page.locator('#sc-player-stats .sc-stat-table').inner_text()
+    page.locator('#sc-depth').get_by_role('combobox',name='Guards starter').select_option('99999')
+    assert 'Your starter' in page.locator('#sc-depth .sc-depth-picked').inner_text()
     assert page.locator('.sc-legend-photo').count()==4
     assert page.locator('.sc-record').count()==5
     assert page.locator('.sc-history-metrics .sc-metric').first.locator('b').inner_text()=='5'
@@ -67,9 +76,53 @@ with sync_playwright() as p:
     page.get_by_role('table',name='Career Regular Season Averages').wait_for()
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
     page.get_by_role('button',name='☆ Follow player').click()
+    page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
     page.get_by_text('Jordan McLaughlin',exact=True).wait_for()
+    page.get_by_text('Fixture Fantasy League',exact=False).wait_for()
+    page.get_by_text('Fixture GM',exact=True).wait_for()
+    page.get_by_text('17 pts',exact=True).wait_for()
+    page.get_by_text('Spurs report: team news',exact=True).wait_for()
+    page.get_by_role('checkbox',name='Other news').uncheck()
+    assert page.get_by_text('Spurs report: team news',exact=True).count()==0
+    page.get_by_role('checkbox',name='Other news').check()
+    page.get_by_text('Spurs report: team news',exact=True).wait_for()
+    page.get_by_role('button',name='Mark all read').click()
+    assert page.locator('.sc-exp-unread').count()==0
+    visit('sports-center.html?view=compare&league=NBA&team=SAS')
+    page.get_by_role('combobox',name='Second team',exact=True).select_option('BOS')
+    page.locator('.sc-compare-row').first.wait_for()
+    assert page.locator('.sc-compare-row').count()==10
+    page.get_by_role('combobox',name='Second player team').select_option('BOS')
+    page.get_by_role('combobox',name='First player',exact=True).locator('option[value="99999"]').wait_for(state='attached')
+    page.get_by_role('combobox',name='Second player',exact=True).locator('option[value="88888"]').wait_for(state='attached')
+    page.get_by_role('combobox',name='First player',exact=True).select_option('99999')
+    page.get_by_role('combobox',name='Second player',exact=True).select_option('88888')
+    page.get_by_role('button',name='Compare players',exact=True).click()
+    page.get_by_text('22.0',exact=True).wait_for()
+    for width in (320,390,1440):
+        page.set_viewport_size({'width':width,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'comparison overflow '+str(width)
+    page.set_viewport_size({'width':390,'height':844})
+    visit('sports-center.html?view=nick&league=NBA')
+    assert page.locator('.sc-exp-story').count()==3
+    page.locator('.sc-exp-controls').get_by_role('button',name='NFL',exact=True).click()
+    assert page.locator('.sc-exp-story').count()==1
+    assert page.locator('.sc-exp-magazines img').count()==4
+    visit('sports-center.html?view=gameday&league=NBA')
+    page.get_by_role('combobox',name='Choose a franchise').select_option('SAS')
+    page.get_by_role('button',name='Box score',exact=True).first.wait_for()
+    visit('sports-center.html?view=prospects&league=NBA')
+    prospect=min(json.loads((ROOT/'playbook-data.json').read_text())['NBA']['board'],key=lambda p:p['rank'])['name']
+    page.get_by_text(prospect,exact=True).wait_for()
+    page.get_by_role('button',name='Watch '+prospect,exact=True).click()
+    page.get_by_role('button',name='Watchlist',exact=True).click()
+    assert page.get_by_text(prospect,exact=True).count()==1
+    visit('sports-center.html?view=analysis&league=NBA')
+    page.get_by_text('Gemini analysis is not enabled yet',exact=False).wait_for()
+    page.get_by_text('League player leaders',exact=True).wait_for()
+    print('PASS: dashboard, alerts, private fantasy membership, depth planner, comparison, editorial, prospects and analysis',flush=True)
     visit('sports-center.html?view=teams&league=NFL')
     assert page.locator('.sc-team-link').count()==32
     page.get_by_role('searchbox',name='Search teams').fill('Patriots')
