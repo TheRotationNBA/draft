@@ -96,6 +96,16 @@ def report_roster_state(state):
             else:
                 f.write('## NBA payroll: VERIFIED\nAll 30 team salary sheets and modeled roster memberships reconciled.\n')
 
+def roster_metadata(position, number):
+    """Treat the existing em dash for an unknown jersey as unknown, never a guess."""
+    if number == '—' or number is None:
+        number = ''
+    if not isinstance(position,str) or not re.fullmatch('[CFG](-[CFG])?',position):
+        raise ValueError('Invalid roster position')
+    if not isinstance(number,str) or not re.fullmatch('[0-9]{0,2}',number):
+        raise ValueError('Invalid roster jersey')
+    return position,number
+
 def membership_review(team, names, players):
     """Return exact discrepancies, using canonical keys rather than guesses."""
     missing = sorted(set(names) - set(players))
@@ -184,7 +194,7 @@ def main():
         rows = json.loads(data[1])["props"]["pageProps"]["team"]["roster"]
         if not 10 <= len(rows) <= 25 or any(str(r["SEASON"]) != "2026" or int(r["TeamID"]) != team_id for r in rows):
             raise ValueError(f"{code} wrong team, season or roster size")
-        return [(r["PLAYER"], (code, r["POSITION"], str(r["NUM"] or ""))) for r in rows]
+        return [(r["PLAYER"], (code, r["POSITION"], str(r["NUM"] if r["NUM"] is not None else ""))) for r in rows]
 
     def alternate(code):
         abbr={'GSW':'GS','NOP':'NO','WAS':'WSH','UTA':'UTAH','SAS':'SA','NYK':'NY'}.get(code,code)
@@ -290,8 +300,11 @@ def main():
         else:hard.pop(team,None)
     # Validate all team caps and roster metadata before allowing any tracked hold.
     for name,(team,pos,num) in current.items():
-        if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
-            raise ValueError('Invalid roster metadata')
+        try:
+            pos,num=roster_metadata(pos,num)
+        except ValueError as exc:
+            raise ValueError(f'{name} ({team}): {exc}') from None
+        current[name]=(team,pos,num)
     special_issues=contract_review(book,current,sheets,special)
     if special_issues:
         if args.apply and args.allow_tracked_hold and tracked_special_hold(special_issues,today):
@@ -310,8 +323,6 @@ def main():
         raise SystemExit(f'{len(special_issues)} special salary terms need new allocation checks; existing payroll unchanged.')
     for row in book:
         team,pos,num=current[row[1]]
-        if not re.fullmatch('[CFG](-[CFG])?', pos) or not re.fullmatch('[0-9]{0,2}',num):
-            raise ValueError('Invalid roster metadata')
         years=sheets[team][2][canonical(row[1])]
         row[0]=team
         row[2:]=[pos,num]+years

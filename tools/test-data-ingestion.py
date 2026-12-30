@@ -1,7 +1,7 @@
 """Focused regression tests; no network or production writes."""
 import unittest
 from refresh_board import add_source, norm, checked_note
-from check_rosters import read_sheet, contract_review, membership_review, tracked_special_hold, mark_roster_status, report_roster_state, TRACKED_SPECIAL_REVIEW
+from check_rosters import read_sheet, contract_review, membership_review, tracked_special_hold, mark_roster_status, report_roster_state, TRACKED_SPECIAL_REVIEW, roster_metadata
 
 class Consensus(unittest.TestCase):
     def setUp(self):
@@ -89,6 +89,15 @@ class ReviewDiagnostics(unittest.TestCase):
         self.assertIsNotNone(membership_review('BOS',['one','one'],{'one':[]}))
 
 class TrackedReview(unittest.TestCase):
+    def test_unknown_existing_jersey_is_not_a_data_error(self):
+        self.assertEqual(roster_metadata('G','—'),('G',''))
+        self.assertEqual(roster_metadata('G','0'),('G','0'))
+        self.assertEqual(roster_metadata('F-C','00'),('F-C','00'))
+        with self.assertRaises(ValueError):
+            roster_metadata('G','100')
+        with self.assertRaises(ValueError):
+            roster_metadata('X','23')
+
     def issues(self):
         return [
             f'{name}: saved {old_team} {old_years!r}; source {new_team} {new_years!r}'
