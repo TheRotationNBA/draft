@@ -370,3 +370,49 @@ html[data-scope-palette="draft-duel"] body .duel-hero {background:linear-gradien
 html[data-scope-palette="draft-duel"] body .duel-roster {background:linear-gradient(145deg,#3c2922,#211e28);border-color:#c08c55;}
 html[data-scope-palette="draft-duel"] body .duel-winner {border-color:var(--pop-gold);}
 html[data-scope-palette="standings"] body main h2 {color:var(--pop-gold);}
+
+/* Resolve the old generic homepage nav rule on the HQ-specific shortcuts.
+   Keep the existing links and search; display four compact color-coded cards. */
+html[data-scope-palette] body #home .fsMediaQuick {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+  margin:0;
+  width:100%;
+}
+html[data-scope-palette] body #home .fsMediaQuick button:first-child {
+  grid-column:span 2;
+  justify-self:end;
+  width:auto;
+}
+html[data-scope-palette] body #home .fsMediaQuick button:nth-child(2) {
+  grid-column:span 2;
+  justify-self:start;
+  width:auto;
+}
+html[data-scope-palette] body #home .fsMediaQuick a {
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:64px;
+  aspect-ratio:auto;
+  padding:10px 12px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:left;
+  font:850 14px/1.25 system-ui;
+  letter-spacing:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+html[data-scope-palette] body #home .fsMediaQuick a::after {
+  content:none!important;
+}
+@media(max-width:900px) {
+  html[data-scope-palette] body #home .fsMediaQuick {grid-template-columns:repeat(2,minmax(0,1fr));}
+  html[data-scope-palette] body #home .fsMediaQuick button:first-child,
+  html[data-scope-palette] body #home .fsMediaQuick button:nth-child(2) {grid-column:span 1;justify-self:stretch;}
+}

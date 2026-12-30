@@ -35,6 +35,9 @@ def check(browser, root, width):
     assert palette['scoreboard']=='rgb(255, 145, 71)',palette
     assert palette['hq']=='rgb(101, 242, 222)',palette
     assert palette['hubs']==['rgb(255, 145, 71)','rgb(197, 160, 255)','rgb(247, 93, 184)','rgb(169, 232, 121)'],palette
+    shortcuts=page.locator('#home .fsMediaQuick a')
+    assert shortcuts.count()==4
+    assert shortcuts.evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height<=80 && getComputedStyle(e, ':after').content==='none')"),width
     assert page.locator('#home .fsMedia').get_by_role('link',name='Explore HQ',exact=True).is_visible()
     assert page.locator('#home .fsMedia').get_by_role('heading',name='The Full Scope HQ',exact=True).is_visible()
     assert page.get_by_role('link',name='Full Scope HQ',exact=True).is_visible()
