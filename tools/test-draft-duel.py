@@ -10,7 +10,7 @@ def test(browser,base,league,width):
     required={'G':2,'F':2,'C':1} if league=='NBA' else {'QB':1,'RB':1,'WR':2,'TE':1}
     pool=[[f'{pos} Player {i+1}',pos,100-i*5-j,'TEST'] for j,(pos,count) in enumerate(required.items()) for i in range(count*2+2)]
     data={'room':ROOM,'size':2,'stage':'lobby','names':[],'rules':{'config':{'duel':'yes'}},'picks':[],'duelValues':{},'duelPositions':{}}
-    tokens=[];errors=[]
+    tokens=[];errors=[];hold=[None];held=[]
     def owner(i): return 2-i%2 if i//2%2 else i%2+1
     def rpc(r):
         if r.request.method=='OPTIONS':
@@ -33,6 +33,8 @@ def test(browser,base,league,width):
                     data['stage']='ready';data['duelPoints']={str(side):sum(data['duelValues'][name] for j,name in enumerate(data['picks']) if owner(j)==side) for side in (1,2)}
             elif act!='view': raise AssertionError(act)
             result={'data':data,'me':tokens.index(secret)+1 if secret in tokens else 0}
+        if act=='view' and hold[0] is r.request.frame.page:
+            hold[0]=None; held.append((r,json.loads(json.dumps(result))));return
         r.fulfill(json=result,headers={'Access-Control-Allow-Origin':'*'})
     contexts=[browser.new_context(viewport={'width':width,'height':900}) for _ in range(2)]
     pages=[]
@@ -67,8 +69,20 @@ def test(browser,base,league,width):
             p.get_by_label('Search available players').fill('Player')
             p.get_by_label('Filter position').select_option('')
             expect(p.locator('.duel-player button').first).to_be_enabled()
-            p.locator('.duel-player button').first.click()
-            expect(p.locator('.duel-pick b').nth(i)).not_to_have_text('—')
+            if i==0:
+                # Hold an in-flight Refresh response and click Draft while it is pending.
+                hold[0]=p
+                p.get_by_role('button',name='Refresh',exact=True).click()
+                for _ in range(125):
+                    if held: break
+                    p.wait_for_timeout(50)
+                assert held, 'Expected refresh to be in flight'
+                p.locator('.duel-player button').first.click()
+                assert len(data['picks'])==0
+                route,payload=held.pop();route.fulfill(json=payload,headers={'Access-Control-Allow-Origin':'*'})
+            else:
+                p.locator('.duel-player button').first.click()
+            expect(p.locator('.duel-pick b').nth(i)).not_to_have_text('—',timeout=10000)
             assert p.evaluate('document.documentElement.scrollWidth')<=width
         for p in pages:
             p.get_by_role('button',name='Refresh',exact=True).click()

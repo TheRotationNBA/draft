@@ -10,7 +10,13 @@ base=f'http://127.0.0.1:{server.server_port}'
 def feed(route):
     url=route.request.url
     obj=None
-    if 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}]
+    if '/functions/v1/scope-playbook' in url:
+        assert route.request.post_data_json.get('token')=='b'*64
+        obj={'weekly':41,'score':139,'entries':5,'predictions':8}
+    elif '/functions/v1/scope-competition' in url:
+        assert route.request.post_data_json.get('token')=='b'*64
+        obj={'leaders':[{'code':'FixtureOther','points':99,'mine':False},{'code':'FixtureMine','points':41,'mine':True}]}
+    elif 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}]
     elif 'scope_home' in url:
         assert route.request.post_data_json.get('secret')=='a'*64
         obj={'teams':[{'sport':'NBA','title':'Fixture Fantasy League','name':'Fixture GM','stage':'season','period':4,'lock':'2026-12-30T23:00:00Z','offers':2,'activity':[]}]}
@@ -76,13 +82,15 @@ with sync_playwright() as p:
     page.get_by_role('table',name='Career Regular Season Averages').wait_for()
     assert '17.5' in page.get_by_role('table',name='Career Regular Season Averages').inner_text()
     page.get_by_role('button',name='☆ Follow player').click()
-    page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
+    page.evaluate("localStorage.setItem('scopeManager','a'.repeat(64));localStorage.setItem('scopeCompetitionTokenV1','b'.repeat(64));localStorage.setItem('scopeQuoteBest:NBA','17')")
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
     page.get_by_text('Jordan McLaughlin',exact=True).wait_for()
     page.get_by_text('Fixture Fantasy League',exact=False).wait_for()
     page.get_by_text('Fixture GM',exact=True).wait_for()
     page.get_by_text('17 pts',exact=True).wait_for()
+    page.get_by_text('Ranked week points',exact=True).wait_for()
+    assert page.get_by_text('#2',exact=True).count()==2
     page.get_by_text('Spurs report: team news',exact=True).wait_for()
     page.get_by_role('checkbox',name='Other news').uncheck()
     assert page.get_by_text('Spurs report: team news',exact=True).count()==0
