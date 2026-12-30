@@ -804,3 +804,48 @@ html[data-scope-palette="draft-duel"] body .duel-hero::before {
 @media(min-width:1051px){
   html[data-scope-palette] body #home .rotationDesk .rd-day-empty {min-height:clamp(90px,6.8vw,113px);}
 }
+
+/* Soft-edged luminous ribbons: the core and halo are part of the gradient
+   itself, so the illumination remains visible even inside a clipped banner. */
+html[data-scope-palette] body #home > .rd-brand-masthead::before,
+html[data-scope-palette] body #home > .rd-brand-masthead::after {
+  height:50px;width:48%;bottom:-20px;box-shadow:none;opacity:.92;
+}
+html[data-scope-palette] body #home > .rd-brand-masthead::before {
+  left:-12%;transform:rotate(12deg);
+  background:linear-gradient(180deg,transparent 0%,#fa278829 26%,#ff479f91 43%,#ff75c7ed 48%,#ffacd9 50%,#ff65b8 53%,#ff357987 59%,#ef218d33 72%,transparent 100%);
+  mask-image:linear-gradient(90deg,black 0%,black 28%,#000b 52%,transparent 87%);
+}
+html[data-scope-palette] body #home > .rd-brand-masthead::after {
+  right:-12%;transform:rotate(-12deg);
+  background:linear-gradient(180deg,transparent 0%,#ff6a1528 26%,#ff9b388e 43%,#ffc26bed 48%,#ffdb83 50%,#ffad4f 53%,#ff772987 59%,#f95e1233 72%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 13%,#000b 48%,black 72%,black 100%);
+}
+html[data-scope-palette] body #home :is(#nickCorner,#scopeAuthor,.scopeStats,.scopeDestinationHero)::before,
+html[data-scope-palette="hq"] body .sc-hero::before,
+html[data-scope-palette="stats"] body .st-hero::before,
+html[data-scope-palette="features"] body .featureHero::before,
+html[data-scope-palette="playbook"] body .hero::before,
+html[data-scope-palette="draft-duel"] body .duel-hero::before {
+  height:38px;width:min(58%,650px);right:-14%;bottom:-4px;box-shadow:none;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ribbon) 19%,transparent) 30%,color-mix(in srgb,var(--ribbon) 50%,transparent) 45%,var(--ribbon) 49%,color-mix(in srgb,var(--ribbon) 65%,white) 51%,color-mix(in srgb,var(--ribbon) 50%,transparent) 56%,color-mix(in srgb,var(--ribbon) 17%,transparent) 72%,transparent);
+  mask-image:linear-gradient(90deg,transparent,black 64%);opacity:.68;
+}
+@media(min-width:1051px){
+  html[data-scope-palette] body #home .scopeTop {gap:8px 16px;padding-block:4px 9px;}
+  html[data-scope-palette] body #home .rotationDesk {padding-top:clamp(9px,.72vw,12px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-head {margin-bottom:clamp(6px,.51vw,9px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-day-cards {gap:clamp(6px,.55vw,9px);}
+  html[data-scope-palette] body #home .rotationDesk .rd-day-cards .rd-game {
+    width:clamp(145px,12.45vw,209px);flex-basis:clamp(145px,12.45vw,209px);
+  }
+  html[data-scope-palette] body #home .rotationDesk .rd-rail {padding-bottom:3px;}
+  html[data-scope-palette] body #home .fsMedia {padding-top:clamp(12px,1.13vw,19px);}
+  html[data-scope-palette] body #home .fsMediaHead {align-items:center;}
+  html[data-scope-palette] body #home .fsMediaUtilities {margin-top:-3px;}
+  html[data-scope-palette] body #home .fsCoverage .fsCoverageCard {padding-block:clamp(8px,.86vw,14px);}
+}
+@media(max-width:600px){
+  html[data-scope-palette] body #home > .rd-brand-masthead::before,
+  html[data-scope-palette] body #home > .rd-brand-masthead::after {height:29px;bottom:-10px;width:53%;}
+}
