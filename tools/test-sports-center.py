@@ -98,6 +98,11 @@ with sync_playwright() as p:
     page.get_by_text('Spurs report: team news',exact=True).wait_for()
     page.get_by_role('button',name='Mark all read').click()
     assert page.locator('.sc-exp-unread').count()==0
+    page.context.grant_permissions(['notifications'])
+    page.get_by_role('button',name='Enable browser alerts').click()
+    page.get_by_role('button',name='Disable browser alerts').wait_for()
+    page.get_by_role('button',name='Disable browser alerts').click()
+    page.get_by_role('button',name='Enable browser alerts').wait_for()
     visit('sports-center.html?view=compare&league=NBA&team=SAS')
     page.get_by_role('combobox',name='Second team',exact=True).select_option('BOS')
     page.locator('.sc-compare-row').first.wait_for()
@@ -128,7 +133,8 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Watchlist',exact=True).click()
     assert page.get_by_text(prospect,exact=True).count()==1
     visit('sports-center.html?view=analysis&league=NBA')
-    page.get_by_text('Gemini analysis is not enabled yet',exact=False).wait_for()
+    page.get_by_text('ChatGPT-assisted commentary',exact=False).wait_for()
+    page.get_by_text('San Antonio and Boston offer a useful contrast',exact=False).wait_for()
     page.get_by_text('League player leaders',exact=True).wait_for()
     print('PASS: dashboard, alerts, private fantasy membership, depth planner, comparison, editorial, prospects and analysis',flush=True)
     visit('sports-center.html?view=teams&league=NFL')

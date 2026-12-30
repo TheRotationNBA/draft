@@ -1,1 +1,48 @@
-{"status":"not_configured","provider":"Gemini","message":"AI-generated briefings are not enabled yet. The public stat-based analysis below works without an AI service."}
+{
+  "status": "published",
+  "provider": "ChatGPT",
+  "generatedAt": "2026-12-30T02:33:41.767681+00:00",
+  "sourceAsOf": "2026-12-29T23:13:57.192Z",
+  "leagues": {
+    "NBA": {
+      "insights": [
+        {
+          "commentary": "San Antonio and Boston offer a useful contrast at the top of the defensive table. The Spurs combine strong rebounding and shot blocking with a low scoring allowance, while Boston leads in points allowed. These raw per-game figures describe performance; they do not isolate the effects of pace, opponent strength or individual defenders.",
+          "facts": [
+            "San Antonio Spurs: 47.24 rebounds per game (league rank #1).",
+            "San Antonio Spurs: 6.29 blocks per game (league rank #1).",
+            "San Antonio Spurs: 104.94 points allowed per game (league rank #2). Boston Celtics: 104.38 points allowed per game (league rank #1)."
+          ]
+        },
+        {
+          "commentary": "Houston illustrates why a scoring leaderboard and a standings table tell different stories. Its league-leading scoring average is impressive, but evaluating team strength also calls for defensive numbers, scoring margin and results. Compare the Rockets’ scoring advantage with San Antonio’s and Boston’s margins rather than treating points scored alone as a complete ranking.",
+          "facts": [
+            "Houston Rockets: 117.71 points per game (league rank #1).",
+            "Houston Rockets: 22-9 record, league rank #4.",
+            "San Antonio Spurs: 10.40 point margin per game (league rank #1). Boston Celtics: 10.40 point margin per game (league rank #1)."
+          ]
+        }
+      ]
+    },
+    "NFL": {
+      "insights": [
+        {
+          "commentary": "Buffalo and San Francisco share the leading record in this snapshot, but the turnover figures distinguish their statistical profiles. Buffalo has the highest scoring average despite a negative turnover differential; San Francisco pairs a positive turnover differential with high scoring. Ball security is worth monitoring alongside offensive production, not as a stand-alone prediction of future results.",
+          "facts": [
+            "Buffalo Bills: 13-2 record, league rank #1.",
+            "San Francisco 49ers: 13-2 record, league rank #1.",
+            "Buffalo Bills: 29.87 points per game (league rank #1). Buffalo Bills: -8.00 turnover differential (league rank #27). San Francisco 49ers: 7.00 turnover differential (league rank #4)."
+          ]
+        },
+        {
+          "commentary": "Detroit combines leading sack production with strong scoring and net passing output. That combination makes the Lions particularly interesting to compare in the team lab because it captures both offensive and defensive production. Sack totals alone do not measure all passing defense or establish how the next game will unfold.",
+          "facts": [
+            "Detroit Lions: 54.00 defensive sacks (league rank #1).",
+            "Detroit Lions: 27.87 points per game (league rank #5).",
+            "Detroit Lions: 255.33 net passing yards per game (league rank #4)."
+          ]
+        }
+      ]
+    }
+  }
+}
