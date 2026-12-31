@@ -1,0 +1,30 @@
+name: Castle spotlight checks
+on:
+  push:
+    paths:
+      - 'sports-editorial.js'
+      - 'sports-editorial.css'
+      - 'football.html'
+      - 'assets/stephon-castle-2026.png'
+      - 'tools/test-castle-spotlight.py'
+      - '.github/workflows/castle-spotlight-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: castle-spotlight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  castle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test-castle-spotlight.py

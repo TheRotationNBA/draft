@@ -1,0 +1,57 @@
+"""Fixture-only browser checks for the real licensed Castle homepage spotlight."""
+from playwright.sync_api import sync_playwright, expect
+from urllib.parse import urljoin, urlparse, parse_qs
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import os, threading, struct
+ROOT=Path(__file__).resolve().parents[1]
+PHOTO=ROOT/'assets/stephon-castle-2026.png'
+raw=PHOTO.read_bytes()
+assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(464,619)
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*_):pass
+    def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT),**kwargs)
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+        for width in (320,390,1440):
+            page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600,service_workers='block')
+            page.route('https://**',lambda r:r.abort())
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.goto(base+'football.html#home',wait_until='domcontentloaded')
+            card=page.locator('#castleSpotlight')
+            expect(card).to_be_visible()
+            expect(card.get_by_role('heading',name='Stephon Castle',exact=True)).to_be_visible()
+            scoreboard=page.locator('#home .rotationDesk')
+            coverage=page.locator('#home .fsCoverage')
+            assert scoreboard.is_visible() and coverage.is_visible()
+            assert card.bounding_box()['y'] >= coverage.bounding_box()['y']+coverage.bounding_box()['height']
+            if width>=1051:assert coverage.bounding_box()['y']<760
+            card.scroll_into_view_if_needed()
+            img=card.locator('img')
+            expect(img).to_be_visible()
+            page.wait_for_function("document.querySelector('#castleSpotlight img').complete && document.querySelector('#castleSpotlight img').naturalWidth===464")
+            assert img.bounding_box()['width']>=100 and img.bounding_box()['height']>=130
+            expect(card).to_contain_text('Petsbikes / Wikimedia Commons')
+            expect(card).to_contain_text('cropped by Wcamp9')
+            expect(card.get_by_role('link',name='CC BY-SA 4.0')).to_have_attribute('href','https://creativecommons.org/licenses/by-sa/4.0/')
+            expect(card.get_by_role('link',name='Petsbikes / Wikimedia Commons')).to_have_attribute('href','https://commons.wikimedia.org/wiki/File:Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg')
+            route=card.get_by_role('link',name='View Castle’s player profile ↗').get_attribute('href')
+            params=parse_qs(urlparse(route).query)
+            assert params=={'view':['player'],'league':['NBA'],'team':['SAS'],'name':['Stephon Castle'],'id':['4845367']}
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('home overflow',width)
+            assert card.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),('card overflow',width)
+            # Confirm the link actually opens the current player profile from
+            # the site's snapshot even with every external network route blocked.
+            if width==390:
+                page.goto(urljoin(base,route),wait_until='domcontentloaded')
+                expect(page.get_by_role('heading',name='Stephon Castle',exact=True)).to_be_visible(timeout=18000)
+            assert not errors,errors
+            page.close()
+        browser.close()
+finally:server.shutdown()
+print('PASS actual licensed Castle photo, visible credits and profile route, scoreboard/coverage order and 320/390/1440 sizing')

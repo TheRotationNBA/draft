@@ -46,6 +46,16 @@ for(const [key,label,title,desc,href] of [
 panel.append(coverage);
 const quick=put(E('nav','','fsMediaQuick'),a('Game day',url('gameday')),a('Franchise history',url('history')),a('My Full Scope',url('my')),a('Subscribe','https://thefullscope.substack.com/subscribe','fsMediaSubscribe',true));
 quick.setAttribute('aria-label','More Full Scope HQ shortcuts');panel.append(quick);
+/* Permanent fan spotlight: real, licensed game photo, no invented player ranking. */
+const castle=E('section','','fsCastleSpotlight');castle.id='castleSpotlight';castle.setAttribute('aria-labelledby','castleTitle');
+const castlePhoto=photo('./assets/stephon-castle-2026.png','Stephon Castle wearing his white San Antonio Spurs number 5 jersey during the 2026 Western Conference Finals','fsCastlePhoto');castlePhoto.width=464;castlePhoto.height=619;
+const castleSource='https://commons.wikimedia.org/wiki/File:Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg',castleLicense='https://creativecommons.org/licenses/by-sa/4.0/';
+const castleCredit=put(E('figcaption','','fsCastleCredit'),E('span','Photo: '),a('Petsbikes / Wikimedia Commons',castleSource,'',true),E('span',' · cropped by Wcamp9 · PNG conversion · '),a('CC BY-SA 4.0',castleLicense,'',true));
+const castleFigure=put(E('figure','','fsCastleFigure'),castlePhoto,castleCredit);
+const castleTitle=E('h3','Stephon Castle');castleTitle.id='castleTitle';
+const castleCopy=put(E('div','','fsCastleCopy'),E('small','SPURS SPOTLIGHT · NBA','fsCastleLabel'),castleTitle,E('p','San Antonio Spurs · Guard · #5','fsCastleMeta'),E('p','The 2025 NBA Rookie of the Year. Follow Castle’s game and explore his player profile, season and career numbers, and the San Antonio roster.','fsCastleDesc'),put(E('div','','fsCastleActions'),a('View Castle’s player profile ↗',url('player','NBA',{team:'SAS',name:'Stephon Castle',id:'4845367'}),'fsCastlePrimary'),a('San Antonio Spurs ↗',url('team','NBA',{team:'SAS'}),'fsCastleSecondary')));
+castle.append(castleFigure,castleCopy);panel.append(castle);
+
 const cols=E('div','','fsMediaCols'),feature=E('div','','fsFeatured'),news=E('div','','fsMediaNews');news.id='fs-top-stories';
 /* Rotate Nick's actual published articles and the exact artwork already in his site. */
 const original=[...home.querySelectorAll('.stories a.tile')].map(card=>({title:card.querySelector('b')?.textContent?.replace(/\s*→\s*$/,'')||'',href:card.href,img:card.querySelector('img')?.getAttribute('src'),date:card.querySelector('small')?.textContent||''})).filter(x=>x.title&&x.href&&x.img);
