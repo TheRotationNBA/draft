@@ -62,7 +62,7 @@ function passport(store,state){
 }
 function shuffle(a){const r=a.slice();for(let i=r.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 const api={KEY,sets,people,films,bracket,clean,quizTotals,passport,shuffle};
-if(typeof module==='object'&&module.exports){module.exports=api}
+if(typeof module==='object'&&module.exports){module.exports=api}else root.ScopeMoviePassportCore=Object.freeze(api);
 if(!root.document)return;
 const d=root.document, app=d.getElementById('app');if(!app)return;
 let store;try{store=root.localStorage}catch{store={getItem:()=>null,setItem:()=>{throw Error('Unavailable')}}}
