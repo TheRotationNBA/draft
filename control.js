@@ -182,10 +182,16 @@ function editorialWorksheet(){
  if(!admin)return;
  const panel=document.createElement('section');panel.className='panel';panel.id='editorialWorksheet';
  panel.innerHTML='<h2>Editorial popularity evidence</h2><p>The site does not receive individual Substack article, podcast or video-view analytics. Enter actual totals from Nick’s publisher dashboard or authorized report; they are staff-reported, not independently verified by this website. Compare only the same metric, report source and period. This worksheet stays in this signed-in page session; download the CSV before signing out or reloading.</p>'+field('eTitle','Content title')+field('eLink','Public content URL','','url',4096)+field('eSource','Authorized report source (e.g. Substack dashboard)','','text',150)+'<label>Metric<select id="eMetric">'+options(ScopeEditorialReview.metrics)+'</select></label><div class="pair">'+field('eStart','Report start','','date')+field('eEnd','Report end','','date')+'</div>'+field('eCount','Actual count','','number',12)+'<label><input type="checkbox" id="eConfirm"> I copied this count from the named authorized source for this period.</label><div class="row">'+btn('eAdd','Add or update evidence','primary')+btn('eDownload','Download worksheet CSV')+btn('eClear','Clear worksheet')+'</div><div id="eRows"></div>';
+ panel.insertAdjacentHTML('beforeend','<hr><h3>Public publisher readership snapshot</h3><p>Only exact known Nick article titles and canonical Substack article links, with a matching Substack publisher report, metric and period, are eligible. Unique readers are labeled most-read; article views are labeled most-viewed. Site clicks, audio and video metrics cannot become readership. The snapshot contains only aggregate public counts, article slugs, source and dates. It is downloaded for review; nothing is published or uploaded automatically. An authorized repository reviewer must replace editorial-popularity.json with the approved file.</p><label>Comparable publisher report<select id="ePublicReport"></select></label><label><input type="checkbox" id="ePublicApprove"> I verified all selected counts against the publisher report and approve their public disclosure for these articles and this exact reporting period.</label>'+btn('ePublicExport','Prepare approved readership JSON')+'<p id="ePublicStatus"></p>');
  root.append(panel);
+ let publicReports=[];
  function render(){
   $('eRows').innerHTML=ScopeEditorialReview.groups(editorialEvidence).map(rows=>'<h3>'+h(rows[0].source)+' · '+h(rows[0].metric)+' · '+h(rows[0].start)+' – '+h(rows[0].end)+'</h3>'+rows.map(r=>'<p><b>'+h(r.title)+'</b> · '+Number(r.count).toLocaleString()+'<br><small>'+h(r.link)+'</small></p>').join('')).join('')||'<p>No source-reported item metrics entered.</p>';
   $('eDownload').disabled=!editorialEvidence.length;$('eClear').disabled=!editorialEvidence.length;
+  publicReports=window.ScopeEditorialGrowth?.eligibleReports(editorialEvidence,window.ScopeNickArticles)||[];
+  $('ePublicReport').replaceChildren(...publicReports.map((g,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=g.metric+' · '+g.start+' to '+g.end+' · '+g.rows.length+' matching catalog articles';return o}));
+  $('ePublicReport').disabled=!publicReports.length;$('ePublicApprove').checked=false;$('ePublicExport').disabled=true;
+  $('ePublicStatus').textContent=publicReports.length?'Choose a complete comparison report and confirm disclosure.':'Awaiting at least two matching, source-reported catalog articles for one period and metric.';
  }
  $('eAdd').onclick=()=>{try{
   if(!$('eConfirm').checked)throw Error('Confirm this is an actual source-reported count.');
@@ -194,6 +200,15 @@ function editorialWorksheet(){
  }catch(e){message(e.message,true)}};
  $('eDownload').onclick=()=>downloadAggregate(ScopeEditorialReview.csv(editorialEvidence),'full-scope-editorial-evidence.csv');
  $('eClear').onclick=()=>{if(confirm('Clear the session worksheet? Download it first if you need a copy.')){editorialEvidence=[];render()}};
+ $('ePublicReport').onchange=()=>{$('ePublicApprove').checked=false;$('ePublicExport').disabled=true};
+ $('ePublicApprove').onchange=()=>{$('ePublicExport').disabled=!$('ePublicApprove').checked||!publicReports.length};
+ $('ePublicExport').onclick=()=>{try{
+  if(!$('ePublicApprove').checked||!publicReports.length)throw Error('Confirm the selected report first.');
+  const snapshot=window.ScopeEditorialGrowth.prepareSnapshot(publicReports[Number($('ePublicReport').value)],window.ScopeNickArticles);
+  if(!confirm('Prepare aggregate publisher data for authorized public release? This downloads a file only.'))return;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=href;a.download='editorial-popularity.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+  $('ePublicApprove').checked=false;$('ePublicExport').disabled=true;message('Readership snapshot downloaded for authorized repository review. Not published.');
+ }catch(e){message(e.message,true)}};
  render();
 }
 

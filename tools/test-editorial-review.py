@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     def local(route):
         from urllib.parse import urlparse
         f=urlparse(route.request.url).path
-        if f in ['/admin.html','/control.js']:
+        if f in ['/admin.html','/control.js','/nick-articles.js','/scope-editorial-core.js']:
             route.fulfill(path=ROOT/f[1:],content_type='text/javascript' if f.endswith('.js') else 'text/html')
         else:route.fulfill(status=404,body='not found')
     model={'role':'admin','team':[],'assets':{},'pages':[]}
@@ -67,6 +67,31 @@ with sync_playwright() as pw:
     assert result.value.suggested_filename=='full-scope-editorial-evidence.csv'
     csv=result.value.path().read_text();assert 'Synthetic item' in csv and 'Mock report' in csv and 'mock@example' not in csv and 'test-only-session' not in csv
     assert not any(x.get('action')=='event' or x.get('op')=='admin_take' for x in captured)
+    # Public snapshot is unavailable for unrelated evidence, becomes available
+    # only for exact known publisher articles, matching metric and report dates.
+    expect(page.locator('#ePublicExport')).to_be_disabled()
+    expect(page.locator('#ePublicStatus')).to_contain_text('Awaiting at least two')
+    import json
+    articles=page.evaluate('window.ScopeNickArticles.slice(0,2)')
+    for post,n in zip(articles,[17,31]):
+        page.locator('#eTitle').fill(post['title'])
+        page.locator('#eLink').fill('https://thefullscope.substack.com/p/'+post['slug'])
+        page.locator('#eSource').fill('Substack dashboard')
+        page.locator('#eMetric').select_option('Unique readers')
+        page.locator('#eStart').fill('2025-12-01');page.locator('#eEnd').fill('2025-12-31')
+        page.locator('#eCount').fill(str(n));page.locator('#eConfirm').check();page.locator('#eAdd').click()
+    expect(page.locator('#ePublicReport')).to_have_count(1)
+    expect(page.locator('#ePublicExport')).to_be_disabled()
+    page.locator('#ePublicApprove').check();expect(page.locator('#ePublicExport')).to_be_enabled()
+    before=len(captured)
+    with page.expect_download() as result:page.locator('#ePublicExport').click()
+    assert result.value.suggested_filename=='editorial-popularity.json'
+    snapshot=json.loads(result.value.path().read_text())
+    assert snapshot['metric']=='Unique readers' and snapshot['source']=='The Full Scope Substack publisher report'
+    assert snapshot['articles']==[{'slug':articles[1]['slug'],'count':31},{'slug':articles[0]['slug'],'count':17}]
+    assert 'Mock report' not in json.dumps(snapshot) and 'test-only-session' not in json.dumps(snapshot)
+    assert len(captured)==before, 'public snapshot export must not publish or mutate the backend'
+    expect(page.locator('#ePublicExport')).to_be_disabled()
     for width in (320,390,1440):
         page.set_viewport_size({'width':width,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('analytics overflow',width)
     # Administrator search applies exact invite codes and delete targets.
