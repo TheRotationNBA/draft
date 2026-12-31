@@ -42,6 +42,7 @@ fc.textContent=`
 #fantasyRoom :is(input,button,select){background:#10293e;color:white;border:1px solid #56728b;border-radius:8px;padding:10px;font:600 14px system-ui;max-width:100%;min-width:0;box-sizing:border-box}
 #fantasyRoom :is(summary,button){color:#92fff0;cursor:pointer;font-weight:800}
 #fantasyRoom .accent{background:#89fbe6;color:#041321}
+#fantasyRoom .dangerGM{background:#6b2634;color:#fff1f2;border-color:#ee8091}
 #fantasyRoom button:disabled{opacity:.45}
 #fantasyRoom label{display:block;margin:6px 0}
 #fantasyRoom :is(h2,h3){color:white;font:bold 22px/1.2 system-ui;margin:14px 0}
@@ -112,12 +113,22 @@ function init(){
  secret=localStorage.getItem('scopeManager')
  if(!secret){secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('scopeManager',secret)}
 }
+function cachedLeagueCodes(){
+ try{return Object.keys(JSON.parse(localStorage.getItem(key)||'{}')).filter(x=>/^[A-F0-9]{16}$/.test(x)).slice(0,80)}catch{return []}
+}
+function forgetLeague(id){
+ try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(!Object.prototype.hasOwnProperty.call(saved,id))return false;delete saved[id];localStorage.setItem(key,JSON.stringify(saved));$('r'+id)?.remove();return true}catch{return false}
+}
 async function call(act,payload={},id=room){
  if(busy)return
  busy=true;warn('Connecting…')
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act,room:id,payload})
- if(out.error)return warn(out.error)
+ if(out.error){if(act==='view'&&out.missing===true&&forgetLeague(id)){lobby();return warn('This league no longer exists. It was removed from your saved leagues.')}return warn(out.error)}
+ if(act==='delete_league'){
+  if(out.deleted!==true||out.room!==id)return warn('Deletion was not confirmed. Refresh before trying again.')
+  forgetLeague(id);lobby();return warn('League deleted.')
+ }
  me=out.me;d=out.data;room=d.room
  if(me)localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),[room]:d.title}))
  render()
@@ -181,7 +192,8 @@ function clubLobby(){
  async function directory(mode){
  dir.textContent='Loading leagues…'
  try{
- const {rooms,manager}=await rpc('directory');if(!dir.isConnected)return
+ const {rooms,manager,missingCached=[]}=await rpc('directory',mode==='mine'?{cached:cachedLeagueCodes()}:{});if(!dir.isConnected)return
+ if(mode==='mine'&&Array.isArray(missingCached))for(const code of missingCached)if(typeof code==='string'&&/^[A-F0-9]{16}$/.test(code))forgetLeague(code)
  managerID=manager
  if(mode==='id'){dir.textContent='';return copy(manager)}
  const items=rooms.filter(r=>r.member===(mode!=='public'))
@@ -317,12 +329,21 @@ function manageGM(a){
  tools+=input('noticeGM','Announcement or ruling',200)+btn('announceGM','Pin announcement')
  if(d.names.length>1)tools+='<h4>Transfer ownership</h4><p>Use the incoming owner’s public manager ID. Their team will appear in My teams. The previous owner loses access.</p>'+sel('oldGM',teamIds().slice(1).map(i=>[i,d.names[i-1]]))+input('managerGM','New manager ID',64)+btn('replaceGM','Transfer team')
  if(playing&&d.rollback)tools+='<h4>Reverse latest roster move</h4><p>Restores all lineups to the moment before the move and clears pending offers and claims. Only within the same lock window.</p>'+input('reasonGM','Reason',140)+btn('undoGM','Reverse move')
- tools+='</details>'
+ tools+='<details class=tile><summary>Delete league</summary><p>This permanently removes the league, all teams, draft picks, results, chat, and season history from the site. Only this league’s commissioner can do this. This cannot be undone from the site.</p>'+input('deleteTitleGM','Type the exact league name ('+esc(d.title)+')',32)+btn('deleteGM','Delete league permanently','dangerGM')+'</details></details>'
  }
  v.innerHTML='<div id=gmAlerts role=status></div>'+(d.notice?'<p class=gmNote>Commissioner · '+esc(d.notice)+'</p>':'')+'<details class=tile><summary>Alerts & draft sound</summary><p>While this room is open, get reminders for draft turns, injuries, incoming trades and the final hour before lock. Enable desktop notifications when supported.</p>'+btn('alertsGM',localStorage.gmAlert==='yes'?'Disable alerts':'Enable alerts')+btn('soundGM',localStorage.gmSound==='yes'?'Mute chime':'Test & enable chime')+'</details>'+tools
  on('alertsGM',async()=>{localStorage.gmAlert=localStorage.gmAlert==='yes'?'no':'yes';if(localStorage.gmAlert==='yes'&&'Notification' in window)try{await Notification.requestPermission()}catch{}render()})
  on('soundGM',()=>{localStorage.gmSound=localStorage.gmSound==='yes'?'no':'yes';if(localStorage.gmSound==='yes'){audioGM??=new AudioContext();audioGM.resume();ring()}render()})
  on('publishGM',()=>call('publish',{listed:d.listed?'no':'yes'}));on('announceGM',()=>call('announce',{text:$('noticeGM').value}))
+ if(admin&&$('deleteGM')&&$('deleteTitleGM')){
+  const deletionTitle=$('deleteTitleGM'),deleteButton=$('deleteGM'),targetRoom=room,targetTitle=d.title
+  deleteButton.disabled=true
+  deletionTitle.oninput=()=>{deleteButton.disabled=deletionTitle.value!==targetTitle}
+  on('deleteGM',()=>{
+   if(me!==1||room!==targetRoom||d?.title!==targetTitle||deletionTitle.value!==targetTitle)return warn('Type the exact league name and refresh if it changed.')
+   if(confirm('Permanently delete "'+targetTitle+'" and its entire '+sport+' league history for all managers?'))call('delete_league',{confirmRoom:targetRoom,confirmTitle:deletionTitle.value},targetRoom)
+  })
+ }
  on('replaceGM',()=>{if(confirm('Transfer this team and remove the current manager?'))call('replace',{slot:+$('oldGM').value,manager:$('managerGM').value.trim()})})
  on('undoGM',()=>{if(confirm('Reverse the latest roster move and reset pending offers and claims?'))call('undo',{text:$('reasonGM').value})})
  const chat=$('chat')
@@ -1000,13 +1021,14 @@ box.addEventListener('close',()=>{d=null;dirty=false;loadId++})
 // Returning to a foreground tab should not wait for the next 12-second tick.
 let refreshingLeague=false
 async function refreshOpenLeague(){
- if(refreshingLeague||!box.open||!d||document.hidden||busy||!me||!['ready','season','draft','lobby'].includes(d.stage))return
+ if(refreshingLeague||!box.open||!d||document.hidden||busy||!me||!['ready','season','draft','lobby','final'].includes(d.stage))return
  refreshingLeague=true
  const was=d,oldRoom=room,oldSecret=secret
  const stillOpen=()=>d===was&&box.open&&!busy&&room===oldRoom&&secret===oldSecret
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act:'view',room:oldRoom,payload:{}})
  if(!stillOpen())return
+ if(out.missing===true){forgetLeague(oldRoom);lobby();warn('This league was deleted and is no longer available.');return}
  if(out.data&&!out.me){lobby();warn('Manager access changed.');return}
  if(!out.data||!out.me)return
  if($('fmsg')?.textContent==='Live refresh unavailable. Use Refresh to retry.')$('fmsg').textContent=''

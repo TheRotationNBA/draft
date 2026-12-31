@@ -8,6 +8,10 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     page=browser.new_page(viewport={'width':390,'height':844},accept_downloads=True)
     captured=[]
+    leagues=[
+        {'id':'00000000-0000-0000-0000-000000000111','sport':'NFL','title':'Test','stage':'lobby','teams':1,'capacity':2,'listed':'true','notice':'','code':'1234567890ABCDEF'},
+        {'id':'00000000-0000-0000-0000-000000000222','sport':'NBA','title':'Test','stage':'draft','teams':2,'capacity':4,'listed':'false','notice':'','code':'FEDCBA0987654321'}
+    ]
     page.on('dialog',lambda d:d.accept())
     def local(route):
         from urllib.parse import urlparse
@@ -30,7 +34,14 @@ with sync_playwright() as pw:
             model['pages']=[{'id':'d1','revision':1,'draft':x['page'],'touched':'2026-12-31T11:00:00Z'}];output={'id':'d1'}
         elif x.get('action')=='publish':
             model['pages']=[{'id':'d1','revision':2,'draft':x['page'],'live':x['page'],'touched':'2026-12-31T11:00:00Z'}];output={'id':'d1'}
-        elif x.get('action')=='stats':output={'days':[],'votes':0,'entries':0,'leagues':[]}
+        elif x.get('action')=='stats':
+            q=x.get('message','').lower()
+            output={'days':[],'votes':0,'entries':0,'leagues':[{k:v for k,v in l.items() if k!='code'} for l in leagues if not q or q in l['title'].lower() or q==l['code'].lower()]}
+        elif x.get('action')=='delete_league':
+            target=[l for l in leagues if l['id']==x.get('target') and l['title']==x.get('message')]
+            assert len(target)==1, 'fixture delete confirmation or exact target failed'
+            leagues.remove(target[0])
+            output={'ok':True,'deleted':True}
         elif x.get('op')=='admin_stats':output={'days':[],'features':[],'subscribers':[],'takes':[],'targets':[]}
         route.fulfill(json=output,headers=hd)
     page.route('https://studio.test/**',local)
@@ -58,5 +69,29 @@ with sync_playwright() as pw:
     assert not any(x.get('action')=='event' or x.get('op')=='admin_take' for x in captured)
     for width in (320,390,1440):
         page.set_viewport_size({'width':width,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('analytics overflow',width)
+    # Administrator search applies exact invite codes and delete targets.
+    page.set_viewport_size({'width':390,'height':844})
+    page.locator('#tab2').click()
+    expect(page.get_by_role('heading',name='Fantasy leagues')).to_be_visible()
+    expect(page.get_by_role('heading',name='Test',exact=True)).to_have_count(2)
+    page.locator('#leagueFind').fill('1234567890ABCDEF')
+    page.locator('#searchLeague').click()
+    expect(page.get_by_role('heading',name='Test',exact=True)).to_have_count(1)
+    expect(page.get_by_text('NFL · lobby',exact=True)).to_be_visible()
+    page.get_by_text('Delete league',exact=True).click()
+    expect(page.locator('#deleteLeague0')).to_be_disabled()
+    page.locator('#deleteTitle0').fill('Wrong')
+    expect(page.locator('#deleteLeague0')).to_be_disabled()
+    assert not any(x.get('action')=='delete_league' for x in captured)
+    page.locator('#deleteTitle0').fill('Test')
+    expect(page.locator('#deleteLeague0')).to_be_enabled()
+    page.locator('#deleteLeague0').click()
+    expect(page.get_by_text('League deleted.',exact=True)).to_be_visible()
+    assert len(leagues)==1 and leagues[0]['sport']=='NBA'
+    assert [x for x in captured if x.get('action')=='delete_league']==[{'target':'00000000-0000-0000-0000-000000000111','message':'Test','action':'delete_league'}]
+    page.locator('#clearLeagueSearch').click()
+    expect(page.get_by_text('NBA · draft',exact=True)).to_be_visible()
+    for width in (320,390,1440):
+        page.set_viewport_size({'width':width,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('league deletion overflow',width)
     browser.close()
-print('PASS mock staff authorization, draft/review controls, publication, evidence worksheet and CSV at 320/390/1440px')
+print('PASS mock staff authorization, draft/review controls, publication, evidence worksheet, CSV, administrator exact-target deletion/search at 320/390/1440px')

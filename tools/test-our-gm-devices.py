@@ -26,7 +26,7 @@ class Fixture:
     def __init__(self, sport, size):
         self.sport = sport
         self.size = size
-        self.room = 'QA' + secrets.token_hex(3).upper()
+        self.room = secrets.token_hex(8).upper()
         self.data = None
         self.members = []
         self.calls = []
@@ -52,7 +52,7 @@ class Fixture:
             if self.data and member:
                 rooms = [dict(room=self.room, title=self.data['title'], size=self.size,
                               joined=len(self.members), member=True, format='Classic')]
-            return send(dict(rooms=rooms, manager='fixture-manager'))
+            return send(dict(rooms=rooms, manager='fixture-manager', missingCached=[c for c in payload.get('cached',[]) if self.data is None or c!=self.room]))
         if act == 'new':
             assert self.data is None and payload['cap'] == self.size
             assert payload['rules']['config']['rounds'] == 2
@@ -63,13 +63,19 @@ class Fixture:
                              past=[], active={}, activity=[], chat=[], brands={}, offers=[],
                              stats={}, tick=datetime.now(timezone.utc).isoformat())
         elif self.data is None or room != self.room:
-            return fail('League not found')
+            return send({'error':'League not found','missing':True})
         elif act == 'join':
             if member or len(self.members) >= self.size or self.data['stage'] != 'lobby':
                 return fail('Cannot join')
             self.members.append(key)
             member = len(self.members)
             self.data['names'].append(payload['name'])
+        elif act == 'delete_league':
+            if member != 1 or payload.get('confirmRoom') != self.room or payload.get('confirmTitle') != self.data['title']:
+                return fail('Permission or confirmation failed')
+            self.data = None
+            self.members = []
+            return send({'deleted':True,'room':self.room})
         elif act == 'draft':
             if member != 1 or len(self.members) != self.size:
                 return fail('Commissioner only')
@@ -242,8 +248,31 @@ def check(browser, base, sport, size):
             expect(recovered.locator('#fantasyRoom')).to_contain_text('Commissioner ★ (you)')
             expect(recovered.locator('#actionF')).to_contain_text('Fixture Player 01')
             expect(recovered.locator('#actionF')).to_contain_text(f'Fixture Player {size + 1:02}')
+            # Only the commissioner can delete, after exact-title confirmation.
+            expect(pages[1].locator('#deleteGM')).to_have_count(0)
+            recovered.get_by_text('Commissioner dashboard', exact=True).click()
+            recovered.get_by_text('Delete league',exact=True).click()
+            expect(recovered.locator('#deleteGM')).to_be_disabled()
+            recovered.locator('#deleteTitleGM').fill('Wrong name')
+            expect(recovered.locator('#deleteGM')).to_be_disabled()
+            assert not any(a=='delete_league' for a,_ in fixture.calls)
+            recovered.locator('#deleteTitleGM').fill('Independent QA league')
+            expect(recovered.locator('#deleteGM')).to_be_enabled()
+            recovered.locator('#deleteGM').click()
+            expect(recovered.locator('#newL')).to_be_visible()
+            expect(recovered.locator('#fmsg')).to_contain_text('League deleted')
+            assert fixture.data is None
+            assert len([a for a,_ in fixture.calls if a=='delete_league'])==1
+            assert fixture.room not in recovered.evaluate("JSON.parse(localStorage.getItem('scLeagues'+%r)||'{}')" % sport)
+            # Another signed-in device with the deleted open league detects it
+            # on refresh and removes only its stale local league entry.
+            other=pages[1]
+            other.bring_to_front()
+            other.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            expect(other.locator('#newL')).to_be_visible(timeout=12000)
+            assert fixture.room not in other.evaluate("JSON.parse(localStorage.getItem('scLeagues'+%r)||'{}')" % sport)
         assert not errors, errors
-        print(f'PASS {sport}: {size} independent managers; lobby, commissioner permissions, automatic turn refresh, protected unsent input, snake draft, protected cross-device recovery.', flush=True)
+        print(f'PASS {sport}: {size} independent managers; lobby, commissioner permissions, automatic turn refresh, protected unsent input, snake draft, protected cross-device recovery, commissioner-only deletion, other-device stale cache cleanup.', flush=True)
     finally:
         for context in contexts:
             context.close()

@@ -100,7 +100,7 @@ $('out').onclick=async()=>{if(!leave())return;dirty=false;const old=session;sess
 function nav(name){
  view=name;dirty=false;message();root.oninput=null
  $('nav').innerHTML=tabs.slice(0,admin?5:2).map((v,i)=>btn('tab'+i,v,v===name?'on':'')).join('')+link('./football.html#home','View site')
- tabs.forEach((v,i)=>{if($('tab'+i))$('tab'+i).onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(i===0)library();else if(i===1)edit();else if(i===4)access();else dashboard(await call('stats'),i)})}})
+ tabs.forEach((v,i)=>{if($('tab'+i))$('tab'+i).onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(i===0)library();else if(i===1)edit();else if(i===4)access();else if(i===2){leagueSearch='';dashboard(await call('stats'),i)}else dashboard(await call('stats'),i)})}})
  if(admin&&window.ScopePlaybookAdmin){const b=document.createElement('button');b.type='button';b.textContent='Playbook desk';b.className=name==='Playbook desk'?'on':'';b.onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(!admin)throw Error('Administrator required.');nav('Playbook desk');await window.ScopePlaybookAdmin(root,async(op,payload={})=>{if(!admin||!session)throw Error('Administrator sign-in required.');if(session.expires_at*1000<Date.now()+60000)await call('list');return send('/functions/v1/scope-playbook',{op,payload},session.access_token)},run,message)})};$('nav').append(b)}
 
  scrollTo(0,0)
@@ -197,17 +197,28 @@ function editorialWorksheet(){
  render();
 }
 
+let leagueSearch=''
 function dashboard(data,i){
  nav(tabs[i])
  if(i===2){
- root.innerHTML='<small>Our GM</small><h1>Fantasy leagues</h1><p>Send a notice inside a league or remove a public listing. Commissioners control scoring, rosters and drafts in Our GM.</p><div class="grid">'+data.leagues.map((l,j)=>'<article><small>'+h(l.sport)+' · '+h(l.stage)+'</small><h3>'+h(l.title)+'</h3><p>'+h(l.teams)+' / '+h(l.capacity)+' teams · '+(l.listed==='true'?'Listed':'Private')+'</p>'+field('notice'+j,'League notice',l.notice||'','text',200)+'<div class="row">'+btn('post'+j,'Update notice')+(l.listed==='true'?btn('unlist'+j,'Remove listing','danger'):'')+'</div></article>').join('')+'</div>'
+ if(!admin)throw Error('Administrator required.')
+ root.innerHTML='<small>Our GM</small><h1>Fantasy leagues</h1><p>Administrators can find and delete leagues in either sport. Deletion permanently removes all teams, rosters, draft, results, chat and history from the site. Commissioners can delete their own league in Our GM.</p><div class="row">'+field('leagueFind','Find league by title or exact invite code',leagueSearch,'search',200)+btn('searchLeague','Search')+btn('clearLeagueSearch','Show recent leagues')+'</div><p>'+data.leagues.length+' matching leagues (up to 500). Search by exact invite code to distinguish identical names.</p><div class="grid">'+data.leagues.map((l,j)=>'<article><small>'+h(l.sport)+' · '+h(l.stage)+'</small><h3>'+h(l.title)+'</h3><p>'+h(l.teams)+' / '+h(l.capacity)+' teams · '+(l.listed==='true'?'Listed':'Private')+'</p>'+field('notice'+j,'League notice',l.notice||'','text',200)+'<div class="row">'+btn('post'+j,'Update notice')+(l.listed==='true'?btn('unlist'+j,'Remove listing','danger'):'')+'</div><details><summary>Delete league</summary><p>This cannot be undone from the site. Type the exact league name to enable deletion.</p>'+field('deleteTitle'+j,'Type league name','','text',32)+btn('deleteLeague'+j,'Delete league permanently','danger')+'</details></article>').join('')+'</div>'
+ $('searchLeague').onclick=()=>run(async()=>{leagueSearch=$('leagueFind').value.trim();dashboard(await call('stats',{message:leagueSearch}),2)})
+ $('clearLeagueSearch').onclick=()=>run(async()=>{leagueSearch='';dashboard(await call('stats'),2)})
  data.leagues.forEach((l,j)=>{
   function changeRoom(a){
    if(!confirm(a==='notice'?'Change the in-app announcement for '+l.title+'?':'Remove this league from public discovery?'))return
-   run(async()=>{await call(a,{target:l.id,message:$('notice'+j).value});dashboard(await call('stats'),2);message('League updated.')})
+   run(async()=>{await call(a,{target:l.id,message:$('notice'+j).value});dashboard(await call('stats',{message:leagueSearch}),2);message('League updated.')})
   }
   $('post'+j).onclick=()=>changeRoom('notice')
   if($('unlist'+j))$('unlist'+j).onclick=()=>changeRoom('unlist')
+  const field=$('deleteTitle'+j),button=$('deleteLeague'+j)
+  button.disabled=true;field.oninput=()=>{button.disabled=!admin||field.value!==l.title}
+  button.onclick=()=>{
+   if(!admin||field.value!==l.title)return message('Type this league’s exact name.',true)
+   if(!confirm('Permanently delete the '+l.sport+' league "'+l.title+'" and every team and season in it?'))return
+   run(async()=>{const result=await call('delete_league',{target:l.id,message:field.value});if(result?.ok!==true||result?.deleted!==true)throw Error('Deletion was not confirmed. Refresh first.');dashboard(await call('stats',{message:leagueSearch}),2);message('League deleted.')})
+  }
  })
  }else{
  const sum=k=>data.days.reduce((v,d)=>v+d[k],0),max=Math.max(1,...data.days.map(d=>d.browsers))
