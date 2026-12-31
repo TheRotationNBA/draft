@@ -2,12 +2,12 @@
 const home=new URL('./',self.registration.scope);
 const shellCache='rotation-public-shell-v2',assetCache='rotation-public-assets-v2';
 const core=['','football.html','rotation.webmanifest','standings.html','standings.json','carson.json','support.html'];
-const documents=new Set(['','index.html','football.html','standings.html','support.html','features.html','sports-center.html','sports-studio.html','stats.html','playbook.html','draft-duel.html']);
+const documents=new Set(['','index.html','football.html','standings.html','support.html','features.html','sports-center.html','sports-studio.html','scope-universe.html','stats.html','playbook.html','draft-duel.html']);
 const snapshots=new Set(['standings.json','carson.json','nfl-current.json','sports-season-snapshot.json','draft-stock-base.json','playbook-data.json','rotation.webmanifest']);
 const staticFiles=new Set([
  'entry.js','offline-support.js','rotation.svg','full-scope.svg','fullscope-fiesta.svg','rotation-teaser.svg','end-credit-takes.svg',
- 'scope-palette.css','sports.css','sports-desk.css','sports-center.css','sports-hq-extra.css','sports-hq-polish.css','sports-studio.css','stats-center.css','feature-visuals.css','legend-cards.css','sports-editorial.css','playbook.css','draft-duel.css',
- 'sports-box.js','desk-api.js','sports-desk.js','profiles.js','nick-articles.js','clubhouse.js','competition-core.js','scope-competition.js','playbook-mount.js','feature-catalog.js','feature-visuals.js','legend-cards.js','sports-center-core.js','sports-season.js','sports-editorial.js','sports-legends.js','sports-franchise-history.js','sports-experience-core.js','sports-experience.js','sports-hq-core.js','sports-hq-sync.js','sports-hq-extra.js','sports-center.js','sports-studio-core.js','sports-dynasty-core.js','sports-studio.js','stats-center.js','feature-guide.js','playbook-core.js','playbook.js','draft-duel.js','fantasy-feed.js','fantasy.js'
+ 'scope-palette.css','sports.css','sports-desk.css','sports-center.css','sports-hq-extra.css','sports-hq-polish.css','sports-studio.css','scope-universe.css','stats-center.css','feature-visuals.css','legend-cards.css','sports-editorial.css','playbook.css','draft-duel.css',
+ 'sports-box.js','desk-api.js','sports-desk.js','profiles.js','nick-articles.js','clubhouse.js','competition-core.js','scope-competition.js','playbook-mount.js','feature-catalog.js','feature-visuals.js','legend-cards.js','sports-center-core.js','sports-season.js','sports-editorial.js','sports-legends.js','sports-franchise-history.js','sports-experience-core.js','sports-experience.js','sports-hq-core.js','sports-hq-sync.js','sports-hq-extra.js','sports-center.js','sports-studio-core.js','sports-dynasty-core.js','sports-studio.js','scope-universe.js','scope-universe-data.js','scope-universe-core.js','stats-center.js','feature-guide.js','playbook-core.js','playbook.js','draft-duel.js','fantasy-feed.js','fantasy.js'
 ]);
 const navigationParams=new Set(['sport','fantasy','competition','quotes','hub','movies','view','league','feature','tab','beat','interactive','v','qa']);
 const versionParams=new Set(['v','release']);
