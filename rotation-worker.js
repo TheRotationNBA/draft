@@ -1,35 +1,141 @@
-const cacheName='rotation-draft-v1'
-const home=new URL('./',self.registration.scope).href
-const pages=['','rotation.webmanifest','rotation.svg','standings.html','standings.json','full-scope.svg','carson.json','support.html'].map(name=>home+name)
+/* Public-only, network-first recovery. No account, member, or API data is cached. */
+const home=new URL('./',self.registration.scope);
+const shellCache='rotation-public-shell-v2',assetCache='rotation-public-assets-v2';
+const core=['','football.html','rotation.webmanifest','standings.html','standings.json','carson.json','support.html'];
+const documents=new Set(['','index.html','football.html','standings.html','support.html','features.html','sports-center.html','sports-studio.html','stats.html','playbook.html','draft-duel.html']);
+const snapshots=new Set(['standings.json','carson.json','nfl-current.json','sports-season-snapshot.json','draft-stock-base.json','playbook-data.json','rotation.webmanifest']);
+const staticFiles=new Set([
+ 'entry.js','offline-support.js','rotation.svg','full-scope.svg','fullscope-fiesta.svg','rotation-teaser.svg','end-credit-takes.svg',
+ 'scope-palette.css','sports.css','sports-desk.css','sports-center.css','sports-hq-extra.css','sports-hq-polish.css','sports-studio.css','stats-center.css','feature-visuals.css','legend-cards.css','sports-editorial.css','playbook.css','draft-duel.css',
+ 'sports-box.js','desk-api.js','sports-desk.js','profiles.js','nick-articles.js','clubhouse.js','competition-core.js','scope-competition.js','playbook-mount.js','feature-catalog.js','feature-visuals.js','legend-cards.js','sports-center-core.js','sports-season.js','sports-editorial.js','sports-legends.js','sports-franchise-history.js','sports-experience-core.js','sports-experience.js','sports-hq-core.js','sports-hq-sync.js','sports-hq-extra.js','sports-center.js','sports-studio-core.js','sports-dynasty-core.js','sports-studio.js','stats-center.js','feature-guide.js','playbook-core.js','playbook.js','draft-duel.js','fantasy-feed.js','fantasy.js'
+]);
+const navigationParams=new Set(['sport','fantasy','competition','quotes','hub','movies','view','league','feature','tab','beat','interactive','v','qa']);
+const versionParams=new Set(['v','release']);
+const assetLimit=145;
+function policy(input,request){
+ const url=new URL(input,home);
+ if(url.origin!==home.origin||!url.pathname.startsWith(home.pathname)||url.username||url.password)return null;
+ if(request&&(request.method!=='GET'||request.headers.has('authorization')||request.headers.has('apikey')||request.headers.has('range')))return null;
+ const path=url.pathname.slice(home.pathname.length);
+ const safe=allowed=>[...url.searchParams].every(([name,value])=>allowed.has(name)&&value.length<=128&&/^[a-zA-Z0-9 ._+:-]*$/.test(value));
+ if(documents.has(path)){
+  // The public static NBA account-management shell contains no account data.
+  // Only this exact UI route is accepted; reject arbitrary account values.
+  if(url.searchParams.has('account')){
+   if(!['','index.html'].includes(path)||url.search!=='?account=manage')return null;
+  }else if(!safe(navigationParams))return null;
+  return {kind:'document',key:new URL(path==='index.html'?'':path,home).href,cache:shellCache};
+ }
+ if(snapshots.has(path)){
+  if(!safe(versionParams))return null;
+  return {kind:'snapshot',key:new URL(path,home).href,cache:shellCache};
+ }
+ const image=/^assets\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:webp|png|jpe?g|gif|svg)$/i.test(path);
+ if(!(staticFiles.has(path)||image)||!safe(versionParams))return null;
+ // Preserve exact version query so a newer script never replaces an older one
+ // requested by a cached HTML shell.
+ url.hash='';
+ return {kind:'asset',key:url.href,cache:assetCache};
+}
+function isCacheable(response,rule){
+ if(!response||response.status!==200||response.redirected||response.type==='opaque')return false;
+ if(/\b(?:private|no-store)\b/i.test(response.headers.get('cache-control')||''))return false;
+ const type=(response.headers.get('content-type')||'').toLowerCase(),path=new URL(rule.key).pathname;
+ if(!type)return false;
+ if(rule.kind==='document')return type.includes('text/html');
+ if(path.endsWith('.js'))return /javascript|ecmascript/.test(type);
+ if(path.endsWith('.css'))return type.includes('text/css');
+ if(path.endsWith('.json'))return /json/.test(type);
+ if(/\.(?:webp|png|jpe?g|gif|svg)$/i.test(path))return type.startsWith('image/');
+ return rule.kind==='snapshot';
+}
+async function remember(cache,rule,response){
+ if(!isCacheable(response,rule))return;
+ try{
+  await cache.put(rule.key,response.clone());
+  if(rule.kind==='asset'){
+   const keys=await cache.keys();
+   await Promise.all(keys.slice(0,Math.max(0,keys.length-assetLimit)).map(key=>cache.delete(key)));
+  }
+ }catch{}
+}
+async function cacheMatch(cache,key){
+ try{return await cache.match(key)}catch{return undefined}
+}
+// When the public origin is unreachable, flag the delivered document itself.
+ // navigator.onLine may still report true (Wi-Fi connected without internet).
+async function offlineDocument(response,rule){
+ if(!response||rule.kind!=='document')return response;
+ try{
+  const html=await response.clone().text();
+  const marked=html.replace(/<html\b/i,'<html data-scope-cached="true"');
+  if(marked===html)return response;
+  const headers=new Headers(response.headers);
+  for(const name of ['content-length','content-encoding','etag','last-modified'])headers.delete(name);
+  headers.set('cache-control','no-store');
+  return new Response(marked,{status:response.status,statusText:response.statusText,headers});
+ }catch{return response}
+}
+async function networkFirst(request,rule,keepAlive){
+ let cache;try{cache=await caches.open(rule.cache)}catch{return fetch(request)}
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),6500);
+ try{
+  // Documents and dated snapshots are always revalidated; versioned static
+  // resources retain normal HTTP caching behavior.
+  const response=await fetch(request,{cache:rule.kind==='asset'?'default':'no-cache',signal:controller.signal});
+  if(isCacheable(response,rule)){
+   const saved=remember(cache,rule,response);
+   if(keepAlive){try{keepAlive(saved)}catch{await saved}}else await saved;
+  }
+  else if(response.status>=500||response.status===408||response.status===429)return (await offlineDocument(await cacheMatch(cache,rule.key),rule))||response;
+  // Do not mask redirects, removed files, 401/403 or other client errors.
+  return response;
+ }catch{return (await offlineDocument(await cacheMatch(cache,rule.key),rule))||Response.error()}
+ finally{clearTimeout(timer)}
+}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const cache=await caches.open(cacheName)
- await cache.addAll(pages.map(url=>new Request(url,{cache:'reload'})))
- await self.skipWaiting()
-})()))
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+ const cache=await caches.open(shellCache);
+ // Preserve the original local NBA draft/support shell and add the main NFL shell.
+ // The complete asset list is stored only after a visitor actually loads a page.
+ await cache.addAll(core.map(name=>new Request(new URL(name,home),{cache:'reload'})));
+ const assets=await caches.open(assetCache);
+ // Root redirect and offline registration must be usable even on a cold offline launch.
+ await assets.addAll(['entry.js','offline-support.js?v=1','rotation.svg','full-scope.svg'].map(name=>new Request(new URL(name,home),{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ // Do not touch unrelated site caches.
+ await caches.delete('rotation-draft-v1');
+ await self.clients.claim();
+})()));
 self.addEventListener('fetch',event=>{
- const req=event.request
- if(req.method!=='GET')return
- const url=new URL(req.url)
- url.search='';url.hash=''
- const key=url.href===home+'index.html'?home:url.href
- if(!pages.includes(key))return
- event.respondWith((async()=>{
-  const cache=await caches.open(cacheName)
-  const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),6500)
+ const rule=policy(event.request.url,event.request);
+ if(rule)event.respondWith(networkFirst(event.request,rule,p=>event.waitUntil(p)));
+});
+async function warmPublic(source,urls){
+ // A same-origin tab can request storage of the resources it already loaded.
+ // Revalidate the source URL and every entry, and never accept data/API URLs.
+ const page=policy(source.url);
+ if(!page||page.kind!=='document')return;
+ const rules=[page,...urls.slice(0,70).filter(url=>typeof url==='string'&&url.length<=450).map(url=>{
+  try{return policy(url)}catch{return null}
+ }).filter(rule=>rule?.kind==='asset')];
+ const unique=[...new Map(rules.map(rule=>[rule.key,rule])).values()];
+ for(let i=0;i<unique.length;i+=4)await Promise.allSettled(unique.slice(i,i+4).map(async rule=>{
+  const cache=await caches.open(rule.cache);
+  if(await cacheMatch(cache,rule.key))return;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
   try{
-   const response=await fetch(req,{cache:'no-cache',signal:controller.signal})
-   if(response.ok&&!response.redirected){
-    try{await cache.put(key,response.clone())}catch{}
-   }else if(response.status>=500||response.status===408||response.status===429){
-    return (await cache.match(key))||response
-   }
-   return response
-  }catch{return (await cache.match(key))||Response.error()}
-  finally{clearTimeout(timer)}
- })())
-})
+   const response=await fetch(new Request(rule.key,{cache:rule.kind==='asset'?'force-cache':'no-cache',credentials:'same-origin',signal:controller.signal}));
+   await remember(cache,rule,response);
+  }catch{}finally{clearTimeout(timer)}
+ }));
+}
+self.addEventListener('message',event=>{
+ if(event.data?.kind==='scope-warm-public'&&event.source?.url&&Array.isArray(event.data.urls))
+  event.waitUntil(warmPublic(event.source,event.data.urls));
+});
 
 // A sports alert never opens an arbitrary feed URL. Return to the user's own dashboard.
 self.addEventListener('notificationclick',event=>{
