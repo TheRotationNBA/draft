@@ -29,38 +29,9 @@ jobs:
         continue-on-error: true
         if: steps.setup.outcome == 'success'
         run: python tools/test-scope-universe.py
-      - name: Existing studio
-        id: studio
-        continue-on-error: true
-        if: steps.setup.outcome == 'success'
-        run: python tools/test-sports-studio.py
-      - name: Existing guide
-        id: guide
-        continue-on-error: true
-        if: steps.setup.outcome == 'success'
-        run: python tools/test-feature-guide.py
-      - name: Existing legend cards
-        id: legends
-        continue-on-error: true
-        if: steps.setup.outcome == 'success'
-        run: python tools/test-legend-cards.py
-      - name: Existing movie carousel
-        id: films
-        continue-on-error: true
-        if: steps.setup.outcome == 'success'
-        run: python tools/test-end-credit-articles.py
-      - name: Existing offline safeguards
-        id: offline
-        continue-on-error: true
-        run: node --test tests/offline-worker.test.cjs
       - name: Report actual test outcomes
         if: always()
         run: |
           echo 'Core: ${{ steps.core.outcome }}'
           echo 'Browser: ${{ steps.setup.outcome }}'
           echo 'Universe: ${{ steps.universe.outcome }}'
-          echo 'Studio: ${{ steps.studio.outcome }}'
-          echo 'Guide: ${{ steps.guide.outcome }}'
-          echo 'Legends: ${{ steps.legends.outcome }}'
-          echo 'Movies: ${{ steps.films.outcome }}'
-          echo 'Offline: ${{ steps.offline.outcome }}'

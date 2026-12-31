@@ -13,7 +13,7 @@ def run(browser,base,width):
     def visit(view,league='NBA'):
         page.goto(base+'scope-universe.html?view='+view+'&league='+league,wait_until='domcontentloaded')
         expect(page.locator('.un-hero h1')).to_be_visible()
-        assert page.evaluate('document.documentElement.scrollWidth')<=width,(view,width,page.evaluate('document.documentElement.scrollWidth'))
+        assert page.evaluate('document.documentElement.scrollWidth')<=width,(view,width,page.evaluate('document.documentElement.scrollWidth'),page.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2 && !e.closest('.un-scroll,.un-table,.un-tabs')).slice(0,12).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])"))
     visit('home')
     expect(page.get_by_role('link',name='Legends Vault',exact=False).first).to_be_visible()
     for league,person in [('NBA','Tim Duncan'),('NFL','Troy Aikman')]:
