@@ -25,12 +25,31 @@ function streak(dates,current){
 const cleanName=s=>String(s||'').trim().slice(0,50);
 const bounded=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
 function allocations(values){if(!Array.isArray(values)||values.length!==4||values.some(x=>!Number.isInteger(x)||x<0||x>100)||values.reduce((a,b)=>a+b,0)!==100)throw Error('Allocate exactly 100 credits across the four categories.');return values}
-function season(team,values,seed,number,prev=0){
+// Fictional expansion draft: a scouting board for each season, no real players or cap claims.
+const draftRules={NBA:{slots:5,budget:45,positions:['PG','SG','SF','PF','C']},NFL:{slots:8,budget:70,positions:['QB','RB','WR','TE','OL','DL','LB','DB']}};
+function draftBoard(league,seed,year){
+ const rules=draftRules[league];if(!rules||!Number.isInteger(year)||year<1||year>10)throw Error('Invalid expansion draft.');
+ return rules.positions.flatMap((position,i)=>[0,1,2].map(j=>{
+  const id=position+'-'+(j+1),n=hash(seed+':'+year+':'+id),rating=57+j*11+(n%9),potential=Math.min(99,rating+3+((n>>>7)%14)),cost=5+j*4+((n>>>12)%3),age=21+((n>>>18)%7);
+  return {id,position,rating,potential,cost,age,role:j===0?'Development prospect':j===1?'Rotation contributor':'High-impact starter'};
+ }));
+}
+function draftGrade(league,seed,year,ids){
+ const rules=draftRules[league];if(!rules||!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>rules.slots)throw Error('Invalid draft selections.');
+ const board=draftBoard(league,seed,year),rows=ids.map(id=>board.find(p=>p.id===id));if(rows.some(x=>!x))throw Error('Unknown draft prospect.');
+ const cost=rows.reduce((a,p)=>a+p.cost,0),coverage=new Set(rows.map(p=>p.position)).size;
+ if(cost>rules.budget)throw Error('Draft budget exceeded.');
+ const rating=rows.length?Math.round(rows.reduce((a,p)=>a+p.rating,0)/rows.length):0;
+ const bonus=rows.length?Math.min(.13,(rating/100)*.095*(coverage/rules.slots)+.035*(rows.length/rules.slots)):0;
+ return {ids:ids.slice(),cost,coverage,rating,bonus};
+}
+function season(team,values,seed,number,prev=0,picks=[]){
  const [roster,coach,scout,fan]=allocations(values);if(!['NBA','NFL'].includes(team)||!Number.isInteger(number)||number<1||number>10)throw Error('Invalid franchise season.');
+ const draft=draftGrade(team,seed,number,picks);
  const games=team==='NBA'?82:17,random=(hash(seed+':'+number)%1000)/1000-.5;
- const quality=bounded(.27+roster*.006+coach*.0035+scout*.0025+Math.min(8,prev)*.013+random*.14,.12,.85);
+ const quality=bounded(.27+roster*.006+coach*.0035+scout*.0025+Math.min(8,prev)*.013+random*.14+draft.bonus,.12,.85);
  const wins=bounded(Math.round(games*quality),0,games),support=bounded(Math.round(20+fan*.9+quality*30),0,100);
- return {year:number,wins,losses:games-wins,support,prospects:Math.min(8,Math.floor(scout/9)),credits:Math.round(35+support*.5+quality*30),allocation:values.slice()};
+ return {year:number,wins,losses:games-wins,support,prospects:Math.min(8,Math.floor(scout/9)),credits:Math.round(35+support*.5+quality*30),allocation:values.slice(),...(picks.length?{draft:{ids:draft.ids,cost:draft.cost,rating:draft.rating,coverage:draft.coverage}}:{})};
 }
 function film(values,seed,number){
  const [production,cast,marketing,development]=allocations(values);
@@ -40,5 +59,5 @@ function film(values,seed,number){
  const revenue=Math.round(30+quality*.70+appeal*.95);
  return {quality,appeal,revenue,profit:revenue-100};
 }
-return{day,hash,index,shuffle,winner,runner,daily,result,streak,cleanName,allocations,season,film}
+return{day,hash,index,shuffle,winner,runner,daily,result,streak,cleanName,allocations,draftRules,draftBoard,draftGrade,season,film}
 });

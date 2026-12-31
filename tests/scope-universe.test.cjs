@@ -6,3 +6,10 @@ test('three distinct questions with real answers for both leagues, deterministic
 test('daily streak includes yesterday before today is completed',()=>{assert.equal(C.streak(['2026-12-29','2026-12-30'],'2026-12-31'),2);assert.equal(C.streak(['2026-12-29','2026-12-31'],'2026-12-31'),1)});
 test('allocation is bounded and each sport has a complete fictional season',()=>{for(const bad of [[0,0,0,0],[40,40,40,-20],[40.5,19.5,20,20],[100,0,0]])assert.throws(()=>C.allocations(bad));for(const l of ['NBA','NFL']){let a=C.season(l,[40,25,20,15],'test',1);assert.equal(a.wins+a.losses,l==='NBA'?82:17);assert.deepEqual(a,C.season(l,[40,25,20,15],'test',1));assert.ok(a.support>=0&&a.support<=100)}assert.throws(()=>C.season('MLS',[25,25,25,25],'test',1))});
 test('film result is a labeled fictional integer-credit model',()=>{let x=C.film([35,25,25,15],'origin',1);assert.equal(x.profit,x.revenue-100);assert.ok(x.quality<=100&&x.appeal<=100);assert.throws(()=>C.film([0,0,0,0],'origin',1))});
+test('fictional draft board deterministic, position coverage and budget enforced',()=>{
+ for(const l of ['NBA','NFL']){
+  const rules=C.draftRules[l],board=C.draftBoard(l,'fixture',1);assert.equal(board.length,rules.slots*3);assert.deepEqual(board,C.draftBoard(l,'fixture',1));assert.equal(new Set(board.map(p=>p.id)).size,board.length);
+  const picks=rules.positions.map(p=>p+'-1');let d=C.draftGrade(l,'fixture',1,picks);assert.equal(d.coverage,rules.slots);assert.ok(d.cost<=rules.budget&&d.bonus>0);assert.throws(()=>C.draftGrade(l,'fixture',1,[picks[0],picks[0]]));assert.throws(()=>C.draftGrade(l,'fixture',1,rules.positions.map(p=>p+'-3')));
+  const base=C.season(l,[40,25,20,15],'fixture',1),withDraft=C.season(l,[40,25,20,15],'fixture',1,0,picks);assert.ok(withDraft.wins>=base.wins);assert.equal(withDraft.draft.coverage,rules.slots);
+ }
+});

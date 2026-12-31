@@ -21,9 +21,9 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(135)
+    expect(page.locator('.featureList .featureCard')).to_have_count(136)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==137 and len(set(x['id'] for x in rows))==137
+    assert len(rows)==138 and len(set(x['id'] for x in rows))==138
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
     assert all(x['group']!='Staff only' for x in page.evaluate("[...document.querySelectorAll('.featureList .meta')].map(x=>({group:x.innerText}))"))
     hq=page.evaluate("window.FullScopeFeatures.filter(f=>f.group==='Full Scope HQ').map(({id,name,route,image,url})=>({id,name,route,image,url}))")
@@ -53,7 +53,7 @@ def check(browser,root,width):
     expect(page.locator('.featureFocus p',has_text='Staff use only.')).to_be_visible()
     assert page.locator('.featureFocus a',has_text='Open staff sign-in').get_attribute('href')=='admin.html'
     assert not errors,errors
-    page.close();print('PASS original feature marks, publication CTAs, biography, 137 distinct scan destinations (135 public), responsive guide and staff distinction',width,flush=True)
+    page.close();print('PASS original feature marks, publication CTAs, biography, 138 distinct scan destinations (136 public), responsive guide and staff distinction',width,flush=True)
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
