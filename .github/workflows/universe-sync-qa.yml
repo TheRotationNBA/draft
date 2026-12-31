@@ -1,0 +1,49 @@
+name: Universe save and draft QA
+on:
+  push:
+    branches: ['qa/universe-sync-draft-20261231']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Core and crypto tests
+        id: core
+        continue-on-error: true
+        run: node --test tests/scope-universe.test.cjs tests/scope-universe-sync.test.cjs tests/offline-worker.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare browser
+        id: setup
+        continue-on-error: true
+        run: python -m pip install playwright==1.62.0 && python -m playwright install --with-deps chromium
+      - name: Universe regression
+        id: universe
+        continue-on-error: true
+        if: steps.setup.outcome == 'success'
+        run: python tools/test-scope-universe.py
+      - name: Two-device cloud regression
+        id: sync
+        continue-on-error: true
+        if: steps.setup.outcome == 'success'
+        run: python tools/test-universe-sync.py
+      - name: Feature Guide
+        id: guide
+        continue-on-error: true
+        if: steps.setup.outcome == 'success'
+        run: python tools/test-feature-guide.py
+      - name: Report actual outcomes
+        if: always()
+        run: |
+          echo 'Core: ${{ steps.core.outcome }}'
+          echo 'Setup: ${{ steps.setup.outcome }}'
+          echo 'Universe: ${{ steps.universe.outcome }}'
+          echo 'Sync: ${{ steps.sync.outcome }}'
+          echo 'Guide: ${{ steps.guide.outcome }}'
