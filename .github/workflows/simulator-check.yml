@@ -51,6 +51,7 @@ jobs:
       - run: python tools/test-stats-center.py
       - run: python tools/test-sports-center.py
       - run: python tools/test-gm-reports.py
+      - run: python tools/test-our-gm-devices.py
       - run: python tools/test-draft-duel.py
       - run: python tests/release_check.py
       - run: python tools/test-playbook-discovery.py
