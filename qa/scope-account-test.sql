@@ -23,6 +23,7 @@ begin
  if public.scope_account_payload_valid(jsonb_set(p,'{profile}',to_jsonb('UN-abcdefghijklmnopqrstuvwxyz1234567890ABC'::text))) then raise exception 'Secret accepted';end if;
  if public.scope_account_payload_valid(jsonb_set(p,'{dashboard,prefs,sport}','null'::jsonb)) then raise exception 'Null sport accepted';end if;
  if public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Team","title":"Fixture","detail":"","href":"./sports-center.html?view=my&unknown=value"}]'::jsonb)) then raise exception 'Unknown favorite parameter accepted';end if;
+ if not public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Game & feature","title":"Guide","detail":"","href":"./start-here.html"},{"kind":"Game & feature","title":"Editorial","detail":"","href":"./scope-editorial-growth.html"},{"kind":"Movie","title":"Movie","detail":"","href":"https://www.rottentomatoes.com/m/test_movie"}]'::jsonb)) then raise exception 'Verified public route rejected';end if;
  if (select count(*) from public.scope_account_access)<>1 then raise exception 'Cross-user gate leaked';end if;
  insert into public.scope_account_state(user_id,revision,payload) values ('11111111-1111-4111-8111-111111111111',1,p);
  begin insert into public.scope_account_state(user_id,revision,payload) values ('22222222-2222-4222-8222-222222222222',1,p);raise exception 'Foreign insert succeeded';exception when insufficient_privilege then null;end;
