@@ -45,7 +45,7 @@
     function stop(){if(timer){clearTimeout(timer);timer=0}}
     function schedule(){
       stop();if(!playing||!inView||document.hidden||hovered||keyboardFocus||credits.open||root.hidden)return;
-      timer=setTimeout(()=>{show(i+1);schedule()},Math.max(PERIOD,holdUntil-Date.now()));
+      timer=setTimeout(()=>{if(!document.querySelector('dialog[open]'))show(i+1);schedule()},Math.max(PERIOD,holdUntil-Date.now()));
     }
     const manual=(step)=>{holdUntil=Date.now()+MANUAL_HOLD;show(i+step,true);schedule()};
     prev.addEventListener('click',()=>manual(-1));next.addEventListener('click',()=>manual(1));

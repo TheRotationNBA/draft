@@ -7,7 +7,7 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
 NBA={'nat-holman','george-mikan','wilt-chamberlain','bill-russell','kareem','julius-erving','larry-bird','magic-johnson','michael-jordan','shaquille-oneal','kobe-bryant','tim-duncan','stephen-curry','victor-wembanyama'}
-NFL={'troy-aikman','sammy-baugh','otto-graham','jim-brown','bob-lilly','roger-staubach','walter-payton','tony-dorsett','joe-montana','jerry-rice','emmitt-smith','michael-irvin','deion-sanders','tom-brady','patrick-mahomes'}
+NFL={'troy-aikman','sammy-baugh','otto-graham','jim-brown','bob-lilly','roger-staubach','walter-payton','tony-dorsett','joe-montana','jerry-rice','emmitt-smith','michael-irvin','deion-sanders','tom-brady','patrick-mahomes','barry-sanders'}
 
 def test(browser,base,width,sport):
     mobile=width<500
@@ -17,6 +17,9 @@ def test(browser,base,width,sport):
     path,selector,required=('index.html#mock','#vintage',NBA) if sport=='NBA' else ('football.html#draft','#nflVintage',NFL)
     page.goto(base+path,wait_until='domcontentloaded')
     panel=page.locator(selector+'.scopeArchive');panel.wait_for(state='visible')
+    # The production NBA page deliberately opens the newsletter invitation on entry.
+    popup=page.locator('#scopePopup[open] #scopeLater')
+    if popup.count():popup.click()
     panel.scroll_into_view_if_needed()
     expect(panel.get_by_role('button',name='Play legend rotation')).to_be_visible()
     first=panel.get_attribute('data-legend')

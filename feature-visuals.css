@@ -29,3 +29,26 @@
 .fsAuthorActions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 20px}
 #home #scopeAuthor .movieTicket{margin-top:10px}
 @media(max-width:650px){.fsSubRail{flex-wrap:wrap;padding:12px;gap:9px}.fsSubRail .fsSubCopy{flex-basis:calc(100% - 70px)}.fsSubRail .fsSubActions{width:100%}.fsSubRail .fsSubActions a{flex:1 1 130px}.fsFeatureMark{width:38px;height:38px;flex-basis:38px}#home #scopeAuthor .fsAuthorIntro{grid-template-columns:minmax(0,1fr) 88px;padding:14px;gap:8px}#home #scopeAuthor .fsAuthorGrid{grid-template-columns:1fr;gap:8px}#home .scopeHubLinks :is(button,a).fsFeatureGraphic{min-height:56px}#home #scopeAuthor .fsAuthorIntro h2{font-size:clamp(28px,7vw,42px)}}
+
+/* End Credit Takes editorial rail. Same dark cinema palette as the existing header. */
+#home .fsCinemaArticles{box-sizing:border-box;text-align:left;width:100%;min-width:0;margin:14px 0 12px;padding:clamp(11px,2vw,22px);background:linear-gradient(115deg,#2b1228,#241b2d 60%,#442528);border:1px solid #bc8c60;border-top:2px solid #ffc07a;border-radius:14px;color:#f8f5fa}
+#home .fsCinemaHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#home .fsCinemaHead h2{font:italic 900 clamp(23px,3vw,34px)/1.05 system-ui;letter-spacing:-.035em;margin:4px 0 0;color:#fff}
+#home .fsCinemaHead small{font:800 10px/1.3 system-ui;letter-spacing:.12em;color:#ffcc8c}
+#home .fsCinemaHead>a{font:800 12px/1.25 system-ui;color:#a6f8e3;text-align:right;white-space:nowrap;text-decoration:none}
+#home .fsCinemaTrack{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/3);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c69978 #1c1726;padding:0 0 7px;min-width:0;touch-action:pan-x pan-y}
+#home .fsCinemaCard{min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;overflow:hidden;text-decoration:none;background:#151e28;border:1px solid #75566d;border-radius:10px;color:white}
+#home .fsCinemaCard:hover,#home .fsCinemaCard:focus-visible{border-color:#ffc07a;outline:2px solid #ffc07a;outline-offset:-2px}
+#home .fsCinemaPhoto{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:#161526}
+#home .fsCinemaFallback{object-fit:contain;padding:12px;box-sizing:border-box}
+#home .fsCinemaCopy{display:flex;flex-direction:column;gap:6px;flex:1;padding:12px}
+#home .fsCinemaCopy small{font:750 10px/1.3 system-ui;color:#e9b679}
+#home .fsCinemaCopy strong{font:800 clamp(15px,1.65vw,20px)/1.22 system-ui;color:#fff;overflow-wrap:anywhere}
+#home .fsCinemaCopy span{margin-top:auto;padding-top:5px;font:700 12px/1.25 system-ui;color:#a6f8e3}
+#home .fsCinemaControls{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:7px}
+#home .fsCinemaControls button{cursor:pointer;border:1px solid #947f86;background:#1c2631;color:#d6fff5;border-radius:7px;min-width:36px;min-height:36px;padding:5px 12px;font:800 12px/1.2 system-ui}
+#home .fsCinemaControls button:hover,#home .fsCinemaControls button:focus-visible{border-color:#ffc07a;color:white}
+#home .fsCinemaCount{min-width:42px;text-align:right;font:800 11px/1.2 system-ui;color:#e7dfec;font-variant-numeric:tabular-nums}
+@media(max-width:850px){#home .fsCinemaTrack{grid-auto-columns:calc((100% - 10px)/2)}}
+@media(max-width:540px){#home .fsCinemaTrack{grid-auto-columns:86%}#home .fsCinemaControls button{min-height:42px;min-width:42px}#home .fsCinemaCopy{padding:10px}#home .fsCinemaPhoto{max-height:170px}#home .fsCinemaHead>a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#home .fsCinemaTrack{scroll-behavior:auto}}
