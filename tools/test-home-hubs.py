@@ -73,12 +73,32 @@ def check(browser, root, width):
     assert leaderrail.evaluate('e=>e.scrollTop>0')
     page.get_by_role('button',name='Play season leaders',exact=True).click()
     assert leaderpause.is_visible()
+    if width==390:
+        # Verify timer-driven motion on both touch leaderboards after Pause/Play.
+        for league in ('NBA','NFL'):
+            r=page.get_by_role('region',name='Scrollable '+league+' season leaders')
+            leaderpause.tap()
+            r.evaluate('e=>e.scrollTop=0')
+            page.get_by_role('button',name='Play season leaders',exact=True).tap()
+            r.scroll_into_view_if_needed()
+            r.evaluate('e=>e.focus({preventScroll:true})')
+            page.wait_for_function("(name)=>Array.from(document.querySelectorAll('.fsLeaderRows')).find(e=>e.getAttribute('aria-label')==='Scrollable '+name+' season leaders').scrollTop>3",arg=league,timeout=12000)
+        print('PASS touch NBA and NFL season leader motion',flush=True)
     assert 'passing yards' in page.locator('.fsLeaderItem[data-category=passingYards]').text_content().casefold()
     assert 'points per game' in page.locator('.fsLeaderItem[data-category=pointsPerGame]').text_content().casefold()
     assert page.locator('#home .fsDaily').get_attribute('href').endswith('competition=Daily%20Challenge#home')
     first_story=page.locator('.fsFeaturedLink strong').inner_text()
     page.get_by_role('button',name='Next featured story').click()
     assert page.locator('.fsFeaturedLink strong').inner_text()!=first_story
+    if width==390:
+        featured=page.locator('.fsFeatured')
+        page.get_by_role('button',name='Pause featured stories').tap()
+        page.get_by_role('button',name='Play featured stories').tap()
+        featured.scroll_into_view_if_needed()
+        featured.locator('.fsFeaturedLink').evaluate('e=>e.focus({preventScroll:true})')
+        first=featured.locator('.fsFeaturedCount').inner_text()
+        page.wait_for_function("(count)=>document.querySelector('.fsFeaturedCount').innerText!==count",arg=first,timeout=12000)
+        print('PASS touch featured article rotation',flush=True)
     page.get_by_role('searchbox',name='Find a franchise').fill('Patriots')
     page.locator('.fsSearchResult').wait_for()
     assert 'new england patriots' in page.locator('.fsSearchResult').text_content().casefold()
@@ -92,6 +112,14 @@ def check(browser, root, width):
     assert storyrail.evaluate('e=>e.scrollTop>0')
     page.get_by_role('button',name='Play top stories',exact=True).click()
     assert pause.is_visible()
+    if width==390:
+        pause.tap()
+        storyrail.evaluate('e=>e.scrollTop=0')
+        page.get_by_role('button',name='Play top stories',exact=True).tap()
+        storyrail.scroll_into_view_if_needed()
+        storyrail.evaluate('e=>e.focus({preventScroll:true})')
+        page.wait_for_function("document.querySelector('#fs-top-stories .fsMediaList').scrollTop>3",timeout=12000)
+        print('PASS touch Top Stories motion',flush=True)
     page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).click()
     assert page.locator('#fs-top-stories').get_by_role('button',name='NFL',exact=True).get_attribute('aria-pressed')=='true'
     assert page.locator('#home > .nrShelf').is_hidden()

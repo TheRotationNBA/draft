@@ -118,20 +118,45 @@ def check(browser, root, width):
         assert d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').count()==2
         assert d.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),(path,width)
         print('PASS sports desk',width,path,flush=True)
-    if width==1440:
+    if width in (390,1440):
         # Enough actual-shaped fixtures to overflow the wide scoreboard.
         # Verify autonomous movement, pause, and the reduced-motion default.
         more=[game(str(1100+i),'NBA','SAS','HOU','pre',None,None) for i in range(12)]
         games.extend(more);all_data.extend(more)
+        if width==390:
+            news[0]['title']='A detailed basketball update: '+('The latest team coverage and playoff outlook, with changes to the roster and key player matchups. '*4)
         page.goto(root+'football.html#home',wait_until='domcontentloaded')
         d=page.locator('.rotationDesk:visible')
         d.locator('.rd-day[data-date="'+today_s+'"] .rd-game').nth(10).wait_for(state='attached')
-        page.mouse.move(0,0)
+        if width==390:
+            assert page.evaluate("matchMedia('(hover: none)').matches")
+            d.get_by_role('button',name='Pause scoreboard',exact=True).tap()
+            d.get_by_role('button',name='Play scoreboard',exact=True).tap()
+            # Touch can leave a scroll container focused even after Play.
+            d.locator('.rd-rail').evaluate('e=>e.focus({preventScroll:true})')
+        else:
+            page.mouse.move(0,0)
         rail=d.locator('.rd-rail')
         rail.scroll_into_view_if_needed()
         page.wait_for_function("(day)=>{const r=document.querySelector('#home .rotationDesk .rd-rail'),g=[...r.children].find(e=>e.dataset.date===day);return r.scrollLeft>g.offsetLeft+8}",arg=today_s,timeout=12000)
         d.get_by_role('button',name='Pause scoreboard',exact=True).click()
         assert d.get_by_role('button',name='Play scoreboard',exact=True).get_attribute('aria-pressed')=='true'
+        if width==390:
+            wire=d.locator('.rd-wire')
+            wire.scroll_into_view_if_needed()
+            # Explicitly return to the long fixture headline and resume after a tap.
+            headline=wire.locator('.rd-story')
+            for _ in range(3):
+                if 'A detailed basketball update' in headline.inner_text():break
+                wire.get_by_role('button',name='Next headline',exact=True).tap()
+            wire.get_by_role('button',name='Pause headlines',exact=True).tap()
+            wire.get_by_role('button',name='Play headlines',exact=True).tap()
+            headline.evaluate('e=>e.focus({preventScroll:true})')
+            assert headline.evaluate("e=>e.classList.contains('rd-scroll') && e.querySelector('span').scrollHeight>e.clientHeight")
+            assert headline.locator('span').evaluate("e=>getComputedStyle(e).animationName==='rdTickerMobile'")
+            initial=headline.inner_text()
+            page.wait_for_function("(text)=>document.querySelector('#home .rd-story').innerText!==text",arg=initial,timeout=12000)
+            print('PASS touch scoreboard + long headline motion and rotation',flush=True)
         page.emulate_media(reduced_motion='reduce')
         page.reload(wait_until='domcontentloaded')
         assert page.locator('.rotationDesk:visible').get_by_role('button',name='Play scoreboard',exact=True).is_visible()

@@ -6,6 +6,19 @@ const el=(tag,text='',className='')=>{const n=document.createElement(tag);if(tex
 const button=(text,fn,cls='')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b}
 const link=(text,href,external=false)=>{const a=el('a',text);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer'}return a}
 const tz='America/New_York', leagues=['NBA','NFL'], reduced=matchMedia('(prefers-reduced-motion: reduce)')
+// Touch browsers can retain :hover and focus after a tap. Only pause for real
+// mouse hover or keyboard-visible focus; touch/manual gestures use a timed hold.
+const fineHover=matchMedia('(hover: hover) and (pointer: fine)');
+let scrollInput='';
+document.addEventListener('pointerdown',e=>{scrollInput=e.pointerType==='touch'?'touch':'pointer'},{capture:true,passive:true});
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')scrollInput='pointer'},{capture:true,passive:true});
+document.addEventListener('keydown',()=>{scrollInput='keyboard'},{capture:true});
+function scrollInteraction(area,except=[]){
+ const active=document.activeElement;
+ return (fineHover.matches&&scrollInput!=='touch'&&area.matches(':hover'))||
+  (scrollInput!=='touch'&&active&&area.contains(active)&&active.matches(':focus-visible')&&!except.includes(active));
+}
+const onScreen=area=>{const rect=area.getBoundingClientRect();return !!(rect.width&&rect.height&&rect.bottom>0&&rect.top<innerHeight)};
 const validGame=g=>g&&leagues.includes(g.s)&&/^\d+$/.test(String(g.id))&&/^[A-Z0-9]{2,5}$/.test(g.a)&&/^[A-Z0-9]{2,5}$/.test(g.b)&&['pre','in','post'].includes(g.phase)
 const date=(v,options)=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:tz,...options}):'Time unavailable'
 const recent=g=>Date.now()-Date.parse(g.checked)<300000
@@ -166,9 +179,12 @@ function desk(parent,scope,placement){
  head.append(title,tabs,actions)
  const wire=el('div','','rd-wire'),wireTag=el('span','NEWS','rd-wire-tag'),story=link('Loading headlines…','https://www.espn.com/',true),wireControls=el('div','','rd-wire-controls')
  story.className='rd-story';const storyText=el('span','Checking headlines…','rd-story-text');story.replaceChildren(storyText)
- let index=0,paused=reduced.matches,storyKey='',lastNewsCount=0
- const prevNews=button('‹',()=>{index--;drawNews()},'rd-arrow'),nextNews=button('›',()=>{index++;drawNews()},'rd-arrow'),pause=button(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',pause.textContent+' headlines');tickerMotion()})
- prevNews.setAttribute('aria-label','Previous headline');nextNews.setAttribute('aria-label','Next headline');pause.setAttribute('aria-label',pause.textContent+' headlines')
+ let index=0,paused=reduced.matches,storyKey='',lastNewsCount=0,newsHoldUntil=0
+ const prevNews=button('‹',()=>{index--;drawNews()},'rd-arrow'),nextNews=button('›',()=>{index++;drawNews()},'rd-arrow'),pause=button(paused?'Play':'Pause',()=>{paused=!paused;syncNewsPause();if(!paused)newsHoldUntil=Date.now()+1000;tickerMotion()})
+ function syncNewsPause(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',pause.textContent+' headlines');pause.setAttribute('aria-pressed',String(paused))}
+ prevNews.setAttribute('aria-label','Previous headline');nextNews.setAttribute('aria-label','Next headline');syncNewsPause()
+ reduced.addEventListener?.('change',e=>{if(e.matches){paused=true;syncNewsPause();tickerMotion()}})
+ for(const event of ['wheel','touchstart','touchend','pointerdown','pointerup','keydown'])wire.addEventListener(event,()=>{newsHoldUntil=Date.now()+10000},{passive:true})
  wireControls.append(prevNews,pause,nextNews,button('All news',()=>allNews(scope),'rd-all'));wire.append(wireTag,story,wireControls)
  root.append(head,dateBar,rail,meta,wire)
  placement(root)
@@ -192,12 +208,12 @@ function desk(parent,scope,placement){
   if(dir>0&&rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-3){jump(shiftDay(center,5));return}
   rail.scrollBy({left:dir*Math.max(180,rail.clientWidth*.74),behavior:reduced.matches?'instant':'smooth'})
  }
- for(const event of ['wheel','touchstart','pointerdown','keydown'])root.addEventListener(event,holdScores,{passive:true})
+ for(const event of ['wheel','touchstart','touchend','pointerdown','pointerup','keydown'])root.addEventListener(event,holdScores,{passive:true})
  rail.addEventListener('scroll',syncDate,{passive:true})
  // Advance one game at a time in the selected day and the next loaded day.
  // Manual date jumps, arrows, keyboard/touch scrolling and box scores still work.
  function cycleScores(){
-  if(scorePaused||document.hidden||restoring||Date.now()<scoreHoldUntil||!root.isConnected||(root.matches(':hover')||rail.matches(':focus-within')||(root.contains(document.activeElement)&&document.activeElement!==scorePause))||document.querySelector('dialog[open]'))return
+  if(scorePaused||document.hidden||restoring||Date.now()<scoreHoldUntil||!root.isConnected||scrollInteraction(root,[scorePause])||document.querySelector('dialog[open]'))return
   const rect=rail.getBoundingClientRect();if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight)return
   const first=groupOf(autoAnchor),following=groupOf(shiftDay(autoAnchor,1));if(!first)return
   const cards=[...first.querySelectorAll('.rd-game'),...(following?.querySelectorAll('.rd-game')||[])];if(!cards.length)return
@@ -227,23 +243,24 @@ function desk(parent,scope,placement){
   time.textContent='ESPN · Past dates ← · Future dates → · Eastern time'
  }
  function tickerMotion(){
-  const travel=Math.max(0,storyText.scrollWidth-story.clientWidth)
+  const narrow=window.innerWidth<=700
+  const travel=Math.max(0,narrow?storyText.scrollHeight-story.clientHeight:storyText.scrollWidth-story.clientWidth)
   story.style.setProperty('--rd-travel',(-travel)+'px')
-  story.classList.toggle('rd-scroll',!paused&&!reduced.matches&&window.innerWidth>700&&travel>8)
+  story.classList.toggle('rd-scroll',!paused&&!reduced.matches&&travel>8)
  }
  if('ResizeObserver' in window)new ResizeObserver(tickerMotion).observe(story)
  function drawNews(){
   const rows=newsRows(scope);lastNewsCount=rows.length
   if(rows.length){index=(index%rows.length+rows.length)%rows.length;const x=rows[index];if(storyKey!==x.link){storyKey=x.link;storyText.textContent=String(x.publisher||x.league.toUpperCase())+' · '+x.title;story.href=x.link;story.title=storyText.textContent;story.classList.remove('rd-news-in','rd-scroll');void story.offsetWidth;story.classList.add('rd-news-in');tickerMotion()}}
   else{storyKey='';story.href='https://www.espn.com/'+(scope?scope.toLowerCase()+'/':'');storyText.textContent=(newsFailed||news?'Latest headlines unavailable · Browse ESPN ↗':'Checking headlines…');story.title=storyText.textContent;story.classList.remove('rd-scroll')}
-  prevNews.disabled=nextNews.disabled=pause.disabled=rows.length<2
+  prevNews.disabled=nextNews.disabled=rows.length<2;pause.disabled=!rows.length
  }
  for(const [code,name] of [['','All'],['NBA','NBA'],['NFL','NFL']]){
   const b=button(name,()=>{scope=code;stats.href='./stats.html'+(scope?'?league='+scope:'');index=0;storyKey='';tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.league===scope)));jump(viewDate);drawNews()})
   b.dataset.league=code;b.setAttribute('aria-pressed',String(code===scope));tabs.append(b)
  }
  tabs.setAttribute('aria-label','Filter sports')
- desks.push({root,drawGames,drawNews,cycleScores,refreshDates:()=>{if(root.getClientRects().length)loadDays(scope,[viewDate,shiftDay(viewDate,-1),shiftDay(viewDate,1)])},cycle:()=>{if(!paused&&lastNewsCount>1&&root.getClientRects().length&&!root.closest('[hidden]')&&!root.matches(':hover,:focus-within')&&!document.querySelector('dialog[open]')){index++;drawNews()}}})
+ desks.push({root,drawGames,drawNews,cycleScores,refreshDates:()=>{if(root.getClientRects().length)loadDays(scope,[viewDate,shiftDay(viewDate,-1),shiftDay(viewDate,1)])},cycle:()=>{if(!paused&&lastNewsCount>1&&Date.now()>=newsHoldUntil&&onScreen(wire)&&!root.closest('[hidden]')&&!scrollInteraction(wire,[pause])&&!document.querySelector('dialog[open]')){index++;drawNews()}}})
  drawGames(true);drawNews();if(root.getClientRects().length)loadDays(scope,[center,shiftDay(center,-1),shiftDay(center,1)])
 }
 const home=document.getElementById('home'),app=document.getElementById('app'),main=document.querySelector('main')

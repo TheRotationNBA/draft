@@ -6,6 +6,20 @@ const E=(tag,t='',cls='')=>{let n=document.createElement(tag);if(t!==''&&t!=null
 const a=(t,h,cls='',ext=false)=>{let n=E('a',t,cls);n.href=h;if(ext){n.target='_blank';n.rel='noopener noreferrer'}return n};
 const b=(t,fn,cls='fsMediaButton')=>{let n=E('button',t,cls);n.type='button';n.onclick=fn;return n};
 const put=(parent,...kids)=>{parent.append(...kids.filter(Boolean));return parent};
+// Touch browsers can retain :hover and focus after a tap. Only pause for real
+// mouse hover or keyboard-visible focus; touch/manual gestures use a timed hold.
+const fineHover=matchMedia('(hover: hover) and (pointer: fine)');
+let scrollInput='';
+document.addEventListener('pointerdown',e=>{scrollInput=e.pointerType==='touch'?'touch':'pointer'},{capture:true,passive:true});
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')scrollInput='pointer'},{capture:true,passive:true});
+document.addEventListener('keydown',()=>{scrollInput='keyboard'},{capture:true});
+function scrollInteraction(area,except=[]){
+ const active=document.activeElement;
+ return (fineHover.matches&&scrollInput!=='touch'&&area.matches(':hover'))||
+  (scrollInput!=='touch'&&active&&area.contains(active)&&active.matches(':focus-visible')&&!except.includes(active));
+}
+const onScreen=area=>{const rect=area.getBoundingClientRect();return !!(rect.width&&rect.height&&rect.bottom>0&&rect.top<innerHeight)};
+const mobileRows=matchMedia('(max-width:700px)');
 const url=(view,league='NBA',extra={})=>'./sports-center.html?'+new URLSearchParams({view,league,...extra});
 const statUrl=(league,stat)=>'./stats.html?'+new URLSearchParams({league,view:'season',...(stat?{stat}:{})});
 const photo=(src,alt='',cls='')=>{let i=E('img','',cls);i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';i.onerror=()=>{i.hidden=true};return i};
@@ -35,14 +49,16 @@ quick.setAttribute('aria-label','More Full Scope HQ shortcuts');panel.append(qui
 const cols=E('div','','fsMediaCols'),feature=E('div','','fsFeatured'),news=E('div','','fsMediaNews');news.id='fs-top-stories';
 /* Rotate Nick's actual published articles and the exact artwork already in his site. */
 const original=[...home.querySelectorAll('.stories a.tile')].map(card=>({title:card.querySelector('b')?.textContent?.replace(/\s*→\s*$/,'')||'',href:card.href,img:card.querySelector('img')?.getAttribute('src'),date:card.querySelector('small')?.textContent||''})).filter(x=>x.title&&x.href&&x.img);
-const storyItems=original.length?original:[{title:'Read Nick’s latest sports coverage',href:'https://thefullscope.substack.com/archive',img:'./fullscope-fiesta.svg',date:'The Full Scope'}];let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const heroLink=a('',storyItems[0].href,'fsFeaturedLink',true),featureControl=E('div','','fsFeaturedControls'),pause=b(paused?'Play':'Pause',()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused))}),status=E('span','','fsFeaturedCount');
+const storyItems=original.length?original:[{title:'Read Nick’s latest sports coverage',href:'https://thefullscope.substack.com/archive',img:'./fullscope-fiesta.svg',date:'The Full Scope'}];const reducedStories=matchMedia('(prefers-reduced-motion: reduce)');let current=0,paused=reducedStories.matches,featureHoldUntil=0;
+const heroLink=a('',storyItems[0].href,'fsFeaturedLink',true),featureControl=E('div','','fsFeaturedControls'),pause=b(paused?'Play':'Pause',()=>{paused=!paused;syncFeaturePause();if(!paused)featureHoldUntil=Date.now()+1000}),status=E('span','','fsFeaturedCount');
+function syncFeaturePause(){pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-label',paused?'Play featured stories':'Pause featured stories');pause.setAttribute('aria-pressed',String(paused))}
+reducedStories.addEventListener?.('change',e=>{if(e.matches){paused=true;syncFeaturePause()}});
+for(const event of ['wheel','touchstart','touchend','pointerdown','pointerup','keydown'])feature.addEventListener(event,()=>{featureHoldUntil=Date.now()+10000},{passive:true});
 function drawFeature(){let x=storyItems[current];heroLink.href=x.href;heroLink.replaceChildren(photo(x.img,'','fsFeaturedPhoto'),put(E('div','','fsFeaturedCopy'),E('small','NICK’S CORNER · '+x.date),E('strong',x.title),E('span','Read the story ↗')));status.textContent=(current+1)+' / '+storyItems.length}
-featureControl.append(b('‹',()=>{current=(current+storyItems.length-1)%storyItems.length;drawFeature()},'fsMediaButton fsSlidePrevious'),status,b('›',()=>{current=(current+1)%storyItems.length;drawFeature()},'fsMediaButton fsSlideNext'),pause);featureControl.firstChild.setAttribute('aria-label','Previous featured story');featureControl.children[2].setAttribute('aria-label','Next featured story');pause.setAttribute('aria-pressed',String(paused));feature.append(heroLink,featureControl);drawFeature();if(storyItems.length>1)setInterval(()=>{if(!paused&&!document.hidden&&panel.isConnected&&feature.offsetWidth&&!feature.matches(':hover,:focus-within')){current=(current+1)%storyItems.length;drawFeature()}},8500);
+featureControl.append(b('‹',()=>{current=(current+storyItems.length-1)%storyItems.length;drawFeature()},'fsMediaButton fsSlidePrevious'),status,b('›',()=>{current=(current+1)%storyItems.length;drawFeature()},'fsMediaButton fsSlideNext'),pause);featureControl.firstChild.setAttribute('aria-label','Previous featured story');featureControl.children[2].setAttribute('aria-label','Next featured story');syncFeaturePause();feature.append(heroLink,featureControl);drawFeature();if(storyItems.length>1)setInterval(()=>{if(!paused&&!document.hidden&&panel.isConnected&&Date.now()>=featureHoldUntil&&onScreen(feature)&&!scrollInteraction(feature,[pause])&&!document.querySelector('dialog[open]')){current=(current+1)%storyItems.length;drawFeature()}},8500);
 const newsHead=put(E('div','','fsMediaNewsHead'),E('h3','Top stories')),newsFilters=E('div','','fsMediaFilters'),list=E('div','Checking reported headlines…','fsMediaList'),topics=E('div','','fsTopicList');let sport='ALL',topic='',stories=[];
-const reducedStories=matchMedia('(prefers-reduced-motion: reduce)');
 let storiesPaused=reducedStories.matches,manualUntil=0;
-const newsPause=b('',()=>{storiesPaused=!storiesPaused;syncNewsPause()},'fsMediaButton fsNewsPause');
+const newsPause=b('',()=>{storiesPaused=!storiesPaused;syncNewsPause();if(!storiesPaused)manualUntil=Date.now()+1000},'fsMediaButton fsNewsPause');
 function syncNewsPause(){
  newsPause.textContent=storiesPaused?'Play':'Pause';
  newsPause.setAttribute('aria-label',storiesPaused?'Play top stories':'Pause top stories');
@@ -52,21 +68,21 @@ newsPause.hidden=true;syncNewsPause();
 newsHead.append(put(E('div','','fsMediaNewsActions'),newsPause,a('News & moves ↗',url('news'))));
 list.setAttribute('role','region');list.setAttribute('aria-label','Scrollable top stories');list.tabIndex=0;
 function sizeStoryRail(){
- const rows=list.querySelectorAll('.fsMediaStory');
- if(rows.length>5){
-  const height=Math.ceil(rows[4].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);
+ const rows=list.querySelectorAll('.fsMediaStory'),visible=mobileRows.matches?3:5;
+ if(rows.length>visible){
+  const height=Math.ceil(rows[visible-1].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);
   if(height>0)list.style.maxHeight=height+'px';
  }else list.style.maxHeight='';
- newsPause.hidden=rows.length<=5||list.scrollHeight<=list.clientHeight+2;
+ newsPause.hidden=rows.length<=visible||list.scrollHeight<=list.clientHeight+2;
 }
 reducedStories.addEventListener?.('change',e=>{if(e.matches){storiesPaused=true;syncNewsPause()}});
-for(const event of ['wheel','touchstart','pointerdown','keydown'])list.addEventListener(event,()=>{manualUntil=Date.now()+10000},{passive:true});
+for(const event of ['wheel','touchstart','touchend','pointerdown','pointerup','keydown'])list.addEventListener(event,()=>{manualUntil=Date.now()+10000},{passive:true});
 let resizeQueued=false;
 window.addEventListener('resize',()=>{if(!resizeQueued){resizeQueued=true;requestAnimationFrame(()=>{resizeQueued=false;sizeStoryRail()})}});
 setInterval(()=>{
- if(storiesPaused||document.hidden||!list.isConnected||list.matches(':hover,:focus-within')||Date.now()<manualUntil||document.querySelector('dialog[open]'))return;
+ if(storiesPaused||document.hidden||!list.isConnected||scrollInteraction(list)||Date.now()<manualUntil||document.querySelector('dialog[open]'))return;
  const rect=list.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight||!rect.height||list.scrollHeight-list.clientHeight<3)return;
- const rows=[...list.querySelectorAll('.fsMediaStory')];if(rows.length<=5)return;
+ const rows=[...list.querySelectorAll('.fsMediaStory')];if(rows.length<=(mobileRows.matches?3:5))return;
  const atEnd=list.scrollTop+list.clientHeight>=list.scrollHeight-3;
  const next=rows.find(e=>e.getBoundingClientRect().top>rect.top+3);
  list.scrollTo({top:atEnd?0:next?list.scrollTop+next.getBoundingClientRect().top-rect.top:list.scrollHeight,behavior:reducedStories.matches?'auto':'smooth'});
@@ -81,7 +97,7 @@ news.append(newsHead,newsFilters,list,topics);cols.append(feature,news);panel.ap
 const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';
 const leaderHead=put(E('div','','fsLeaderHeading'),E('h3','Season leaders')),leaderActions=E('div','','fsMediaNewsActions');
 let leadersPaused=reducedStories.matches;
-const leaderPause=b('',()=>{leadersPaused=!leadersPaused;syncLeaderPause()},'fsMediaButton fsNewsPause');
+const leaderPause=b('',()=>{leadersPaused=!leadersPaused;syncLeaderPause();if(!leadersPaused)for(const box of Object.values(boxes))box.holdUntil=Date.now()+1000},'fsMediaButton fsNewsPause');
 function syncLeaderPause(){leaderPause.textContent=leadersPaused?'Play':'Pause';leaderPause.setAttribute('aria-label',leadersPaused?'Play season leaders':'Pause season leaders');leaderPause.setAttribute('aria-pressed',String(leadersPaused))}
 leaderPause.hidden=true;syncLeaderPause();leaderActions.append(leaderPause,a('Full Stats Center ↗','./stats.html?view=season&league=NBA'));leaderHead.append(leaderActions);leadersSection.append(leaderHead);
 const leaderGrid=E('div','','fsLeaderGrid');leadersSection.append(leaderGrid);panel.append(leadersSection);
@@ -89,8 +105,8 @@ const keys={NBA:['pointsPerGame','reboundsPerGame','assistsPerGame','stealsPerGa
 function sizeLeaders(){
  let overflow=false;
  for(const {body} of Object.values(boxes)){
-  const rows=body.querySelectorAll('.fsLeaderItem');
-  if(rows.length>3){const height=Math.ceil(rows[2].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);if(height>0)body.style.maxHeight=height+'px';overflow=overflow||body.scrollHeight>body.clientHeight+2}
+  const rows=body.querySelectorAll('.fsLeaderItem'),visible=mobileRows.matches?2:3;
+  if(rows.length>visible){const height=Math.ceil(rows[visible-1].getBoundingClientRect().bottom-rows[0].getBoundingClientRect().top);if(height>0)body.style.maxHeight=height+'px';overflow=overflow||body.scrollHeight>body.clientHeight+2}
   else body.style.maxHeight='';
  }
  leaderPause.hidden=!overflow;
@@ -108,7 +124,7 @@ for(const l of ['NBA','NFL']){
  const box=E('div','','fsLeaderBox'),stamp=E('p','Loading season statistics…','fsMediaMuted'),body=E('div','','fsLeaderRows');
  body.tabIndex=0;body.setAttribute('role','region');body.setAttribute('aria-label','Scrollable '+l+' season leaders');
  boxes[l]={stamp,body,holdUntil:0};
- for(const event of ['wheel','touchstart','pointerdown','keydown'])body.addEventListener(event,()=>{boxes[l].holdUntil=Date.now()+12000},{passive:true});
+ for(const event of ['wheel','touchstart','touchend','pointerdown','pointerup','keydown'])body.addEventListener(event,()=>{boxes[l].holdUntil=Date.now()+12000},{passive:true});
  box.append(put(E('div','','fsLeaderLeague'),E('strong',l),a('View all ↗',statUrl(l))),stamp,body);leaderGrid.append(box);
 }
 window.addEventListener('resize',sizeLeaders);
@@ -116,7 +132,7 @@ reducedStories.addEventListener?.('change',e=>{if(e.matches){leadersPaused=true;
 setInterval(()=>{
  if(leadersPaused||document.hidden||!leaderGrid.isConnected||document.querySelector('dialog[open]'))return;
  for(const box of Object.values(boxes)){
-  const {body,holdUntil}=box;if(Date.now()<holdUntil||body.matches(':hover,:focus-within'))continue;
+  const {body,holdUntil}=box;if(Date.now()<holdUntil||scrollInteraction(body))continue;
   const rect=body.getBoundingClientRect();if(!rect.height||rect.bottom<0||rect.top>innerHeight||body.scrollHeight-body.clientHeight<3)continue;
   const rows=[...body.querySelectorAll('.fsLeaderItem')],atEnd=body.scrollTop+body.clientHeight>=body.scrollHeight-3,next=rows.find(e=>e.getBoundingClientRect().top>rect.top+3);
   body.scrollTo({top:atEnd?0:next?body.scrollTop+next.getBoundingClientRect().top-rect.top:body.scrollHeight,behavior:reducedStories.matches?'auto':'smooth'});
@@ -131,3 +147,4 @@ const score=home.querySelector(':scope > .rotationDesk');if(score)score.after(pa
 (async()=>{try{let rows=window.rotationDeskFeed?await window.rotationDeskFeed.news():await window.rotationDeskRead('scope_news',{});if(!Array.isArray(rows))throw Error();let seen=new Set();stories=rows.filter(S.safeStory).sort((a,b)=>Date.parse(b.posted)-Date.parse(a.posted)).filter(x=>{let k=S.norm(x.title);if(seen.has(k))return false;seen.add(k);return true});paintNews()}catch{paintNews()}})();
 if(Q)(async()=>{let snap=await Q.loadSnapshot();let teams=snap?Q.LEAGUES.flatMap(l=>(snap.leagues?.[l]?.teams||[]).map(t=>({...t,league:l}))):[];search.oninput=()=>{let value=Q.norm(search.value);matches.replaceChildren();if(!value){matches.hidden=true;return}let found=teams.filter(t=>Q.norm(t.name+' '+t.abbr+' '+t.league).includes(value)).slice(0,6);matches.hidden=false;for(let t of found)matches.append(put(a('',url('team',t.league,{team:t.abbr}),'fsSearchResult'),photo(Q.teamLogo(t.league,t.abbr),''),E('span',t.name),E('small',t.league)));if(!found.length)matches.append(E('p','No matching franchises.'))};search.onkeydown=e=>{if(e.key==='Escape'){search.value='';matches.hidden=true}if(e.key==='Enter'&&matches.querySelector('a'))matches.querySelector('a').click()};if(snap)for(let l of Q.LEAGUES)drawLeaders(l,Q.snapshotLeaders(snap,l,keys[l],1));await Promise.all(Q.LEAGUES.map(async l=>{try{let r=await Q.leagueLeaders(l,keys[l],1);if(r)drawLeaders(l,r);else if(!snap)drawLeaders(l,null)}catch{if(!snap)drawLeaders(l,null)}}))})();
 })();
+
