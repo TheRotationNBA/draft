@@ -206,14 +206,62 @@ def check(browser, base, sport, size):
         for turn in range(2, size + 1):
             owner = size - 1 if turn == size else turn
             page = pages[owner]
-            page.locator('#reloadF').click()
-            expect_pick(page, turn + 1)
-            expect(page.locator('#pF0')).to_be_visible()
             name = f'Fixture Player {turn + 1:02}'
-            page.locator('#searchF').fill(name)
+            if turn == size:
+                # Same manager has the last first-round pick and first reverse-
+                # round pick. The already-rendered heading makes a manual
+                # refresh appear complete before its actual response arrives.
+                expect_pick(page, turn + 1)
+                page.locator('#searchF').fill(name)
+                page.evaluate("""() => {
+                  const real=window.requestData;
+                  window.__holdDraftView=true;
+                  window.requestData=(...args)=>{
+                    if(window.__holdDraftView && args[0]==='scope_club' &&
+                        args[1].act==='view' && document.querySelector('#fmsg')?.textContent==='Connecting…'){
+                      window.__holdDraftView=false;
+                      return new Promise((resolve,reject)=>{
+                        window.__releaseDraftView=(fail)=>fail?reject(Error('Synthetic failed view')):resolve(real(...args));
+                      });
+                    }
+                    return real(...args);
+                  };
+                }""")
+                picks_before = sum(a=='pick' for a,_ in fixture.calls)
+                page.locator('#reloadF').click()
+                page.wait_for_function("typeof window.__releaseDraftView === 'function'")
+                expect_pick(page, turn + 1)
+                expect(page.locator('#pF0')).to_be_disabled()
+                expect(page.locator('#searchF')).to_be_disabled()
+                expect(page.locator('#searchF')).to_have_value(name)
+                # Failed refresh re-enables the exact existing controls and
+                # preserves the current search, without sending a pick.
+                page.evaluate("window.__releaseDraftView(true); window.__releaseDraftView=null")
+                expect(page.locator('#fmsg')).to_contain_text('Could not load this league')
+                expect(page.locator('#pF0')).to_be_enabled()
+                expect(page.locator('#searchF')).to_have_value(name)
+                assert sum(a=='pick' for a,_ in fixture.calls)==picks_before
+                # Retry with another delayed response; selection waits until
+                # the refreshed room has actually been rendered.
+                page.evaluate("window.__holdDraftView=true")
+                page.locator('#reloadF').click()
+                page.wait_for_function("typeof window.__releaseDraftView === 'function'")
+                expect(page.locator('#pF0')).to_be_disabled()
+                page.evaluate("window.__releaseDraftView(false); window.__releaseDraftView=null")
+                expect(page.locator('#pF0')).to_be_enabled()
+                expect(page.locator('#searchF')).to_have_value(name)
+            else:
+                page.locator('#reloadF').click()
+                expect_pick(page, turn + 1)
+                expect(page.locator('#pF0')).to_be_visible()
+                page.locator('#searchF').fill(name)
+            expect(page.locator('#pF0')).to_be_enabled()
             page.locator('#pF0').click()
             expect_pick(page, turn + 2)
             expect(page.locator('#actionF')).to_contain_text(name)
+            if turn == size:
+                assert sum(a=='pick' for a,_ in fixture.calls)==picks_before+1
+                assert fixture.data['picks'][-1]==name
         assert len(fixture.data['picks']) == size + 1
         assert len(set(fixture.data['picks'])) == size + 1
 

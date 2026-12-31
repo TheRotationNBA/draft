@@ -49,6 +49,7 @@ fc.textContent=`
 #fantasyRoom :is(h2,h3){color:white;font:bold 22px/1.2 system-ui;margin:14px 0}
 #fantasyRoom .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:12px}
 #fantasyRoom input[type=number]{width:92px}
+#fantasyRoom #liveStock{border:0;padding:0;margin:0;min-width:0}
 #fantasyRoom small{font:13px/1.5 system-ui;letter-spacing:0;color:#bcd5eb}
 #fantasyRoom .fPop{padding:10px;color:#ffcf93;font-size:17px}
 @media(prefers-reduced-motion:no-preference){#fantasyRoom details[open] .fPop{animation:fCheer .5s ease-out}}
@@ -121,8 +122,13 @@ function forgetLeague(id){
  try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(!Object.prototype.hasOwnProperty.call(saved,id))return false;delete saved[id];localStorage.setItem(key,JSON.stringify(saved));$('r'+id)?.remove();return true}catch{return false}
 }
 async function call(act,payload={},id=room){
- if(busy)return
+ if(busy){if($('fmsg'))warn('A league request is already in progress. Wait for it to finish.');return}
  busy=true;warn('Connecting…')
+ // A visible draft can already show the correct pick while a manual refresh is
+ // pending. Disable the whole live player pool (including newly made buttons)
+ // until the request resolves; do not silently discard an attempted selection.
+ const pool=$('liveStock'),refresh=$('reloadF');
+ if(pool){pool.disabled=true;pool.setAttribute('aria-busy','true');if(refresh)refresh.disabled=true}
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act,room:id,payload})
  if(out.error){if(act==='view'&&out.missing===true&&forgetLeague(id)){lobby();return warn('This league no longer exists. It was removed from your saved leagues.')}return warn(out.error)}
@@ -131,9 +137,14 @@ async function call(act,payload={},id=room){
   forgetLeague(id);lobby();return warn('League deleted.')
  }
  me=out.me;d=out.data;room=d.room
+ if(act==='pick')draftFilter={pos:'All',q:''}
  if(me)localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)||'{}'),[room]:d.title}))
  render()
- }catch(e){console.error(e);warn('Could not load this league. Check your connection and refresh.')}finally{busy=false}
+ }catch(e){console.error(e);warn('Could not load this league. Check your connection and refresh.')}finally{
+  busy=false;
+  if(pool?.isConnected){pool.disabled=false;pool.removeAttribute('aria-busy')}
+  if(pool&&refresh?.isConnected)refresh.disabled=false;
+ }
 }
 const idMap=fb&&typeof baseline!=='undefined'&&Array.isArray(baseline.players)?Object.fromEntries(baseline.players.map(x=>[x[1],x[3]])):{}
 function photo(p){
@@ -936,9 +947,9 @@ function render(){
  }
  if(d.stage==='draft'){
  const i=d.picks.length,until=Date.parse(d.tick)+cfg.clock*60000,can=owner(i)===me||me===1&&cfg.clock>0&&Date.now()>=until
- a.innerHTML='<h3 class=xpWin>Round '+(1+Math.floor(i/d.size))+' / '+cfg.rounds+' · Pick '+(i+1)+' / '+d.size*cfg.rounds+' · '+team(owner(i))+' on the clock</h3>'+esc(cfg.slots?.join(' ')||'Utility')+(cfg.budget?' · '+costOf(owner(i))+' / '+cfg.budget+' credits':'')+(cfg.clock?'Timer ends '+new Date(until).toLocaleString()+' · Refresh for commissioner override.<br>':'')+'<div id="liveStock"></div><h3>Draft log</h3>'+d.picks.map((p,j)=>'<div>'+(j+1)+'. '+team(owner(j))+' · '+esc(p)+'</div>').reverse().join('')
+ a.innerHTML='<h3 class=xpWin>Round '+(1+Math.floor(i/d.size))+' / '+cfg.rounds+' · Pick '+(i+1)+' / '+d.size*cfg.rounds+' · '+team(owner(i))+' on the clock</h3>'+esc(cfg.slots?.join(' ')||'Utility')+(cfg.budget?' · '+costOf(owner(i))+' / '+cfg.budget+' credits':'')+(cfg.clock?'Timer ends '+new Date(until).toLocaleString()+' · Refresh for commissioner override.<br>':'')+'<fieldset id="liveStock" aria-label="Available draft players"></fieldset><h3>Draft log</h3>'+d.picks.map((p,j)=>'<div>'+(j+1)+'. '+team(owner(j))+' · '+esc(p)+'</div>').reverse().join('')
  a.insertAdjacentHTML('afterbegin','<div id=timeGM></div>');reminder();if(owner(i)===me)ring()
- browseDraft($('liveStock'),stockFor(cfg,d.picks),can?x=>{if(confirm('Draft '+x.name+'?')){draftFilter={pos:'All',q:''};call('pick',{turn:i,player:x.name})}}:null);return
+ browseDraft($('liveStock'),stockFor(cfg,d.picks),can?x=>{if(confirm('Draft '+x.name+'?'))call('pick',{turn:i,player:x.name})}:null);return
  }
  season(a);jumpGM()
 }

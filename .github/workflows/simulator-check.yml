@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/season-snapshot.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs tests/offline-worker.test.cjs tests/scope-universe.test.cjs tests/scope-universe-sync.test.cjs tests/editorial-review.test.cjs tests/notification-delivery-policy.test.cjs tests/gm-deletion-confirmation.test.cjs tests/navigation.test.cjs tests/fan-lab.test.cjs tests/gm-lab.test.cjs tests/gm-lab-ui.test.cjs tests/nick-debates-simulator-mode.test.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/season-snapshot.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs tests/offline-worker.test.cjs tests/scope-universe.test.cjs tests/scope-universe-sync.test.cjs tests/editorial-review.test.cjs tests/notification-delivery-policy.test.cjs tests/gm-deletion-confirmation.test.cjs tests/gm-draft-request.test.cjs tests/navigation.test.cjs tests/fan-lab.test.cjs tests/gm-lab.test.cjs tests/gm-lab-ui.test.cjs tests/nick-debates-simulator-mode.test.cjs
       - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-rivalries.cjs && node tools/test-weekly-gm-report.cjs && node tools/test-quote-games.cjs && node tools/test-movie-passport.cjs
       - uses: actions/setup-python@v5
         with:
