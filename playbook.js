@@ -203,13 +203,3058 @@ function drawCoach(){heading('Coaching Simulator','Choose the real players you w
  let m=C.coach(sport,sel,coachScheme,coachAgainst),report=card('Coaching report');report.append(row(fact('Fit',m.fit+'%'),fact('Position groups',m.coverage)),E('p',m.assessment));if(sport==='NBA'){let mins=sel.map((p,i)=>i<5?32:0),left=240-mins.reduce((a,b)=>a+b,0);for(let i=0;i<sel.length&&left>0;i=(i+1)%sel.length){let more=Math.min(48-mins[i],left);mins[i]+=more;left-=more;if(!more&&mins.every(v=>v===48))break}sel.forEach((p,i)=>report.append(listRow(p.name,(i<5?'Starter':'Bench')+' · '+mins[i]+' min')));report.append(E('p','Assigned '+mins.reduce((a,b)=>a+b,0)+' / 240 minutes.'))}else{let offense=sel.filter(p=>['QB','RB','WR','TE','OL'].includes(C.group('NFL',p.pos))),defense=sel.filter(p=>['DL','LB','DB'].includes(C.group('NFL',p.pos)));report.append(E('p','Offense '+offense.length+'/11 · Defense '+defense.length+'/11'),...sel.map(p=>listRow(p.name,p.pos)))}root.append(grid(pool,report));if(sel.length==max)root.append(gameShare('Coaching Simulator',d.name+' · '+coachScheme,m.fit+'%'))
 }
 R['Coaching Simulator']=async v=>{await getData();if(v===serial)drawCoach()};
-let lineSport='NBA',linePicks=[],lineGame='';
-function drawLineup(mode){if(lineGame!==mode){lineGame=mode;linePicks=[]}let limit=mode==='$15 Dream Team'?15:lineSport==='NBA'?25:35;
+let lineSport='NBA',linePicks=[],lineGame='',linePool=null;
+function drawLineup(mode){if(lineGame!==mode){lineGame=mode;linePicks=[];linePool=null}const greatest=mode==='Greatest Team Ever';let limit=mode==='$15 Dream Team'?15:lineSport==='NBA'?25:35;
  heading(mode,mode==='$15 Dream Team'?'Build a balanced lineup for $15 in fictional game credits. Every player has an entertainment price, not actual salary.':'Build an all-time lineup from legends and compare a subjective value score with a generated rival lineup under the same budget. No actual historical game is replayed.');
- let [l]=choice('Sport',['NBA','NFL'],lineSport,v=>{lineSport=v;linePicks=[];drawLineup(mode)});let m=C.lineup(lineSport,linePicks,limit);root.append(l,row(fact('Credits left','$'+(limit-m.cost)),fact('Roster value',m.power||'—'),fact('Positions',Object.entries(C.roles[lineSport]).map(([k,n])=>k+' '+(m.counts[k]||0)+'/'+n).join(' · '))));
- let selected=card('Your team');for(let p of linePicks)selected.append(listRow(p[0]+' · '+p[1],'$'+p[2]+' · rating '+p[3],B('Remove',()=>{linePicks=linePicks.filter(x=>x!==p);drawLineup(mode)})));
- let cards=card('Available legends');cards.classList.add('scroll-list');for(const p of C.legends[lineSport]){let can=!linePicks.some(x=>x[0]===p[0])&&m.cost+p[2]<=limit&&(m.counts[p[1]]||0)<C.roles[lineSport][p[1]];cards.append(listRow(p[0]+' · '+p[1],'$'+p[2]+' · subjective rating '+p[3],B('Add',()=>{linePicks.push(p);drawLineup(mode)},'',!can)))}
+ let [l]=choice('Sport',['NBA','NFL'],lineSport,v=>{lineSport=v;linePicks=[];linePool=null;drawLineup(mode)});let m=C.lineup(lineSport,linePicks,limit);root.append(l,row(fact('Credits left','R['Greatest Team Ever']=()=>drawLineup('Greatest Team Ever');R['$15 Dream Team']=()=>drawLineup('$15 Dream Team');
+R['GM Report Card']=()=>{heading('GM Report Card','Your saved Playbook franchise, deadline and activity. Grades are from our stated entertainment models, not official team evaluations.');if(S.takeover){let s=S.takeover;root.append(summary(s),...s.history.map(r=>listRow(String(r.season),r.wins+'–'+r.losses+' · '+r.grade+' · '+(r.title?'Title':r.rounds+' playoff rounds'))),A('Resume Franchise Takeover',href('Franchise Takeover')))}else root.append(card('No franchise yet','Start a career and the report card will appear.'),A('Start Franchise Takeover',href('Franchise Takeover')));if(S.frenzy)root.append(card('Trade Deadline',C.stats(S.frenzy.s).quality+' contract-value proxy'));root.append(A('NBA trade and draft grades','./?sport=basketball#trade'),A('NFL trade and draft grades','./football.html#trade'),A('See ranked competition dashboard','./football.html?competition=My%20Dashboard#home'))};
+// FAN ARENA — ranked server tournaments, opinion votes and original puzzles.
+let tournamentWeek='current';
+R['Full Scope Tournament']=async v=>{heading('Full Scope Tournament','The weekly eight-seat bracket uses real ranked Daily Challenge results. Register Monday–Thursday (Eastern), play Friday through Sunday for quarterfinals, semifinals and final. Higher score advances; ties favor the earlier completed entry. Missing scores lose to completed scores; no real-money prizes.');let t=await api('tourney',{week:tournamentWeek});if(v!==serial)return;root.append(row(fact('Week begins',t.week),fact('Entrants',t.registered+'/8'),fact('Winner',t.winner||'Pending')),row(choice('Bracket week',[['current','Current week'],['previous','Previous week']],tournamentWeek,x=>{tournamentWeek=x;open(current,false)})[0],A('Play today’s ranked challenge','./football.html?competition=Daily%20Challenge#home')));
+ if(t.registration&&tournamentWeek==='current')root.append(B(t.joined?'Registered':'Join this week’s bracket',handle(async()=>{await api('tourney_join');open(current,false)}),'primary',t.joined));else if(t.joined)root.append(msg('You registered for this bracket.'));if(!t.matches.length)root.append(card('Bracket not seeded yet','At least two registrations and the Friday start are required. If registration has closed with fewer than two, this week will not produce a champion.'),A('Create a public GM profile',href('Public Profiles')));
+ else{let g=E('div','','pbTournamentGrid');for(const round of [...new Set(t.matches.map(r=>r.round))].sort((a,b)=>Number(a)-Number(b))){let column=E('section','','pbTournamentRound');column.append(E('h3',({1:'Quarterfinals',2:'Semifinals',3:'Final'})[round]||'Round '+round));for(const r of t.matches.filter(m=>m.round===round)){let p=card(r.date);for(const [name,score] of [[r.a,r.a_score],[r.b,r.b_score]]){const line=listRow(name||'Awaiting opponent',score==null?'Awaiting entry':score+' points');if(r.winner&&name===r.winner)line.classList.add('pbWinner');p.append(line)}p.append(E('p',r.winner?'Advances: '+r.winner:'Awaiting final score','muted'));column.append(p)}g.append(column)}root.append(g)}
+};
+const sbcTopics={'nba-legends':['Michael Jordan','LeBron James','Kobe Bryant'],'nba-guards':['Stephen Curry','Magic Johnson','Oscar Robertson'],'nba-centers':['Kareem Abdul-Jabbar','Hakeem Olajuwon','Shaquille O’Neal'],'nfl-qbs':['Tom Brady','Joe Montana','Peyton Manning'],'nfl-rbs':['Barry Sanders','Walter Payton','Jim Brown'],'nfl-wrs':['Jerry Rice','Randy Moss','Larry Fitzgerald']};let sbcTopic='nba-legends';
+R['Start, Bench, Cut']=async v=>{heading('Start, Bench, Cut','Pick one of each. Vote once per matchup with your browser GM code, then compare your choices with actual community votes.');let z=await api('sbc_results',{topic:sbcTopic});if(v!==serial)return;let p=sbcTopics[sbcTopic];root.append(choice('Matchup',Object.entries(sbcTopics).map(([k,v])=>[k,v.join(' / ')]),sbcTopic,val=>{sbcTopic=val;open(current,false)})[0]);
+ if(!z.mine){let picks=p.map((x,i)=>[String(i),x]);const [a,x]=choice('Start',picks,'0'),[b,y]=choice('Bench',picks,'1'),[c,w]=choice('Cut',picks,'2');root.append(row(a,b,c),B('Cast permanent vote',handle(async()=>{if(new Set([x.value,y.value,w.value]).size!==3)throw Error('Choose each player once.');await api('sbc',{topic:sbcTopic,start:+x.value,bench:+y.value,cut:+w.value});open(current,false)}),'primary'))}
+ const panel=card('Community choices',z.total+' votes');for(let i=0;i<3;i++){panel.append(E('h3',p[i]),E('p','Start '+(z.starts[i]||0)+' · Bench '+(z.benches[i]||0)+' · Cut '+(z.cuts[i]||0)));let meter=E('div','','meter'),bar=E('i');bar.style.width=(z.total?100*(z.starts[i]||0)/z.total:0)+'%';meter.append(bar);panel.append(meter)}if(z.mine)panel.append(msg('Your choice: Start '+p[z.mine[0]]+' · Bench '+p[z.mine[1]]+' · Cut '+p[z.mine[2]]));root.append(panel)
+};
+let blindSport='NBA',blind=null;
+function drawBlind(){heading('Blind Player Rankings','Five players arrive one at a time. Assign each to an unused rank without knowing who is next. The final list is entirely yours; the optional comparison uses subjective game values.');
+ if(!blind){root.append(choice('Sport',['NBA','NFL'],blindSport,x=>blindSport=x)[0],B('Deal five secret players',()=>{blind={sport:blindSport,players:C.shuffle(C.legends[blindSport],Date.now()).slice(0,5),slots:Array(5).fill(null),i:0};drawBlind()},'primary'));return}
+ const b=blind,p=b.players[b.i];if(p)root.append(card('Rank this player now',p[0]+' · '+p[1]),row(...b.slots.map((x,i)=>B('#'+(i+1),()=>{b.slots[i]=p;b.i++;drawBlind()},'',!!x))));let board=card('Your rankings');b.slots.forEach((x,i)=>board.append(listRow('#'+(i+1),x?x[0]:'Unassigned')));root.append(board);if(!p){let expected=b.players.slice().sort((a,b)=>b[3]-a[3]);let score=Math.max(0,100-10*b.slots.reduce((a,x,i)=>a+Math.abs(expected.indexOf(x)-i),0));root.append(gameShare('Blind Player Rankings',b.sport+' · '+b.slots.map(x=>x[0]).join(' / '),score+'/100'),B('New round',()=>{blind=null;drawBlind()}))}
+}
+R['Blind Player Rankings']=drawBlind;
+const connections={
+ 'Sports Connections':[
+ [['NBA: Spurs champions',['Tim Duncan','Manu Ginóbili','Tony Parker','David Robinson']],['NFL: quarterbacks',['John Elway','Joe Montana','Dan Marino','Brett Favre']],['NBA: 1996 draft classmates',['Allen Iverson','Kobe Bryant','Ray Allen','Steve Nash']],['NFL: wide receivers',['Jerry Rice','Randy Moss','Calvin Johnson','Larry Fitzgerald']]],
+ [['NBA: centers',['Hakeem Olajuwon','Shaquille O’Neal','Patrick Ewing','Kareem Abdul-Jabbar']],['NFL: running backs',['Barry Sanders','Walter Payton','Emmitt Smith','Jim Brown']],['NBA: 2003 draft classes',['LeBron James','Dwyane Wade','Chris Bosh','Carmelo Anthony']],['NFL: 2020 draft QBs',['Joe Burrow','Justin Herbert','Jalen Hurts','Jordan Love']]],
+ [['NBA: Chicago Bulls 1990s title core',['Michael Jordan','Scottie Pippen','Dennis Rodman','Toni Kukoč']],['NFL: tight ends',['Rob Gronkowski','Tony Gonzalez','Shannon Sharpe','Antonio Gates']],['NBA: 2011 draft class',['Kyrie Irving','Klay Thompson','Kawhi Leonard','Jimmy Butler']],['NFL: defense greats',['Reggie White','Lawrence Taylor','Ray Lewis','Deion Sanders']]]
+ ],
+ 'Cinema Connections':[
+ [['Directed by Steven Spielberg',['Jaws','Jurassic Park','E.T. the Extra-Terrestrial','Close Encounters of the Third Kind']],['Directed by Christopher Nolan',['Inception','Interstellar','Dunkirk','The Prestige']],['Starring Tom Hanks',['Forrest Gump','Cast Away','Philadelphia','The Green Mile']],['Animated Pixar features',['Toy Story','Finding Nemo','Ratatouille','WALL-E']]],
+ [['Directed by Alfred Hitchcock',['Psycho','Vertigo','Rear Window','North by Northwest']],['Directed by Martin Scorsese',['Goodfellas','Casino','The Departed','Raging Bull']],['Starring Harrison Ford',['Witness','Air Force One','The Fugitive','Blade Runner']],['Animated Disney features',['Aladdin','The Little Mermaid','Beauty and the Beast','The Lion King']]],
+ [['Directed by James Cameron',['Titanic','Avatar','The Terminator','Aliens']],['Starring Denzel Washington',['Training Day','Remember the Titans','Inside Man','Man on Fire']],['Directed by Peter Jackson',['The Fellowship of the Ring','The Two Towers','The Return of the King','King Kong (2005)']],['Animated Pixar features',['Up','Inside Out','Coco','Cars']]]
+ ]};
+let conState={};
+function drawConnections(mode){let bank=connections[mode];if(!conState[mode])conState[mode]={index:0,selected:[],solved:[],tries:4};const s=conState[mode],puzzle=bank[s.index%bank.length],remaining=puzzle.flatMap(([k,items],i)=>s.solved.includes(i)?[]:items);heading(mode,'Find four groups of four from sixteen names. Four incorrect guesses allowed. These are original factual-association puzzles, separate from the 250-question banks.');
+ root.append(row(fact('Puzzle',s.index+1),fact('Groups',s.solved.length+'/4'),fact('Mistakes left',s.tries)));for(let i of s.solved)root.append(card(puzzle[i][0],puzzle[i][1].join(' · ')));
+ if(s.tries>0&&remaining.length){let g=E('div','','choice-grid');for(const word of C.shuffle(remaining,mode+s.index))g.append(B(word,()=>{if(s.selected.includes(word))s.selected=s.selected.filter(x=>x!==word);else if(s.selected.length<4)s.selected.push(word);drawConnections(mode)},s.selected.includes(word)?'on':''));root.append(g,row(B('Submit group',()=>{let i=puzzle.findIndex(([,items])=>items.every(x=>s.selected.includes(x)));if(i>=0&&!s.solved.includes(i)){s.solved.push(i)}else s.tries--;s.selected=[];drawConnections(mode)},'primary',s.selected.length!==4),B('Clear',()=>{s.selected=[];drawConnections(mode)})))}
+ else {if(s.tries===0&&remaining.length){root.append(msg('Out of guesses. See the remaining groups.'),...puzzle.filter((_,i)=>!s.solved.includes(i)).map(x=>card(x[0],x[1].join(' · '))))}root.append(gameShare(mode,s.solved.length+' groups solved',s.solved.length*25),B('Next puzzle',()=>{conState[mode]={index:s.index+1,selected:[],solved:[],tries:4};drawConnections(mode)}))}
+}
+R['Sports Connections']=()=>drawConnections('Sports Connections');R['Cinema Connections']=()=>drawConnections('Cinema Connections');
+// Staff-published interactive cards share one secure ballot system.
+const labels={'Predict the Season':['Prediction'],'Survivor Challenge':['Survivor'],'Agree or Disagree':['Agree/Disagree','Trivia Vote'],'Receipt Check':['Prediction'],'The Rotation Awards':['Awards'],'Interactive Magazine':['Article','Mailbag','Featured Challenge','Agree/Disagree','Trivia Vote'],'Player of the Week':['Player of Week'],'Movie Bracket Battles':['Movie Bracket'],'Oscar Predictor':['Prediction'],'Featured Challenge':['Featured Challenge','Article','Prediction']};
+function cardsView(c,mode){let p=card(c.title,c.body||'');p.append(E('small',c.kind+' · '+(c.resolved?'Resolved':c.closed?'Closed':'Closes '+new Date(c.closes).toLocaleString())+(c.season?' · '+c.season:'')));
+ if(c.link)p.append(row(A('Open linked article or challenge',c.link)));
+ const total=Object.values(c.counts||{}).reduce((n,v)=>n+Number(v),0);let choices=c.choices||[];if(choices.length){for(let [i,x] of choices.entries()){let count=Number(c.counts?.[i]||0),line=listRow(x,(c.resolved?.includes(i)?'✓ Outcome · ':'')+count+' vote'+(count===1?'':'s'),(!c.closed&&!c.resolved&&c.vote==null&&mode!=='Receipt Check')?B('Choose',handle(async()=>{await api('vote',{id:c.id,choice:i});await open(current,false)},p)):null);p.append(line)}p.append(E('small',total+' votes'+(c.vote==null?'':' · Your pick: '+choices[c.vote])));if(c.resolved&&c.kind==='Prediction'&&c.vote!=null)p.append(msg(c.resolved.includes(c.vote)?'Correct! +100 prediction points':'Incorrect prediction · 0 points'));if(c.source)p.append(A('Verified outcome source',c.source))}
+ return p
+}
+async function editorial(mode,v){const desc={
+ 'Predict the Season':'Vote on real season predictions, standings and award questions as staff publishes them. Correct resolved predictions add 100 points. The two initial championship ballots are live; further categories require official participants and staff resolution.',
+ 'Survivor Challenge':'Pick one team per published weekly round. You cannot reuse a team in the same season; once a verified round eliminates your pick your run ends. Staff creates each round before play and records the verified winning teams. No betting or prizes.',
+ 'Agree or Disagree':'Vote in staff-published interactive article questions. Nick’s genuine Hot Takes are also available in the existing Competition Center.',
+ 'Receipt Check':'Review real resolved predictions and source links. This screen never invents a forecast or says Nick predicted something he did not.',
+ 'The Rotation Awards':'Community awards ballots. Results are fan choices, not official league awards.',
+ 'Interactive Magazine':'Open official Rotation editions plus staff-published interactive articles, polls and challenge links. Copy a deep link from any Playbook feature to insert into a Substack article.',
+ 'Player of the Week':'Nick and staff publish a shortlist. Readers can vote and compare their favorite with Nick’s actual published selection.',
+ 'Movie Bracket Battles':'Vote in actual community film matchups or run your own local single-elimination tournament from the scene collection. Staff can close each public round and publish the next pairing.',
+ 'Oscar Predictor':'Staff can publish prediction ballots once official nominees and categories are known. Resolved picks earn 100 prediction points. Make a private preliminary list now; it is separate from official ballots.',
+ 'Featured Challenge':'A rotating daily featured activity and staff-featured article or challenge links. Your practice scores are separate from the ranked competition.'
+ };heading(mode,desc[mode]);let h=await getRemote();if(v!==serial)return;let c=h.cards.filter(x=>labels[mode].includes(x.kind));if(mode==='Receipt Check')c=c.filter(x=>x.resolved);if(mode==='Oscar Predictor')c=c.filter(x=>/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Predict the Season')c=c.filter(x=>!/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Featured Challenge')c=c.filter(x=>x.featured);if(['Predict the Season','Oscar Predictor','Receipt Check'].includes(mode))root.append(row(fact('Verified prediction points',h.predictions)));
+ if(mode==='Interactive Magazine')root.append(row(A('The Rotation editions','./football.html#magazines'),A('The Full Scope archive','https://thefullscope.substack.com/archive'),B('Copy playbook link',handle(()=>share(current)))));
+ if(mode==='Agree or Disagree'||mode==='Receipt Check')root.append(A('Nick’s genuine Hot Takes and outcomes','./football.html?competition=Nick%E2%80%99s%20Hot%20Takes#home'));if(mode==='Receipt Check'&&h.nickReceipts?.length){let receipts=card('Nick’s resolved Hot Takes');h.nickReceipts.forEach(t=>receipts.append(listRow(t.title,t.sport+' · Outcome: '+t.outcome+' · '+t.body)));root.append(receipts)}
+ if(mode==='Movie Bracket Battles')root.append(B('Start your personal movie bracket',()=>drawMovieBracket(),'primary'));
+ if(mode==='Oscar Predictor'){let [l,x]=area('Private preliminary Oscar picks',S.oscars||'',1500);root.append(l,B('Save private draft',()=>{localSave('oscars',x.value);root.append(msg('Preliminary picks saved on this device.'))}))}
+ if(mode==='Survivor Challenge')root.append(A('View live schedule and scores','./football.html#home'));
+ if(mode==='Featured Challenge'){let v=dailyFeature();root.append(A('Today: '+v,href(v),'btn primary'))}
+ if(!c.length)root.append(card('Awaiting editorial content',mode==='Receipt Check'?'Completed, verified predictions will appear here.':'This feature is ready for an administrator to publish the first round or article. Nothing has been fabricated.'));else root.append(grid(...c.map(x=>cardsView(x,mode))));
+}
+for(const mode of Object.keys(labels))R[mode]=v=>editorial(mode,v);
+async function inboxView(mode,v){heading(mode,mode==='Feedback & Bug Reports'?'Send a private issue to the site administrators. Include a page name, steps and device/browser (not passwords, recovery keys or personal contact details).':'Submit a question or mailbag idea for Nick. Staff reviews it privately. You can opt in to being considered for editorial publication; private details should never be entered.');let [l,x]=input('Title',''),[b,y]=area('Details',''),[c,z]=check('Allow staff to feature this submission publicly after review',false);let [f,k]=choice('Type',['Feedback','Bug report'],'Feedback');if(mode==='Feedback & Bug Reports')root.append(f);
+ put(root,l,b,mode==='Feedback & Bug Reports'?null:c,B('Submit privately',handle(async()=>{if(x.value.trim().length<3||y.value.trim().length<3)throw Error('Enter a title and details.');await api('submit_inbox',{kind:mode==='Feedback & Bug Reports'?k.value:mode,title:x.value.trim(),body:y.value.trim(),consent:mode==='Feedback & Bug Reports'?false:z.checked});root.append(msg('Sent to the administrator desk.'));x.value='';y.value='';z.checked=false}),'primary'));
+ try{let entries=await api('my_inbox');if(v!==serial)return;let p=card('Your submission status','Visible only in this browser.');entries.forEach(x=>p.append(listRow(x.kind+' · '+x.title,x.status+(x.reply?' · '+x.reply:''))));if(!entries.length)p.append(E('p','No submissions yet.'));root.append(p)}catch(e){if(v===serial)root.append(msg('Submission history unavailable.',true))}
+}
+R['Ask Nick']=v=>inboxView('Ask Nick',v);R['Reader Mailbag']=v=>inboxView('Reader Mailbag',v);R['Feedback & Bug Reports']=v=>inboxView('Feedback & Bug Reports',v);
+// END CREDIT TAKES — uses the existing original movie scene questions, never expands the trivia bank.
+let scenes=null,sceneGenre='All';
+function drawGuess(){heading('Guess the Movie','Identify the film from an original scene description. Reuses the 203 context clues already approved for Script Flip; no new copyrighted dialogue or quote records. Five questions per practice round.');const list=data.movies,genres=['All',...new Set(list.map(x=>x[3]))];if(!scenes){root.append(choice('Genre',genres,sceneGenre,v=>sceneGenre=v)[0],B('Start five film clues',()=>{let pool=list.filter(x=>sceneGenre==='All'||x[3]===sceneGenre);let qs=C.shuffle(pool,Date.now()).slice(0,5);scenes={questions:qs,i:0,score:0,answered:false};drawGuess()},'primary'));return}
+ const g=scenes,q=g.questions[g.i];if(!q){root.append(row(fact('Final score',g.score),fact('Questions',g.questions.length)),gameShare('Guess the Movie','Original scene clues · '+g.questions.length+' questions',g.score+'/'+g.questions.length*100),B('Play again',()=>{scenes=null;drawGuess()}));return}
+ const opts=C.shuffle([q[1],...C.shuffle([...new Map(list.filter(x=>x[1]!==q[1]).map(x=>[x[1],x])).values()],q[0]+g.i).slice(0,3).map(x=>x[1])],q[1]).filter((x,i,a)=>a.indexOf(x)===i);root.append(row(fact('Question',g.i+1+'/'+g.questions.length),fact('Score',g.score)),card('Name the film',q[0]));let board=stack(...opts.map(x=>B(x,()=>{if(g.answered)return;g.answered=x;if(x===q[1])g.score+=100;drawGuess()},g.answered&&x===q[1]?'on':'',!!g.answered)));root.append(board);if(g.answered){root.append(msg((g.answered===q[1]?'Correct!':'Answer: '+q[1])+' · '+q[2]),A('Film reference',q[5]),B('Next question',()=>{g.i++;g.answered=false;drawGuess()},'primary'))}
+}
+R['Guess the Movie']=async v=>{await getData();if(v===serial)drawGuess()};
+let movieBracket=null,movieGenre='All';
+async function drawMovieBracket(){await getData();if(current!=='Movie Bracket Battles')return;heading('Your Movie Bracket','Select your favorite film in each matchup. Eight-film, three-round local bracket. Community voting is separate.');let films=[...new Map(data.movies.map(x=>[x[1],x])).values()];let genres=['All',...new Set(films.map(x=>x[3]).filter(x=>films.filter(q=>q[3]===x).length>=8))];if(!movieBracket){root.append(choice('Genre',genres,movieGenre,x=>movieGenre=x)[0],B('Start bracket',()=>{const choices=C.shuffle(films.filter(x=>movieGenre==='All'||x[3]===movieGenre),Date.now()).slice(0,8).map(x=>x[1]);movieBracket=C.bracket(choices,'movie');drawMovieBracket()},'primary'));return}
+ const b=movieBracket;if(!b.done){root.append(row(fact('Round',b.round),fact('Matchups left',b.remaining.length/2)),grid(...b.remaining.slice(0,2).map((x,i)=>put(card(x),B('Advance',()=>{C.bracketPick(b,i);drawMovieBracket()},'primary')))))}else root.append(card('Your champion',b.champion),gameShare('Movie Bracket Battles','My movie champion: '+b.champion,'Champion'),B('New bracket',()=>{movieBracket=null;drawMovieBracket()}));let hist=card('Tournament results');b.history.forEach(x=>hist.append(listRow('Round '+x.round,x.a+' vs '+x.b+' · '+x.win+' advanced')));root.append(hist,A('Community movie votes',href('Movie Bracket Battles')))
+}
+// Fantasy casting ideas from many film genres and eras. All ratings and credits are fixed, fictional game values.
+const castGenreNames={
+ "Action": [
+  "Denzel Washington",
+  "Keanu Reeves",
+  "Michelle Yeoh",
+  "Harrison Ford",
+  "Samuel L. Jackson",
+  "Charlize Theron",
+  "Tom Cruise",
+  "Jackie Chan",
+  "Donnie Yen",
+  "Jason Statham",
+  "Idris Elba",
+  "Emily Blunt",
+  "Angela Bassett",
+  "Linda Hamilton",
+  "Sigourney Weaver",
+  "Uma Thurman",
+  "Arnold Schwarzenegger",
+  "Sylvester Stallone",
+  "Bruce Willis",
+  "Sanaa Lathan",
+  "Sofia Boutella",
+  "Daniel Craig",
+  "Maggie Q",
+  "Iko Uwais",
+  "Jet Li",
+  "Gina Torres",
+  "Michael B. Jordan",
+  "Ana de Armas",
+  "Rebecca Ferguson",
+  "Liam Neeson",
+  "Cynthia Erivo",
+  "Dave Bautista",
+  "Viggo Mortensen",
+  "Kate Beckinsale",
+  "John David Washington"
+ ],
+ "Adventure": [
+  "Harrison Ford",
+  "Michelle Yeoh",
+  "Brendan Fraser",
+  "Dwayne Johnson",
+  "Margot Robbie",
+  "Hugh Jackman",
+  "Keira Knightley",
+  "Orlando Bloom",
+  "Zoe Saldaña",
+  "Chris Pratt",
+  "Karen Gillan",
+  "Karen Allen",
+  "Rachel Weisz",
+  "Antonio Banderas",
+  "Penélope Cruz",
+  "Pierce Brosnan",
+  "Lupita Nyong’o",
+  "John Boyega",
+  "Simu Liu",
+  "Tom Holland",
+  "Zendaya",
+  "Jacob Elordi",
+  "Mads Mikkelsen",
+  "Jack Black",
+  "Michelle Rodriguez",
+  "Léa Seydoux",
+  "Taron Egerton",
+  "Christoph Waltz",
+  "Alicia Vikander",
+  "Andy Serkis"
+ ],
+ "Animation / Voice": [
+  "Jack Black",
+  "Awkwafina",
+  "Stephanie Hsu",
+  "John Cho",
+  "Tom Hanks",
+  "Tim Allen",
+  "Eddie Murphy",
+  "Cameron Diaz",
+  "Mike Myers",
+  "Antonio Banderas",
+  "Kristen Bell",
+  "Idina Menzel",
+  "Dwayne Johnson",
+  "Auliʻi Cravalho",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "John Leguizamo",
+  "Gael García Bernal",
+  "Anthony Gonzalez",
+  "Ming-Na Wen",
+  "Eartha Kitt",
+  "Patrick Warburton",
+  "Bill Hader",
+  "Amy Poehler",
+  "Phyllis Smith",
+  "Maya Rudolph",
+  "Ken Jeong",
+  "Ben Schwartz",
+  "Jenny Slate",
+  "Mckenna Grace",
+  "Will Arnett",
+  "Hailee Steinfeld",
+  "Shameik Moore",
+  "Brian Tyree Henry",
+  "James Hong",
+  "Sandra Oh",
+  "Kelly Marie Tran"
+ ],
+ "Biography": [
+  "Viola Davis",
+  "Daniel Day-Lewis",
+  "Meryl Streep",
+  "Jamie Foxx",
+  "Rami Malek",
+  "Austin Butler",
+  "Taron Egerton",
+  "Cillian Murphy",
+  "Gary Oldman",
+  "Natalie Portman",
+  "Reese Witherspoon",
+  "Joaquin Phoenix",
+  "Andra Day",
+  "Renée Zellweger",
+  "Jennifer Hudson",
+  "Jennifer Lawrence",
+  "Halle Berry",
+  "Will Smith",
+  "Chadwick Boseman",
+  "Colman Domingo",
+  "Cynthia Erivo",
+  "Kingsley Ben-Adir",
+  "Demi Moore",
+  "Kristen Stewart",
+  "Nicole Kidman",
+  "Christian Bale",
+  "Michelle Williams",
+  "Andrew Garfield",
+  "Timothée Chalamet",
+  "Carey Mulligan",
+  "Jodie Foster"
+ ],
+ "Comedy": [
+  "Jack Black",
+  "Awkwafina",
+  "Steve Carell",
+  "Tina Fey",
+  "Amy Poehler",
+  "Will Ferrell",
+  "Kristen Wiig",
+  "Melissa McCarthy",
+  "Maya Rudolph",
+  "Eddie Murphy",
+  "Jim Carrey",
+  "Ben Stiller",
+  "Adam Sandler",
+  "Kevin Hart",
+  "Seth Rogen",
+  "Aubrey Plaza",
+  "Emma Stone",
+  "Ryan Reynolds",
+  "Sandra Bullock",
+  "Hugh Grant",
+  "Paul Rudd",
+  "Regina Hall",
+  "Issa Rae",
+  "Kenan Thompson",
+  "Bobby Lee",
+  "Ali Wong",
+  "Constance Wu",
+  "Bowen Yang",
+  "Kumail Nanjiani",
+  "Keke Palmer",
+  "Zoe Chao",
+  "Mindy Kaling",
+  "Eugene Levy",
+  "Catherine O’Hara",
+  "Jemaine Clement",
+  "Jason Segel",
+  "Rachel McAdams",
+  "Anna Faris",
+  "Jennifer Coolidge"
+ ],
+ "Crime": [
+  "Denzel Washington",
+  "Robert De Niro",
+  "Al Pacino",
+  "Joe Pesci",
+  "Harvey Keitel",
+  "Viola Davis",
+  "Michelle Pfeiffer",
+  "Willem Dafoe",
+  "Benicio del Toro",
+  "Javier Bardem",
+  "Tessa Thompson",
+  "Idris Elba",
+  "John Turturro",
+  "Laura Dern",
+  "Michael Shannon",
+  "Oscar Isaac",
+  "Mahershala Ali",
+  "Bryan Cranston",
+  "Forest Whitaker",
+  "Lakeith Stanfield",
+  "Zazie Beetz",
+  "Jodie Comer",
+  "Carrie Coon",
+  "Rebecca Hall",
+  "Rosamund Pike",
+  "Chiwetel Ejiofor",
+  "Guy Pearce",
+  "Colin Farrell",
+  "Jeff Bridges",
+  "Julianne Moore",
+  "Steve Buscemi",
+  "Paul Giamatti",
+  "Jon Bernthal"
+ ],
+ "Documentary / Docudrama": [
+  "Morgan Freeman",
+  "David Attenborough",
+  "Sigourney Weaver",
+  "Angela Bassett",
+  "Liev Schreiber",
+  "David Oyelowo",
+  "Chiwetel Ejiofor",
+  "Lupita Nyong’o",
+  "Mahershala Ali",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Meryl Streep",
+  "Liam Neeson",
+  "Benedict Cumberbatch",
+  "Tilda Swinton",
+  "Jeremy Irons",
+  "Helen Mirren",
+  "James Earl Jones",
+  "Samuel L. Jackson",
+  "Alec Baldwin",
+  "Whoopi Goldberg",
+  "Queen Latifah",
+  "Oprah Winfrey",
+  "Jeff Goldblum",
+  "Forest Whitaker",
+  "Edward Norton",
+  "Kevin Costner",
+  "Robert Redford",
+  "Jane Fonda",
+  "Julie Andrews",
+  "Octavia Spencer",
+  "Colman Domingo"
+ ],
+ "Drama": [
+  "Meryl Streep",
+  "Viola Davis",
+  "Daniel Kaluuya",
+  "Florence Pugh",
+  "Regina King",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Lupita Nyong’o",
+  "Olivia Colman",
+  "Anthony Hopkins",
+  "Frances McDormand",
+  "Saoirse Ronan",
+  "Adam Driver",
+  "Paul Mescal",
+  "Jessie Buckley",
+  "Greta Lee",
+  "Teo Yoo",
+  "Sterling K. Brown",
+  "Taraji P. Henson",
+  "Gabrielle Union",
+  "Danai Gurira",
+  "Uzo Aduba",
+  "Brian Tyree Henry",
+  "Danielle Deadwyler",
+  "Aunjanue Ellis-Taylor",
+  "Marianne Jean-Baptiste",
+  "Kerry Washington",
+  "Sally Hawkins",
+  "Lesley Manville",
+  "Mark Ruffalo",
+  "Rachel Sennott",
+  "Da’Vine Joy Randolph",
+  "Sandra Hüller",
+  "Isabelle Huppert",
+  "Marion Cotillard",
+  "Song Kang-ho",
+  "Jeon Do-yeon",
+  "Bae Doona",
+  "Tony Leung Chiu-wai",
+  "Gong Li",
+  "Maggie Cheung",
+  "Irrfan Khan",
+  "Tabu",
+  "Riz Ahmed"
+ ],
+ "Family": [
+  "Dwayne Johnson",
+  "Jack Black",
+  "Tom Hanks",
+  "Julie Andrews",
+  "Emily Blunt",
+  "Lin-Manuel Miranda",
+  "Anne Hathaway",
+  "Emma Thompson",
+  "Mckenna Grace",
+  "Iain Armitage",
+  "Millie Bobby Brown",
+  "Judy Greer",
+  "Hugh Bonneville",
+  "Ben Whishaw",
+  "Sally Hawkins",
+  "Jason Momoa",
+  "Dylan O’Brien",
+  "Rita Moreno",
+  "Dolly Parton",
+  "Steve Martin",
+  "Martin Short",
+  "Selena Gomez",
+  "Dove Cameron",
+  "Lucas Hedges",
+  "Auliʻi Cravalho",
+  "America Ferrera",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "John Krasinski",
+  "Olivia Rodrigo",
+  "Grace VanderWaal",
+  "Yara Shahidi"
+ ],
+ "Fantasy": [
+  "Cate Blanchett",
+  "Ian McKellen",
+  "Viggo Mortensen",
+  "Elijah Wood",
+  "Sean Astin",
+  "Andy Serkis",
+  "Orlando Bloom",
+  "Liv Tyler",
+  "Gal Gadot",
+  "Chris Hemsworth",
+  "Tilda Swinton",
+  "Benedict Cumberbatch",
+  "Benedict Wong",
+  "Chiwetel Ejiofor",
+  "Elizabeth Olsen",
+  "Anya Taylor-Joy",
+  "Daniel Radcliffe",
+  "Emma Watson",
+  "Rupert Grint",
+  "Helena Bonham Carter",
+  "Mads Mikkelsen",
+  "Eddie Redmayne",
+  "Jude Law",
+  "Sophie Turner",
+  "Kit Harington",
+  "Lily James",
+  "Elle Fanning",
+  "Dev Patel",
+  "Alicia Vikander",
+  "Barry Keoghan",
+  "Peter Dinklage",
+  "Gwendoline Christie",
+  "Nathalie Emmanuel"
+ ],
+ "Historical / Period": [
+  "Denzel Washington",
+  "Daniel Day-Lewis",
+  "Gary Oldman",
+  "Kate Winslet",
+  "Keira Knightley",
+  "Saoirse Ronan",
+  "Timothée Chalamet",
+  "Ralph Fiennes",
+  "Sophie Okonedo",
+  "Chiwetel Ejiofor",
+  "Cynthia Erivo",
+  "Lashana Lynch",
+  "Lupita Nyong’o",
+  "Angela Bassett",
+  "Elizabeth Debicki",
+  "Vanessa Kirby",
+  "Josh O’Connor",
+  "Claire Foy",
+  "Matt Smith",
+  "Jared Harris",
+  "Brendan Gleeson",
+  "Ciarán Hinds",
+  "Paul Bettany",
+  "Jeremy Irons",
+  "Judi Dench",
+  "Maggie Smith",
+  "Helen Mirren",
+  "Emily Watson",
+  "Hayley Atwell",
+  "Romola Garai",
+  "James McAvoy",
+  "Felicity Jones",
+  "Jurnee Smollett"
+ ],
+ "Holiday": [
+  "Will Ferrell",
+  "Zooey Deschanel",
+  "James Caan",
+  "Tim Allen",
+  "Cameron Diaz",
+  "Kate Winslet",
+  "Jude Law",
+  "Jack Black",
+  "Hugh Grant",
+  "Emma Thompson",
+  "Laura Linney",
+  "Keira Knightley",
+  "Colin Firth",
+  "Liam Neeson",
+  "Bill Nighy",
+  "Chiwetel Ejiofor",
+  "Thomas Brodie-Sangster",
+  "Alan Rickman",
+  "Macaulay Culkin",
+  "Catherine O’Hara",
+  "Joe Pesci",
+  "Daniel Stern",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "Vanessa Hudgens",
+  "Lindsay Lohan",
+  "Lacey Chabert",
+  "Candace Cameron Bure",
+  "Tamera Mowry-Housley",
+  "Brittany Snow",
+  "Anna Kendrick",
+  "Kristen Stewart",
+  "Mackenzie Davis",
+  "Dolly Parton",
+  "Queen Latifah"
+ ],
+ "Horror": [
+  "Jamie Lee Curtis",
+  "Lupita Nyong’o",
+  "Daniel Kaluuya",
+  "Mia Goth",
+  "Toni Collette",
+  "Jenna Ortega",
+  "Maika Monroe",
+  "Anya Taylor-Joy",
+  "Florence Pugh",
+  "Vera Farmiga",
+  "Patrick Wilson",
+  "Taissa Farmiga",
+  "Samara Weaving",
+  "Sophie Thatcher",
+  "Ella Purnell",
+  "Isabelle Fuhrman",
+  "Melissa Barrera",
+  "Neve Campbell",
+  "Courteney Cox",
+  "David Arquette",
+  "Bill Skarsgård",
+  "Alexander Skarsgård",
+  "Nicholas Hoult",
+  "Ralph Ineson",
+  "Willem Dafoe",
+  "Kiersey Clemons",
+  "Keke Palmer",
+  "Steven Yeun",
+  "Elisabeth Moss",
+  "Rebecca Hall",
+  "Jessica Chastain",
+  "Natasha Lyonne",
+  "Kodi Smit-McPhee",
+  "Celia Weston"
+ ],
+ "Martial arts": [
+  "Jackie Chan",
+  "Jet Li",
+  "Donnie Yen",
+  "Michelle Yeoh",
+  "Tony Jaa",
+  "Iko Uwais",
+  "Scott Adkins",
+  "Michael Jai White",
+  "Cynthia Rothrock",
+  "Maggie Q",
+  "Zhang Ziyi",
+  "Chow Yun-fat",
+  "Bruce Lee",
+  "Sammo Hung",
+  "Yuen Biao",
+  "Bolo Yeung",
+  "Gordon Liu",
+  "Hiroyuki Sanada",
+  "Sonny Chiba",
+  "Tadanobu Asano",
+  "Rina Sawayama",
+  "Keanu Reeves",
+  "Joe Taslim",
+  "Yayan Ruhian",
+  "Tiger Chen",
+  "Lewis Tan",
+  "Jessica Henwick",
+  "Simu Liu",
+  "Benedict Wong",
+  "Kelly Hu",
+  "Chin Han"
+ ],
+ "Musical": [
+  "Hugh Jackman",
+  "Anne Hathaway",
+  "Cynthia Erivo",
+  "Ariana Grande",
+  "Jennifer Hudson",
+  "Rita Moreno",
+  "Rachel Zegler",
+  "Anthony Ramos",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "Leslie Odom Jr.",
+  "Daveed Diggs",
+  "Renée Elise Goldsberry",
+  "Sutton Foster",
+  "Audra McDonald",
+  "Idina Menzel",
+  "Kristen Bell",
+  "Emma Stone",
+  "Ryan Gosling",
+  "Nicole Kidman",
+  "Ewan McGregor",
+  "Meryl Streep",
+  "Amanda Seyfried",
+  "Queen Latifah",
+  "Catherine Zeta-Jones",
+  "Reneé Rapp",
+  "Auliʻi Cravalho",
+  "Janelle Monáe",
+  "Donald Glover",
+  "Beyoncé",
+  "Lady Gaga",
+  "Taron Egerton",
+  "Jonathan Bailey",
+  "Andrew Rannells"
+ ],
+ "Mystery": [
+  "Daniel Craig",
+  "Ana de Armas",
+  "Janelle Monáe",
+  "Kathryn Hahn",
+  "Edward Norton",
+  "Leslie Odom Jr.",
+  "Kate Hudson",
+  "Jessica Henwick",
+  "Dave Bautista",
+  "Toni Collette",
+  "Jamie Lee Curtis",
+  "Chris Evans",
+  "Lakeith Stanfield",
+  "Katherine Langford",
+  "Joseph Gordon-Levitt",
+  "Benoît Magimel",
+  "Kenneth Branagh",
+  "Michelle Pfeiffer",
+  "Daisy Ridley",
+  "Olivia Colman",
+  "Kelly Reilly",
+  "Tom Bateman",
+  "Gal Gadot",
+  "Emma Mackey",
+  "Tina Fey",
+  "Kyle MacLachlan",
+  "Lily Collins",
+  "Rachel Weisz",
+  "Tilda Swinton",
+  "Hong Chau"
+ ],
+ "Romance": [
+  "Julia Roberts",
+  "Hugh Grant",
+  "Meg Ryan",
+  "Tom Hanks",
+  "Sandra Bullock",
+  "Ryan Gosling",
+  "Rachel McAdams",
+  "Anne Hathaway",
+  "Matthew McConaughey",
+  "Jennifer Lopez",
+  "George Clooney",
+  "Drew Barrymore",
+  "Adam Sandler",
+  "Cameron Diaz",
+  "Kate Hudson",
+  "Matthew Macfadyen",
+  "Colin Firth",
+  "Keira Knightley",
+  "Dev Patel",
+  "Freida Pinto",
+  "Constance Wu",
+  "Henry Golding",
+  "Gemma Chan",
+  "Michelle Yeoh",
+  "Park Seo-joon",
+  "Son Ye-jin",
+  "Gong Yoo",
+  "Lily James",
+  "Sam Claflin",
+  "Saoirse Ronan",
+  "Sabrina Carpenter",
+  "Sydney Sweeney",
+  "Glen Powell",
+  "Zoey Deutch",
+  "Nicholas Galitzine",
+  "Camila Mendes",
+  "Lana Condor",
+  "Noah Centineo"
+ ],
+ "Science fiction": [
+  "Sigourney Weaver",
+  "Keanu Reeves",
+  "Laurence Fishburne",
+  "Carrie-Anne Moss",
+  "Harrison Ford",
+  "Mark Hamill",
+  "Carrie Fisher",
+  "Daisy Ridley",
+  "John Boyega",
+  "Oscar Isaac",
+  "Adam Driver",
+  "Lupita Nyong’o",
+  "Natalie Portman",
+  "Ewan McGregor",
+  "Hayden Christensen",
+  "Pedro Pascal",
+  "Gina Carano",
+  "Diego Luna",
+  "Felicity Jones",
+  "Zoe Saldaña",
+  "Chris Pine",
+  "Zachary Quinto",
+  "Karl Urban",
+  "Simon Pegg",
+  "Rebecca Ferguson",
+  "Timothée Chalamet",
+  "Zendaya",
+  "Jason Momoa",
+  "Josh Brolin",
+  "Stellan Skarsgård",
+  "Javier Bardem",
+  "Emily Blunt",
+  "John Krasinski",
+  "Amy Adams",
+  "Jeremy Renner",
+  "Tessa Thompson",
+  "Ryan Gosling",
+  "Mackenzie Davis"
+ ],
+ "Sports": [
+  "Michael B. Jordan",
+  "Sylvester Stallone",
+  "Tessa Thompson",
+  "Denzel Washington",
+  "Will Smith",
+  "Halle Berry",
+  "Jamie Foxx",
+  "Sandra Bullock",
+  "Brad Pitt",
+  "Jonah Hill",
+  "Philip Seymour Hoffman",
+  "Kevin Costner",
+  "Dennis Quaid",
+  "Kurt Russell",
+  "Woody Harrelson",
+  "Wesley Snipes",
+  "Omar Epps",
+  "Sanaa Lathan",
+  "Gabrielle Union",
+  "Jonathan Majors",
+  "Wood Harris",
+  "Taraji P. Henson",
+  "Alfre Woodard",
+  "Chris Rock",
+  "Mike Epps",
+  "Rudy Pankow",
+  "Adam Sandler",
+  "Queen Latifah",
+  "Ben Affleck",
+  "Matt Damon",
+  "Christian Bale",
+  "Jodie Comer",
+  "Zendaya",
+  "Josh O’Connor",
+  "Mike Faist",
+  "Chadwick Boseman",
+  "Jesse Plemons"
+ ],
+ "Superhero": [
+  "Robert Downey Jr.",
+  "Chris Evans",
+  "Chris Hemsworth",
+  "Scarlett Johansson",
+  "Mark Ruffalo",
+  "Jeremy Renner",
+  "Tom Holland",
+  "Zendaya",
+  "Andrew Garfield",
+  "Tobey Maguire",
+  "Emma Stone",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Paul Bettany",
+  "Anthony Mackie",
+  "Sebastian Stan",
+  "Chadwick Boseman",
+  "Letitia Wright",
+  "Danai Gurira",
+  "Lupita Nyong’o",
+  "Brie Larson",
+  "Iman Vellani",
+  "Teyonah Parris",
+  "Simu Liu",
+  "Awkwafina",
+  "Don Cheadle",
+  "Samuel L. Jackson",
+  "Hugh Jackman",
+  "Ryan Reynolds",
+  "Patrick Stewart",
+  "Ian McKellen",
+  "James McAvoy",
+  "Michael Fassbender",
+  "Jennifer Lawrence",
+  "Gal Gadot",
+  "Jason Momoa",
+  "Henry Cavill",
+  "Christian Bale",
+  "Ben Affleck",
+  "Robert Pattinson",
+  "Zoë Kravitz",
+  "Michael Keaton"
+ ],
+ "Thriller": [
+  "Rosamund Pike",
+  "Ben Affleck",
+  "Jake Gyllenhaal",
+  "Rebecca Ferguson",
+  "Hugh Jackman",
+  "Emily Blunt",
+  "Jodie Foster",
+  "Anthony Hopkins",
+  "Julianne Moore",
+  "Nicolas Cage",
+  "John Travolta",
+  "Uma Thurman",
+  "Al Pacino",
+  "Colin Farrell",
+  "Nicole Kidman",
+  "Jessica Chastain",
+  "Halle Berry",
+  "Diane Kruger",
+  "Denzel Washington",
+  "Ethan Hawke",
+  "Rami Malek",
+  "Mahershala Ali",
+  "Sophie Turner",
+  "Jeremy Strong",
+  "Jeremy Allen White",
+  "Sarah Paulson",
+  "Paul Dano",
+  "Jesse Plemons",
+  "Javier Bardem",
+  "Sterling K. Brown",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Elizabeth Debicki",
+  "Aaron Taylor-Johnson",
+  "Riley Keough",
+  "Margaret Qualley"
+ ],
+ "War": [
+  "Tom Hanks",
+  "Matt Damon",
+  "Tom Hardy",
+  "Cillian Murphy",
+  "Kenneth Branagh",
+  "Mark Rylance",
+  "Fionn Whitehead",
+  "Jack Lowden",
+  "George MacKay",
+  "Dean-Charles Chapman",
+  "Andrew Scott",
+  "Benedict Cumberbatch",
+  "Brad Pitt",
+  "Michael Fassbender",
+  "Diane Kruger",
+  "Mélanie Laurent",
+  "Christoph Waltz",
+  "Daniel Brühl",
+  "August Diehl",
+  "Alicia Vikander",
+  "Kit Harington",
+  "Vera Farmiga",
+  "Saoirse Ronan",
+  "Carey Mulligan",
+  "Vicky Krieps",
+  "Noomi Rapace",
+  "David Oyelowo",
+  "Idris Elba",
+  "Derek Luke",
+  "Cuba Gooding Jr.",
+  "Terrence Howard"
+ ],
+ "Western": [
+  "Clint Eastwood",
+  "John Wayne",
+  "Kurt Russell",
+  "Kevin Costner",
+  "Sam Elliott",
+  "Jeff Bridges",
+  "Josh Brolin",
+  "Hailee Steinfeld",
+  "Robert Duvall",
+  "Tommy Lee Jones",
+  "Gene Hackman",
+  "Sharon Stone",
+  "Russell Crowe",
+  "Christian Bale",
+  "Wes Studi",
+  "Graham Greene",
+  "Lily Gladstone",
+  "Leonardo DiCaprio",
+  "Robert De Niro",
+  "Jesse Plemons",
+  "Kirsten Dunst",
+  "Regina King",
+  "Jonathan Majors",
+  "Idris Elba",
+  "Zazie Beetz",
+  "Lakeith Stanfield",
+  "Delroy Lindo",
+  "Michael K. Williams",
+  "Danny Glover",
+  "Tim McGraw",
+  "Faith Hill",
+  "Ali Larter",
+  "Cole Hauser",
+  "Kelly Reilly",
+  "Harrison Ford",
+  "Helen Mirren"
+ ]
+};
+const originalCastValues=new Map([["Denzel Washington",5,98],["Meryl Streep",5,99],["Tom Hanks",5,97],["Viola Davis",5,98],["Harrison Ford",4,94],["Michelle Yeoh",4,96],["Samuel L. Jackson",4,95],["Cate Blanchett",4,95],["Keanu Reeves",3,91],["Lupita Nyong’o",3,92],["John Boyega",2,85],["Florence Pugh",3,92],["Oscar Isaac",3,91],["Regina King",3,93],["Daniel Kaluuya",3,91],["Ana de Armas",2,86],["Pedro Pascal",3,90],["Awkwafina",2,84],["Dev Patel",2,88],["Brendan Fraser",2,88],["Jamie Lee Curtis",2,89],["Jack Black",1,84],["Stephanie Hsu",1,83],["Simu Liu",1,83],["John Cho",1,84]].map(a=>[a[0],a]));
+const castPerformers=[...new Set([...Object.values(castGenreNames).flat(),...originalCastValues.keys()])].map(name=>{
+ const h=C.hash(name);return originalCastValues.get(name)||[name,1+(h>>>0)%5,82+((h>>>3)%18)]});
+const castByName=new Map(castPerformers.map(a=>[a[0],a])),CAST_BOARD_KEY='scopeDreamCastBoardsV2',CAST_SIZE=30;
+let casting={},genre='Adventure',castBoard=[],castSearch='',lastCastBoards={};
+try{const raw=JSON.parse(localStorage.getItem(CAST_BOARD_KEY)||'{}');for(const k of Object.keys(castGenreNames))if(Array.isArray(raw?.[k]))lastCastBoards[k]=raw[k].filter(n=>castByName.has(n)).slice(0,CAST_SIZE)}catch{}
+function castShuffle(list,random=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function castDraw(g,previous=[],random=Math.random){
+ const preferred=new Set(castGenreNames[g]||[]),old=new Set(previous),picked=[],used=new Set();
+ // Sample inexpensive choices first so four roles always fit the 15-credit budget.
+ const order=a=>[...castShuffle(a.filter(p=>!old.has(p[0])),random),...castShuffle(a.filter(p=>old.has(p[0])),random)];
+ const take=(pool,n)=>{let c=0;for(const p of order(pool)){if(used.has(p[0]))continue;picked.push(p);used.add(p[0]);if(++c>=n)break}};
+ const matching=castPerformers.filter(p=>preferred.has(p[0])),cross=castPerformers.filter(p=>!preferred.has(p[0]));
+ take(matching.filter(p=>p[1]<=3),4);take(matching,20-picked.length);take(cross,CAST_SIZE-picked.length);
+ if(picked.length<CAST_SIZE)take(castPerformers,CAST_SIZE-picked.length);
+ return castShuffle(picked,random);
+}
+function refreshCastBoard(){castBoard=castDraw(genre,lastCastBoards[genre]||[]);lastCastBoards[genre]=castBoard.map(a=>a[0]);try{localStorage.setItem(CAST_BOARD_KEY,JSON.stringify(lastCastBoards))}catch{}castSearch=''}
+const castFold=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,'');
+function renderDreamCast(){
+ heading('Build Your Dream Cast','Create a fictional movie ensemble with 15 game credits across four role archetypes. Each visit brings a fresh audition shortlist; search every performer across all eras. Credits, scores and genre suggestions are fictional game mechanics, not actual pay, availability or endorsements.');
+ const roles=['Lead','Co-lead','Rival','Supporting role'],chosen=Object.values(casting),cost=chosen.reduce((a,b)=>a+b[1],0);
+ root.append(row(choice('Your movie genre',Object.keys(castGenreNames),genre,x=>{genre=x;refreshCastBoard();renderDreamCast()})[0],B('Shuffle casting choices',()=>{refreshCastBoard();renderDreamCast()},'primary')),row(fact('Credits left','$'+(15-cost)),fact('Roles filled',chosen.length+'/4'),fact('Casting pool',castPerformers.length+' performers')));
+ const [searchLabel,search]=input('Search all actors and actresses',castSearch,'search',100),status=E('p','','muted');status.setAttribute('role','status');root.append(searchLabel,status);
+ const board=E('div','','grid'),controls=[];
+ const redrawOptions=()=>{
+  const term=castFold(castSearch.trim()),pool=term?castPerformers.filter(a=>castFold(a[0]).includes(term)):castBoard;
+  status.textContent=term?pool.length+' matching performers. Current selections stay in your cast.':castBoard.length+' fresh audition choices · genre picks and crossover performers. Search all '+castPerformers.length+' performers or shuffle again.';
+  for(const [role,x] of controls){
+   const selected=casting[role],available=pool.filter(a=>!chosen.some(y=>y[0]===a[0])||selected?.[0]===a[0]);if(selected&&!available.some(a=>a[0]===selected[0]))available.unshift(selected);
+   const option=(value,label)=>{const o=E('option',label);o.value=value;return o};
+   x.replaceChildren(option('','Choose performer'),...available.map(a=>option(a[0],a[0]+' · $'+a[1])));x.value=selected?.[0]||'';
+  }
+ };
+ roles.forEach(role=>{const p=card(role);let [l,x]=choice('Cast '+role,[['','Choose performer']],casting[role]?.[0]||'',v=>{
+  if(v===''){delete casting[role];renderDreamCast();return}const a=castByName.get(v);if(!a||Object.entries(casting).some(([k,b])=>k!==role&&b[0]===v)){root.append(msg('Choose a different performer for each role.',true));x.value=casting[role]?.[0]||'';return}
+  const after=cost-(casting[role]?.[1]||0)+a[1];if(after>15){root.append(msg('Cast budget exceeded.',true));x.value=casting[role]?.[0]||'';return}casting[role]=a;renderDreamCast();
+ });controls.push([role,x]);p.append(l);board.append(p)});
+ root.append(board);search.oninput=()=>{castSearch=search.value;redrawOptions()};redrawOptions();
+ if(chosen.length===4)root.append(gameShare('Build Your Dream Cast',genre+' film · '+chosen.map(x=>x[0]).join(', '),C.round(chosen.reduce((a,b)=>a+b[2],0)/4)));
+ root.append(B('Clear cast',()=>{casting={};renderDreamCast()}));
+}
+R['Build Your Dream Cast']=()=>{refreshCastBoard();renderDreamCast()};
+window.addEventListener?.('pageshow',e=>{if(e.persisted&&current==='Build Your Dream Cast'){refreshCastBoard();renderDreamCast()}});
+let filmQuery='',movieFilter='All films';
+R['Movie Rankings']=async v=>{heading('Movie Rankings','Rate real films from the existing scene collection anonymously, maintain a private watchlist on this device, and see actual community averages. No ratings are fabricated.');await getData();let rs=await api('ratings');if(v!==serial)return;let films=[...new Map(data.movies.map(x=>[x[1],x])).values()].sort((a,b)=>a[1].localeCompare(b[1])),rated=new Map(rs.community.map(q=>[q.film,q]));S.watch??=[];const [l,x]=input('Find a film',filmQuery,'search');const [t]=choice('Filter',['All films','My watchlist','My ratings','Community ranked'],movieFilter,y=>{movieFilter=y;draw()});let list=E('div','','stack');function draw(){let q=x.value.toLowerCase();let entries=films.filter(p=>p[1].toLowerCase().includes(q)&&(movieFilter==='All films'||movieFilter==='My watchlist'&&S.watch.includes(p[1])||movieFilter==='My ratings'&&rs.mine[p[1]]||movieFilter==='Community ranked'&&rated.has(p[1])));if(movieFilter==='Community ranked')entries.sort((a,b)=>rated.get(b[1]).stars-rated.get(a[1]).stars||rated.get(b[1]).count-rated.get(a[1]).count);list.replaceChildren(E('p',entries.length+' films · first 40 displayed','muted'));entries.slice(0,40).forEach(p=>{let c=card(p[1]+' ('+p[2]+')',p[3]+' · '+(rated.has(p[1])?'Community '+rated.get(p[1]).stars+'/5 ('+rated.get(p[1]).count+' ratings)':'No community ratings yet'));let [l2,z]=choice('Your rating',[['','Unrated'],...Array.from({length:5},(_,i)=>[String(i+1),i+1+' stars'])],rs.mine[p[1]]||'');c.append(row(l2,B('Save rating',handle(async()=>{if(!z.value)throw Error('Choose 1–5 stars.');await api('rate',{film:p[1],stars:+z.value});rs=await api('ratings');rated=new Map(rs.community.map(q=>[q.film,q]));draw()},c)),B(S.watch.includes(p[1])?'Remove from watchlist':'Add to watchlist',()=>{S.watch=S.watch.includes(p[1])?S.watch.filter(x=>x!==p[1]):[...S.watch,p[1]];save();draw()})),A('Film reference',p[5]));list.append(c)});if(!entries.length)list.append(msg('No films match.'))}x.oninput=()=>{filmQuery=x.value;draw()};root.append(row(l,t),list);draw()};
+// MEMBER TOOLS — explicit privacy settings, real ranked stats and selected news.
+let profileCache;
+R['Public Profiles']=async v=>{heading('Public Member Profiles','Create a nickname only. Public visibility is off until you opt in; the directory uses actual ranked challenge points and the same public GM code as Competition Center. Never enter a real name, contact information or private recovery key. A profile belongs to this browser’s code.');await getData();const h=await getRemote(),dir=await api('directory');if(v!==serial)return;const p=h.profile||{alias:'',nba:'',nfl:'',visible:false};profileCache=p;const [a,x]=input('Nickname',p.alias,'text',32),[b,y]=choice('Favorite basketball team',teamOpts('NBA',true),p.nba),[c,z]=choice('Favorite football team',teamOpts('NFL',true),p.nfl),[l,vis]=check('Opt in to public directory and friend requests',p.visible);const invite=new URLSearchParams(location.search).get('ref')||'';let [f,ref]=input('Referral public GM code (optional, only first profile)',invite,'text',12);root.append(row(fact('Your public GM code',h.code),fact('Ranked points',h.score),fact('Ranked entries',h.entries),fact('Monthly points',h.monthPoints||0)),row(a,b,c),l,!h.profile?f:E('p','Referral is fixed when a profile is created.','muted'),B('Save profile',handle(async()=>{await api('save_profile',{alias:x.value,visible:vis.checked,nba:y.value,nfl:z.value,referral:ref.value.trim().toLowerCase()});await open(current,false)}),'primary'),A('Personalized news',href('Personalized News')));
+ let panel=card('Public ranked directory','Up to 100 opted-in members. Private profiles never appear.');dir.players.forEach((q,i)=>panel.append(put(E('div','','rankrow'),E('b',i+1),put(E('div'),E('b',q.alias),E('small','GM '+q.code+(q.nba?' · '+q.nba:'')+(q.nfl?' · '+q.nfl:''))),E('b',q.points+' pts'))));if(!dir.players.length)panel.append(E('p','No public profiles yet.'));root.append(panel)
+};
+R['Friends & Challenges']=async v=>{heading('Friends & Private Challenges','Opt into a public nickname and exchange only public GM codes. Friend requests require acceptance. Compare the same ranked dates with the existing head-to-head challenge; no private messages or recovery keys are exposed.');const h=await getRemote(),d=await api('directory');if(v!==serial)return;root.append(row(fact('Your public code',h.code),A('Set public profile',href('Public Profiles'))));let [l,x]=input('Friend’s public GM code','','text',12);root.append(row(l,B('Send request',handle(async()=>{await api('friend_request',{code:x.value.trim().toLowerCase()});await open(current,false)}),'primary')));let p=card('Friends and requests');for(let f of d.friends){let panel=card(f.alias,'GM '+f.code+' · '+(f.accepted?'Friends':f.incoming?'Incoming request':'Request sent'));let links=row();if(f.accepted)links.append(A('Compare ranked scores','./football.html?competition=Head%20to%20Head&opponent='+encodeURIComponent(f.code)+'#home'),B('Copy challenge link',handle(()=>copy(new URL('./football.html?competition=Head%20to%20Head&opponent='+h.code+'#home',location.href).href))));else if(f.incoming)links.append(B('Accept',handle(async()=>{await api('friend_accept',{code:f.code});await open(current,false)}),'primary'));links.append(B(f.accepted?'Remove friend':'Decline / cancel',handle(async()=>{await api('friend_remove',{code:f.code});await open(current,false)})));panel.append(links);p.append(panel)}if(!d.friends.length)p.append(E('p','No friend requests yet.'));root.append(p)
+};
+R['Referral Competition']=async v=>{heading('Referral Competition','Opt in to your public profile, share your referral link and invite new Playbook members. One referring code is recorded only when a new browser profile is first created. Counts reflect profiles, not verified people or paid Substack subscribers; no prizes.');const h=await getRemote();if(v!==serial)return;let invite=new URL(href('Public Profiles',{ref:h.code}),location.href).href;root.append(row(fact('Your referrals',h.profile?.referrals||0),fact('Your public code',h.code)),h.profile?.visible?row(B('Copy referral link',handle(()=>copy(invite)),'primary'),B('Share invitation',handle(()=>share('Public Profiles',{ref:h.code})))):A('Opt into public profile first',href('Public Profiles')));
+ let p=card('Referral standings');h.referralRanks.forEach((q,i)=>p.append(put(E('div','','rankrow'),E('b',i+1),E('span',q.alias),E('b',q.referrals))));if(!h.referralRanks.length)p.append(E('p','No referrals yet.'));root.append(p,A('Subscribe to The Full Scope separately','https://thefullscope.substack.com/subscribe'))
+};
+R['Personalized News']=async v=>{heading('Personalized Team News','Choose favorite teams. The news filter fetches currently available ESPN headlines, selects team-tagged or matching headlines and links to official team pages. An unavailable feed never becomes fabricated news.');await getData();let h;try{h=await getRemote()}catch{h={profile:null}}if(v!==serial)return;let fav=S.favorites||{nba:h.profile?.nba||'',nfl:h.profile?.nfl||''};let [a,x]=choice('Favorite NBA team',teamOpts('NBA',true),fav.nba),[b,y]=choice('Favorite NFL team',teamOpts('NFL',true),fav.nfl);root.append(row(a,b),B('Save preferences and refresh',()=>{localSave('favorites',{nba:x.value,nfl:y.value});open(current,false)},'primary'),A('Edit member profile',href('Public Profiles')));
+ let feeds=E('div','','grid');root.append(feeds);for(let sp of ['NBA','NFL']){let k=fav[sp.toLowerCase()],t=data[sp].teams[k],p=card(t?.name||sp,(t?'Team feed · ':'League feed · ')+'ESPN headlines');feeds.append(p);if(t)p.append(A('Official team page',t.link));let loading=E('p','Fetching headlines…');p.append(loading);try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+(sp==='NBA'?'basketball/nba':'football/nfl')+'/news?limit=35',{signal:AbortSignal.timeout(10000),credentials:'omit'});if(!res.ok)throw Error();let j=await res.json(),a=j.articles||[];let words=t?t.name.toLowerCase().split(' '):[],nick=words.at(-1);let matches=t?a.filter(q=>JSON.stringify(q.categories||[]).toLowerCase().includes(t.name.toLowerCase())||String(q.headline||'').toLowerCase().includes(nick)):a;loading.remove();if(!matches.length){p.append(E('p','No matching team headlines in this feed today.'));if(t)p.append(A('Browse all '+sp+' news','https://www.espn.com/'+sp.toLowerCase()+'/'))}for(let q of matches.slice(0,10)){let url=q.links?.web?.href;if(q.headline&&url)p.append(A(q.headline,url,'btn'))}}catch{loading.textContent='Live feed is temporarily unavailable. Use the official team or league links.';p.append(A('League news','https://www.espn.com/'+sp.toLowerCase()+'/'))}}
+};
+function reportDay(now=new Date()){return now.toLocaleDateString('sv-SE',{timeZone:'America/New_York'})}
+function reportShift(date,days){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+function reportRange(now=new Date()){const today=reportDay(now),weekday=new Date(today+'T12:00:00Z').getUTCDay(),start=reportShift(today,-((weekday+6)%7));return {start,end:today}}
+function reportEntries(s,range){return (Array.isArray(s?.activity)?s.activity:[]).filter(x=>typeof x?.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date>=range.start&&x.date<=range.end).slice(0,10)}
+function reportNumber(n){return typeof n==='number'&&Number.isFinite(n)?String(n):'Unavailable'}
+function reportText(h,s,includeLocal=false,now=new Date()){const range=reportRange(now),entries=reportEntries(s,range);return ['THE FULL SCOPE · WEEKLY GM REPORT CARD','Week to date (Eastern): '+range.start+' through '+range.end,'Ranked challenge points this calendar week: '+reportNumber(h?.weekly),'All-time ranked points: '+reportNumber(h?.score),'Ranked entries: '+reportNumber(h?.entries),'Verified prediction points: '+reportNumber(h?.predictions),...(includeLocal?['Local Playbook highlights (self-reported):',...entries.map(x=>String(x.date)+' · '+String(x.title||'Activity').replace(/[\r\n]/g,' ').slice(0,100)+' · '+String(x.score??'').replace(/[\r\n]/g,' ').slice(0,30)),...(!entries.length?['No local activity recorded this week.']:[])]:[]),'https://therotationnba.github.io/draft/'].join('\n')}
+function weeklyGMReminder(time,now=new Date()){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!Number.isFinite(+now))throw Error('Choose a valid reminder time.');const date=new Date(now),weekday=date.getDay(),[hour,minute]=time.split(':').map(Number);date.setDate(date.getDate()+((7-weekday)%7));date.setHours(hour,minute,0,0);if(date<=now)date.setDate(date.getDate()+7);const start=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('')+'T'+time.replace(':','')+'00',stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Full Scope//Weekly GM Report Card//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:weekly-gm-report-card@therotationnba.github.io','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=SU','SUMMARY:Review your Full Scope weekly GM report','DESCRIPTION:Open Weekly Performance and review your ranked points.','URL:https://therotationnba.github.io/draft/playbook.html?view=Weekly%20Performance','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Review your weekly GM report','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+R['Weekly Performance']=async v=>{heading('Weekly Performance · GM Report Card','Review your actual ranked week and choose what to share. Automated email is not enabled: there is no connected transactional mailing provider or verified subscriber-consent service. No email address is collected.');let h=null;if(/^[0-9a-f]{64}$/.test(tokenIfSaved())){try{h=await getRemote()}catch{}}if(v!==serial)return;const range=reportRange(),entries=reportEntries(S,range);root.append(E('p','Week to date (Eastern): '+range.start+' through '+range.end,'muted'),row(fact('Week points',reportNumber(h?.weekly)),fact('All-time points',reportNumber(h?.score)),fact('Prediction points',reportNumber(h?.predictions))),...(!h?[msg('Ranked points unavailable. Join a ranked competition or retry online. Local report tools still work.')]:[]),...entries.map(x=>listRow(x.title,x.date+' · '+x.score+' · '+x.detail)));let [inc,include]=check('Include local Playbook activity in shared report',false),[l,x]=area('Private report preview','',6000);x.readOnly=true;const update=()=>{x.value=reportText(h,S,include.checked)};include.onchange=update;update();root.append(inc,l,row(B('Copy weekly report',handle(()=>copy(x.value)),'primary'),B('Prepare email in your mail app',()=>{location.href='mailto:?subject='+encodeURIComponent('My Full Scope weekly GM report card')+'&body='+encodeURIComponent(x.value)}),B('Download report',()=>download(new Blob([x.value],{type:'text/plain'}),'full-scope-weekly-report.txt'))));let [reminderLabel,time]=input('Weekly reminder time (your local time)','20:00','time');let status=msg('Optional calendar reminder. Import the file to activate; cancel or edit it in your calendar. No background email or push is sent by The Full Scope.');root.append(card('Weekly reminder','A Sunday evening calendar reminder can prompt you to review or share your report before the next ranked week.'),reminderLabel,B('Download weekly calendar reminder',handle(()=>{download(new Blob([weeklyGMReminder(time.value)],{type:'text/calendar;charset=utf-8'}),'full-scope-weekly-report.ics');status.textContent='Reminder file downloaded. Import it into your calendar.'})),status,A('Manage followed-team and player alerts','./sports-center.html?view=my'))};
+function tokenIfSaved(){try{return localStorage.getItem(KEY)||''}catch{return ''}}
+function download(blob,name){const a=E('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function drawGraphic(canvas,title,detail,score){const ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=630;const gradient=ctx.createLinearGradient(0,0,1200,630);gradient.addColorStop(0,'#0b3743');gradient.addColorStop(.55,'#112139');gradient.addColorStop(1,'#63234c');ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,630);ctx.strokeStyle='#80f6d9';ctx.lineWidth=6;ctx.strokeRect(28,28,1144,574);ctx.fillStyle='#83f8dd';ctx.font='800 32px system-ui';ctx.fillText('THE FULL SCOPE  •  PLAYBOOK',65,95);ctx.fillStyle='#ffb27e';ctx.font='900 105px system-ui';ctx.fillText(String(score||'GM').slice(0,16),65,240);ctx.fillStyle='#fff';ctx.font='800 48px system-ui';ctx.fillText(title.slice(0,40),65,315);ctx.font='27px system-ui';let lines=[],line='';for(let w of String(detail).split(/\s+/)){if(ctx.measureText((line+' '+w).trim()).width>1040){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);lines.slice(0,5).forEach((s,i)=>ctx.fillText(s,65,370+i*40));ctx.fillStyle='#a9d9e0';ctx.font='22px system-ui';ctx.fillText('therotationnba.github.io/draft  •  '+day()+'  •  Local results are self-reported',65,570)}
+R['Shareable Graphics']=async v=>{heading('Shareable Results Graphics','Generate a branded PNG from your actual last local Playbook result or verified ranked points. Practice/entertainment results are marked self-reported. The site does not upload your graphic automatically.');let h;try{h=await getRemote()}catch{h=null}if(v!==serial)return;let entries=[...(S.activity||[]).slice(0,10),...(h?[{title:'Ranked Challenge',detail:h.entries+' completed entries · all-time server total',score:h.score+' pts'},{title:'Full Scope Championship',detail:'Server-verified monthly total · current competition month',score:(h.monthPoints||0)+' pts'}]:[])];if(!entries.length){root.append(card('No result to share yet','Complete a Playbook challenge or play the ranked Daily Challenge.'),A('Daily challenge','./football.html?competition=Daily%20Challenge#home'));return}let c=E('canvas');c.setAttribute('aria-label','Share graphic preview');let [l,x]=choice('Result',entries.map((q,i)=>[String(i),q.title]),'0',i=>{let q=entries[+i];drawGraphic(c,q.title,q.detail,q.score)});let q=entries[0];drawGraphic(c,q.title,q.detail,q.score);root.append(l,c,row(B('Save PNG',()=>c.toBlob(blob=>blob&&download(blob,'full-scope-result.png'),'image/png'),'primary'),B('Copy site link',handle(()=>copy(new URL('./football.html#home',location.href).href)))))
+};
+const featureList=['Historical Redraft','Start, Bench, Cut','Guess the Movie','Sports Connections','$15 Dream Team','Trade Deadline Frenzy','Blind Player Rankings'];
+function dailyFeature(){return featureList[Math.floor(Date.parse(day())/86400000)%featureList.length]}
+feature.append(A('Featured today: '+dailyFeature(),href(dailyFeature())),A('Ranked daily challenge','./football.html?competition=Daily%20Challenge#home'));
+initDiscovery();
+let initial=new URLSearchParams(location.search).get('view')||'Franchise Takeover';if(!views.includes(initial))initial=views[0];open(initial,false);
+window.scopePlaybookViews=views;
+})();
++(limit-m.cost)),fact('Roster value',m.power||'—'),fact('Positions',Object.entries(C.roles[lineSport]).map(([k,n])=>k+' '+(m.counts[k]||0)+'/'+n).join(' · '))));
+ if(greatest){
+  const today=day();
+  if(!linePool||linePool.date!==today||linePool.sport!==lineSport)linePool={sport:lineSport,date:today,attempt:0,rows:C.legendPool(lineSport,today,0,linePicks)};
+  const poolInfo=card('Legend pool', 'Today’s selection rotates each day at midnight Eastern. Randomize for a different group; any players already selected stay on your team. The original ratings, credits and full-catalog rival comparison are unchanged.');
+  const status=msg((linePool.attempt?'Randomized group '+linePool.attempt:'Daily group')+' · '+linePool.date+' (Eastern) · '+linePool.rows.length+' legends'+(linePicks.length?' · '+linePicks.length+' team selection'+(linePicks.length===1?'':'s')+' kept':''));
+  const changePool=reset=>{
+   const date=day(),attempt=reset?0:(linePool.date===date?linePool.attempt+1:1);
+   linePool={sport:lineSport,date,attempt,rows:C.legendPool(lineSport,date,attempt,linePicks,reset?[]:linePool.rows)};
+   drawLineup(mode);root.querySelector('#greatest-randomize')?.focus()
+  };
+  const random=B('Randomize group',()=>changePool(false),'primary');random.id='greatest-randomize';
+  const daily=B('Today’s daily group',()=>changePool(true));daily.id='greatest-daily';daily.disabled=!linePool.attempt;
+  poolInfo.append(status,row(random,daily));root.append(poolInfo);
+ }
+ let selected=card('Your team');for(let p of linePicks)selected.append(listRow(p[0]+' · '+p[1],'R['Greatest Team Ever']=()=>drawLineup('Greatest Team Ever');R['$15 Dream Team']=()=>drawLineup('$15 Dream Team');
+R['GM Report Card']=()=>{heading('GM Report Card','Your saved Playbook franchise, deadline and activity. Grades are from our stated entertainment models, not official team evaluations.');if(S.takeover){let s=S.takeover;root.append(summary(s),...s.history.map(r=>listRow(String(r.season),r.wins+'–'+r.losses+' · '+r.grade+' · '+(r.title?'Title':r.rounds+' playoff rounds'))),A('Resume Franchise Takeover',href('Franchise Takeover')))}else root.append(card('No franchise yet','Start a career and the report card will appear.'),A('Start Franchise Takeover',href('Franchise Takeover')));if(S.frenzy)root.append(card('Trade Deadline',C.stats(S.frenzy.s).quality+' contract-value proxy'));root.append(A('NBA trade and draft grades','./?sport=basketball#trade'),A('NFL trade and draft grades','./football.html#trade'),A('See ranked competition dashboard','./football.html?competition=My%20Dashboard#home'))};
+// FAN ARENA — ranked server tournaments, opinion votes and original puzzles.
+let tournamentWeek='current';
+R['Full Scope Tournament']=async v=>{heading('Full Scope Tournament','The weekly eight-seat bracket uses real ranked Daily Challenge results. Register Monday–Thursday (Eastern), play Friday through Sunday for quarterfinals, semifinals and final. Higher score advances; ties favor the earlier completed entry. Missing scores lose to completed scores; no real-money prizes.');let t=await api('tourney',{week:tournamentWeek});if(v!==serial)return;root.append(row(fact('Week begins',t.week),fact('Entrants',t.registered+'/8'),fact('Winner',t.winner||'Pending')),row(choice('Bracket week',[['current','Current week'],['previous','Previous week']],tournamentWeek,x=>{tournamentWeek=x;open(current,false)})[0],A('Play today’s ranked challenge','./football.html?competition=Daily%20Challenge#home')));
+ if(t.registration&&tournamentWeek==='current')root.append(B(t.joined?'Registered':'Join this week’s bracket',handle(async()=>{await api('tourney_join');open(current,false)}),'primary',t.joined));else if(t.joined)root.append(msg('You registered for this bracket.'));if(!t.matches.length)root.append(card('Bracket not seeded yet','At least two registrations and the Friday start are required. If registration has closed with fewer than two, this week will not produce a champion.'),A('Create a public GM profile',href('Public Profiles')));
+ else{let g=E('div','','pbTournamentGrid');for(const round of [...new Set(t.matches.map(r=>r.round))].sort((a,b)=>Number(a)-Number(b))){let column=E('section','','pbTournamentRound');column.append(E('h3',({1:'Quarterfinals',2:'Semifinals',3:'Final'})[round]||'Round '+round));for(const r of t.matches.filter(m=>m.round===round)){let p=card(r.date);for(const [name,score] of [[r.a,r.a_score],[r.b,r.b_score]]){const line=listRow(name||'Awaiting opponent',score==null?'Awaiting entry':score+' points');if(r.winner&&name===r.winner)line.classList.add('pbWinner');p.append(line)}p.append(E('p',r.winner?'Advances: '+r.winner:'Awaiting final score','muted'));column.append(p)}g.append(column)}root.append(g)}
+};
+const sbcTopics={'nba-legends':['Michael Jordan','LeBron James','Kobe Bryant'],'nba-guards':['Stephen Curry','Magic Johnson','Oscar Robertson'],'nba-centers':['Kareem Abdul-Jabbar','Hakeem Olajuwon','Shaquille O’Neal'],'nfl-qbs':['Tom Brady','Joe Montana','Peyton Manning'],'nfl-rbs':['Barry Sanders','Walter Payton','Jim Brown'],'nfl-wrs':['Jerry Rice','Randy Moss','Larry Fitzgerald']};let sbcTopic='nba-legends';
+R['Start, Bench, Cut']=async v=>{heading('Start, Bench, Cut','Pick one of each. Vote once per matchup with your browser GM code, then compare your choices with actual community votes.');let z=await api('sbc_results',{topic:sbcTopic});if(v!==serial)return;let p=sbcTopics[sbcTopic];root.append(choice('Matchup',Object.entries(sbcTopics).map(([k,v])=>[k,v.join(' / ')]),sbcTopic,val=>{sbcTopic=val;open(current,false)})[0]);
+ if(!z.mine){let picks=p.map((x,i)=>[String(i),x]);const [a,x]=choice('Start',picks,'0'),[b,y]=choice('Bench',picks,'1'),[c,w]=choice('Cut',picks,'2');root.append(row(a,b,c),B('Cast permanent vote',handle(async()=>{if(new Set([x.value,y.value,w.value]).size!==3)throw Error('Choose each player once.');await api('sbc',{topic:sbcTopic,start:+x.value,bench:+y.value,cut:+w.value});open(current,false)}),'primary'))}
+ const panel=card('Community choices',z.total+' votes');for(let i=0;i<3;i++){panel.append(E('h3',p[i]),E('p','Start '+(z.starts[i]||0)+' · Bench '+(z.benches[i]||0)+' · Cut '+(z.cuts[i]||0)));let meter=E('div','','meter'),bar=E('i');bar.style.width=(z.total?100*(z.starts[i]||0)/z.total:0)+'%';meter.append(bar);panel.append(meter)}if(z.mine)panel.append(msg('Your choice: Start '+p[z.mine[0]]+' · Bench '+p[z.mine[1]]+' · Cut '+p[z.mine[2]]));root.append(panel)
+};
+let blindSport='NBA',blind=null;
+function drawBlind(){heading('Blind Player Rankings','Five players arrive one at a time. Assign each to an unused rank without knowing who is next. The final list is entirely yours; the optional comparison uses subjective game values.');
+ if(!blind){root.append(choice('Sport',['NBA','NFL'],blindSport,x=>blindSport=x)[0],B('Deal five secret players',()=>{blind={sport:blindSport,players:C.shuffle(C.legends[blindSport],Date.now()).slice(0,5),slots:Array(5).fill(null),i:0};drawBlind()},'primary'));return}
+ const b=blind,p=b.players[b.i];if(p)root.append(card('Rank this player now',p[0]+' · '+p[1]),row(...b.slots.map((x,i)=>B('#'+(i+1),()=>{b.slots[i]=p;b.i++;drawBlind()},'',!!x))));let board=card('Your rankings');b.slots.forEach((x,i)=>board.append(listRow('#'+(i+1),x?x[0]:'Unassigned')));root.append(board);if(!p){let expected=b.players.slice().sort((a,b)=>b[3]-a[3]);let score=Math.max(0,100-10*b.slots.reduce((a,x,i)=>a+Math.abs(expected.indexOf(x)-i),0));root.append(gameShare('Blind Player Rankings',b.sport+' · '+b.slots.map(x=>x[0]).join(' / '),score+'/100'),B('New round',()=>{blind=null;drawBlind()}))}
+}
+R['Blind Player Rankings']=drawBlind;
+const connections={
+ 'Sports Connections':[
+ [['NBA: Spurs champions',['Tim Duncan','Manu Ginóbili','Tony Parker','David Robinson']],['NFL: quarterbacks',['John Elway','Joe Montana','Dan Marino','Brett Favre']],['NBA: 1996 draft classmates',['Allen Iverson','Kobe Bryant','Ray Allen','Steve Nash']],['NFL: wide receivers',['Jerry Rice','Randy Moss','Calvin Johnson','Larry Fitzgerald']]],
+ [['NBA: centers',['Hakeem Olajuwon','Shaquille O’Neal','Patrick Ewing','Kareem Abdul-Jabbar']],['NFL: running backs',['Barry Sanders','Walter Payton','Emmitt Smith','Jim Brown']],['NBA: 2003 draft classes',['LeBron James','Dwyane Wade','Chris Bosh','Carmelo Anthony']],['NFL: 2020 draft QBs',['Joe Burrow','Justin Herbert','Jalen Hurts','Jordan Love']]],
+ [['NBA: Chicago Bulls 1990s title core',['Michael Jordan','Scottie Pippen','Dennis Rodman','Toni Kukoč']],['NFL: tight ends',['Rob Gronkowski','Tony Gonzalez','Shannon Sharpe','Antonio Gates']],['NBA: 2011 draft class',['Kyrie Irving','Klay Thompson','Kawhi Leonard','Jimmy Butler']],['NFL: defense greats',['Reggie White','Lawrence Taylor','Ray Lewis','Deion Sanders']]]
+ ],
+ 'Cinema Connections':[
+ [['Directed by Steven Spielberg',['Jaws','Jurassic Park','E.T. the Extra-Terrestrial','Close Encounters of the Third Kind']],['Directed by Christopher Nolan',['Inception','Interstellar','Dunkirk','The Prestige']],['Starring Tom Hanks',['Forrest Gump','Cast Away','Philadelphia','The Green Mile']],['Animated Pixar features',['Toy Story','Finding Nemo','Ratatouille','WALL-E']]],
+ [['Directed by Alfred Hitchcock',['Psycho','Vertigo','Rear Window','North by Northwest']],['Directed by Martin Scorsese',['Goodfellas','Casino','The Departed','Raging Bull']],['Starring Harrison Ford',['Witness','Air Force One','The Fugitive','Blade Runner']],['Animated Disney features',['Aladdin','The Little Mermaid','Beauty and the Beast','The Lion King']]],
+ [['Directed by James Cameron',['Titanic','Avatar','The Terminator','Aliens']],['Starring Denzel Washington',['Training Day','Remember the Titans','Inside Man','Man on Fire']],['Directed by Peter Jackson',['The Fellowship of the Ring','The Two Towers','The Return of the King','King Kong (2005)']],['Animated Pixar features',['Up','Inside Out','Coco','Cars']]]
+ ]};
+let conState={};
+function drawConnections(mode){let bank=connections[mode];if(!conState[mode])conState[mode]={index:0,selected:[],solved:[],tries:4};const s=conState[mode],puzzle=bank[s.index%bank.length],remaining=puzzle.flatMap(([k,items],i)=>s.solved.includes(i)?[]:items);heading(mode,'Find four groups of four from sixteen names. Four incorrect guesses allowed. These are original factual-association puzzles, separate from the 250-question banks.');
+ root.append(row(fact('Puzzle',s.index+1),fact('Groups',s.solved.length+'/4'),fact('Mistakes left',s.tries)));for(let i of s.solved)root.append(card(puzzle[i][0],puzzle[i][1].join(' · ')));
+ if(s.tries>0&&remaining.length){let g=E('div','','choice-grid');for(const word of C.shuffle(remaining,mode+s.index))g.append(B(word,()=>{if(s.selected.includes(word))s.selected=s.selected.filter(x=>x!==word);else if(s.selected.length<4)s.selected.push(word);drawConnections(mode)},s.selected.includes(word)?'on':''));root.append(g,row(B('Submit group',()=>{let i=puzzle.findIndex(([,items])=>items.every(x=>s.selected.includes(x)));if(i>=0&&!s.solved.includes(i)){s.solved.push(i)}else s.tries--;s.selected=[];drawConnections(mode)},'primary',s.selected.length!==4),B('Clear',()=>{s.selected=[];drawConnections(mode)})))}
+ else {if(s.tries===0&&remaining.length){root.append(msg('Out of guesses. See the remaining groups.'),...puzzle.filter((_,i)=>!s.solved.includes(i)).map(x=>card(x[0],x[1].join(' · '))))}root.append(gameShare(mode,s.solved.length+' groups solved',s.solved.length*25),B('Next puzzle',()=>{conState[mode]={index:s.index+1,selected:[],solved:[],tries:4};drawConnections(mode)}))}
+}
+R['Sports Connections']=()=>drawConnections('Sports Connections');R['Cinema Connections']=()=>drawConnections('Cinema Connections');
+// Staff-published interactive cards share one secure ballot system.
+const labels={'Predict the Season':['Prediction'],'Survivor Challenge':['Survivor'],'Agree or Disagree':['Agree/Disagree','Trivia Vote'],'Receipt Check':['Prediction'],'The Rotation Awards':['Awards'],'Interactive Magazine':['Article','Mailbag','Featured Challenge','Agree/Disagree','Trivia Vote'],'Player of the Week':['Player of Week'],'Movie Bracket Battles':['Movie Bracket'],'Oscar Predictor':['Prediction'],'Featured Challenge':['Featured Challenge','Article','Prediction']};
+function cardsView(c,mode){let p=card(c.title,c.body||'');p.append(E('small',c.kind+' · '+(c.resolved?'Resolved':c.closed?'Closed':'Closes '+new Date(c.closes).toLocaleString())+(c.season?' · '+c.season:'')));
+ if(c.link)p.append(row(A('Open linked article or challenge',c.link)));
+ const total=Object.values(c.counts||{}).reduce((n,v)=>n+Number(v),0);let choices=c.choices||[];if(choices.length){for(let [i,x] of choices.entries()){let count=Number(c.counts?.[i]||0),line=listRow(x,(c.resolved?.includes(i)?'✓ Outcome · ':'')+count+' vote'+(count===1?'':'s'),(!c.closed&&!c.resolved&&c.vote==null&&mode!=='Receipt Check')?B('Choose',handle(async()=>{await api('vote',{id:c.id,choice:i});await open(current,false)},p)):null);p.append(line)}p.append(E('small',total+' votes'+(c.vote==null?'':' · Your pick: '+choices[c.vote])));if(c.resolved&&c.kind==='Prediction'&&c.vote!=null)p.append(msg(c.resolved.includes(c.vote)?'Correct! +100 prediction points':'Incorrect prediction · 0 points'));if(c.source)p.append(A('Verified outcome source',c.source))}
+ return p
+}
+async function editorial(mode,v){const desc={
+ 'Predict the Season':'Vote on real season predictions, standings and award questions as staff publishes them. Correct resolved predictions add 100 points. The two initial championship ballots are live; further categories require official participants and staff resolution.',
+ 'Survivor Challenge':'Pick one team per published weekly round. You cannot reuse a team in the same season; once a verified round eliminates your pick your run ends. Staff creates each round before play and records the verified winning teams. No betting or prizes.',
+ 'Agree or Disagree':'Vote in staff-published interactive article questions. Nick’s genuine Hot Takes are also available in the existing Competition Center.',
+ 'Receipt Check':'Review real resolved predictions and source links. This screen never invents a forecast or says Nick predicted something he did not.',
+ 'The Rotation Awards':'Community awards ballots. Results are fan choices, not official league awards.',
+ 'Interactive Magazine':'Open official Rotation editions plus staff-published interactive articles, polls and challenge links. Copy a deep link from any Playbook feature to insert into a Substack article.',
+ 'Player of the Week':'Nick and staff publish a shortlist. Readers can vote and compare their favorite with Nick’s actual published selection.',
+ 'Movie Bracket Battles':'Vote in actual community film matchups or run your own local single-elimination tournament from the scene collection. Staff can close each public round and publish the next pairing.',
+ 'Oscar Predictor':'Staff can publish prediction ballots once official nominees and categories are known. Resolved picks earn 100 prediction points. Make a private preliminary list now; it is separate from official ballots.',
+ 'Featured Challenge':'A rotating daily featured activity and staff-featured article or challenge links. Your practice scores are separate from the ranked competition.'
+ };heading(mode,desc[mode]);let h=await getRemote();if(v!==serial)return;let c=h.cards.filter(x=>labels[mode].includes(x.kind));if(mode==='Receipt Check')c=c.filter(x=>x.resolved);if(mode==='Oscar Predictor')c=c.filter(x=>/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Predict the Season')c=c.filter(x=>!/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Featured Challenge')c=c.filter(x=>x.featured);if(['Predict the Season','Oscar Predictor','Receipt Check'].includes(mode))root.append(row(fact('Verified prediction points',h.predictions)));
+ if(mode==='Interactive Magazine')root.append(row(A('The Rotation editions','./football.html#magazines'),A('The Full Scope archive','https://thefullscope.substack.com/archive'),B('Copy playbook link',handle(()=>share(current)))));
+ if(mode==='Agree or Disagree'||mode==='Receipt Check')root.append(A('Nick’s genuine Hot Takes and outcomes','./football.html?competition=Nick%E2%80%99s%20Hot%20Takes#home'));if(mode==='Receipt Check'&&h.nickReceipts?.length){let receipts=card('Nick’s resolved Hot Takes');h.nickReceipts.forEach(t=>receipts.append(listRow(t.title,t.sport+' · Outcome: '+t.outcome+' · '+t.body)));root.append(receipts)}
+ if(mode==='Movie Bracket Battles')root.append(B('Start your personal movie bracket',()=>drawMovieBracket(),'primary'));
+ if(mode==='Oscar Predictor'){let [l,x]=area('Private preliminary Oscar picks',S.oscars||'',1500);root.append(l,B('Save private draft',()=>{localSave('oscars',x.value);root.append(msg('Preliminary picks saved on this device.'))}))}
+ if(mode==='Survivor Challenge')root.append(A('View live schedule and scores','./football.html#home'));
+ if(mode==='Featured Challenge'){let v=dailyFeature();root.append(A('Today: '+v,href(v),'btn primary'))}
+ if(!c.length)root.append(card('Awaiting editorial content',mode==='Receipt Check'?'Completed, verified predictions will appear here.':'This feature is ready for an administrator to publish the first round or article. Nothing has been fabricated.'));else root.append(grid(...c.map(x=>cardsView(x,mode))));
+}
+for(const mode of Object.keys(labels))R[mode]=v=>editorial(mode,v);
+async function inboxView(mode,v){heading(mode,mode==='Feedback & Bug Reports'?'Send a private issue to the site administrators. Include a page name, steps and device/browser (not passwords, recovery keys or personal contact details).':'Submit a question or mailbag idea for Nick. Staff reviews it privately. You can opt in to being considered for editorial publication; private details should never be entered.');let [l,x]=input('Title',''),[b,y]=area('Details',''),[c,z]=check('Allow staff to feature this submission publicly after review',false);let [f,k]=choice('Type',['Feedback','Bug report'],'Feedback');if(mode==='Feedback & Bug Reports')root.append(f);
+ put(root,l,b,mode==='Feedback & Bug Reports'?null:c,B('Submit privately',handle(async()=>{if(x.value.trim().length<3||y.value.trim().length<3)throw Error('Enter a title and details.');await api('submit_inbox',{kind:mode==='Feedback & Bug Reports'?k.value:mode,title:x.value.trim(),body:y.value.trim(),consent:mode==='Feedback & Bug Reports'?false:z.checked});root.append(msg('Sent to the administrator desk.'));x.value='';y.value='';z.checked=false}),'primary'));
+ try{let entries=await api('my_inbox');if(v!==serial)return;let p=card('Your submission status','Visible only in this browser.');entries.forEach(x=>p.append(listRow(x.kind+' · '+x.title,x.status+(x.reply?' · '+x.reply:''))));if(!entries.length)p.append(E('p','No submissions yet.'));root.append(p)}catch(e){if(v===serial)root.append(msg('Submission history unavailable.',true))}
+}
+R['Ask Nick']=v=>inboxView('Ask Nick',v);R['Reader Mailbag']=v=>inboxView('Reader Mailbag',v);R['Feedback & Bug Reports']=v=>inboxView('Feedback & Bug Reports',v);
+// END CREDIT TAKES — uses the existing original movie scene questions, never expands the trivia bank.
+let scenes=null,sceneGenre='All';
+function drawGuess(){heading('Guess the Movie','Identify the film from an original scene description. Reuses the 203 context clues already approved for Script Flip; no new copyrighted dialogue or quote records. Five questions per practice round.');const list=data.movies,genres=['All',...new Set(list.map(x=>x[3]))];if(!scenes){root.append(choice('Genre',genres,sceneGenre,v=>sceneGenre=v)[0],B('Start five film clues',()=>{let pool=list.filter(x=>sceneGenre==='All'||x[3]===sceneGenre);let qs=C.shuffle(pool,Date.now()).slice(0,5);scenes={questions:qs,i:0,score:0,answered:false};drawGuess()},'primary'));return}
+ const g=scenes,q=g.questions[g.i];if(!q){root.append(row(fact('Final score',g.score),fact('Questions',g.questions.length)),gameShare('Guess the Movie','Original scene clues · '+g.questions.length+' questions',g.score+'/'+g.questions.length*100),B('Play again',()=>{scenes=null;drawGuess()}));return}
+ const opts=C.shuffle([q[1],...C.shuffle([...new Map(list.filter(x=>x[1]!==q[1]).map(x=>[x[1],x])).values()],q[0]+g.i).slice(0,3).map(x=>x[1])],q[1]).filter((x,i,a)=>a.indexOf(x)===i);root.append(row(fact('Question',g.i+1+'/'+g.questions.length),fact('Score',g.score)),card('Name the film',q[0]));let board=stack(...opts.map(x=>B(x,()=>{if(g.answered)return;g.answered=x;if(x===q[1])g.score+=100;drawGuess()},g.answered&&x===q[1]?'on':'',!!g.answered)));root.append(board);if(g.answered){root.append(msg((g.answered===q[1]?'Correct!':'Answer: '+q[1])+' · '+q[2]),A('Film reference',q[5]),B('Next question',()=>{g.i++;g.answered=false;drawGuess()},'primary'))}
+}
+R['Guess the Movie']=async v=>{await getData();if(v===serial)drawGuess()};
+let movieBracket=null,movieGenre='All';
+async function drawMovieBracket(){await getData();if(current!=='Movie Bracket Battles')return;heading('Your Movie Bracket','Select your favorite film in each matchup. Eight-film, three-round local bracket. Community voting is separate.');let films=[...new Map(data.movies.map(x=>[x[1],x])).values()];let genres=['All',...new Set(films.map(x=>x[3]).filter(x=>films.filter(q=>q[3]===x).length>=8))];if(!movieBracket){root.append(choice('Genre',genres,movieGenre,x=>movieGenre=x)[0],B('Start bracket',()=>{const choices=C.shuffle(films.filter(x=>movieGenre==='All'||x[3]===movieGenre),Date.now()).slice(0,8).map(x=>x[1]);movieBracket=C.bracket(choices,'movie');drawMovieBracket()},'primary'));return}
+ const b=movieBracket;if(!b.done){root.append(row(fact('Round',b.round),fact('Matchups left',b.remaining.length/2)),grid(...b.remaining.slice(0,2).map((x,i)=>put(card(x),B('Advance',()=>{C.bracketPick(b,i);drawMovieBracket()},'primary')))))}else root.append(card('Your champion',b.champion),gameShare('Movie Bracket Battles','My movie champion: '+b.champion,'Champion'),B('New bracket',()=>{movieBracket=null;drawMovieBracket()}));let hist=card('Tournament results');b.history.forEach(x=>hist.append(listRow('Round '+x.round,x.a+' vs '+x.b+' · '+x.win+' advanced')));root.append(hist,A('Community movie votes',href('Movie Bracket Battles')))
+}
+// Fantasy casting ideas from many film genres and eras. All ratings and credits are fixed, fictional game values.
+const castGenreNames={
+ "Action": [
+  "Denzel Washington",
+  "Keanu Reeves",
+  "Michelle Yeoh",
+  "Harrison Ford",
+  "Samuel L. Jackson",
+  "Charlize Theron",
+  "Tom Cruise",
+  "Jackie Chan",
+  "Donnie Yen",
+  "Jason Statham",
+  "Idris Elba",
+  "Emily Blunt",
+  "Angela Bassett",
+  "Linda Hamilton",
+  "Sigourney Weaver",
+  "Uma Thurman",
+  "Arnold Schwarzenegger",
+  "Sylvester Stallone",
+  "Bruce Willis",
+  "Sanaa Lathan",
+  "Sofia Boutella",
+  "Daniel Craig",
+  "Maggie Q",
+  "Iko Uwais",
+  "Jet Li",
+  "Gina Torres",
+  "Michael B. Jordan",
+  "Ana de Armas",
+  "Rebecca Ferguson",
+  "Liam Neeson",
+  "Cynthia Erivo",
+  "Dave Bautista",
+  "Viggo Mortensen",
+  "Kate Beckinsale",
+  "John David Washington"
+ ],
+ "Adventure": [
+  "Harrison Ford",
+  "Michelle Yeoh",
+  "Brendan Fraser",
+  "Dwayne Johnson",
+  "Margot Robbie",
+  "Hugh Jackman",
+  "Keira Knightley",
+  "Orlando Bloom",
+  "Zoe Saldaña",
+  "Chris Pratt",
+  "Karen Gillan",
+  "Karen Allen",
+  "Rachel Weisz",
+  "Antonio Banderas",
+  "Penélope Cruz",
+  "Pierce Brosnan",
+  "Lupita Nyong’o",
+  "John Boyega",
+  "Simu Liu",
+  "Tom Holland",
+  "Zendaya",
+  "Jacob Elordi",
+  "Mads Mikkelsen",
+  "Jack Black",
+  "Michelle Rodriguez",
+  "Léa Seydoux",
+  "Taron Egerton",
+  "Christoph Waltz",
+  "Alicia Vikander",
+  "Andy Serkis"
+ ],
+ "Animation / Voice": [
+  "Jack Black",
+  "Awkwafina",
+  "Stephanie Hsu",
+  "John Cho",
+  "Tom Hanks",
+  "Tim Allen",
+  "Eddie Murphy",
+  "Cameron Diaz",
+  "Mike Myers",
+  "Antonio Banderas",
+  "Kristen Bell",
+  "Idina Menzel",
+  "Dwayne Johnson",
+  "Auliʻi Cravalho",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "John Leguizamo",
+  "Gael García Bernal",
+  "Anthony Gonzalez",
+  "Ming-Na Wen",
+  "Eartha Kitt",
+  "Patrick Warburton",
+  "Bill Hader",
+  "Amy Poehler",
+  "Phyllis Smith",
+  "Maya Rudolph",
+  "Ken Jeong",
+  "Ben Schwartz",
+  "Jenny Slate",
+  "Mckenna Grace",
+  "Will Arnett",
+  "Hailee Steinfeld",
+  "Shameik Moore",
+  "Brian Tyree Henry",
+  "James Hong",
+  "Sandra Oh",
+  "Kelly Marie Tran"
+ ],
+ "Biography": [
+  "Viola Davis",
+  "Daniel Day-Lewis",
+  "Meryl Streep",
+  "Jamie Foxx",
+  "Rami Malek",
+  "Austin Butler",
+  "Taron Egerton",
+  "Cillian Murphy",
+  "Gary Oldman",
+  "Natalie Portman",
+  "Reese Witherspoon",
+  "Joaquin Phoenix",
+  "Andra Day",
+  "Renée Zellweger",
+  "Jennifer Hudson",
+  "Jennifer Lawrence",
+  "Halle Berry",
+  "Will Smith",
+  "Chadwick Boseman",
+  "Colman Domingo",
+  "Cynthia Erivo",
+  "Kingsley Ben-Adir",
+  "Demi Moore",
+  "Kristen Stewart",
+  "Nicole Kidman",
+  "Christian Bale",
+  "Michelle Williams",
+  "Andrew Garfield",
+  "Timothée Chalamet",
+  "Carey Mulligan",
+  "Jodie Foster"
+ ],
+ "Comedy": [
+  "Jack Black",
+  "Awkwafina",
+  "Steve Carell",
+  "Tina Fey",
+  "Amy Poehler",
+  "Will Ferrell",
+  "Kristen Wiig",
+  "Melissa McCarthy",
+  "Maya Rudolph",
+  "Eddie Murphy",
+  "Jim Carrey",
+  "Ben Stiller",
+  "Adam Sandler",
+  "Kevin Hart",
+  "Seth Rogen",
+  "Aubrey Plaza",
+  "Emma Stone",
+  "Ryan Reynolds",
+  "Sandra Bullock",
+  "Hugh Grant",
+  "Paul Rudd",
+  "Regina Hall",
+  "Issa Rae",
+  "Kenan Thompson",
+  "Bobby Lee",
+  "Ali Wong",
+  "Constance Wu",
+  "Bowen Yang",
+  "Kumail Nanjiani",
+  "Keke Palmer",
+  "Zoe Chao",
+  "Mindy Kaling",
+  "Eugene Levy",
+  "Catherine O’Hara",
+  "Jemaine Clement",
+  "Jason Segel",
+  "Rachel McAdams",
+  "Anna Faris",
+  "Jennifer Coolidge"
+ ],
+ "Crime": [
+  "Denzel Washington",
+  "Robert De Niro",
+  "Al Pacino",
+  "Joe Pesci",
+  "Harvey Keitel",
+  "Viola Davis",
+  "Michelle Pfeiffer",
+  "Willem Dafoe",
+  "Benicio del Toro",
+  "Javier Bardem",
+  "Tessa Thompson",
+  "Idris Elba",
+  "John Turturro",
+  "Laura Dern",
+  "Michael Shannon",
+  "Oscar Isaac",
+  "Mahershala Ali",
+  "Bryan Cranston",
+  "Forest Whitaker",
+  "Lakeith Stanfield",
+  "Zazie Beetz",
+  "Jodie Comer",
+  "Carrie Coon",
+  "Rebecca Hall",
+  "Rosamund Pike",
+  "Chiwetel Ejiofor",
+  "Guy Pearce",
+  "Colin Farrell",
+  "Jeff Bridges",
+  "Julianne Moore",
+  "Steve Buscemi",
+  "Paul Giamatti",
+  "Jon Bernthal"
+ ],
+ "Documentary / Docudrama": [
+  "Morgan Freeman",
+  "David Attenborough",
+  "Sigourney Weaver",
+  "Angela Bassett",
+  "Liev Schreiber",
+  "David Oyelowo",
+  "Chiwetel Ejiofor",
+  "Lupita Nyong’o",
+  "Mahershala Ali",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Meryl Streep",
+  "Liam Neeson",
+  "Benedict Cumberbatch",
+  "Tilda Swinton",
+  "Jeremy Irons",
+  "Helen Mirren",
+  "James Earl Jones",
+  "Samuel L. Jackson",
+  "Alec Baldwin",
+  "Whoopi Goldberg",
+  "Queen Latifah",
+  "Oprah Winfrey",
+  "Jeff Goldblum",
+  "Forest Whitaker",
+  "Edward Norton",
+  "Kevin Costner",
+  "Robert Redford",
+  "Jane Fonda",
+  "Julie Andrews",
+  "Octavia Spencer",
+  "Colman Domingo"
+ ],
+ "Drama": [
+  "Meryl Streep",
+  "Viola Davis",
+  "Daniel Kaluuya",
+  "Florence Pugh",
+  "Regina King",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Lupita Nyong’o",
+  "Olivia Colman",
+  "Anthony Hopkins",
+  "Frances McDormand",
+  "Saoirse Ronan",
+  "Adam Driver",
+  "Paul Mescal",
+  "Jessie Buckley",
+  "Greta Lee",
+  "Teo Yoo",
+  "Sterling K. Brown",
+  "Taraji P. Henson",
+  "Gabrielle Union",
+  "Danai Gurira",
+  "Uzo Aduba",
+  "Brian Tyree Henry",
+  "Danielle Deadwyler",
+  "Aunjanue Ellis-Taylor",
+  "Marianne Jean-Baptiste",
+  "Kerry Washington",
+  "Sally Hawkins",
+  "Lesley Manville",
+  "Mark Ruffalo",
+  "Rachel Sennott",
+  "Da’Vine Joy Randolph",
+  "Sandra Hüller",
+  "Isabelle Huppert",
+  "Marion Cotillard",
+  "Song Kang-ho",
+  "Jeon Do-yeon",
+  "Bae Doona",
+  "Tony Leung Chiu-wai",
+  "Gong Li",
+  "Maggie Cheung",
+  "Irrfan Khan",
+  "Tabu",
+  "Riz Ahmed"
+ ],
+ "Family": [
+  "Dwayne Johnson",
+  "Jack Black",
+  "Tom Hanks",
+  "Julie Andrews",
+  "Emily Blunt",
+  "Lin-Manuel Miranda",
+  "Anne Hathaway",
+  "Emma Thompson",
+  "Mckenna Grace",
+  "Iain Armitage",
+  "Millie Bobby Brown",
+  "Judy Greer",
+  "Hugh Bonneville",
+  "Ben Whishaw",
+  "Sally Hawkins",
+  "Jason Momoa",
+  "Dylan O’Brien",
+  "Rita Moreno",
+  "Dolly Parton",
+  "Steve Martin",
+  "Martin Short",
+  "Selena Gomez",
+  "Dove Cameron",
+  "Lucas Hedges",
+  "Auliʻi Cravalho",
+  "America Ferrera",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "John Krasinski",
+  "Olivia Rodrigo",
+  "Grace VanderWaal",
+  "Yara Shahidi"
+ ],
+ "Fantasy": [
+  "Cate Blanchett",
+  "Ian McKellen",
+  "Viggo Mortensen",
+  "Elijah Wood",
+  "Sean Astin",
+  "Andy Serkis",
+  "Orlando Bloom",
+  "Liv Tyler",
+  "Gal Gadot",
+  "Chris Hemsworth",
+  "Tilda Swinton",
+  "Benedict Cumberbatch",
+  "Benedict Wong",
+  "Chiwetel Ejiofor",
+  "Elizabeth Olsen",
+  "Anya Taylor-Joy",
+  "Daniel Radcliffe",
+  "Emma Watson",
+  "Rupert Grint",
+  "Helena Bonham Carter",
+  "Mads Mikkelsen",
+  "Eddie Redmayne",
+  "Jude Law",
+  "Sophie Turner",
+  "Kit Harington",
+  "Lily James",
+  "Elle Fanning",
+  "Dev Patel",
+  "Alicia Vikander",
+  "Barry Keoghan",
+  "Peter Dinklage",
+  "Gwendoline Christie",
+  "Nathalie Emmanuel"
+ ],
+ "Historical / Period": [
+  "Denzel Washington",
+  "Daniel Day-Lewis",
+  "Gary Oldman",
+  "Kate Winslet",
+  "Keira Knightley",
+  "Saoirse Ronan",
+  "Timothée Chalamet",
+  "Ralph Fiennes",
+  "Sophie Okonedo",
+  "Chiwetel Ejiofor",
+  "Cynthia Erivo",
+  "Lashana Lynch",
+  "Lupita Nyong’o",
+  "Angela Bassett",
+  "Elizabeth Debicki",
+  "Vanessa Kirby",
+  "Josh O’Connor",
+  "Claire Foy",
+  "Matt Smith",
+  "Jared Harris",
+  "Brendan Gleeson",
+  "Ciarán Hinds",
+  "Paul Bettany",
+  "Jeremy Irons",
+  "Judi Dench",
+  "Maggie Smith",
+  "Helen Mirren",
+  "Emily Watson",
+  "Hayley Atwell",
+  "Romola Garai",
+  "James McAvoy",
+  "Felicity Jones",
+  "Jurnee Smollett"
+ ],
+ "Holiday": [
+  "Will Ferrell",
+  "Zooey Deschanel",
+  "James Caan",
+  "Tim Allen",
+  "Cameron Diaz",
+  "Kate Winslet",
+  "Jude Law",
+  "Jack Black",
+  "Hugh Grant",
+  "Emma Thompson",
+  "Laura Linney",
+  "Keira Knightley",
+  "Colin Firth",
+  "Liam Neeson",
+  "Bill Nighy",
+  "Chiwetel Ejiofor",
+  "Thomas Brodie-Sangster",
+  "Alan Rickman",
+  "Macaulay Culkin",
+  "Catherine O’Hara",
+  "Joe Pesci",
+  "Daniel Stern",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "Vanessa Hudgens",
+  "Lindsay Lohan",
+  "Lacey Chabert",
+  "Candace Cameron Bure",
+  "Tamera Mowry-Housley",
+  "Brittany Snow",
+  "Anna Kendrick",
+  "Kristen Stewart",
+  "Mackenzie Davis",
+  "Dolly Parton",
+  "Queen Latifah"
+ ],
+ "Horror": [
+  "Jamie Lee Curtis",
+  "Lupita Nyong’o",
+  "Daniel Kaluuya",
+  "Mia Goth",
+  "Toni Collette",
+  "Jenna Ortega",
+  "Maika Monroe",
+  "Anya Taylor-Joy",
+  "Florence Pugh",
+  "Vera Farmiga",
+  "Patrick Wilson",
+  "Taissa Farmiga",
+  "Samara Weaving",
+  "Sophie Thatcher",
+  "Ella Purnell",
+  "Isabelle Fuhrman",
+  "Melissa Barrera",
+  "Neve Campbell",
+  "Courteney Cox",
+  "David Arquette",
+  "Bill Skarsgård",
+  "Alexander Skarsgård",
+  "Nicholas Hoult",
+  "Ralph Ineson",
+  "Willem Dafoe",
+  "Kiersey Clemons",
+  "Keke Palmer",
+  "Steven Yeun",
+  "Elisabeth Moss",
+  "Rebecca Hall",
+  "Jessica Chastain",
+  "Natasha Lyonne",
+  "Kodi Smit-McPhee",
+  "Celia Weston"
+ ],
+ "Martial arts": [
+  "Jackie Chan",
+  "Jet Li",
+  "Donnie Yen",
+  "Michelle Yeoh",
+  "Tony Jaa",
+  "Iko Uwais",
+  "Scott Adkins",
+  "Michael Jai White",
+  "Cynthia Rothrock",
+  "Maggie Q",
+  "Zhang Ziyi",
+  "Chow Yun-fat",
+  "Bruce Lee",
+  "Sammo Hung",
+  "Yuen Biao",
+  "Bolo Yeung",
+  "Gordon Liu",
+  "Hiroyuki Sanada",
+  "Sonny Chiba",
+  "Tadanobu Asano",
+  "Rina Sawayama",
+  "Keanu Reeves",
+  "Joe Taslim",
+  "Yayan Ruhian",
+  "Tiger Chen",
+  "Lewis Tan",
+  "Jessica Henwick",
+  "Simu Liu",
+  "Benedict Wong",
+  "Kelly Hu",
+  "Chin Han"
+ ],
+ "Musical": [
+  "Hugh Jackman",
+  "Anne Hathaway",
+  "Cynthia Erivo",
+  "Ariana Grande",
+  "Jennifer Hudson",
+  "Rita Moreno",
+  "Rachel Zegler",
+  "Anthony Ramos",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "Leslie Odom Jr.",
+  "Daveed Diggs",
+  "Renée Elise Goldsberry",
+  "Sutton Foster",
+  "Audra McDonald",
+  "Idina Menzel",
+  "Kristen Bell",
+  "Emma Stone",
+  "Ryan Gosling",
+  "Nicole Kidman",
+  "Ewan McGregor",
+  "Meryl Streep",
+  "Amanda Seyfried",
+  "Queen Latifah",
+  "Catherine Zeta-Jones",
+  "Reneé Rapp",
+  "Auliʻi Cravalho",
+  "Janelle Monáe",
+  "Donald Glover",
+  "Beyoncé",
+  "Lady Gaga",
+  "Taron Egerton",
+  "Jonathan Bailey",
+  "Andrew Rannells"
+ ],
+ "Mystery": [
+  "Daniel Craig",
+  "Ana de Armas",
+  "Janelle Monáe",
+  "Kathryn Hahn",
+  "Edward Norton",
+  "Leslie Odom Jr.",
+  "Kate Hudson",
+  "Jessica Henwick",
+  "Dave Bautista",
+  "Toni Collette",
+  "Jamie Lee Curtis",
+  "Chris Evans",
+  "Lakeith Stanfield",
+  "Katherine Langford",
+  "Joseph Gordon-Levitt",
+  "Benoît Magimel",
+  "Kenneth Branagh",
+  "Michelle Pfeiffer",
+  "Daisy Ridley",
+  "Olivia Colman",
+  "Kelly Reilly",
+  "Tom Bateman",
+  "Gal Gadot",
+  "Emma Mackey",
+  "Tina Fey",
+  "Kyle MacLachlan",
+  "Lily Collins",
+  "Rachel Weisz",
+  "Tilda Swinton",
+  "Hong Chau"
+ ],
+ "Romance": [
+  "Julia Roberts",
+  "Hugh Grant",
+  "Meg Ryan",
+  "Tom Hanks",
+  "Sandra Bullock",
+  "Ryan Gosling",
+  "Rachel McAdams",
+  "Anne Hathaway",
+  "Matthew McConaughey",
+  "Jennifer Lopez",
+  "George Clooney",
+  "Drew Barrymore",
+  "Adam Sandler",
+  "Cameron Diaz",
+  "Kate Hudson",
+  "Matthew Macfadyen",
+  "Colin Firth",
+  "Keira Knightley",
+  "Dev Patel",
+  "Freida Pinto",
+  "Constance Wu",
+  "Henry Golding",
+  "Gemma Chan",
+  "Michelle Yeoh",
+  "Park Seo-joon",
+  "Son Ye-jin",
+  "Gong Yoo",
+  "Lily James",
+  "Sam Claflin",
+  "Saoirse Ronan",
+  "Sabrina Carpenter",
+  "Sydney Sweeney",
+  "Glen Powell",
+  "Zoey Deutch",
+  "Nicholas Galitzine",
+  "Camila Mendes",
+  "Lana Condor",
+  "Noah Centineo"
+ ],
+ "Science fiction": [
+  "Sigourney Weaver",
+  "Keanu Reeves",
+  "Laurence Fishburne",
+  "Carrie-Anne Moss",
+  "Harrison Ford",
+  "Mark Hamill",
+  "Carrie Fisher",
+  "Daisy Ridley",
+  "John Boyega",
+  "Oscar Isaac",
+  "Adam Driver",
+  "Lupita Nyong’o",
+  "Natalie Portman",
+  "Ewan McGregor",
+  "Hayden Christensen",
+  "Pedro Pascal",
+  "Gina Carano",
+  "Diego Luna",
+  "Felicity Jones",
+  "Zoe Saldaña",
+  "Chris Pine",
+  "Zachary Quinto",
+  "Karl Urban",
+  "Simon Pegg",
+  "Rebecca Ferguson",
+  "Timothée Chalamet",
+  "Zendaya",
+  "Jason Momoa",
+  "Josh Brolin",
+  "Stellan Skarsgård",
+  "Javier Bardem",
+  "Emily Blunt",
+  "John Krasinski",
+  "Amy Adams",
+  "Jeremy Renner",
+  "Tessa Thompson",
+  "Ryan Gosling",
+  "Mackenzie Davis"
+ ],
+ "Sports": [
+  "Michael B. Jordan",
+  "Sylvester Stallone",
+  "Tessa Thompson",
+  "Denzel Washington",
+  "Will Smith",
+  "Halle Berry",
+  "Jamie Foxx",
+  "Sandra Bullock",
+  "Brad Pitt",
+  "Jonah Hill",
+  "Philip Seymour Hoffman",
+  "Kevin Costner",
+  "Dennis Quaid",
+  "Kurt Russell",
+  "Woody Harrelson",
+  "Wesley Snipes",
+  "Omar Epps",
+  "Sanaa Lathan",
+  "Gabrielle Union",
+  "Jonathan Majors",
+  "Wood Harris",
+  "Taraji P. Henson",
+  "Alfre Woodard",
+  "Chris Rock",
+  "Mike Epps",
+  "Rudy Pankow",
+  "Adam Sandler",
+  "Queen Latifah",
+  "Ben Affleck",
+  "Matt Damon",
+  "Christian Bale",
+  "Jodie Comer",
+  "Zendaya",
+  "Josh O’Connor",
+  "Mike Faist",
+  "Chadwick Boseman",
+  "Jesse Plemons"
+ ],
+ "Superhero": [
+  "Robert Downey Jr.",
+  "Chris Evans",
+  "Chris Hemsworth",
+  "Scarlett Johansson",
+  "Mark Ruffalo",
+  "Jeremy Renner",
+  "Tom Holland",
+  "Zendaya",
+  "Andrew Garfield",
+  "Tobey Maguire",
+  "Emma Stone",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Paul Bettany",
+  "Anthony Mackie",
+  "Sebastian Stan",
+  "Chadwick Boseman",
+  "Letitia Wright",
+  "Danai Gurira",
+  "Lupita Nyong’o",
+  "Brie Larson",
+  "Iman Vellani",
+  "Teyonah Parris",
+  "Simu Liu",
+  "Awkwafina",
+  "Don Cheadle",
+  "Samuel L. Jackson",
+  "Hugh Jackman",
+  "Ryan Reynolds",
+  "Patrick Stewart",
+  "Ian McKellen",
+  "James McAvoy",
+  "Michael Fassbender",
+  "Jennifer Lawrence",
+  "Gal Gadot",
+  "Jason Momoa",
+  "Henry Cavill",
+  "Christian Bale",
+  "Ben Affleck",
+  "Robert Pattinson",
+  "Zoë Kravitz",
+  "Michael Keaton"
+ ],
+ "Thriller": [
+  "Rosamund Pike",
+  "Ben Affleck",
+  "Jake Gyllenhaal",
+  "Rebecca Ferguson",
+  "Hugh Jackman",
+  "Emily Blunt",
+  "Jodie Foster",
+  "Anthony Hopkins",
+  "Julianne Moore",
+  "Nicolas Cage",
+  "John Travolta",
+  "Uma Thurman",
+  "Al Pacino",
+  "Colin Farrell",
+  "Nicole Kidman",
+  "Jessica Chastain",
+  "Halle Berry",
+  "Diane Kruger",
+  "Denzel Washington",
+  "Ethan Hawke",
+  "Rami Malek",
+  "Mahershala Ali",
+  "Sophie Turner",
+  "Jeremy Strong",
+  "Jeremy Allen White",
+  "Sarah Paulson",
+  "Paul Dano",
+  "Jesse Plemons",
+  "Javier Bardem",
+  "Sterling K. Brown",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Elizabeth Debicki",
+  "Aaron Taylor-Johnson",
+  "Riley Keough",
+  "Margaret Qualley"
+ ],
+ "War": [
+  "Tom Hanks",
+  "Matt Damon",
+  "Tom Hardy",
+  "Cillian Murphy",
+  "Kenneth Branagh",
+  "Mark Rylance",
+  "Fionn Whitehead",
+  "Jack Lowden",
+  "George MacKay",
+  "Dean-Charles Chapman",
+  "Andrew Scott",
+  "Benedict Cumberbatch",
+  "Brad Pitt",
+  "Michael Fassbender",
+  "Diane Kruger",
+  "Mélanie Laurent",
+  "Christoph Waltz",
+  "Daniel Brühl",
+  "August Diehl",
+  "Alicia Vikander",
+  "Kit Harington",
+  "Vera Farmiga",
+  "Saoirse Ronan",
+  "Carey Mulligan",
+  "Vicky Krieps",
+  "Noomi Rapace",
+  "David Oyelowo",
+  "Idris Elba",
+  "Derek Luke",
+  "Cuba Gooding Jr.",
+  "Terrence Howard"
+ ],
+ "Western": [
+  "Clint Eastwood",
+  "John Wayne",
+  "Kurt Russell",
+  "Kevin Costner",
+  "Sam Elliott",
+  "Jeff Bridges",
+  "Josh Brolin",
+  "Hailee Steinfeld",
+  "Robert Duvall",
+  "Tommy Lee Jones",
+  "Gene Hackman",
+  "Sharon Stone",
+  "Russell Crowe",
+  "Christian Bale",
+  "Wes Studi",
+  "Graham Greene",
+  "Lily Gladstone",
+  "Leonardo DiCaprio",
+  "Robert De Niro",
+  "Jesse Plemons",
+  "Kirsten Dunst",
+  "Regina King",
+  "Jonathan Majors",
+  "Idris Elba",
+  "Zazie Beetz",
+  "Lakeith Stanfield",
+  "Delroy Lindo",
+  "Michael K. Williams",
+  "Danny Glover",
+  "Tim McGraw",
+  "Faith Hill",
+  "Ali Larter",
+  "Cole Hauser",
+  "Kelly Reilly",
+  "Harrison Ford",
+  "Helen Mirren"
+ ]
+};
+const originalCastValues=new Map([["Denzel Washington",5,98],["Meryl Streep",5,99],["Tom Hanks",5,97],["Viola Davis",5,98],["Harrison Ford",4,94],["Michelle Yeoh",4,96],["Samuel L. Jackson",4,95],["Cate Blanchett",4,95],["Keanu Reeves",3,91],["Lupita Nyong’o",3,92],["John Boyega",2,85],["Florence Pugh",3,92],["Oscar Isaac",3,91],["Regina King",3,93],["Daniel Kaluuya",3,91],["Ana de Armas",2,86],["Pedro Pascal",3,90],["Awkwafina",2,84],["Dev Patel",2,88],["Brendan Fraser",2,88],["Jamie Lee Curtis",2,89],["Jack Black",1,84],["Stephanie Hsu",1,83],["Simu Liu",1,83],["John Cho",1,84]].map(a=>[a[0],a]));
+const castPerformers=[...new Set([...Object.values(castGenreNames).flat(),...originalCastValues.keys()])].map(name=>{
+ const h=C.hash(name);return originalCastValues.get(name)||[name,1+(h>>>0)%5,82+((h>>>3)%18)]});
+const castByName=new Map(castPerformers.map(a=>[a[0],a])),CAST_BOARD_KEY='scopeDreamCastBoardsV2',CAST_SIZE=30;
+let casting={},genre='Adventure',castBoard=[],castSearch='',lastCastBoards={};
+try{const raw=JSON.parse(localStorage.getItem(CAST_BOARD_KEY)||'{}');for(const k of Object.keys(castGenreNames))if(Array.isArray(raw?.[k]))lastCastBoards[k]=raw[k].filter(n=>castByName.has(n)).slice(0,CAST_SIZE)}catch{}
+function castShuffle(list,random=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function castDraw(g,previous=[],random=Math.random){
+ const preferred=new Set(castGenreNames[g]||[]),old=new Set(previous),picked=[],used=new Set();
+ // Sample inexpensive choices first so four roles always fit the 15-credit budget.
+ const order=a=>[...castShuffle(a.filter(p=>!old.has(p[0])),random),...castShuffle(a.filter(p=>old.has(p[0])),random)];
+ const take=(pool,n)=>{let c=0;for(const p of order(pool)){if(used.has(p[0]))continue;picked.push(p);used.add(p[0]);if(++c>=n)break}};
+ const matching=castPerformers.filter(p=>preferred.has(p[0])),cross=castPerformers.filter(p=>!preferred.has(p[0]));
+ take(matching.filter(p=>p[1]<=3),4);take(matching,20-picked.length);take(cross,CAST_SIZE-picked.length);
+ if(picked.length<CAST_SIZE)take(castPerformers,CAST_SIZE-picked.length);
+ return castShuffle(picked,random);
+}
+function refreshCastBoard(){castBoard=castDraw(genre,lastCastBoards[genre]||[]);lastCastBoards[genre]=castBoard.map(a=>a[0]);try{localStorage.setItem(CAST_BOARD_KEY,JSON.stringify(lastCastBoards))}catch{}castSearch=''}
+const castFold=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,'');
+function renderDreamCast(){
+ heading('Build Your Dream Cast','Create a fictional movie ensemble with 15 game credits across four role archetypes. Each visit brings a fresh audition shortlist; search every performer across all eras. Credits, scores and genre suggestions are fictional game mechanics, not actual pay, availability or endorsements.');
+ const roles=['Lead','Co-lead','Rival','Supporting role'],chosen=Object.values(casting),cost=chosen.reduce((a,b)=>a+b[1],0);
+ root.append(row(choice('Your movie genre',Object.keys(castGenreNames),genre,x=>{genre=x;refreshCastBoard();renderDreamCast()})[0],B('Shuffle casting choices',()=>{refreshCastBoard();renderDreamCast()},'primary')),row(fact('Credits left','$'+(15-cost)),fact('Roles filled',chosen.length+'/4'),fact('Casting pool',castPerformers.length+' performers')));
+ const [searchLabel,search]=input('Search all actors and actresses',castSearch,'search',100),status=E('p','','muted');status.setAttribute('role','status');root.append(searchLabel,status);
+ const board=E('div','','grid'),controls=[];
+ const redrawOptions=()=>{
+  const term=castFold(castSearch.trim()),pool=term?castPerformers.filter(a=>castFold(a[0]).includes(term)):castBoard;
+  status.textContent=term?pool.length+' matching performers. Current selections stay in your cast.':castBoard.length+' fresh audition choices · genre picks and crossover performers. Search all '+castPerformers.length+' performers or shuffle again.';
+  for(const [role,x] of controls){
+   const selected=casting[role],available=pool.filter(a=>!chosen.some(y=>y[0]===a[0])||selected?.[0]===a[0]);if(selected&&!available.some(a=>a[0]===selected[0]))available.unshift(selected);
+   const option=(value,label)=>{const o=E('option',label);o.value=value;return o};
+   x.replaceChildren(option('','Choose performer'),...available.map(a=>option(a[0],a[0]+' · $'+a[1])));x.value=selected?.[0]||'';
+  }
+ };
+ roles.forEach(role=>{const p=card(role);let [l,x]=choice('Cast '+role,[['','Choose performer']],casting[role]?.[0]||'',v=>{
+  if(v===''){delete casting[role];renderDreamCast();return}const a=castByName.get(v);if(!a||Object.entries(casting).some(([k,b])=>k!==role&&b[0]===v)){root.append(msg('Choose a different performer for each role.',true));x.value=casting[role]?.[0]||'';return}
+  const after=cost-(casting[role]?.[1]||0)+a[1];if(after>15){root.append(msg('Cast budget exceeded.',true));x.value=casting[role]?.[0]||'';return}casting[role]=a;renderDreamCast();
+ });controls.push([role,x]);p.append(l);board.append(p)});
+ root.append(board);search.oninput=()=>{castSearch=search.value;redrawOptions()};redrawOptions();
+ if(chosen.length===4)root.append(gameShare('Build Your Dream Cast',genre+' film · '+chosen.map(x=>x[0]).join(', '),C.round(chosen.reduce((a,b)=>a+b[2],0)/4)));
+ root.append(B('Clear cast',()=>{casting={};renderDreamCast()}));
+}
+R['Build Your Dream Cast']=()=>{refreshCastBoard();renderDreamCast()};
+window.addEventListener?.('pageshow',e=>{if(e.persisted&&current==='Build Your Dream Cast'){refreshCastBoard();renderDreamCast()}});
+let filmQuery='',movieFilter='All films';
+R['Movie Rankings']=async v=>{heading('Movie Rankings','Rate real films from the existing scene collection anonymously, maintain a private watchlist on this device, and see actual community averages. No ratings are fabricated.');await getData();let rs=await api('ratings');if(v!==serial)return;let films=[...new Map(data.movies.map(x=>[x[1],x])).values()].sort((a,b)=>a[1].localeCompare(b[1])),rated=new Map(rs.community.map(q=>[q.film,q]));S.watch??=[];const [l,x]=input('Find a film',filmQuery,'search');const [t]=choice('Filter',['All films','My watchlist','My ratings','Community ranked'],movieFilter,y=>{movieFilter=y;draw()});let list=E('div','','stack');function draw(){let q=x.value.toLowerCase();let entries=films.filter(p=>p[1].toLowerCase().includes(q)&&(movieFilter==='All films'||movieFilter==='My watchlist'&&S.watch.includes(p[1])||movieFilter==='My ratings'&&rs.mine[p[1]]||movieFilter==='Community ranked'&&rated.has(p[1])));if(movieFilter==='Community ranked')entries.sort((a,b)=>rated.get(b[1]).stars-rated.get(a[1]).stars||rated.get(b[1]).count-rated.get(a[1]).count);list.replaceChildren(E('p',entries.length+' films · first 40 displayed','muted'));entries.slice(0,40).forEach(p=>{let c=card(p[1]+' ('+p[2]+')',p[3]+' · '+(rated.has(p[1])?'Community '+rated.get(p[1]).stars+'/5 ('+rated.get(p[1]).count+' ratings)':'No community ratings yet'));let [l2,z]=choice('Your rating',[['','Unrated'],...Array.from({length:5},(_,i)=>[String(i+1),i+1+' stars'])],rs.mine[p[1]]||'');c.append(row(l2,B('Save rating',handle(async()=>{if(!z.value)throw Error('Choose 1–5 stars.');await api('rate',{film:p[1],stars:+z.value});rs=await api('ratings');rated=new Map(rs.community.map(q=>[q.film,q]));draw()},c)),B(S.watch.includes(p[1])?'Remove from watchlist':'Add to watchlist',()=>{S.watch=S.watch.includes(p[1])?S.watch.filter(x=>x!==p[1]):[...S.watch,p[1]];save();draw()})),A('Film reference',p[5]));list.append(c)});if(!entries.length)list.append(msg('No films match.'))}x.oninput=()=>{filmQuery=x.value;draw()};root.append(row(l,t),list);draw()};
+// MEMBER TOOLS — explicit privacy settings, real ranked stats and selected news.
+let profileCache;
+R['Public Profiles']=async v=>{heading('Public Member Profiles','Create a nickname only. Public visibility is off until you opt in; the directory uses actual ranked challenge points and the same public GM code as Competition Center. Never enter a real name, contact information or private recovery key. A profile belongs to this browser’s code.');await getData();const h=await getRemote(),dir=await api('directory');if(v!==serial)return;const p=h.profile||{alias:'',nba:'',nfl:'',visible:false};profileCache=p;const [a,x]=input('Nickname',p.alias,'text',32),[b,y]=choice('Favorite basketball team',teamOpts('NBA',true),p.nba),[c,z]=choice('Favorite football team',teamOpts('NFL',true),p.nfl),[l,vis]=check('Opt in to public directory and friend requests',p.visible);const invite=new URLSearchParams(location.search).get('ref')||'';let [f,ref]=input('Referral public GM code (optional, only first profile)',invite,'text',12);root.append(row(fact('Your public GM code',h.code),fact('Ranked points',h.score),fact('Ranked entries',h.entries),fact('Monthly points',h.monthPoints||0)),row(a,b,c),l,!h.profile?f:E('p','Referral is fixed when a profile is created.','muted'),B('Save profile',handle(async()=>{await api('save_profile',{alias:x.value,visible:vis.checked,nba:y.value,nfl:z.value,referral:ref.value.trim().toLowerCase()});await open(current,false)}),'primary'),A('Personalized news',href('Personalized News')));
+ let panel=card('Public ranked directory','Up to 100 opted-in members. Private profiles never appear.');dir.players.forEach((q,i)=>panel.append(put(E('div','','rankrow'),E('b',i+1),put(E('div'),E('b',q.alias),E('small','GM '+q.code+(q.nba?' · '+q.nba:'')+(q.nfl?' · '+q.nfl:''))),E('b',q.points+' pts'))));if(!dir.players.length)panel.append(E('p','No public profiles yet.'));root.append(panel)
+};
+R['Friends & Challenges']=async v=>{heading('Friends & Private Challenges','Opt into a public nickname and exchange only public GM codes. Friend requests require acceptance. Compare the same ranked dates with the existing head-to-head challenge; no private messages or recovery keys are exposed.');const h=await getRemote(),d=await api('directory');if(v!==serial)return;root.append(row(fact('Your public code',h.code),A('Set public profile',href('Public Profiles'))));let [l,x]=input('Friend’s public GM code','','text',12);root.append(row(l,B('Send request',handle(async()=>{await api('friend_request',{code:x.value.trim().toLowerCase()});await open(current,false)}),'primary')));let p=card('Friends and requests');for(let f of d.friends){let panel=card(f.alias,'GM '+f.code+' · '+(f.accepted?'Friends':f.incoming?'Incoming request':'Request sent'));let links=row();if(f.accepted)links.append(A('Compare ranked scores','./football.html?competition=Head%20to%20Head&opponent='+encodeURIComponent(f.code)+'#home'),B('Copy challenge link',handle(()=>copy(new URL('./football.html?competition=Head%20to%20Head&opponent='+h.code+'#home',location.href).href))));else if(f.incoming)links.append(B('Accept',handle(async()=>{await api('friend_accept',{code:f.code});await open(current,false)}),'primary'));links.append(B(f.accepted?'Remove friend':'Decline / cancel',handle(async()=>{await api('friend_remove',{code:f.code});await open(current,false)})));panel.append(links);p.append(panel)}if(!d.friends.length)p.append(E('p','No friend requests yet.'));root.append(p)
+};
+R['Referral Competition']=async v=>{heading('Referral Competition','Opt in to your public profile, share your referral link and invite new Playbook members. One referring code is recorded only when a new browser profile is first created. Counts reflect profiles, not verified people or paid Substack subscribers; no prizes.');const h=await getRemote();if(v!==serial)return;let invite=new URL(href('Public Profiles',{ref:h.code}),location.href).href;root.append(row(fact('Your referrals',h.profile?.referrals||0),fact('Your public code',h.code)),h.profile?.visible?row(B('Copy referral link',handle(()=>copy(invite)),'primary'),B('Share invitation',handle(()=>share('Public Profiles',{ref:h.code})))):A('Opt into public profile first',href('Public Profiles')));
+ let p=card('Referral standings');h.referralRanks.forEach((q,i)=>p.append(put(E('div','','rankrow'),E('b',i+1),E('span',q.alias),E('b',q.referrals))));if(!h.referralRanks.length)p.append(E('p','No referrals yet.'));root.append(p,A('Subscribe to The Full Scope separately','https://thefullscope.substack.com/subscribe'))
+};
+R['Personalized News']=async v=>{heading('Personalized Team News','Choose favorite teams. The news filter fetches currently available ESPN headlines, selects team-tagged or matching headlines and links to official team pages. An unavailable feed never becomes fabricated news.');await getData();let h;try{h=await getRemote()}catch{h={profile:null}}if(v!==serial)return;let fav=S.favorites||{nba:h.profile?.nba||'',nfl:h.profile?.nfl||''};let [a,x]=choice('Favorite NBA team',teamOpts('NBA',true),fav.nba),[b,y]=choice('Favorite NFL team',teamOpts('NFL',true),fav.nfl);root.append(row(a,b),B('Save preferences and refresh',()=>{localSave('favorites',{nba:x.value,nfl:y.value});open(current,false)},'primary'),A('Edit member profile',href('Public Profiles')));
+ let feeds=E('div','','grid');root.append(feeds);for(let sp of ['NBA','NFL']){let k=fav[sp.toLowerCase()],t=data[sp].teams[k],p=card(t?.name||sp,(t?'Team feed · ':'League feed · ')+'ESPN headlines');feeds.append(p);if(t)p.append(A('Official team page',t.link));let loading=E('p','Fetching headlines…');p.append(loading);try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+(sp==='NBA'?'basketball/nba':'football/nfl')+'/news?limit=35',{signal:AbortSignal.timeout(10000),credentials:'omit'});if(!res.ok)throw Error();let j=await res.json(),a=j.articles||[];let words=t?t.name.toLowerCase().split(' '):[],nick=words.at(-1);let matches=t?a.filter(q=>JSON.stringify(q.categories||[]).toLowerCase().includes(t.name.toLowerCase())||String(q.headline||'').toLowerCase().includes(nick)):a;loading.remove();if(!matches.length){p.append(E('p','No matching team headlines in this feed today.'));if(t)p.append(A('Browse all '+sp+' news','https://www.espn.com/'+sp.toLowerCase()+'/'))}for(let q of matches.slice(0,10)){let url=q.links?.web?.href;if(q.headline&&url)p.append(A(q.headline,url,'btn'))}}catch{loading.textContent='Live feed is temporarily unavailable. Use the official team or league links.';p.append(A('League news','https://www.espn.com/'+sp.toLowerCase()+'/'))}}
+};
+function reportDay(now=new Date()){return now.toLocaleDateString('sv-SE',{timeZone:'America/New_York'})}
+function reportShift(date,days){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+function reportRange(now=new Date()){const today=reportDay(now),weekday=new Date(today+'T12:00:00Z').getUTCDay(),start=reportShift(today,-((weekday+6)%7));return {start,end:today}}
+function reportEntries(s,range){return (Array.isArray(s?.activity)?s.activity:[]).filter(x=>typeof x?.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date>=range.start&&x.date<=range.end).slice(0,10)}
+function reportNumber(n){return typeof n==='number'&&Number.isFinite(n)?String(n):'Unavailable'}
+function reportText(h,s,includeLocal=false,now=new Date()){const range=reportRange(now),entries=reportEntries(s,range);return ['THE FULL SCOPE · WEEKLY GM REPORT CARD','Week to date (Eastern): '+range.start+' through '+range.end,'Ranked challenge points this calendar week: '+reportNumber(h?.weekly),'All-time ranked points: '+reportNumber(h?.score),'Ranked entries: '+reportNumber(h?.entries),'Verified prediction points: '+reportNumber(h?.predictions),...(includeLocal?['Local Playbook highlights (self-reported):',...entries.map(x=>String(x.date)+' · '+String(x.title||'Activity').replace(/[\r\n]/g,' ').slice(0,100)+' · '+String(x.score??'').replace(/[\r\n]/g,' ').slice(0,30)),...(!entries.length?['No local activity recorded this week.']:[])]:[]),'https://therotationnba.github.io/draft/'].join('\n')}
+function weeklyGMReminder(time,now=new Date()){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!Number.isFinite(+now))throw Error('Choose a valid reminder time.');const date=new Date(now),weekday=date.getDay(),[hour,minute]=time.split(':').map(Number);date.setDate(date.getDate()+((7-weekday)%7));date.setHours(hour,minute,0,0);if(date<=now)date.setDate(date.getDate()+7);const start=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('')+'T'+time.replace(':','')+'00',stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Full Scope//Weekly GM Report Card//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:weekly-gm-report-card@therotationnba.github.io','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=SU','SUMMARY:Review your Full Scope weekly GM report','DESCRIPTION:Open Weekly Performance and review your ranked points.','URL:https://therotationnba.github.io/draft/playbook.html?view=Weekly%20Performance','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Review your weekly GM report','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+R['Weekly Performance']=async v=>{heading('Weekly Performance · GM Report Card','Review your actual ranked week and choose what to share. Automated email is not enabled: there is no connected transactional mailing provider or verified subscriber-consent service. No email address is collected.');let h=null;if(/^[0-9a-f]{64}$/.test(tokenIfSaved())){try{h=await getRemote()}catch{}}if(v!==serial)return;const range=reportRange(),entries=reportEntries(S,range);root.append(E('p','Week to date (Eastern): '+range.start+' through '+range.end,'muted'),row(fact('Week points',reportNumber(h?.weekly)),fact('All-time points',reportNumber(h?.score)),fact('Prediction points',reportNumber(h?.predictions))),...(!h?[msg('Ranked points unavailable. Join a ranked competition or retry online. Local report tools still work.')]:[]),...entries.map(x=>listRow(x.title,x.date+' · '+x.score+' · '+x.detail)));let [inc,include]=check('Include local Playbook activity in shared report',false),[l,x]=area('Private report preview','',6000);x.readOnly=true;const update=()=>{x.value=reportText(h,S,include.checked)};include.onchange=update;update();root.append(inc,l,row(B('Copy weekly report',handle(()=>copy(x.value)),'primary'),B('Prepare email in your mail app',()=>{location.href='mailto:?subject='+encodeURIComponent('My Full Scope weekly GM report card')+'&body='+encodeURIComponent(x.value)}),B('Download report',()=>download(new Blob([x.value],{type:'text/plain'}),'full-scope-weekly-report.txt'))));let [reminderLabel,time]=input('Weekly reminder time (your local time)','20:00','time');let status=msg('Optional calendar reminder. Import the file to activate; cancel or edit it in your calendar. No background email or push is sent by The Full Scope.');root.append(card('Weekly reminder','A Sunday evening calendar reminder can prompt you to review or share your report before the next ranked week.'),reminderLabel,B('Download weekly calendar reminder',handle(()=>{download(new Blob([weeklyGMReminder(time.value)],{type:'text/calendar;charset=utf-8'}),'full-scope-weekly-report.ics');status.textContent='Reminder file downloaded. Import it into your calendar.'})),status,A('Manage followed-team and player alerts','./sports-center.html?view=my'))};
+function tokenIfSaved(){try{return localStorage.getItem(KEY)||''}catch{return ''}}
+function download(blob,name){const a=E('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function drawGraphic(canvas,title,detail,score){const ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=630;const gradient=ctx.createLinearGradient(0,0,1200,630);gradient.addColorStop(0,'#0b3743');gradient.addColorStop(.55,'#112139');gradient.addColorStop(1,'#63234c');ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,630);ctx.strokeStyle='#80f6d9';ctx.lineWidth=6;ctx.strokeRect(28,28,1144,574);ctx.fillStyle='#83f8dd';ctx.font='800 32px system-ui';ctx.fillText('THE FULL SCOPE  •  PLAYBOOK',65,95);ctx.fillStyle='#ffb27e';ctx.font='900 105px system-ui';ctx.fillText(String(score||'GM').slice(0,16),65,240);ctx.fillStyle='#fff';ctx.font='800 48px system-ui';ctx.fillText(title.slice(0,40),65,315);ctx.font='27px system-ui';let lines=[],line='';for(let w of String(detail).split(/\s+/)){if(ctx.measureText((line+' '+w).trim()).width>1040){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);lines.slice(0,5).forEach((s,i)=>ctx.fillText(s,65,370+i*40));ctx.fillStyle='#a9d9e0';ctx.font='22px system-ui';ctx.fillText('therotationnba.github.io/draft  •  '+day()+'  •  Local results are self-reported',65,570)}
+R['Shareable Graphics']=async v=>{heading('Shareable Results Graphics','Generate a branded PNG from your actual last local Playbook result or verified ranked points. Practice/entertainment results are marked self-reported. The site does not upload your graphic automatically.');let h;try{h=await getRemote()}catch{h=null}if(v!==serial)return;let entries=[...(S.activity||[]).slice(0,10),...(h?[{title:'Ranked Challenge',detail:h.entries+' completed entries · all-time server total',score:h.score+' pts'},{title:'Full Scope Championship',detail:'Server-verified monthly total · current competition month',score:(h.monthPoints||0)+' pts'}]:[])];if(!entries.length){root.append(card('No result to share yet','Complete a Playbook challenge or play the ranked Daily Challenge.'),A('Daily challenge','./football.html?competition=Daily%20Challenge#home'));return}let c=E('canvas');c.setAttribute('aria-label','Share graphic preview');let [l,x]=choice('Result',entries.map((q,i)=>[String(i),q.title]),'0',i=>{let q=entries[+i];drawGraphic(c,q.title,q.detail,q.score)});let q=entries[0];drawGraphic(c,q.title,q.detail,q.score);root.append(l,c,row(B('Save PNG',()=>c.toBlob(blob=>blob&&download(blob,'full-scope-result.png'),'image/png'),'primary'),B('Copy site link',handle(()=>copy(new URL('./football.html#home',location.href).href)))))
+};
+const featureList=['Historical Redraft','Start, Bench, Cut','Guess the Movie','Sports Connections','$15 Dream Team','Trade Deadline Frenzy','Blind Player Rankings'];
+function dailyFeature(){return featureList[Math.floor(Date.parse(day())/86400000)%featureList.length]}
+feature.append(A('Featured today: '+dailyFeature(),href(dailyFeature())),A('Ranked daily challenge','./football.html?competition=Daily%20Challenge#home'));
+initDiscovery();
+let initial=new URLSearchParams(location.search).get('view')||'Franchise Takeover';if(!views.includes(initial))initial=views[0];open(initial,false);
+window.scopePlaybookViews=views;
+})();
++p[2]+' · rating '+p[3],B('Remove',()=>{linePicks=linePicks.filter(x=>x!==p);drawLineup(mode)})));
+ let cards=card('Available legends');cards.classList.add('scroll-list');for(const p of (greatest?linePool.rows:C.legends[lineSport])){let can=!linePicks.some(x=>x[0]===p[0])&&m.cost+p[2]<=limit&&(m.counts[p[1]]||0)<C.roles[lineSport][p[1]];cards.append(listRow(p[0]+' · '+p[1],'R['Greatest Team Ever']=()=>drawLineup('Greatest Team Ever');R['$15 Dream Team']=()=>drawLineup('$15 Dream Team');
+R['GM Report Card']=()=>{heading('GM Report Card','Your saved Playbook franchise, deadline and activity. Grades are from our stated entertainment models, not official team evaluations.');if(S.takeover){let s=S.takeover;root.append(summary(s),...s.history.map(r=>listRow(String(r.season),r.wins+'–'+r.losses+' · '+r.grade+' · '+(r.title?'Title':r.rounds+' playoff rounds'))),A('Resume Franchise Takeover',href('Franchise Takeover')))}else root.append(card('No franchise yet','Start a career and the report card will appear.'),A('Start Franchise Takeover',href('Franchise Takeover')));if(S.frenzy)root.append(card('Trade Deadline',C.stats(S.frenzy.s).quality+' contract-value proxy'));root.append(A('NBA trade and draft grades','./?sport=basketball#trade'),A('NFL trade and draft grades','./football.html#trade'),A('See ranked competition dashboard','./football.html?competition=My%20Dashboard#home'))};
+// FAN ARENA — ranked server tournaments, opinion votes and original puzzles.
+let tournamentWeek='current';
+R['Full Scope Tournament']=async v=>{heading('Full Scope Tournament','The weekly eight-seat bracket uses real ranked Daily Challenge results. Register Monday–Thursday (Eastern), play Friday through Sunday for quarterfinals, semifinals and final. Higher score advances; ties favor the earlier completed entry. Missing scores lose to completed scores; no real-money prizes.');let t=await api('tourney',{week:tournamentWeek});if(v!==serial)return;root.append(row(fact('Week begins',t.week),fact('Entrants',t.registered+'/8'),fact('Winner',t.winner||'Pending')),row(choice('Bracket week',[['current','Current week'],['previous','Previous week']],tournamentWeek,x=>{tournamentWeek=x;open(current,false)})[0],A('Play today’s ranked challenge','./football.html?competition=Daily%20Challenge#home')));
+ if(t.registration&&tournamentWeek==='current')root.append(B(t.joined?'Registered':'Join this week’s bracket',handle(async()=>{await api('tourney_join');open(current,false)}),'primary',t.joined));else if(t.joined)root.append(msg('You registered for this bracket.'));if(!t.matches.length)root.append(card('Bracket not seeded yet','At least two registrations and the Friday start are required. If registration has closed with fewer than two, this week will not produce a champion.'),A('Create a public GM profile',href('Public Profiles')));
+ else{let g=E('div','','pbTournamentGrid');for(const round of [...new Set(t.matches.map(r=>r.round))].sort((a,b)=>Number(a)-Number(b))){let column=E('section','','pbTournamentRound');column.append(E('h3',({1:'Quarterfinals',2:'Semifinals',3:'Final'})[round]||'Round '+round));for(const r of t.matches.filter(m=>m.round===round)){let p=card(r.date);for(const [name,score] of [[r.a,r.a_score],[r.b,r.b_score]]){const line=listRow(name||'Awaiting opponent',score==null?'Awaiting entry':score+' points');if(r.winner&&name===r.winner)line.classList.add('pbWinner');p.append(line)}p.append(E('p',r.winner?'Advances: '+r.winner:'Awaiting final score','muted'));column.append(p)}g.append(column)}root.append(g)}
+};
+const sbcTopics={'nba-legends':['Michael Jordan','LeBron James','Kobe Bryant'],'nba-guards':['Stephen Curry','Magic Johnson','Oscar Robertson'],'nba-centers':['Kareem Abdul-Jabbar','Hakeem Olajuwon','Shaquille O’Neal'],'nfl-qbs':['Tom Brady','Joe Montana','Peyton Manning'],'nfl-rbs':['Barry Sanders','Walter Payton','Jim Brown'],'nfl-wrs':['Jerry Rice','Randy Moss','Larry Fitzgerald']};let sbcTopic='nba-legends';
+R['Start, Bench, Cut']=async v=>{heading('Start, Bench, Cut','Pick one of each. Vote once per matchup with your browser GM code, then compare your choices with actual community votes.');let z=await api('sbc_results',{topic:sbcTopic});if(v!==serial)return;let p=sbcTopics[sbcTopic];root.append(choice('Matchup',Object.entries(sbcTopics).map(([k,v])=>[k,v.join(' / ')]),sbcTopic,val=>{sbcTopic=val;open(current,false)})[0]);
+ if(!z.mine){let picks=p.map((x,i)=>[String(i),x]);const [a,x]=choice('Start',picks,'0'),[b,y]=choice('Bench',picks,'1'),[c,w]=choice('Cut',picks,'2');root.append(row(a,b,c),B('Cast permanent vote',handle(async()=>{if(new Set([x.value,y.value,w.value]).size!==3)throw Error('Choose each player once.');await api('sbc',{topic:sbcTopic,start:+x.value,bench:+y.value,cut:+w.value});open(current,false)}),'primary'))}
+ const panel=card('Community choices',z.total+' votes');for(let i=0;i<3;i++){panel.append(E('h3',p[i]),E('p','Start '+(z.starts[i]||0)+' · Bench '+(z.benches[i]||0)+' · Cut '+(z.cuts[i]||0)));let meter=E('div','','meter'),bar=E('i');bar.style.width=(z.total?100*(z.starts[i]||0)/z.total:0)+'%';meter.append(bar);panel.append(meter)}if(z.mine)panel.append(msg('Your choice: Start '+p[z.mine[0]]+' · Bench '+p[z.mine[1]]+' · Cut '+p[z.mine[2]]));root.append(panel)
+};
+let blindSport='NBA',blind=null;
+function drawBlind(){heading('Blind Player Rankings','Five players arrive one at a time. Assign each to an unused rank without knowing who is next. The final list is entirely yours; the optional comparison uses subjective game values.');
+ if(!blind){root.append(choice('Sport',['NBA','NFL'],blindSport,x=>blindSport=x)[0],B('Deal five secret players',()=>{blind={sport:blindSport,players:C.shuffle(C.legends[blindSport],Date.now()).slice(0,5),slots:Array(5).fill(null),i:0};drawBlind()},'primary'));return}
+ const b=blind,p=b.players[b.i];if(p)root.append(card('Rank this player now',p[0]+' · '+p[1]),row(...b.slots.map((x,i)=>B('#'+(i+1),()=>{b.slots[i]=p;b.i++;drawBlind()},'',!!x))));let board=card('Your rankings');b.slots.forEach((x,i)=>board.append(listRow('#'+(i+1),x?x[0]:'Unassigned')));root.append(board);if(!p){let expected=b.players.slice().sort((a,b)=>b[3]-a[3]);let score=Math.max(0,100-10*b.slots.reduce((a,x,i)=>a+Math.abs(expected.indexOf(x)-i),0));root.append(gameShare('Blind Player Rankings',b.sport+' · '+b.slots.map(x=>x[0]).join(' / '),score+'/100'),B('New round',()=>{blind=null;drawBlind()}))}
+}
+R['Blind Player Rankings']=drawBlind;
+const connections={
+ 'Sports Connections':[
+ [['NBA: Spurs champions',['Tim Duncan','Manu Ginóbili','Tony Parker','David Robinson']],['NFL: quarterbacks',['John Elway','Joe Montana','Dan Marino','Brett Favre']],['NBA: 1996 draft classmates',['Allen Iverson','Kobe Bryant','Ray Allen','Steve Nash']],['NFL: wide receivers',['Jerry Rice','Randy Moss','Calvin Johnson','Larry Fitzgerald']]],
+ [['NBA: centers',['Hakeem Olajuwon','Shaquille O’Neal','Patrick Ewing','Kareem Abdul-Jabbar']],['NFL: running backs',['Barry Sanders','Walter Payton','Emmitt Smith','Jim Brown']],['NBA: 2003 draft classes',['LeBron James','Dwyane Wade','Chris Bosh','Carmelo Anthony']],['NFL: 2020 draft QBs',['Joe Burrow','Justin Herbert','Jalen Hurts','Jordan Love']]],
+ [['NBA: Chicago Bulls 1990s title core',['Michael Jordan','Scottie Pippen','Dennis Rodman','Toni Kukoč']],['NFL: tight ends',['Rob Gronkowski','Tony Gonzalez','Shannon Sharpe','Antonio Gates']],['NBA: 2011 draft class',['Kyrie Irving','Klay Thompson','Kawhi Leonard','Jimmy Butler']],['NFL: defense greats',['Reggie White','Lawrence Taylor','Ray Lewis','Deion Sanders']]]
+ ],
+ 'Cinema Connections':[
+ [['Directed by Steven Spielberg',['Jaws','Jurassic Park','E.T. the Extra-Terrestrial','Close Encounters of the Third Kind']],['Directed by Christopher Nolan',['Inception','Interstellar','Dunkirk','The Prestige']],['Starring Tom Hanks',['Forrest Gump','Cast Away','Philadelphia','The Green Mile']],['Animated Pixar features',['Toy Story','Finding Nemo','Ratatouille','WALL-E']]],
+ [['Directed by Alfred Hitchcock',['Psycho','Vertigo','Rear Window','North by Northwest']],['Directed by Martin Scorsese',['Goodfellas','Casino','The Departed','Raging Bull']],['Starring Harrison Ford',['Witness','Air Force One','The Fugitive','Blade Runner']],['Animated Disney features',['Aladdin','The Little Mermaid','Beauty and the Beast','The Lion King']]],
+ [['Directed by James Cameron',['Titanic','Avatar','The Terminator','Aliens']],['Starring Denzel Washington',['Training Day','Remember the Titans','Inside Man','Man on Fire']],['Directed by Peter Jackson',['The Fellowship of the Ring','The Two Towers','The Return of the King','King Kong (2005)']],['Animated Pixar features',['Up','Inside Out','Coco','Cars']]]
+ ]};
+let conState={};
+function drawConnections(mode){let bank=connections[mode];if(!conState[mode])conState[mode]={index:0,selected:[],solved:[],tries:4};const s=conState[mode],puzzle=bank[s.index%bank.length],remaining=puzzle.flatMap(([k,items],i)=>s.solved.includes(i)?[]:items);heading(mode,'Find four groups of four from sixteen names. Four incorrect guesses allowed. These are original factual-association puzzles, separate from the 250-question banks.');
+ root.append(row(fact('Puzzle',s.index+1),fact('Groups',s.solved.length+'/4'),fact('Mistakes left',s.tries)));for(let i of s.solved)root.append(card(puzzle[i][0],puzzle[i][1].join(' · ')));
+ if(s.tries>0&&remaining.length){let g=E('div','','choice-grid');for(const word of C.shuffle(remaining,mode+s.index))g.append(B(word,()=>{if(s.selected.includes(word))s.selected=s.selected.filter(x=>x!==word);else if(s.selected.length<4)s.selected.push(word);drawConnections(mode)},s.selected.includes(word)?'on':''));root.append(g,row(B('Submit group',()=>{let i=puzzle.findIndex(([,items])=>items.every(x=>s.selected.includes(x)));if(i>=0&&!s.solved.includes(i)){s.solved.push(i)}else s.tries--;s.selected=[];drawConnections(mode)},'primary',s.selected.length!==4),B('Clear',()=>{s.selected=[];drawConnections(mode)})))}
+ else {if(s.tries===0&&remaining.length){root.append(msg('Out of guesses. See the remaining groups.'),...puzzle.filter((_,i)=>!s.solved.includes(i)).map(x=>card(x[0],x[1].join(' · '))))}root.append(gameShare(mode,s.solved.length+' groups solved',s.solved.length*25),B('Next puzzle',()=>{conState[mode]={index:s.index+1,selected:[],solved:[],tries:4};drawConnections(mode)}))}
+}
+R['Sports Connections']=()=>drawConnections('Sports Connections');R['Cinema Connections']=()=>drawConnections('Cinema Connections');
+// Staff-published interactive cards share one secure ballot system.
+const labels={'Predict the Season':['Prediction'],'Survivor Challenge':['Survivor'],'Agree or Disagree':['Agree/Disagree','Trivia Vote'],'Receipt Check':['Prediction'],'The Rotation Awards':['Awards'],'Interactive Magazine':['Article','Mailbag','Featured Challenge','Agree/Disagree','Trivia Vote'],'Player of the Week':['Player of Week'],'Movie Bracket Battles':['Movie Bracket'],'Oscar Predictor':['Prediction'],'Featured Challenge':['Featured Challenge','Article','Prediction']};
+function cardsView(c,mode){let p=card(c.title,c.body||'');p.append(E('small',c.kind+' · '+(c.resolved?'Resolved':c.closed?'Closed':'Closes '+new Date(c.closes).toLocaleString())+(c.season?' · '+c.season:'')));
+ if(c.link)p.append(row(A('Open linked article or challenge',c.link)));
+ const total=Object.values(c.counts||{}).reduce((n,v)=>n+Number(v),0);let choices=c.choices||[];if(choices.length){for(let [i,x] of choices.entries()){let count=Number(c.counts?.[i]||0),line=listRow(x,(c.resolved?.includes(i)?'✓ Outcome · ':'')+count+' vote'+(count===1?'':'s'),(!c.closed&&!c.resolved&&c.vote==null&&mode!=='Receipt Check')?B('Choose',handle(async()=>{await api('vote',{id:c.id,choice:i});await open(current,false)},p)):null);p.append(line)}p.append(E('small',total+' votes'+(c.vote==null?'':' · Your pick: '+choices[c.vote])));if(c.resolved&&c.kind==='Prediction'&&c.vote!=null)p.append(msg(c.resolved.includes(c.vote)?'Correct! +100 prediction points':'Incorrect prediction · 0 points'));if(c.source)p.append(A('Verified outcome source',c.source))}
+ return p
+}
+async function editorial(mode,v){const desc={
+ 'Predict the Season':'Vote on real season predictions, standings and award questions as staff publishes them. Correct resolved predictions add 100 points. The two initial championship ballots are live; further categories require official participants and staff resolution.',
+ 'Survivor Challenge':'Pick one team per published weekly round. You cannot reuse a team in the same season; once a verified round eliminates your pick your run ends. Staff creates each round before play and records the verified winning teams. No betting or prizes.',
+ 'Agree or Disagree':'Vote in staff-published interactive article questions. Nick’s genuine Hot Takes are also available in the existing Competition Center.',
+ 'Receipt Check':'Review real resolved predictions and source links. This screen never invents a forecast or says Nick predicted something he did not.',
+ 'The Rotation Awards':'Community awards ballots. Results are fan choices, not official league awards.',
+ 'Interactive Magazine':'Open official Rotation editions plus staff-published interactive articles, polls and challenge links. Copy a deep link from any Playbook feature to insert into a Substack article.',
+ 'Player of the Week':'Nick and staff publish a shortlist. Readers can vote and compare their favorite with Nick’s actual published selection.',
+ 'Movie Bracket Battles':'Vote in actual community film matchups or run your own local single-elimination tournament from the scene collection. Staff can close each public round and publish the next pairing.',
+ 'Oscar Predictor':'Staff can publish prediction ballots once official nominees and categories are known. Resolved picks earn 100 prediction points. Make a private preliminary list now; it is separate from official ballots.',
+ 'Featured Challenge':'A rotating daily featured activity and staff-featured article or challenge links. Your practice scores are separate from the ranked competition.'
+ };heading(mode,desc[mode]);let h=await getRemote();if(v!==serial)return;let c=h.cards.filter(x=>labels[mode].includes(x.kind));if(mode==='Receipt Check')c=c.filter(x=>x.resolved);if(mode==='Oscar Predictor')c=c.filter(x=>/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Predict the Season')c=c.filter(x=>!/oscar|academy award/i.test(x.title+' '+x.season));if(mode==='Featured Challenge')c=c.filter(x=>x.featured);if(['Predict the Season','Oscar Predictor','Receipt Check'].includes(mode))root.append(row(fact('Verified prediction points',h.predictions)));
+ if(mode==='Interactive Magazine')root.append(row(A('The Rotation editions','./football.html#magazines'),A('The Full Scope archive','https://thefullscope.substack.com/archive'),B('Copy playbook link',handle(()=>share(current)))));
+ if(mode==='Agree or Disagree'||mode==='Receipt Check')root.append(A('Nick’s genuine Hot Takes and outcomes','./football.html?competition=Nick%E2%80%99s%20Hot%20Takes#home'));if(mode==='Receipt Check'&&h.nickReceipts?.length){let receipts=card('Nick’s resolved Hot Takes');h.nickReceipts.forEach(t=>receipts.append(listRow(t.title,t.sport+' · Outcome: '+t.outcome+' · '+t.body)));root.append(receipts)}
+ if(mode==='Movie Bracket Battles')root.append(B('Start your personal movie bracket',()=>drawMovieBracket(),'primary'));
+ if(mode==='Oscar Predictor'){let [l,x]=area('Private preliminary Oscar picks',S.oscars||'',1500);root.append(l,B('Save private draft',()=>{localSave('oscars',x.value);root.append(msg('Preliminary picks saved on this device.'))}))}
+ if(mode==='Survivor Challenge')root.append(A('View live schedule and scores','./football.html#home'));
+ if(mode==='Featured Challenge'){let v=dailyFeature();root.append(A('Today: '+v,href(v),'btn primary'))}
+ if(!c.length)root.append(card('Awaiting editorial content',mode==='Receipt Check'?'Completed, verified predictions will appear here.':'This feature is ready for an administrator to publish the first round or article. Nothing has been fabricated.'));else root.append(grid(...c.map(x=>cardsView(x,mode))));
+}
+for(const mode of Object.keys(labels))R[mode]=v=>editorial(mode,v);
+async function inboxView(mode,v){heading(mode,mode==='Feedback & Bug Reports'?'Send a private issue to the site administrators. Include a page name, steps and device/browser (not passwords, recovery keys or personal contact details).':'Submit a question or mailbag idea for Nick. Staff reviews it privately. You can opt in to being considered for editorial publication; private details should never be entered.');let [l,x]=input('Title',''),[b,y]=area('Details',''),[c,z]=check('Allow staff to feature this submission publicly after review',false);let [f,k]=choice('Type',['Feedback','Bug report'],'Feedback');if(mode==='Feedback & Bug Reports')root.append(f);
+ put(root,l,b,mode==='Feedback & Bug Reports'?null:c,B('Submit privately',handle(async()=>{if(x.value.trim().length<3||y.value.trim().length<3)throw Error('Enter a title and details.');await api('submit_inbox',{kind:mode==='Feedback & Bug Reports'?k.value:mode,title:x.value.trim(),body:y.value.trim(),consent:mode==='Feedback & Bug Reports'?false:z.checked});root.append(msg('Sent to the administrator desk.'));x.value='';y.value='';z.checked=false}),'primary'));
+ try{let entries=await api('my_inbox');if(v!==serial)return;let p=card('Your submission status','Visible only in this browser.');entries.forEach(x=>p.append(listRow(x.kind+' · '+x.title,x.status+(x.reply?' · '+x.reply:''))));if(!entries.length)p.append(E('p','No submissions yet.'));root.append(p)}catch(e){if(v===serial)root.append(msg('Submission history unavailable.',true))}
+}
+R['Ask Nick']=v=>inboxView('Ask Nick',v);R['Reader Mailbag']=v=>inboxView('Reader Mailbag',v);R['Feedback & Bug Reports']=v=>inboxView('Feedback & Bug Reports',v);
+// END CREDIT TAKES — uses the existing original movie scene questions, never expands the trivia bank.
+let scenes=null,sceneGenre='All';
+function drawGuess(){heading('Guess the Movie','Identify the film from an original scene description. Reuses the 203 context clues already approved for Script Flip; no new copyrighted dialogue or quote records. Five questions per practice round.');const list=data.movies,genres=['All',...new Set(list.map(x=>x[3]))];if(!scenes){root.append(choice('Genre',genres,sceneGenre,v=>sceneGenre=v)[0],B('Start five film clues',()=>{let pool=list.filter(x=>sceneGenre==='All'||x[3]===sceneGenre);let qs=C.shuffle(pool,Date.now()).slice(0,5);scenes={questions:qs,i:0,score:0,answered:false};drawGuess()},'primary'));return}
+ const g=scenes,q=g.questions[g.i];if(!q){root.append(row(fact('Final score',g.score),fact('Questions',g.questions.length)),gameShare('Guess the Movie','Original scene clues · '+g.questions.length+' questions',g.score+'/'+g.questions.length*100),B('Play again',()=>{scenes=null;drawGuess()}));return}
+ const opts=C.shuffle([q[1],...C.shuffle([...new Map(list.filter(x=>x[1]!==q[1]).map(x=>[x[1],x])).values()],q[0]+g.i).slice(0,3).map(x=>x[1])],q[1]).filter((x,i,a)=>a.indexOf(x)===i);root.append(row(fact('Question',g.i+1+'/'+g.questions.length),fact('Score',g.score)),card('Name the film',q[0]));let board=stack(...opts.map(x=>B(x,()=>{if(g.answered)return;g.answered=x;if(x===q[1])g.score+=100;drawGuess()},g.answered&&x===q[1]?'on':'',!!g.answered)));root.append(board);if(g.answered){root.append(msg((g.answered===q[1]?'Correct!':'Answer: '+q[1])+' · '+q[2]),A('Film reference',q[5]),B('Next question',()=>{g.i++;g.answered=false;drawGuess()},'primary'))}
+}
+R['Guess the Movie']=async v=>{await getData();if(v===serial)drawGuess()};
+let movieBracket=null,movieGenre='All';
+async function drawMovieBracket(){await getData();if(current!=='Movie Bracket Battles')return;heading('Your Movie Bracket','Select your favorite film in each matchup. Eight-film, three-round local bracket. Community voting is separate.');let films=[...new Map(data.movies.map(x=>[x[1],x])).values()];let genres=['All',...new Set(films.map(x=>x[3]).filter(x=>films.filter(q=>q[3]===x).length>=8))];if(!movieBracket){root.append(choice('Genre',genres,movieGenre,x=>movieGenre=x)[0],B('Start bracket',()=>{const choices=C.shuffle(films.filter(x=>movieGenre==='All'||x[3]===movieGenre),Date.now()).slice(0,8).map(x=>x[1]);movieBracket=C.bracket(choices,'movie');drawMovieBracket()},'primary'));return}
+ const b=movieBracket;if(!b.done){root.append(row(fact('Round',b.round),fact('Matchups left',b.remaining.length/2)),grid(...b.remaining.slice(0,2).map((x,i)=>put(card(x),B('Advance',()=>{C.bracketPick(b,i);drawMovieBracket()},'primary')))))}else root.append(card('Your champion',b.champion),gameShare('Movie Bracket Battles','My movie champion: '+b.champion,'Champion'),B('New bracket',()=>{movieBracket=null;drawMovieBracket()}));let hist=card('Tournament results');b.history.forEach(x=>hist.append(listRow('Round '+x.round,x.a+' vs '+x.b+' · '+x.win+' advanced')));root.append(hist,A('Community movie votes',href('Movie Bracket Battles')))
+}
+// Fantasy casting ideas from many film genres and eras. All ratings and credits are fixed, fictional game values.
+const castGenreNames={
+ "Action": [
+  "Denzel Washington",
+  "Keanu Reeves",
+  "Michelle Yeoh",
+  "Harrison Ford",
+  "Samuel L. Jackson",
+  "Charlize Theron",
+  "Tom Cruise",
+  "Jackie Chan",
+  "Donnie Yen",
+  "Jason Statham",
+  "Idris Elba",
+  "Emily Blunt",
+  "Angela Bassett",
+  "Linda Hamilton",
+  "Sigourney Weaver",
+  "Uma Thurman",
+  "Arnold Schwarzenegger",
+  "Sylvester Stallone",
+  "Bruce Willis",
+  "Sanaa Lathan",
+  "Sofia Boutella",
+  "Daniel Craig",
+  "Maggie Q",
+  "Iko Uwais",
+  "Jet Li",
+  "Gina Torres",
+  "Michael B. Jordan",
+  "Ana de Armas",
+  "Rebecca Ferguson",
+  "Liam Neeson",
+  "Cynthia Erivo",
+  "Dave Bautista",
+  "Viggo Mortensen",
+  "Kate Beckinsale",
+  "John David Washington"
+ ],
+ "Adventure": [
+  "Harrison Ford",
+  "Michelle Yeoh",
+  "Brendan Fraser",
+  "Dwayne Johnson",
+  "Margot Robbie",
+  "Hugh Jackman",
+  "Keira Knightley",
+  "Orlando Bloom",
+  "Zoe Saldaña",
+  "Chris Pratt",
+  "Karen Gillan",
+  "Karen Allen",
+  "Rachel Weisz",
+  "Antonio Banderas",
+  "Penélope Cruz",
+  "Pierce Brosnan",
+  "Lupita Nyong’o",
+  "John Boyega",
+  "Simu Liu",
+  "Tom Holland",
+  "Zendaya",
+  "Jacob Elordi",
+  "Mads Mikkelsen",
+  "Jack Black",
+  "Michelle Rodriguez",
+  "Léa Seydoux",
+  "Taron Egerton",
+  "Christoph Waltz",
+  "Alicia Vikander",
+  "Andy Serkis"
+ ],
+ "Animation / Voice": [
+  "Jack Black",
+  "Awkwafina",
+  "Stephanie Hsu",
+  "John Cho",
+  "Tom Hanks",
+  "Tim Allen",
+  "Eddie Murphy",
+  "Cameron Diaz",
+  "Mike Myers",
+  "Antonio Banderas",
+  "Kristen Bell",
+  "Idina Menzel",
+  "Dwayne Johnson",
+  "Auliʻi Cravalho",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "John Leguizamo",
+  "Gael García Bernal",
+  "Anthony Gonzalez",
+  "Ming-Na Wen",
+  "Eartha Kitt",
+  "Patrick Warburton",
+  "Bill Hader",
+  "Amy Poehler",
+  "Phyllis Smith",
+  "Maya Rudolph",
+  "Ken Jeong",
+  "Ben Schwartz",
+  "Jenny Slate",
+  "Mckenna Grace",
+  "Will Arnett",
+  "Hailee Steinfeld",
+  "Shameik Moore",
+  "Brian Tyree Henry",
+  "James Hong",
+  "Sandra Oh",
+  "Kelly Marie Tran"
+ ],
+ "Biography": [
+  "Viola Davis",
+  "Daniel Day-Lewis",
+  "Meryl Streep",
+  "Jamie Foxx",
+  "Rami Malek",
+  "Austin Butler",
+  "Taron Egerton",
+  "Cillian Murphy",
+  "Gary Oldman",
+  "Natalie Portman",
+  "Reese Witherspoon",
+  "Joaquin Phoenix",
+  "Andra Day",
+  "Renée Zellweger",
+  "Jennifer Hudson",
+  "Jennifer Lawrence",
+  "Halle Berry",
+  "Will Smith",
+  "Chadwick Boseman",
+  "Colman Domingo",
+  "Cynthia Erivo",
+  "Kingsley Ben-Adir",
+  "Demi Moore",
+  "Kristen Stewart",
+  "Nicole Kidman",
+  "Christian Bale",
+  "Michelle Williams",
+  "Andrew Garfield",
+  "Timothée Chalamet",
+  "Carey Mulligan",
+  "Jodie Foster"
+ ],
+ "Comedy": [
+  "Jack Black",
+  "Awkwafina",
+  "Steve Carell",
+  "Tina Fey",
+  "Amy Poehler",
+  "Will Ferrell",
+  "Kristen Wiig",
+  "Melissa McCarthy",
+  "Maya Rudolph",
+  "Eddie Murphy",
+  "Jim Carrey",
+  "Ben Stiller",
+  "Adam Sandler",
+  "Kevin Hart",
+  "Seth Rogen",
+  "Aubrey Plaza",
+  "Emma Stone",
+  "Ryan Reynolds",
+  "Sandra Bullock",
+  "Hugh Grant",
+  "Paul Rudd",
+  "Regina Hall",
+  "Issa Rae",
+  "Kenan Thompson",
+  "Bobby Lee",
+  "Ali Wong",
+  "Constance Wu",
+  "Bowen Yang",
+  "Kumail Nanjiani",
+  "Keke Palmer",
+  "Zoe Chao",
+  "Mindy Kaling",
+  "Eugene Levy",
+  "Catherine O’Hara",
+  "Jemaine Clement",
+  "Jason Segel",
+  "Rachel McAdams",
+  "Anna Faris",
+  "Jennifer Coolidge"
+ ],
+ "Crime": [
+  "Denzel Washington",
+  "Robert De Niro",
+  "Al Pacino",
+  "Joe Pesci",
+  "Harvey Keitel",
+  "Viola Davis",
+  "Michelle Pfeiffer",
+  "Willem Dafoe",
+  "Benicio del Toro",
+  "Javier Bardem",
+  "Tessa Thompson",
+  "Idris Elba",
+  "John Turturro",
+  "Laura Dern",
+  "Michael Shannon",
+  "Oscar Isaac",
+  "Mahershala Ali",
+  "Bryan Cranston",
+  "Forest Whitaker",
+  "Lakeith Stanfield",
+  "Zazie Beetz",
+  "Jodie Comer",
+  "Carrie Coon",
+  "Rebecca Hall",
+  "Rosamund Pike",
+  "Chiwetel Ejiofor",
+  "Guy Pearce",
+  "Colin Farrell",
+  "Jeff Bridges",
+  "Julianne Moore",
+  "Steve Buscemi",
+  "Paul Giamatti",
+  "Jon Bernthal"
+ ],
+ "Documentary / Docudrama": [
+  "Morgan Freeman",
+  "David Attenborough",
+  "Sigourney Weaver",
+  "Angela Bassett",
+  "Liev Schreiber",
+  "David Oyelowo",
+  "Chiwetel Ejiofor",
+  "Lupita Nyong’o",
+  "Mahershala Ali",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Meryl Streep",
+  "Liam Neeson",
+  "Benedict Cumberbatch",
+  "Tilda Swinton",
+  "Jeremy Irons",
+  "Helen Mirren",
+  "James Earl Jones",
+  "Samuel L. Jackson",
+  "Alec Baldwin",
+  "Whoopi Goldberg",
+  "Queen Latifah",
+  "Oprah Winfrey",
+  "Jeff Goldblum",
+  "Forest Whitaker",
+  "Edward Norton",
+  "Kevin Costner",
+  "Robert Redford",
+  "Jane Fonda",
+  "Julie Andrews",
+  "Octavia Spencer",
+  "Colman Domingo"
+ ],
+ "Drama": [
+  "Meryl Streep",
+  "Viola Davis",
+  "Daniel Kaluuya",
+  "Florence Pugh",
+  "Regina King",
+  "Tom Hanks",
+  "Cate Blanchett",
+  "Lupita Nyong’o",
+  "Olivia Colman",
+  "Anthony Hopkins",
+  "Frances McDormand",
+  "Saoirse Ronan",
+  "Adam Driver",
+  "Paul Mescal",
+  "Jessie Buckley",
+  "Greta Lee",
+  "Teo Yoo",
+  "Sterling K. Brown",
+  "Taraji P. Henson",
+  "Gabrielle Union",
+  "Danai Gurira",
+  "Uzo Aduba",
+  "Brian Tyree Henry",
+  "Danielle Deadwyler",
+  "Aunjanue Ellis-Taylor",
+  "Marianne Jean-Baptiste",
+  "Kerry Washington",
+  "Sally Hawkins",
+  "Lesley Manville",
+  "Mark Ruffalo",
+  "Rachel Sennott",
+  "Da’Vine Joy Randolph",
+  "Sandra Hüller",
+  "Isabelle Huppert",
+  "Marion Cotillard",
+  "Song Kang-ho",
+  "Jeon Do-yeon",
+  "Bae Doona",
+  "Tony Leung Chiu-wai",
+  "Gong Li",
+  "Maggie Cheung",
+  "Irrfan Khan",
+  "Tabu",
+  "Riz Ahmed"
+ ],
+ "Family": [
+  "Dwayne Johnson",
+  "Jack Black",
+  "Tom Hanks",
+  "Julie Andrews",
+  "Emily Blunt",
+  "Lin-Manuel Miranda",
+  "Anne Hathaway",
+  "Emma Thompson",
+  "Mckenna Grace",
+  "Iain Armitage",
+  "Millie Bobby Brown",
+  "Judy Greer",
+  "Hugh Bonneville",
+  "Ben Whishaw",
+  "Sally Hawkins",
+  "Jason Momoa",
+  "Dylan O’Brien",
+  "Rita Moreno",
+  "Dolly Parton",
+  "Steve Martin",
+  "Martin Short",
+  "Selena Gomez",
+  "Dove Cameron",
+  "Lucas Hedges",
+  "Auliʻi Cravalho",
+  "America Ferrera",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "John Krasinski",
+  "Olivia Rodrigo",
+  "Grace VanderWaal",
+  "Yara Shahidi"
+ ],
+ "Fantasy": [
+  "Cate Blanchett",
+  "Ian McKellen",
+  "Viggo Mortensen",
+  "Elijah Wood",
+  "Sean Astin",
+  "Andy Serkis",
+  "Orlando Bloom",
+  "Liv Tyler",
+  "Gal Gadot",
+  "Chris Hemsworth",
+  "Tilda Swinton",
+  "Benedict Cumberbatch",
+  "Benedict Wong",
+  "Chiwetel Ejiofor",
+  "Elizabeth Olsen",
+  "Anya Taylor-Joy",
+  "Daniel Radcliffe",
+  "Emma Watson",
+  "Rupert Grint",
+  "Helena Bonham Carter",
+  "Mads Mikkelsen",
+  "Eddie Redmayne",
+  "Jude Law",
+  "Sophie Turner",
+  "Kit Harington",
+  "Lily James",
+  "Elle Fanning",
+  "Dev Patel",
+  "Alicia Vikander",
+  "Barry Keoghan",
+  "Peter Dinklage",
+  "Gwendoline Christie",
+  "Nathalie Emmanuel"
+ ],
+ "Historical / Period": [
+  "Denzel Washington",
+  "Daniel Day-Lewis",
+  "Gary Oldman",
+  "Kate Winslet",
+  "Keira Knightley",
+  "Saoirse Ronan",
+  "Timothée Chalamet",
+  "Ralph Fiennes",
+  "Sophie Okonedo",
+  "Chiwetel Ejiofor",
+  "Cynthia Erivo",
+  "Lashana Lynch",
+  "Lupita Nyong’o",
+  "Angela Bassett",
+  "Elizabeth Debicki",
+  "Vanessa Kirby",
+  "Josh O’Connor",
+  "Claire Foy",
+  "Matt Smith",
+  "Jared Harris",
+  "Brendan Gleeson",
+  "Ciarán Hinds",
+  "Paul Bettany",
+  "Jeremy Irons",
+  "Judi Dench",
+  "Maggie Smith",
+  "Helen Mirren",
+  "Emily Watson",
+  "Hayley Atwell",
+  "Romola Garai",
+  "James McAvoy",
+  "Felicity Jones",
+  "Jurnee Smollett"
+ ],
+ "Holiday": [
+  "Will Ferrell",
+  "Zooey Deschanel",
+  "James Caan",
+  "Tim Allen",
+  "Cameron Diaz",
+  "Kate Winslet",
+  "Jude Law",
+  "Jack Black",
+  "Hugh Grant",
+  "Emma Thompson",
+  "Laura Linney",
+  "Keira Knightley",
+  "Colin Firth",
+  "Liam Neeson",
+  "Bill Nighy",
+  "Chiwetel Ejiofor",
+  "Thomas Brodie-Sangster",
+  "Alan Rickman",
+  "Macaulay Culkin",
+  "Catherine O’Hara",
+  "Joe Pesci",
+  "Daniel Stern",
+  "Kurt Russell",
+  "Goldie Hawn",
+  "Vanessa Hudgens",
+  "Lindsay Lohan",
+  "Lacey Chabert",
+  "Candace Cameron Bure",
+  "Tamera Mowry-Housley",
+  "Brittany Snow",
+  "Anna Kendrick",
+  "Kristen Stewart",
+  "Mackenzie Davis",
+  "Dolly Parton",
+  "Queen Latifah"
+ ],
+ "Horror": [
+  "Jamie Lee Curtis",
+  "Lupita Nyong’o",
+  "Daniel Kaluuya",
+  "Mia Goth",
+  "Toni Collette",
+  "Jenna Ortega",
+  "Maika Monroe",
+  "Anya Taylor-Joy",
+  "Florence Pugh",
+  "Vera Farmiga",
+  "Patrick Wilson",
+  "Taissa Farmiga",
+  "Samara Weaving",
+  "Sophie Thatcher",
+  "Ella Purnell",
+  "Isabelle Fuhrman",
+  "Melissa Barrera",
+  "Neve Campbell",
+  "Courteney Cox",
+  "David Arquette",
+  "Bill Skarsgård",
+  "Alexander Skarsgård",
+  "Nicholas Hoult",
+  "Ralph Ineson",
+  "Willem Dafoe",
+  "Kiersey Clemons",
+  "Keke Palmer",
+  "Steven Yeun",
+  "Elisabeth Moss",
+  "Rebecca Hall",
+  "Jessica Chastain",
+  "Natasha Lyonne",
+  "Kodi Smit-McPhee",
+  "Celia Weston"
+ ],
+ "Martial arts": [
+  "Jackie Chan",
+  "Jet Li",
+  "Donnie Yen",
+  "Michelle Yeoh",
+  "Tony Jaa",
+  "Iko Uwais",
+  "Scott Adkins",
+  "Michael Jai White",
+  "Cynthia Rothrock",
+  "Maggie Q",
+  "Zhang Ziyi",
+  "Chow Yun-fat",
+  "Bruce Lee",
+  "Sammo Hung",
+  "Yuen Biao",
+  "Bolo Yeung",
+  "Gordon Liu",
+  "Hiroyuki Sanada",
+  "Sonny Chiba",
+  "Tadanobu Asano",
+  "Rina Sawayama",
+  "Keanu Reeves",
+  "Joe Taslim",
+  "Yayan Ruhian",
+  "Tiger Chen",
+  "Lewis Tan",
+  "Jessica Henwick",
+  "Simu Liu",
+  "Benedict Wong",
+  "Kelly Hu",
+  "Chin Han"
+ ],
+ "Musical": [
+  "Hugh Jackman",
+  "Anne Hathaway",
+  "Cynthia Erivo",
+  "Ariana Grande",
+  "Jennifer Hudson",
+  "Rita Moreno",
+  "Rachel Zegler",
+  "Anthony Ramos",
+  "Lin-Manuel Miranda",
+  "Stephanie Beatriz",
+  "Leslie Odom Jr.",
+  "Daveed Diggs",
+  "Renée Elise Goldsberry",
+  "Sutton Foster",
+  "Audra McDonald",
+  "Idina Menzel",
+  "Kristen Bell",
+  "Emma Stone",
+  "Ryan Gosling",
+  "Nicole Kidman",
+  "Ewan McGregor",
+  "Meryl Streep",
+  "Amanda Seyfried",
+  "Queen Latifah",
+  "Catherine Zeta-Jones",
+  "Reneé Rapp",
+  "Auliʻi Cravalho",
+  "Janelle Monáe",
+  "Donald Glover",
+  "Beyoncé",
+  "Lady Gaga",
+  "Taron Egerton",
+  "Jonathan Bailey",
+  "Andrew Rannells"
+ ],
+ "Mystery": [
+  "Daniel Craig",
+  "Ana de Armas",
+  "Janelle Monáe",
+  "Kathryn Hahn",
+  "Edward Norton",
+  "Leslie Odom Jr.",
+  "Kate Hudson",
+  "Jessica Henwick",
+  "Dave Bautista",
+  "Toni Collette",
+  "Jamie Lee Curtis",
+  "Chris Evans",
+  "Lakeith Stanfield",
+  "Katherine Langford",
+  "Joseph Gordon-Levitt",
+  "Benoît Magimel",
+  "Kenneth Branagh",
+  "Michelle Pfeiffer",
+  "Daisy Ridley",
+  "Olivia Colman",
+  "Kelly Reilly",
+  "Tom Bateman",
+  "Gal Gadot",
+  "Emma Mackey",
+  "Tina Fey",
+  "Kyle MacLachlan",
+  "Lily Collins",
+  "Rachel Weisz",
+  "Tilda Swinton",
+  "Hong Chau"
+ ],
+ "Romance": [
+  "Julia Roberts",
+  "Hugh Grant",
+  "Meg Ryan",
+  "Tom Hanks",
+  "Sandra Bullock",
+  "Ryan Gosling",
+  "Rachel McAdams",
+  "Anne Hathaway",
+  "Matthew McConaughey",
+  "Jennifer Lopez",
+  "George Clooney",
+  "Drew Barrymore",
+  "Adam Sandler",
+  "Cameron Diaz",
+  "Kate Hudson",
+  "Matthew Macfadyen",
+  "Colin Firth",
+  "Keira Knightley",
+  "Dev Patel",
+  "Freida Pinto",
+  "Constance Wu",
+  "Henry Golding",
+  "Gemma Chan",
+  "Michelle Yeoh",
+  "Park Seo-joon",
+  "Son Ye-jin",
+  "Gong Yoo",
+  "Lily James",
+  "Sam Claflin",
+  "Saoirse Ronan",
+  "Sabrina Carpenter",
+  "Sydney Sweeney",
+  "Glen Powell",
+  "Zoey Deutch",
+  "Nicholas Galitzine",
+  "Camila Mendes",
+  "Lana Condor",
+  "Noah Centineo"
+ ],
+ "Science fiction": [
+  "Sigourney Weaver",
+  "Keanu Reeves",
+  "Laurence Fishburne",
+  "Carrie-Anne Moss",
+  "Harrison Ford",
+  "Mark Hamill",
+  "Carrie Fisher",
+  "Daisy Ridley",
+  "John Boyega",
+  "Oscar Isaac",
+  "Adam Driver",
+  "Lupita Nyong’o",
+  "Natalie Portman",
+  "Ewan McGregor",
+  "Hayden Christensen",
+  "Pedro Pascal",
+  "Gina Carano",
+  "Diego Luna",
+  "Felicity Jones",
+  "Zoe Saldaña",
+  "Chris Pine",
+  "Zachary Quinto",
+  "Karl Urban",
+  "Simon Pegg",
+  "Rebecca Ferguson",
+  "Timothée Chalamet",
+  "Zendaya",
+  "Jason Momoa",
+  "Josh Brolin",
+  "Stellan Skarsgård",
+  "Javier Bardem",
+  "Emily Blunt",
+  "John Krasinski",
+  "Amy Adams",
+  "Jeremy Renner",
+  "Tessa Thompson",
+  "Ryan Gosling",
+  "Mackenzie Davis"
+ ],
+ "Sports": [
+  "Michael B. Jordan",
+  "Sylvester Stallone",
+  "Tessa Thompson",
+  "Denzel Washington",
+  "Will Smith",
+  "Halle Berry",
+  "Jamie Foxx",
+  "Sandra Bullock",
+  "Brad Pitt",
+  "Jonah Hill",
+  "Philip Seymour Hoffman",
+  "Kevin Costner",
+  "Dennis Quaid",
+  "Kurt Russell",
+  "Woody Harrelson",
+  "Wesley Snipes",
+  "Omar Epps",
+  "Sanaa Lathan",
+  "Gabrielle Union",
+  "Jonathan Majors",
+  "Wood Harris",
+  "Taraji P. Henson",
+  "Alfre Woodard",
+  "Chris Rock",
+  "Mike Epps",
+  "Rudy Pankow",
+  "Adam Sandler",
+  "Queen Latifah",
+  "Ben Affleck",
+  "Matt Damon",
+  "Christian Bale",
+  "Jodie Comer",
+  "Zendaya",
+  "Josh O’Connor",
+  "Mike Faist",
+  "Chadwick Boseman",
+  "Jesse Plemons"
+ ],
+ "Superhero": [
+  "Robert Downey Jr.",
+  "Chris Evans",
+  "Chris Hemsworth",
+  "Scarlett Johansson",
+  "Mark Ruffalo",
+  "Jeremy Renner",
+  "Tom Holland",
+  "Zendaya",
+  "Andrew Garfield",
+  "Tobey Maguire",
+  "Emma Stone",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Paul Bettany",
+  "Anthony Mackie",
+  "Sebastian Stan",
+  "Chadwick Boseman",
+  "Letitia Wright",
+  "Danai Gurira",
+  "Lupita Nyong’o",
+  "Brie Larson",
+  "Iman Vellani",
+  "Teyonah Parris",
+  "Simu Liu",
+  "Awkwafina",
+  "Don Cheadle",
+  "Samuel L. Jackson",
+  "Hugh Jackman",
+  "Ryan Reynolds",
+  "Patrick Stewart",
+  "Ian McKellen",
+  "James McAvoy",
+  "Michael Fassbender",
+  "Jennifer Lawrence",
+  "Gal Gadot",
+  "Jason Momoa",
+  "Henry Cavill",
+  "Christian Bale",
+  "Ben Affleck",
+  "Robert Pattinson",
+  "Zoë Kravitz",
+  "Michael Keaton"
+ ],
+ "Thriller": [
+  "Rosamund Pike",
+  "Ben Affleck",
+  "Jake Gyllenhaal",
+  "Rebecca Ferguson",
+  "Hugh Jackman",
+  "Emily Blunt",
+  "Jodie Foster",
+  "Anthony Hopkins",
+  "Julianne Moore",
+  "Nicolas Cage",
+  "John Travolta",
+  "Uma Thurman",
+  "Al Pacino",
+  "Colin Farrell",
+  "Nicole Kidman",
+  "Jessica Chastain",
+  "Halle Berry",
+  "Diane Kruger",
+  "Denzel Washington",
+  "Ethan Hawke",
+  "Rami Malek",
+  "Mahershala Ali",
+  "Sophie Turner",
+  "Jeremy Strong",
+  "Jeremy Allen White",
+  "Sarah Paulson",
+  "Paul Dano",
+  "Jesse Plemons",
+  "Javier Bardem",
+  "Sterling K. Brown",
+  "Kirsten Dunst",
+  "Elizabeth Olsen",
+  "Elizabeth Debicki",
+  "Aaron Taylor-Johnson",
+  "Riley Keough",
+  "Margaret Qualley"
+ ],
+ "War": [
+  "Tom Hanks",
+  "Matt Damon",
+  "Tom Hardy",
+  "Cillian Murphy",
+  "Kenneth Branagh",
+  "Mark Rylance",
+  "Fionn Whitehead",
+  "Jack Lowden",
+  "George MacKay",
+  "Dean-Charles Chapman",
+  "Andrew Scott",
+  "Benedict Cumberbatch",
+  "Brad Pitt",
+  "Michael Fassbender",
+  "Diane Kruger",
+  "Mélanie Laurent",
+  "Christoph Waltz",
+  "Daniel Brühl",
+  "August Diehl",
+  "Alicia Vikander",
+  "Kit Harington",
+  "Vera Farmiga",
+  "Saoirse Ronan",
+  "Carey Mulligan",
+  "Vicky Krieps",
+  "Noomi Rapace",
+  "David Oyelowo",
+  "Idris Elba",
+  "Derek Luke",
+  "Cuba Gooding Jr.",
+  "Terrence Howard"
+ ],
+ "Western": [
+  "Clint Eastwood",
+  "John Wayne",
+  "Kurt Russell",
+  "Kevin Costner",
+  "Sam Elliott",
+  "Jeff Bridges",
+  "Josh Brolin",
+  "Hailee Steinfeld",
+  "Robert Duvall",
+  "Tommy Lee Jones",
+  "Gene Hackman",
+  "Sharon Stone",
+  "Russell Crowe",
+  "Christian Bale",
+  "Wes Studi",
+  "Graham Greene",
+  "Lily Gladstone",
+  "Leonardo DiCaprio",
+  "Robert De Niro",
+  "Jesse Plemons",
+  "Kirsten Dunst",
+  "Regina King",
+  "Jonathan Majors",
+  "Idris Elba",
+  "Zazie Beetz",
+  "Lakeith Stanfield",
+  "Delroy Lindo",
+  "Michael K. Williams",
+  "Danny Glover",
+  "Tim McGraw",
+  "Faith Hill",
+  "Ali Larter",
+  "Cole Hauser",
+  "Kelly Reilly",
+  "Harrison Ford",
+  "Helen Mirren"
+ ]
+};
+const originalCastValues=new Map([["Denzel Washington",5,98],["Meryl Streep",5,99],["Tom Hanks",5,97],["Viola Davis",5,98],["Harrison Ford",4,94],["Michelle Yeoh",4,96],["Samuel L. Jackson",4,95],["Cate Blanchett",4,95],["Keanu Reeves",3,91],["Lupita Nyong’o",3,92],["John Boyega",2,85],["Florence Pugh",3,92],["Oscar Isaac",3,91],["Regina King",3,93],["Daniel Kaluuya",3,91],["Ana de Armas",2,86],["Pedro Pascal",3,90],["Awkwafina",2,84],["Dev Patel",2,88],["Brendan Fraser",2,88],["Jamie Lee Curtis",2,89],["Jack Black",1,84],["Stephanie Hsu",1,83],["Simu Liu",1,83],["John Cho",1,84]].map(a=>[a[0],a]));
+const castPerformers=[...new Set([...Object.values(castGenreNames).flat(),...originalCastValues.keys()])].map(name=>{
+ const h=C.hash(name);return originalCastValues.get(name)||[name,1+(h>>>0)%5,82+((h>>>3)%18)]});
+const castByName=new Map(castPerformers.map(a=>[a[0],a])),CAST_BOARD_KEY='scopeDreamCastBoardsV2',CAST_SIZE=30;
+let casting={},genre='Adventure',castBoard=[],castSearch='',lastCastBoards={};
+try{const raw=JSON.parse(localStorage.getItem(CAST_BOARD_KEY)||'{}');for(const k of Object.keys(castGenreNames))if(Array.isArray(raw?.[k]))lastCastBoards[k]=raw[k].filter(n=>castByName.has(n)).slice(0,CAST_SIZE)}catch{}
+function castShuffle(list,random=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function castDraw(g,previous=[],random=Math.random){
+ const preferred=new Set(castGenreNames[g]||[]),old=new Set(previous),picked=[],used=new Set();
+ // Sample inexpensive choices first so four roles always fit the 15-credit budget.
+ const order=a=>[...castShuffle(a.filter(p=>!old.has(p[0])),random),...castShuffle(a.filter(p=>old.has(p[0])),random)];
+ const take=(pool,n)=>{let c=0;for(const p of order(pool)){if(used.has(p[0]))continue;picked.push(p);used.add(p[0]);if(++c>=n)break}};
+ const matching=castPerformers.filter(p=>preferred.has(p[0])),cross=castPerformers.filter(p=>!preferred.has(p[0]));
+ take(matching.filter(p=>p[1]<=3),4);take(matching,20-picked.length);take(cross,CAST_SIZE-picked.length);
+ if(picked.length<CAST_SIZE)take(castPerformers,CAST_SIZE-picked.length);
+ return castShuffle(picked,random);
+}
+function refreshCastBoard(){castBoard=castDraw(genre,lastCastBoards[genre]||[]);lastCastBoards[genre]=castBoard.map(a=>a[0]);try{localStorage.setItem(CAST_BOARD_KEY,JSON.stringify(lastCastBoards))}catch{}castSearch=''}
+const castFold=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,'');
+function renderDreamCast(){
+ heading('Build Your Dream Cast','Create a fictional movie ensemble with 15 game credits across four role archetypes. Each visit brings a fresh audition shortlist; search every performer across all eras. Credits, scores and genre suggestions are fictional game mechanics, not actual pay, availability or endorsements.');
+ const roles=['Lead','Co-lead','Rival','Supporting role'],chosen=Object.values(casting),cost=chosen.reduce((a,b)=>a+b[1],0);
+ root.append(row(choice('Your movie genre',Object.keys(castGenreNames),genre,x=>{genre=x;refreshCastBoard();renderDreamCast()})[0],B('Shuffle casting choices',()=>{refreshCastBoard();renderDreamCast()},'primary')),row(fact('Credits left','$'+(15-cost)),fact('Roles filled',chosen.length+'/4'),fact('Casting pool',castPerformers.length+' performers')));
+ const [searchLabel,search]=input('Search all actors and actresses',castSearch,'search',100),status=E('p','','muted');status.setAttribute('role','status');root.append(searchLabel,status);
+ const board=E('div','','grid'),controls=[];
+ const redrawOptions=()=>{
+  const term=castFold(castSearch.trim()),pool=term?castPerformers.filter(a=>castFold(a[0]).includes(term)):castBoard;
+  status.textContent=term?pool.length+' matching performers. Current selections stay in your cast.':castBoard.length+' fresh audition choices · genre picks and crossover performers. Search all '+castPerformers.length+' performers or shuffle again.';
+  for(const [role,x] of controls){
+   const selected=casting[role],available=pool.filter(a=>!chosen.some(y=>y[0]===a[0])||selected?.[0]===a[0]);if(selected&&!available.some(a=>a[0]===selected[0]))available.unshift(selected);
+   const option=(value,label)=>{const o=E('option',label);o.value=value;return o};
+   x.replaceChildren(option('','Choose performer'),...available.map(a=>option(a[0],a[0]+' · $'+a[1])));x.value=selected?.[0]||'';
+  }
+ };
+ roles.forEach(role=>{const p=card(role);let [l,x]=choice('Cast '+role,[['','Choose performer']],casting[role]?.[0]||'',v=>{
+  if(v===''){delete casting[role];renderDreamCast();return}const a=castByName.get(v);if(!a||Object.entries(casting).some(([k,b])=>k!==role&&b[0]===v)){root.append(msg('Choose a different performer for each role.',true));x.value=casting[role]?.[0]||'';return}
+  const after=cost-(casting[role]?.[1]||0)+a[1];if(after>15){root.append(msg('Cast budget exceeded.',true));x.value=casting[role]?.[0]||'';return}casting[role]=a;renderDreamCast();
+ });controls.push([role,x]);p.append(l);board.append(p)});
+ root.append(board);search.oninput=()=>{castSearch=search.value;redrawOptions()};redrawOptions();
+ if(chosen.length===4)root.append(gameShare('Build Your Dream Cast',genre+' film · '+chosen.map(x=>x[0]).join(', '),C.round(chosen.reduce((a,b)=>a+b[2],0)/4)));
+ root.append(B('Clear cast',()=>{casting={};renderDreamCast()}));
+}
+R['Build Your Dream Cast']=()=>{refreshCastBoard();renderDreamCast()};
+window.addEventListener?.('pageshow',e=>{if(e.persisted&&current==='Build Your Dream Cast'){refreshCastBoard();renderDreamCast()}});
+let filmQuery='',movieFilter='All films';
+R['Movie Rankings']=async v=>{heading('Movie Rankings','Rate real films from the existing scene collection anonymously, maintain a private watchlist on this device, and see actual community averages. No ratings are fabricated.');await getData();let rs=await api('ratings');if(v!==serial)return;let films=[...new Map(data.movies.map(x=>[x[1],x])).values()].sort((a,b)=>a[1].localeCompare(b[1])),rated=new Map(rs.community.map(q=>[q.film,q]));S.watch??=[];const [l,x]=input('Find a film',filmQuery,'search');const [t]=choice('Filter',['All films','My watchlist','My ratings','Community ranked'],movieFilter,y=>{movieFilter=y;draw()});let list=E('div','','stack');function draw(){let q=x.value.toLowerCase();let entries=films.filter(p=>p[1].toLowerCase().includes(q)&&(movieFilter==='All films'||movieFilter==='My watchlist'&&S.watch.includes(p[1])||movieFilter==='My ratings'&&rs.mine[p[1]]||movieFilter==='Community ranked'&&rated.has(p[1])));if(movieFilter==='Community ranked')entries.sort((a,b)=>rated.get(b[1]).stars-rated.get(a[1]).stars||rated.get(b[1]).count-rated.get(a[1]).count);list.replaceChildren(E('p',entries.length+' films · first 40 displayed','muted'));entries.slice(0,40).forEach(p=>{let c=card(p[1]+' ('+p[2]+')',p[3]+' · '+(rated.has(p[1])?'Community '+rated.get(p[1]).stars+'/5 ('+rated.get(p[1]).count+' ratings)':'No community ratings yet'));let [l2,z]=choice('Your rating',[['','Unrated'],...Array.from({length:5},(_,i)=>[String(i+1),i+1+' stars'])],rs.mine[p[1]]||'');c.append(row(l2,B('Save rating',handle(async()=>{if(!z.value)throw Error('Choose 1–5 stars.');await api('rate',{film:p[1],stars:+z.value});rs=await api('ratings');rated=new Map(rs.community.map(q=>[q.film,q]));draw()},c)),B(S.watch.includes(p[1])?'Remove from watchlist':'Add to watchlist',()=>{S.watch=S.watch.includes(p[1])?S.watch.filter(x=>x!==p[1]):[...S.watch,p[1]];save();draw()})),A('Film reference',p[5]));list.append(c)});if(!entries.length)list.append(msg('No films match.'))}x.oninput=()=>{filmQuery=x.value;draw()};root.append(row(l,t),list);draw()};
+// MEMBER TOOLS — explicit privacy settings, real ranked stats and selected news.
+let profileCache;
+R['Public Profiles']=async v=>{heading('Public Member Profiles','Create a nickname only. Public visibility is off until you opt in; the directory uses actual ranked challenge points and the same public GM code as Competition Center. Never enter a real name, contact information or private recovery key. A profile belongs to this browser’s code.');await getData();const h=await getRemote(),dir=await api('directory');if(v!==serial)return;const p=h.profile||{alias:'',nba:'',nfl:'',visible:false};profileCache=p;const [a,x]=input('Nickname',p.alias,'text',32),[b,y]=choice('Favorite basketball team',teamOpts('NBA',true),p.nba),[c,z]=choice('Favorite football team',teamOpts('NFL',true),p.nfl),[l,vis]=check('Opt in to public directory and friend requests',p.visible);const invite=new URLSearchParams(location.search).get('ref')||'';let [f,ref]=input('Referral public GM code (optional, only first profile)',invite,'text',12);root.append(row(fact('Your public GM code',h.code),fact('Ranked points',h.score),fact('Ranked entries',h.entries),fact('Monthly points',h.monthPoints||0)),row(a,b,c),l,!h.profile?f:E('p','Referral is fixed when a profile is created.','muted'),B('Save profile',handle(async()=>{await api('save_profile',{alias:x.value,visible:vis.checked,nba:y.value,nfl:z.value,referral:ref.value.trim().toLowerCase()});await open(current,false)}),'primary'),A('Personalized news',href('Personalized News')));
+ let panel=card('Public ranked directory','Up to 100 opted-in members. Private profiles never appear.');dir.players.forEach((q,i)=>panel.append(put(E('div','','rankrow'),E('b',i+1),put(E('div'),E('b',q.alias),E('small','GM '+q.code+(q.nba?' · '+q.nba:'')+(q.nfl?' · '+q.nfl:''))),E('b',q.points+' pts'))));if(!dir.players.length)panel.append(E('p','No public profiles yet.'));root.append(panel)
+};
+R['Friends & Challenges']=async v=>{heading('Friends & Private Challenges','Opt into a public nickname and exchange only public GM codes. Friend requests require acceptance. Compare the same ranked dates with the existing head-to-head challenge; no private messages or recovery keys are exposed.');const h=await getRemote(),d=await api('directory');if(v!==serial)return;root.append(row(fact('Your public code',h.code),A('Set public profile',href('Public Profiles'))));let [l,x]=input('Friend’s public GM code','','text',12);root.append(row(l,B('Send request',handle(async()=>{await api('friend_request',{code:x.value.trim().toLowerCase()});await open(current,false)}),'primary')));let p=card('Friends and requests');for(let f of d.friends){let panel=card(f.alias,'GM '+f.code+' · '+(f.accepted?'Friends':f.incoming?'Incoming request':'Request sent'));let links=row();if(f.accepted)links.append(A('Compare ranked scores','./football.html?competition=Head%20to%20Head&opponent='+encodeURIComponent(f.code)+'#home'),B('Copy challenge link',handle(()=>copy(new URL('./football.html?competition=Head%20to%20Head&opponent='+h.code+'#home',location.href).href))));else if(f.incoming)links.append(B('Accept',handle(async()=>{await api('friend_accept',{code:f.code});await open(current,false)}),'primary'));links.append(B(f.accepted?'Remove friend':'Decline / cancel',handle(async()=>{await api('friend_remove',{code:f.code});await open(current,false)})));panel.append(links);p.append(panel)}if(!d.friends.length)p.append(E('p','No friend requests yet.'));root.append(p)
+};
+R['Referral Competition']=async v=>{heading('Referral Competition','Opt in to your public profile, share your referral link and invite new Playbook members. One referring code is recorded only when a new browser profile is first created. Counts reflect profiles, not verified people or paid Substack subscribers; no prizes.');const h=await getRemote();if(v!==serial)return;let invite=new URL(href('Public Profiles',{ref:h.code}),location.href).href;root.append(row(fact('Your referrals',h.profile?.referrals||0),fact('Your public code',h.code)),h.profile?.visible?row(B('Copy referral link',handle(()=>copy(invite)),'primary'),B('Share invitation',handle(()=>share('Public Profiles',{ref:h.code})))):A('Opt into public profile first',href('Public Profiles')));
+ let p=card('Referral standings');h.referralRanks.forEach((q,i)=>p.append(put(E('div','','rankrow'),E('b',i+1),E('span',q.alias),E('b',q.referrals))));if(!h.referralRanks.length)p.append(E('p','No referrals yet.'));root.append(p,A('Subscribe to The Full Scope separately','https://thefullscope.substack.com/subscribe'))
+};
+R['Personalized News']=async v=>{heading('Personalized Team News','Choose favorite teams. The news filter fetches currently available ESPN headlines, selects team-tagged or matching headlines and links to official team pages. An unavailable feed never becomes fabricated news.');await getData();let h;try{h=await getRemote()}catch{h={profile:null}}if(v!==serial)return;let fav=S.favorites||{nba:h.profile?.nba||'',nfl:h.profile?.nfl||''};let [a,x]=choice('Favorite NBA team',teamOpts('NBA',true),fav.nba),[b,y]=choice('Favorite NFL team',teamOpts('NFL',true),fav.nfl);root.append(row(a,b),B('Save preferences and refresh',()=>{localSave('favorites',{nba:x.value,nfl:y.value});open(current,false)},'primary'),A('Edit member profile',href('Public Profiles')));
+ let feeds=E('div','','grid');root.append(feeds);for(let sp of ['NBA','NFL']){let k=fav[sp.toLowerCase()],t=data[sp].teams[k],p=card(t?.name||sp,(t?'Team feed · ':'League feed · ')+'ESPN headlines');feeds.append(p);if(t)p.append(A('Official team page',t.link));let loading=E('p','Fetching headlines…');p.append(loading);try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+(sp==='NBA'?'basketball/nba':'football/nfl')+'/news?limit=35',{signal:AbortSignal.timeout(10000),credentials:'omit'});if(!res.ok)throw Error();let j=await res.json(),a=j.articles||[];let words=t?t.name.toLowerCase().split(' '):[],nick=words.at(-1);let matches=t?a.filter(q=>JSON.stringify(q.categories||[]).toLowerCase().includes(t.name.toLowerCase())||String(q.headline||'').toLowerCase().includes(nick)):a;loading.remove();if(!matches.length){p.append(E('p','No matching team headlines in this feed today.'));if(t)p.append(A('Browse all '+sp+' news','https://www.espn.com/'+sp.toLowerCase()+'/'))}for(let q of matches.slice(0,10)){let url=q.links?.web?.href;if(q.headline&&url)p.append(A(q.headline,url,'btn'))}}catch{loading.textContent='Live feed is temporarily unavailable. Use the official team or league links.';p.append(A('League news','https://www.espn.com/'+sp.toLowerCase()+'/'))}}
+};
+function reportDay(now=new Date()){return now.toLocaleDateString('sv-SE',{timeZone:'America/New_York'})}
+function reportShift(date,days){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+function reportRange(now=new Date()){const today=reportDay(now),weekday=new Date(today+'T12:00:00Z').getUTCDay(),start=reportShift(today,-((weekday+6)%7));return {start,end:today}}
+function reportEntries(s,range){return (Array.isArray(s?.activity)?s.activity:[]).filter(x=>typeof x?.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&x.date>=range.start&&x.date<=range.end).slice(0,10)}
+function reportNumber(n){return typeof n==='number'&&Number.isFinite(n)?String(n):'Unavailable'}
+function reportText(h,s,includeLocal=false,now=new Date()){const range=reportRange(now),entries=reportEntries(s,range);return ['THE FULL SCOPE · WEEKLY GM REPORT CARD','Week to date (Eastern): '+range.start+' through '+range.end,'Ranked challenge points this calendar week: '+reportNumber(h?.weekly),'All-time ranked points: '+reportNumber(h?.score),'Ranked entries: '+reportNumber(h?.entries),'Verified prediction points: '+reportNumber(h?.predictions),...(includeLocal?['Local Playbook highlights (self-reported):',...entries.map(x=>String(x.date)+' · '+String(x.title||'Activity').replace(/[\r\n]/g,' ').slice(0,100)+' · '+String(x.score??'').replace(/[\r\n]/g,' ').slice(0,30)),...(!entries.length?['No local activity recorded this week.']:[])]:[]),'https://therotationnba.github.io/draft/'].join('\n')}
+function weeklyGMReminder(time,now=new Date()){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!Number.isFinite(+now))throw Error('Choose a valid reminder time.');const date=new Date(now),weekday=date.getDay(),[hour,minute]=time.split(':').map(Number);date.setDate(date.getDate()+((7-weekday)%7));date.setHours(hour,minute,0,0);if(date<=now)date.setDate(date.getDate()+7);const start=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('')+'T'+time.replace(':','')+'00',stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Full Scope//Weekly GM Report Card//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:weekly-gm-report-card@therotationnba.github.io','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=SU','SUMMARY:Review your Full Scope weekly GM report','DESCRIPTION:Open Weekly Performance and review your ranked points.','URL:https://therotationnba.github.io/draft/playbook.html?view=Weekly%20Performance','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Review your weekly GM report','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
+R['Weekly Performance']=async v=>{heading('Weekly Performance · GM Report Card','Review your actual ranked week and choose what to share. Automated email is not enabled: there is no connected transactional mailing provider or verified subscriber-consent service. No email address is collected.');let h=null;if(/^[0-9a-f]{64}$/.test(tokenIfSaved())){try{h=await getRemote()}catch{}}if(v!==serial)return;const range=reportRange(),entries=reportEntries(S,range);root.append(E('p','Week to date (Eastern): '+range.start+' through '+range.end,'muted'),row(fact('Week points',reportNumber(h?.weekly)),fact('All-time points',reportNumber(h?.score)),fact('Prediction points',reportNumber(h?.predictions))),...(!h?[msg('Ranked points unavailable. Join a ranked competition or retry online. Local report tools still work.')]:[]),...entries.map(x=>listRow(x.title,x.date+' · '+x.score+' · '+x.detail)));let [inc,include]=check('Include local Playbook activity in shared report',false),[l,x]=area('Private report preview','',6000);x.readOnly=true;const update=()=>{x.value=reportText(h,S,include.checked)};include.onchange=update;update();root.append(inc,l,row(B('Copy weekly report',handle(()=>copy(x.value)),'primary'),B('Prepare email in your mail app',()=>{location.href='mailto:?subject='+encodeURIComponent('My Full Scope weekly GM report card')+'&body='+encodeURIComponent(x.value)}),B('Download report',()=>download(new Blob([x.value],{type:'text/plain'}),'full-scope-weekly-report.txt'))));let [reminderLabel,time]=input('Weekly reminder time (your local time)','20:00','time');let status=msg('Optional calendar reminder. Import the file to activate; cancel or edit it in your calendar. No background email or push is sent by The Full Scope.');root.append(card('Weekly reminder','A Sunday evening calendar reminder can prompt you to review or share your report before the next ranked week.'),reminderLabel,B('Download weekly calendar reminder',handle(()=>{download(new Blob([weeklyGMReminder(time.value)],{type:'text/calendar;charset=utf-8'}),'full-scope-weekly-report.ics');status.textContent='Reminder file downloaded. Import it into your calendar.'})),status,A('Manage followed-team and player alerts','./sports-center.html?view=my'))};
+function tokenIfSaved(){try{return localStorage.getItem(KEY)||''}catch{return ''}}
+function download(blob,name){const a=E('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function drawGraphic(canvas,title,detail,score){const ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=630;const gradient=ctx.createLinearGradient(0,0,1200,630);gradient.addColorStop(0,'#0b3743');gradient.addColorStop(.55,'#112139');gradient.addColorStop(1,'#63234c');ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,630);ctx.strokeStyle='#80f6d9';ctx.lineWidth=6;ctx.strokeRect(28,28,1144,574);ctx.fillStyle='#83f8dd';ctx.font='800 32px system-ui';ctx.fillText('THE FULL SCOPE  •  PLAYBOOK',65,95);ctx.fillStyle='#ffb27e';ctx.font='900 105px system-ui';ctx.fillText(String(score||'GM').slice(0,16),65,240);ctx.fillStyle='#fff';ctx.font='800 48px system-ui';ctx.fillText(title.slice(0,40),65,315);ctx.font='27px system-ui';let lines=[],line='';for(let w of String(detail).split(/\s+/)){if(ctx.measureText((line+' '+w).trim()).width>1040){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);lines.slice(0,5).forEach((s,i)=>ctx.fillText(s,65,370+i*40));ctx.fillStyle='#a9d9e0';ctx.font='22px system-ui';ctx.fillText('therotationnba.github.io/draft  •  '+day()+'  •  Local results are self-reported',65,570)}
+R['Shareable Graphics']=async v=>{heading('Shareable Results Graphics','Generate a branded PNG from your actual last local Playbook result or verified ranked points. Practice/entertainment results are marked self-reported. The site does not upload your graphic automatically.');let h;try{h=await getRemote()}catch{h=null}if(v!==serial)return;let entries=[...(S.activity||[]).slice(0,10),...(h?[{title:'Ranked Challenge',detail:h.entries+' completed entries · all-time server total',score:h.score+' pts'},{title:'Full Scope Championship',detail:'Server-verified monthly total · current competition month',score:(h.monthPoints||0)+' pts'}]:[])];if(!entries.length){root.append(card('No result to share yet','Complete a Playbook challenge or play the ranked Daily Challenge.'),A('Daily challenge','./football.html?competition=Daily%20Challenge#home'));return}let c=E('canvas');c.setAttribute('aria-label','Share graphic preview');let [l,x]=choice('Result',entries.map((q,i)=>[String(i),q.title]),'0',i=>{let q=entries[+i];drawGraphic(c,q.title,q.detail,q.score)});let q=entries[0];drawGraphic(c,q.title,q.detail,q.score);root.append(l,c,row(B('Save PNG',()=>c.toBlob(blob=>blob&&download(blob,'full-scope-result.png'),'image/png'),'primary'),B('Copy site link',handle(()=>copy(new URL('./football.html#home',location.href).href)))))
+};
+const featureList=['Historical Redraft','Start, Bench, Cut','Guess the Movie','Sports Connections','$15 Dream Team','Trade Deadline Frenzy','Blind Player Rankings'];
+function dailyFeature(){return featureList[Math.floor(Date.parse(day())/86400000)%featureList.length]}
+feature.append(A('Featured today: '+dailyFeature(),href(dailyFeature())),A('Ranked daily challenge','./football.html?competition=Daily%20Challenge#home'));
+initDiscovery();
+let initial=new URLSearchParams(location.search).get('view')||'Franchise Takeover';if(!views.includes(initial))initial=views[0];open(initial,false);
+window.scopePlaybookViews=views;
+})();
++p[2]+' · subjective rating '+p[3],B('Add',()=>{linePicks.push(p);drawLineup(mode)},'',!can)))}
  root.append(grid(selected,cards));if(m.complete){let opp=[];for(const [pos,n] of Object.entries(C.roles[lineSport]))for(let i=0;i<n;i++){let options=C.legends[lineSport].filter(p=>p[1]===pos&&!opp.includes(p)).sort((a,b)=>a[2]-b[2]||b[3]-a[3]);opp.push(options[0])}for(const p of C.legends[lineSport].slice().sort((a,b)=>b[3]-a[3])){let i=opp.findIndex(o=>o[1]===p[1]&&o[3]<p[3]);if(i>=0&&!opp.includes(p)&&C.lineup(lineSport,opp,limit).cost-opp[i][2]+p[2]<=limit)opp[i]=p}const r=C.lineup(lineSport,opp,limit);root.append(card('Rival lineup',opp.map(x=>x[0]).join(' · ')),msg('Your model score '+m.power+' · Rival '+r.power+' · '+(m.power===r.power?'Tie':m.power>r.power?'You win the comparison':'Rival wins the comparison')),gameShare(mode,lineSport+' · '+linePicks.map(x=>x[0]).join(', '),m.power))}
+ if(greatest){clearInterval(timer);timer=setInterval(()=>{if(current!=='Greatest Team Ever')return clearInterval(timer);if(linePool?.date!==day())drawLineup(mode)},30000)}
 }
 R['Greatest Team Ever']=()=>drawLineup('Greatest Team Ever');R['$15 Dream Team']=()=>drawLineup('$15 Dream Team');
 R['GM Report Card']=()=>{heading('GM Report Card','Your saved Playbook franchise, deadline and activity. Grades are from our stated entertainment models, not official team evaluations.');if(S.takeover){let s=S.takeover;root.append(summary(s),...s.history.map(r=>listRow(String(r.season),r.wins+'–'+r.losses+' · '+r.grade+' · '+(r.title?'Title':r.rounds+' playoff rounds'))),A('Resume Franchise Takeover',href('Franchise Takeover')))}else root.append(card('No franchise yet','Start a career and the report card will appear.'),A('Start Franchise Takeover',href('Franchise Takeover')));if(S.frenzy)root.append(card('Trade Deadline',C.stats(S.frenzy.s).quality+' contract-value proxy'));root.append(A('NBA trade and draft grades','./?sport=basketball#trade'),A('NFL trade and draft grades','./football.html#trade'),A('See ranked competition dashboard','./football.html?competition=My%20Dashboard#home'))};
