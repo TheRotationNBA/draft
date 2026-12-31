@@ -34,7 +34,7 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
  const {policy}=setup();
  for(const input of [
   'https://third-party.test/draft/football.html','https://example.test/another/index.html',
-  base+'admin.html',base+'control.js',base+'rest/v1/rpc/scope_club',
+  base+'admin.html',base+'control.js',base+'scope-account.html',base+'scope-account-api.js',base+'scope-notifications.html',base+'scope-fan-competition.html?token=fixture',base+'rest/v1/rpc/scope_club',
   base+'football.html?secret=abc',base+'index.html?account=actual-id',base+'index.html?account=manage&secret=fixture',base+'sports-center.html?view=my&token=abc',
   base+'fantasy.js?actor=abc',base+'scope-wire.json',base+'assets/secret.txt'
  ])assert.equal(policy(input),null,input);
