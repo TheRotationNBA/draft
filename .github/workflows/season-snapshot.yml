@@ -1,0 +1,41 @@
+name: Refresh verified season statistics
+on:
+  workflow_dispatch:
+  schedule:
+    # After the early-morning NFL update; one attempt per day.
+    - cron: '41 12 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: rotation-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify snapshot generation safeguards
+        run: node --test tests/season.test.cjs tests/season-snapshot.test.cjs
+      - name: Refresh regular-season team statistics, records and player leaders
+        id: statistics
+        run: node tools/refresh-season-snapshot.cjs --apply --hold-unavailable
+      - name: Validate updated snapshot
+        if: steps.statistics.outputs.status == 'verified'
+        run: node --test tests/season.test.cjs
+      - name: Publish only verified snapshot
+        if: steps.statistics.outputs.status == 'verified'
+        id: publish
+        run: python3 tools/publish_snapshot.py sports-season-snapshot.json 'Refresh verified NBA and NFL season statistics'
+      - name: Request GitHub Pages rebuild
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
