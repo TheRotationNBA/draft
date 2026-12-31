@@ -23,6 +23,21 @@ btn(reload.nav,'End Credit Takes').click();await settle();assert(reload.launch.q
 btn(reload.nav,'Fan Arena').click();await settle();assert(!reload.launch.querySelector('.cinema-launch'));
 console.log('PASS all 35 searchable routes, saved favorites and recents after reload, empty query, and cinema-only Script Flip placement.');
 
+
+// Historical Redraft: full class selection by sport; later-round stars, saved state and fresh four-pick draft.
+const histStorage=new Map(),hf=fixture('Historical Redraft',true,histStorage);await settle();const hr=hf.root;
+const hselect=i=>hr.querySelectorAll('select')[i],setHist=(i,value)=>{let x=hselect(i);x.value=value;x.onchange()};
+assert.equal(hselect(1).options.length,42);setHist(0,'NFL');assert.equal(hselect(1).options.length,46);setHist(1,'2000');
+assert(hr.textContent.includes('NFL 2000'));btn(hr,'Start redraft').click();
+const hsearch=hr.querySelectorAll('input').find(x=>x.type==='search');hsearch.value='Tom Brady';hsearch.oninput();assert(hr.textContent.includes('Originally #199'));btn(hr,'Draft').click();
+let hstate=JSON.parse(histStorage.get('scopePlaybookV1')).redraft;assert.deepEqual(hstate.selected,['Tom Brady']);assert.equal(hstate.cpu.length,1);assert.notEqual(hstate.cpu[0],'Tom Brady');
+const resume=fixture('Historical Redraft',true,histStorage);await settle();assert(resume.root.textContent.includes('Tom Brady'));assert(resume.root.textContent.includes('Original #199'));
+btn(hr,'New redraft').click();setHist(0,'NBA');setHist(1,'1984');btn(hr,'Start redraft').click();
+let hs=hr.querySelectorAll('input').find(x=>x.type==='search');hs.value='Michael Jordan';hs.oninput();assert(hr.textContent.includes('Originally #3'));btn(hr,'Draft').click();for(let i=0;i<3;i++)btn(hr,'Draft').click();
+hstate=JSON.parse(histStorage.get('scopePlaybookV1')).redraft;assert.equal(hstate.selected.length,4);assert.equal(new Set([...hstate.selected,...hstate.cpu]).size,8);assert(btn(hr,'Share results graphic'));assert(!btn(hr,'Draft'));
+const savedLegacy=fixture('Historical Redraft',false,new Map([['scopePlaybookV1',JSON.stringify({redraft:{sport:'NFL',year:2017,selected:['Chris Godwin'],cpu:['Patrick Mahomes']}})]]));await settle();assert(savedLegacy.root.textContent.includes('Chris Godwin'));assert(savedLegacy.root.textContent.includes('Original #84'));assert(!savedLegacy.root.textContent.includes('could not be matched'));
+console.log('PASS historical 42 NBA + 46 NFL classes, 5,230 source records, player search, Brady #199, Jordan #3, four picks and CPU, legacy save and Godwin #84 correction.');
+
 // Dream Cast: a new audition board on every entry/reload, genre and shuffle, with stable selections and budget.
 const castStorage=new Map(),castFixture=fixture('Build Your Dream Cast',true,castStorage);
 await settle();const croot=castFixture.root;

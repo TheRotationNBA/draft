@@ -76,6 +76,35 @@ def test(browser, root, width):
     assert lead.input_value()==''
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     assert not errors, errors
+    # Historical Redraft: both year dropdowns, late-round star, persisted draft.
+    page.goto(root+'playbook.html?view=Historical%20Redraft')
+    sport=page.locator('#workspace select').nth(0)
+    year=page.locator('#workspace select').nth(1)
+    year.wait_for()
+    assert year.locator('option').count()==42
+    sport.select_option('NFL')
+    assert year.locator('option').count()==46
+    year.select_option('2000')
+    page.get_by_role('button',name='Start redraft',exact=True).click()
+    page.get_by_role('searchbox',name='Find a historical player').fill('Tom Brady')
+    row=page.locator('#workspace .listrow').filter(has_text='Tom Brady')
+    assert row.count()==1 and 'Originally #199' in row.inner_text()
+    row.get_by_role('button',name='Draft',exact=True).click()
+    assert page.get_by_text('#1 · Tom Brady',exact=True).is_visible()
+    page.reload()
+    assert page.get_by_text('#1 · Tom Brady',exact=True).is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    page.get_by_role('button',name='New redraft',exact=True).click()
+    sport.select_option('NBA')
+    year.select_option('1984')
+    page.get_by_role('button',name='Start redraft',exact=True).click()
+    page.get_by_role('searchbox',name='Find a historical player').fill('Michael Jordan')
+    row=page.locator('#workspace .listrow').filter(has_text='Michael Jordan')
+    assert row.count()==1 and 'Originally #3' in row.inner_text()
+    row.get_by_role('button',name='Draft',exact=True).click()
+    assert page.get_by_text('#1 · Michael Jordan',exact=True).is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    assert not errors, errors
     page.close()
     print('PASS discovery, all 35 links, search, favorites persistence, recents, mobile artwork, cinema placement:',width)
 

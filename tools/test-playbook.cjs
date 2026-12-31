@@ -6,7 +6,14 @@ for(let sport of ['NBA','NFL'])for(let team of Object.keys(D[sport].teams)){fran
 }
 for(let sp of ['NBA','NFL']){let a=[];for(let [p,n] of Object.entries(C.roles[sp]))a.push(...C.legends[sp].filter(x=>x[1]===p).sort((a,b)=>a[2]-b[2]).slice(0,n));assert(C.lineup(sp,a,15).complete);assert.throws(()=>C.lineup(sp,[a[0],a[0]],15));assert(C.lineup(sp,a,15).cost<=15)}
 let bracket=C.bracket(['A','B','C','D','E','F','G','H'],'test');while(!bracket.done)C.bracketPick(bracket,0);assert.equal(bracket.champion,'A');assert.equal(bracket.history.length,7);
-assert.equal(D.movies.length,203);assert.equal(C.historical.length,7);for(let a of C.historical){assert.equal(a.players.length,new Set(a.players.map(x=>x[0])).size);assert(a.source.startsWith('https://'))}
+assert.equal(D.movies.length,203);assert.equal(C.historical.length,88);assert.equal(C.historical.reduce((n,a)=>n+a.players.length,0),5230);
+for(const [sport,first,count] of [['NBA',1984,42],['NFL',1980,46]]){
+ const classes=C.historical.filter(x=>x.sport===sport).sort((a,b)=>a.year-b.year);assert.equal(classes.length,count);assert.deepEqual(classes.map(c=>c.year),Array.from({length:count},(_,i)=>first+i));
+ for(const a of classes){assert(a.players.length>=54&&a.players.length<=62);assert.equal(a.players.length,new Set(a.players.map(x=>x[0])).size);assert.equal(a.players.length,new Set(a.players.map(x=>x[1])).size);assert(a.source.startsWith('https://')&&a.dataSource.startsWith('https://'));assert.equal(a.players[0][0],1);for(const p of a.players){assert(Number.isInteger(p[0])&&p[0]>0&&p[1]&&p[4]&&Number.isInteger(p[3])&&p[3]>=50&&p[3]<=100)}}
+}
+const histPlayer=(sport,year,name)=>C.historical.find(x=>x.sport===sport&&x.year===year).players.find(x=>x[1]===name);
+assert.equal(histPlayer('NBA',1984,'Michael Jordan')[0],3);assert.equal(histPlayer('NBA',1996,'Kobe Bryant')[0],13);assert.equal(histPlayer('NBA',2025,'Cooper Flagg')[0],1);assert.equal(histPlayer('NFL',1989,'Troy Aikman')[0],1);assert.equal(histPlayer('NFL',2000,'Tom Brady')[0],199);assert.equal(histPlayer('NFL',2017,'Chris Godwin')[0],84);assert.equal(histPlayer('NFL',2025,'Cam Ward')[0],1);
+
 console.log('PASS:',franchises,'real-roster franchises,',seasons,'modeled seasons,',validTrades,'valid trades,',validDrafts,'rookie drafts; cap checks, repeat prevention, deterministic outcomes, lineups, bracket, historical source links, 203 reused scene clues.');
 
 // Decision preview and five-season comparison never mutate persisted saves.
