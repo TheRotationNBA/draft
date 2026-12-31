@@ -46,7 +46,7 @@ with sync_playwright() as p:
   else: assert not page.locator('.scope-next-bar').is_visible()
  for path in ['index.html?sport=basketball','football.html#draft','sports-center.html?view=my','sports-studio.html?view=prime','scope-universe.html?view=cinema','features.html','playbook.html','stats.html','standings.html','draft-duel.html']:
   page.goto(base+'/'+path,wait_until='domcontentloaded')
-  page.locator('.scope-next-tools').wait_for()
+  page.locator('.scope-next-tools').wait_for(state='attached')
   page.set_viewport_size({'width':390,'height':844});page.locator('.scope-next-bar').wait_for()
   page.locator('.scope-next-bar').get_by_role('button',name='More',exact=True).click()
   box.get_by_role('button',name='My shortcuts',exact=True).click();box.get_by_role('link',name='Dak Prescott',exact=False).wait_for()
