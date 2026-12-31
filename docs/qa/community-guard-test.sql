@@ -50,8 +50,8 @@ begin
    third_id:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');
    second_hash:=encode(sha256(convert_to('fan-card:'||second_id,'UTF8')),'hex');
    raw_payload:=jsonb_build_object('kind','Draft','items',jsonb_build_array(jsonb_build_array(
-      (select min(item) from rotation_contests.grade_names where sport=league_id and kind='team'),'1',
-      (select min(item) from rotation_contests.grade_names where sport=league_id and kind='draft'))));
+      (select min(gn.item) from rotation_contests.grade_names gn where gn.sport=league_id and gn.kind='team'),'1',
+      (select min(gn.item) from rotation_contests.grade_names gn where gn.sport=league_id and gn.kind='draft'))));
    execute format('set local role %I',role_name);
    result:=public.scope_fans(token,league_id,'grade','{"id":"not-a-uuid","mark":"5"}');
    if result->>'error' is distinct from 'Invalid card ID.' then raise exception 'malformed card id not handled';end if;
