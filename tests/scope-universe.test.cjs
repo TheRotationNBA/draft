@@ -13,3 +13,20 @@ test('fictional draft board deterministic, position coverage and budget enforced
   const base=C.season(l,[40,25,20,15],'fixture',1),withDraft=C.season(l,[40,25,20,15],'fixture',1,0,picks);assert.ok(withDraft.wins>=base.wins);assert.equal(withDraft.draft.coverage,rules.slots);
  }
 });
+
+test('retained draft prospects develop across seasons without changing earlier results',()=>{
+ for(const sport of ['NBA','NFL']){
+  const seed='development-fixture',position=C.draftRules[sport].positions[0],id=position+'-1',original=C.draftBoard(sport,seed,1).find(x=>x.id===id);
+  const noDraft=C.season(sport,[40,25,20,15],seed,1),one=C.season(sport,[40,25,20,15],seed,1,0,[id]),old=JSON.stringify(one);
+  assert.deepEqual(C.season(sport,[40,25,20,15],seed,1,0,[],[]),noDraft);
+  assert.deepEqual(C.developmentRoster(sport,seed,1,[one]),[]);
+  const roster=C.developmentRoster(sport,seed,2,[one]);assert.equal(roster.length,1);
+  assert.equal(roster[0].id,'1:'+id);assert.equal(roster[0].age,original.age+1);assert.equal(roster[0].seasonsRemaining,3);assert.ok(roster[0].rating>=original.rating&&roster[0].rating<=original.potential);
+  const base=C.season(sport,[40,25,20,15],seed,2,one.prospects),two=C.season(sport,[40,25,20,15],seed,2,one.prospects,[],[one]);
+  assert.ok(two.wins>=base.wins);assert.equal(two.development.count,1);assert.equal(JSON.stringify(one),old);
+  assert.equal(C.developmentRoster(sport,seed,4,[one,two]).length,1);assert.equal(C.developmentRoster(sport,seed,5,[one,two]).length,0);
+  assert.deepEqual(C.developmentRoster(sport,seed,2,[{year:1,draft:{ids:['invalid']}}]),[]);
+  const another=C.season(sport,[40,25,20,15],seed,2,0,[id],[one]);
+  assert.equal(new Set(C.developmentRoster(sport,seed,3,[one,another]).map(x=>x.id)).size,2);
+ }
+});

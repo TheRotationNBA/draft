@@ -43,13 +43,41 @@ function draftGrade(league,seed,year,ids){
  const bonus=rows.length?Math.min(.13,(rating/100)*.095*(coverage/rules.slots)+.035*(rows.length/rules.slots)):0;
  return {ids:ids.slice(),cost,coverage,rating,bonus};
 }
-function season(team,values,seed,number,prev=0,picks=[]){
+// Fictional prospects carry forward for three additional seasons. Derive from saved draft history so older saves remain compatible.
+function developmentRoster(league,seed,year,history=[]){
+ const rules=draftRules[league];if(!rules||!Number.isInteger(year)||year<1||year>11||!Array.isArray(history))throw Error('Invalid development season.');
+ const byYear=new Map();for(const row of history){if(row&&Number.isInteger(row.year)&&row.year>=1&&row.year<year&&!byYear.has(row.year))byYear.set(row.year,row)}
+ const players=[];
+ for(let drafted=Math.max(1,year-3);drafted<year;drafted++){
+  const row=byYear.get(drafted);if(!Array.isArray(row?.draft?.ids))continue;
+  let grade;try{grade=draftGrade(league,seed,drafted,row.draft.ids)}catch{continue}
+  const board=draftBoard(league,seed,drafted);
+  for(const id of grade.ids){
+   const base=board.find(p=>p.id===id);let rating=base.rating;
+   for(let y=drafted;y<year;y++){
+    const allocation=byYear.get(y)?.allocation;
+    let coach=0,scout=0;try{[,coach,scout]=allocations(allocation)}catch{}
+    rating=Math.min(base.potential,rating+Math.floor((coach*.10+scout*.06)+(hash(seed+':development:'+drafted+':'+id+':'+y)%3)));
+   }
+   players.push({id:drafted+':'+id,prospectId:id,position:base.position,drafted,rating,potential:base.potential,age:base.age+year-drafted,seasonsRemaining:4-(year-drafted)});
+  }
+ }
+ return players.sort((a,b)=>b.rating-a.rating||a.drafted-b.drafted||a.id.localeCompare(b.id));
+}
+function developmentGrade(league,seed,year,history=[]){
+ const players=developmentRoster(league,seed,year,history),rules=draftRules[league],best=[];
+ for(const position of rules.positions){const p=players.find(x=>x.position===position);if(p)best.push(p)}
+ const rating=best.length?Math.round(best.reduce((s,p)=>s+p.rating,0)/best.length):0;
+ const bonus=best.length?Math.min(.075,.075*(rating/100)*(best.length/rules.positions.length)):0;
+ return {count:players.length,coverage:best.length,rating,bonus};
+}
+function season(team,values,seed,number,prev=0,picks=[],history=[]){
  const [roster,coach,scout,fan]=allocations(values);if(!['NBA','NFL'].includes(team)||!Number.isInteger(number)||number<1||number>10)throw Error('Invalid franchise season.');
- const draft=draftGrade(team,seed,number,picks);
+ const draft=draftGrade(team,seed,number,picks),development=developmentGrade(team,seed,number,history);
  const games=team==='NBA'?82:17,random=(hash(seed+':'+number)%1000)/1000-.5;
- const quality=bounded(.27+roster*.006+coach*.0035+scout*.0025+Math.min(8,prev)*.013+random*.14+draft.bonus,.12,.85);
+ const quality=bounded(.27+roster*.006+coach*.0035+scout*.0025+Math.min(8,prev)*.013+random*.14+draft.bonus+development.bonus,.12,.85);
  const wins=bounded(Math.round(games*quality),0,games),support=bounded(Math.round(20+fan*.9+quality*30),0,100);
- return {year:number,wins,losses:games-wins,support,prospects:Math.min(8,Math.floor(scout/9)),credits:Math.round(35+support*.5+quality*30),allocation:values.slice(),...(picks.length?{draft:{ids:draft.ids,cost:draft.cost,rating:draft.rating,coverage:draft.coverage}}:{})};
+ return {year:number,wins,losses:games-wins,support,prospects:Math.min(8,Math.floor(scout/9)),credits:Math.round(35+support*.5+quality*30),allocation:values.slice(),...(development.count?{development:{count:development.count,coverage:development.coverage,rating:development.rating}}:{}),...(picks.length?{draft:{ids:draft.ids,cost:draft.cost,rating:draft.rating,coverage:draft.coverage}}:{})};
 }
 function film(values,seed,number){
  const [production,cast,marketing,development]=allocations(values);
@@ -59,5 +87,5 @@ function film(values,seed,number){
  const revenue=Math.round(30+quality*.70+appeal*.95);
  return {quality,appeal,revenue,profit:revenue-100};
 }
-return{day,hash,index,shuffle,winner,runner,daily,result,streak,cleanName,allocations,draftRules,draftBoard,draftGrade,season,film}
+return{day,hash,index,shuffle,winner,runner,daily,result,streak,cleanName,allocations,draftRules,draftBoard,draftGrade,developmentRoster,developmentGrade,season,film}
 });
