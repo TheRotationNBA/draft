@@ -35,7 +35,7 @@ try:
             img=card.locator('img')
             expect(img).to_be_visible()
             page.wait_for_function("document.querySelector('#castleSpotlight img').complete && document.querySelector('#castleSpotlight img').naturalWidth===464")
-            assert img.bounding_box()['width']>=100 and img.bounding_box()['height']>=130
+            assert img.bounding_box()['width']>=180 and img.bounding_box()['height']>=235
             expect(card).to_contain_text('Petsbikes / Wikimedia Commons')
             expect(card).to_contain_text('cropped by Wcamp9')
             expect(card.get_by_role('link',name='CC BY-SA 4.0')).to_have_attribute('href','https://creativecommons.org/licenses/by-sa/4.0/')
