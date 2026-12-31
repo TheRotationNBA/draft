@@ -35,7 +35,7 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
  for(const input of [
   'https://third-party.test/draft/football.html','https://example.test/another/index.html',
   base+'admin.html',base+'control.js',base+'rest/v1/rpc/scope_club',
-  base+'football.html?secret=abc',base+'sports-center.html?view=my&token=abc',
+  base+'football.html?secret=abc',base+'index.html?account=actual-id',base+'index.html?account=manage&secret=fixture',base+'sports-center.html?view=my&token=abc',
   base+'fantasy.js?actor=abc',base+'scope-wire.json',base+'assets/secret.txt'
  ])assert.equal(policy(input),null,input);
  for(const request of [
@@ -44,6 +44,7 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
   new Request(base+'football.html',{headers:{apikey:'fixture'}}),
   new Request(base+'football.html',{headers:{range:'bytes=0-50'}})
  ])assert.equal(policy(request.url,request),null);
+ assert.equal(policy(base+'index.html?account=manage').key,base);
  assert.equal(policy(base+'index.html?sport=basketball&fantasy=1').key,base);
  assert.equal(policy(base+'football.html?quotes=Movies&movies=1').key,base+'football.html');
  assert.equal(policy(base+'sports-center.html?view=my&league=NBA').kind,'document');
@@ -116,4 +117,15 @@ test('activation removes only the legacy cache; notifications open only the safe
  await pending;
  assert.equal(closed,1);
  assert.deepEqual(a.received,[base+'sports-center.html?view=my&league=NFL']);
+});
+
+test('denied or unavailable cache storage cannot break ordinary online navigation',async()=>{
+ const a=setup(),request=new Request(base+'football.html'),rule=a.policy(request.url,request);
+ a.context.caches.open=async()=>{throw Error('storage denied')};
+ a.context.fetch=async()=>response('online anyway');
+ assert.equal(await (await a.networkFirst(request,rule)).text(),'online anyway');
+ a.context.caches.open=async()=>({match:async()=>{throw Error('cache unavailable')},put:async()=>{throw Error('quota')}});
+ assert.equal(await (await a.networkFirst(request,rule)).text(),'online anyway');
+ a.context.fetch=async()=>{throw Error('offline')};
+ assert.equal((await a.networkFirst(request,rule)).type,'error');
 });

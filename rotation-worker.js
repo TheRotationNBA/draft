@@ -19,7 +19,11 @@ function policy(input,request){
  const path=url.pathname.slice(home.pathname.length);
  const safe=allowed=>[...url.searchParams].every(([name,value])=>allowed.has(name)&&value.length<=128&&/^[a-zA-Z0-9 ._+:-]*$/.test(value));
  if(documents.has(path)){
-  if(!safe(navigationParams))return null;
+  // The public static NBA account-management shell contains no account data.
+  // Only this exact UI route is accepted; reject arbitrary account values.
+  if(url.searchParams.has('account')){
+   if(!['','index.html'].includes(path)||url.search!=='?account=manage')return null;
+  }else if(!safe(navigationParams))return null;
   return {kind:'document',key:new URL(path==='index.html'?'':path,home).href,cache:shellCache};
  }
  if(snapshots.has(path)){
@@ -55,19 +59,25 @@ async function remember(cache,rule,response){
   }
  }catch{}
 }
-async function networkFirst(request,rule){
- const cache=await caches.open(rule.cache);
+async function cacheMatch(cache,key){
+ try{return await cache.match(key)}catch{return undefined}
+}
+async function networkFirst(request,rule,keepAlive){
+ let cache;try{cache=await caches.open(rule.cache)}catch{return fetch(request)}
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),6500);
  try{
   // Documents and dated snapshots are always revalidated; versioned static
   // resources retain normal HTTP caching behavior.
   const response=await fetch(request,{cache:rule.kind==='asset'?'default':'no-cache',signal:controller.signal});
-  if(isCacheable(response,rule))await remember(cache,rule,response);
-  else if(response.status>=500||response.status===408||response.status===429)return (await cache.match(rule.key))||response;
+  if(isCacheable(response,rule)){
+   const saved=remember(cache,rule,response);
+   if(keepAlive){try{keepAlive(saved)}catch{await saved}}else await saved;
+  }
+  else if(response.status>=500||response.status===408||response.status===429)return (await cacheMatch(cache,rule.key))||response;
   // Do not mask redirects, removed files, 401/403 or other client errors.
   return response;
- }catch{return (await cache.match(rule.key))||Response.error()}
+ }catch{return (await cacheMatch(cache,rule.key))||Response.error()}
  finally{clearTimeout(timer)}
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -87,7 +97,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
  const rule=policy(event.request.url,event.request);
- if(rule)event.respondWith(networkFirst(event.request,rule));
+ if(rule)event.respondWith(networkFirst(event.request,rule,p=>event.waitUntil(p)));
 });
 async function warmPublic(source,urls){
  // A same-origin tab can request storage of the resources it already loaded.
@@ -100,7 +110,7 @@ async function warmPublic(source,urls){
  const unique=[...new Map(rules.map(rule=>[rule.key,rule])).values()];
  for(let i=0;i<unique.length;i+=4)await Promise.allSettled(unique.slice(i,i+4).map(async rule=>{
   const cache=await caches.open(rule.cache);
-  if(await cache.match(rule.key))return;
+  if(await cacheMatch(cache,rule.key))return;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
   try{
    const response=await fetch(new Request(rule.key,{cache:rule.kind==='asset'?'force-cache':'no-cache',credentials:'same-origin',signal:controller.signal}));

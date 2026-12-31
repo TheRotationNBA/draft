@@ -18,19 +18,29 @@
  signal();
  window.addEventListener('online',signal);
  window.addEventListener('offline',signal);
- async function prepare(){
-  if(!navigator.onLine)return;
+ let warmed=null;
+ function warm(worker){
+  if(!worker||worker===warmed||!navigator.onLine)return;
   try{
-   await navigator.serviceWorker.register('./rotation-worker.js');
-   const registration=await navigator.serviceWorker.ready;
    const loaded=[...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].map(el=>el.src||el.href);
    const visible=[...document.images].filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.currentSrc||img.src);
    const local=[...new Set([...loaded,...visible])].filter(value=>{
     try{return new URL(value,location.href).origin===location.origin}catch{return false}
    }).slice(0,70);
-   registration.active?.postMessage({kind:'scope-warm-public',urls:local});
+   worker.postMessage({kind:'scope-warm-public',urls:local});warmed=worker;
+  }catch{}
+ }
+ async function prepare(){
+  if(!navigator.onLine)return;
+  try{
+   await navigator.serviceWorker.register('./rotation-worker.js');
+   const registration=await navigator.serviceWorker.ready;
+   warm(registration.active);
   }catch{} // Older browsers or denied storage continue to run online.
  }
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(document.readyState==='complete')warm(navigator.serviceWorker.controller);
+ });
  if(document.readyState==='complete')prepare();
  else window.addEventListener('load',prepare,{once:true});
 })();

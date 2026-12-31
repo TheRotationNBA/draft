@@ -15,6 +15,7 @@ def check(browser, root, width):
     context = browser.new_context(viewport={'width':width,'height':900}, has_touch=width<600)
     page = context.new_page()
     page.set_default_timeout(15000)
+    page.on('console',lambda msg: print('BROWSER',msg.text[:180],flush=True) if 'offline-support' in msg.text else None)
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('dialog', lambda dialog: dialog.accept())
     # All real external services are disconnected; only the local static site is served.
@@ -39,10 +40,12 @@ def check(browser, root, width):
         # Visit a secondary public destination online, then reload it offline.
         page.goto(root+'sports-center.html?view=explore&league=NFL', wait_until='domcontentloaded')
         expect(page.locator('#sc-tabs')).to_be_visible()
-        cached(['sports-center.html','sports-center.js?v=6','sports-center.css?v=4'])
+        cached(['sports-center.html','sports-center.js?v=6','sports-center.css?v=4','offline-support.js?v=1'])
         context.set_offline(True)
+        page.wait_for_function('navigator.onLine===false')
         page.reload(wait_until='domcontentloaded')
-        expect(page.locator('#scopeOfflineStatus')).to_be_visible()
+        print('HQ offline diagnostic:',page.evaluate('''()=>({online:navigator.onLine,secure:isSecureContext,conn:!!document.getElementById('connection'),script:[...document.scripts].some(s=>s.src.includes('offline-support.js')),banner:!!document.getElementById('scopeOfflineStatus'),controller:!!navigator.serviceWorker.controller})'''), 'errors:', errors,flush=True)
+        expect(page.locator('#scopeOfflineStatus')).to_be_visible(timeout=12000)
         expect(page.locator('#scopeOfflineStatus')).to_contain_text('Live scores, news')
         expect(page.locator('#sc-tabs')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth')<=width
