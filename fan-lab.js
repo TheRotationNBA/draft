@@ -10,7 +10,7 @@ const E=(tag,txt='',cls='')=>{const x=document.createElement(tag);if(txt!==''&&t
 const fmt=v=>v==null?'Not available':Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 const B=(t,fn)=>{let b=E('button',t);b.type='button';b.onclick=fn;return b};
 const tab=(id,on,fn)=>{let b=$('#'+id);b.setAttribute('aria-pressed',String(on));b.onclick=fn};
-function select(label,options,value,fn){const s=E('select');for(const [v,t] of options)s.append(new Option(t,v));s.value=value;s.onchange=()=>fn(s.value);return add(E('label',label,'fl-control'),s)}
+function select(label,options,value,fn){const s=E('select');s.setAttribute('aria-label',label);for(const [v,t] of options)s.append(new Option(t,v));s.value=value;s.onchange=()=>fn(s.value);return add(E('label',label,'fl-control'),s)}
 function setView(v,l){view=v;league=l;let p=new URLSearchParams({view,league});history.replaceState(null,'','?'+p);render()}
 function profile(p){let pic=E('img');pic.src=S.headshot(league,p.id);pic.alt='';pic.loading='lazy';pic.onerror=()=>pic.remove();return add(E('div','','fl-person'),pic,add(E('div'),E('h3',p.name),P(p.position||'Position unavailable')))}
 function bar(label,value,max){let el=add(E('div','','fl-bar'),E('span',label+': '+fmt(value)));if(value!==null&&Number.isFinite(value)&&max>0){const fill=E('div','','fl-fill');fill.style.width=Math.min(100,Math.max(0,value/max*100))+'%';const track=add(E('div','','fl-track'),fill);track.setAttribute('aria-hidden','true');el.append(track)}return el}

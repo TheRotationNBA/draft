@@ -52,6 +52,8 @@ with sync_playwright() as p:
   page.goto(base+'/'+path,wait_until='domcontentloaded')
   page.locator('.scope-next-tools').wait_for(state='attached')
   page.set_viewport_size({'width':390,'height':844});page.locator('.scope-next-bar').wait_for()
+  popup=page.locator('#scopePopup[open] #scopeLater')
+  if popup.count():popup.click()
   page.locator('.scope-next-bar').get_by_role('button',name='More',exact=True).click()
   box.get_by_role('button',name='My shortcuts',exact=True).click();box.get_by_role('link',name='Dak Prescott',exact=False).wait_for()
   box.get_by_role('button',name='Close',exact=True).click()
