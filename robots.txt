@@ -1,0 +1,5 @@
+# This project is hosted at /draft/. Only an origin-root /robots.txt controls crawling.
+# Staff and private account views use their own noindex directives.
+User-agent: *
+Allow: /
+Sitemap: https://therotationnba.github.io/draft/sitemap.xml
