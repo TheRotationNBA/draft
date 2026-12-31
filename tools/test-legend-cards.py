@@ -35,6 +35,11 @@ def test(browser,base,width,sport):
         photo=panel.locator('.archivePhoto img')
         photo.evaluate('(e)=>e.decode()')
         assert photo.evaluate('(e)=>e.complete&&e.naturalWidth>0')
+        # Larger images are deliberate on both desktop and narrow phone viewports.
+        size=photo.evaluate('(e)=>({width:e.clientWidth,height:e.clientHeight})')
+        min_width=125 if mobile else 155
+        assert size['width']>=min_width and size['height']>=min_width*1.25,(sport,width,slug,size)
+        assert panel.locator('.archiveControls button').first.evaluate('(e)=>e.getBoundingClientRect().height')>=40
         assert panel.locator('.archivePhoto').get_attribute('href').startswith('https://commons.wikimedia.org/wiki/')
         assert panel.evaluate('(e)=>{const r=e.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&e.scrollWidth<=e.clientWidth+2}'),(width,sport,slug)
         next_button=panel.get_by_role('button',name='Next legend')
@@ -71,7 +76,7 @@ if __name__=='__main__':
     base=f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox'])
-        for width in (390,1440):
+        for width in (320,390,1440):
             for sport in ('NBA','NFL'):test(browser,base,width,sport)
         browser.close()
     server.shutdown()
