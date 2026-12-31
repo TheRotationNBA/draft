@@ -47,6 +47,35 @@ def test(browser, root, width):
     assert page.locator('.discover-result').count()>=2
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     assert not errors, errors
+    # Dream Cast reload, mobile select controls and genre filter.
+    page.goto(root+'playbook.html?view=Build%20Your%20Dream%20Cast')
+    lead=page.locator('#workspace select').nth(1)
+    lead.wait_for()
+    def candidates():
+        return lead.locator('option').evaluate_all('(opts)=>opts.map(o=>o.value).filter(Boolean)')
+    initial=candidates()
+    assert len(initial)==30 and len(set(initial))==30
+    assert page.locator('#workspace select').nth(0).locator('option').count()==23
+    assert page.get_by_text('534 performers',exact=True).is_visible()
+    page.reload()
+    lead.wait_for()
+    assert len(set(candidates())-set(initial))>=10
+    selected=candidates()[0]
+    lead.select_option(selected)
+    assert lead.input_value()==selected
+    assert selected not in page.locator('#workspace select').nth(2).locator('option').evaluate_all('(opts)=>opts.map(o=>o.value)')
+    page.get_by_role('button',name='Shuffle casting choices',exact=True).click()
+    assert lead.input_value()==selected
+    page.locator('#workspace select').nth(0).select_option('Horror')
+    assert lead.input_value()==selected
+    search=page.get_by_role('searchbox',name='Search all actors and actresses')
+    search.fill('Meryl Streep')
+    assert lead.input_value()==selected
+    assert page.locator('#workspace select').nth(2).locator('option').count() in (1,2)
+    page.get_by_role('button',name='Clear cast',exact=True).click()
+    assert lead.input_value()==''
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
+    assert not errors, errors
     page.close()
     print('PASS discovery, all 35 links, search, favorites persistence, recents, mobile artwork, cinema placement:',width)
 

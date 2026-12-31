@@ -22,6 +22,35 @@ query.onkeydown({key:'Escape'});assert(reload.discover.querySelector('#discoverR
 btn(reload.nav,'End Credit Takes').click();await settle();assert(reload.launch.querySelector('.cinema-launch').href.includes('movies=1&quotes=Movies'));
 btn(reload.nav,'Fan Arena').click();await settle();assert(!reload.launch.querySelector('.cinema-launch'));
 console.log('PASS all 35 searchable routes, saved favorites and recents after reload, empty query, and cinema-only Script Flip placement.');
+
+// Dream Cast: a new audition board on every entry/reload, genre and shuffle, with stable selections and budget.
+const castStorage=new Map(),castFixture=fixture('Build Your Dream Cast',true,castStorage);
+await settle();const croot=castFixture.root;
+const castSelects=()=>croot.querySelectorAll('select'),genreSelect=()=>castSelects()[0],roleSelect=i=>castSelects()[i+1],names=sel=>sel.options.slice(1).map(x=>x.value),boardNames=()=>names(roleSelect(0)),choose=(i,name)=>{const sel=roleSelect(i);sel.value=name;sel.onchange()};
+assert.equal(genreSelect().options.length,23);assert(croot.textContent.includes('534 performers'));
+let board=boardNames();assert.equal(board.length,30);assert.equal(new Set(board).size,30);
+assert(roleSelect(0).options.filter(x=>/ · \$[123]$/.test(x.textContent)).length>=4);
+btn(croot,'Shuffle casting choices').click();let shuffled=boardNames();assert.equal(shuffled.length,30);assert(shuffled.filter(x=>!board.includes(x)).length>=10);
+const again=fixture('Build Your Dream Cast',true,castStorage);await settle();
+let reloaded=names(again.root.querySelectorAll('select')[1]);assert.equal(reloaded.length,30);assert(reloaded.filter(x=>!shuffled.includes(x)).length>=10);
+let genres=genreSelect().options.map(x=>x.value);
+for(const g of genres){let el=genreSelect();el.value=g;el.onchange();let ns=boardNames();assert.equal(ns.length,30,g);assert.equal(new Set(ns).size,30,g);assert(roleSelect(0).options.filter(x=>/ · \$[123]$/.test(x.textContent)).length>=4,g+' affordability')}
+let cheap=roleSelect(0).options.filter(x=>/ · \$[123]$/.test(x.textContent)).slice(0,4).map(x=>x.value);
+choose(0,cheap[0]);assert.equal(roleSelect(0).value,cheap[0]);assert(!names(roleSelect(1)).includes(cheap[0]));
+btn(croot,'Shuffle casting choices').click();assert.equal(roleSelect(0).value,cheap[0]);
+let el=genreSelect();el.value='Mystery';el.onchange();assert.equal(roleSelect(0).value,cheap[0]);
+let search=croot.querySelectorAll('input').find(x=>x.type==='search');search.value='Meryl Streep';search.oninput();assert(names(roleSelect(1)).includes('Meryl Streep'));assert.equal(roleSelect(0).value,cheap[0]);
+search.value='not an actual name';search.oninput();assert(croot.textContent.includes('0 matching performers'));assert.equal(roleSelect(0).value,cheap[0]);
+btn(croot,'Clear cast').click();assert.equal(roleSelect(0).value,'');
+search=croot.querySelectorAll('input').find(x=>x.type==='search');search.value='';search.oninput();
+let low=roleSelect(0).options.filter(x=>/ · \$[123]$/.test(x.textContent)).slice(0,4).map(x=>x.value);
+for(let i=0;i<4;i++)choose(i,low[i]);assert(croot.textContent.includes('Roles filled4/4'));assert(btn(croot,'Share results graphic'));assert.equal(new Set([0,1,2,3].map(i=>roleSelect(i).value)).size,4);
+btn(croot,'Clear cast').click();
+for(let i=0;i<3;i++){search=croot.querySelectorAll('input').find(x=>x.type==='search');search.value=['Denzel Washington','Meryl Streep','Tom Hanks'][i];search.oninput();choose(i,['Denzel Washington','Meryl Streep','Tom Hanks'][i])}
+assert(croot.textContent.includes('Credits left$0'));search=croot.querySelectorAll('input').find(x=>x.type==='search');search.value='Viola Davis';search.oninput();choose(3,'Viola Davis');assert(croot.textContent.includes('Cast budget exceeded.'));assert.equal(roleSelect(3).value,'');
+btn(castFixture.nav,'Front Office').click();await settle();btn(castFixture.nav,'End Credit Takes').click();await settle();btn(castFixture.launch,'Build Your Dream Cast').click();await settle();assert(croot.textContent.includes('534 performers'));assert.equal(roleSelect(0).value,'Denzel Washington');
+console.log('PASS Dream Cast 534 performers, 23 genres, rotating boards, reload/search, stable choices, duplicate prevention, budget and game completion.');
+
 for(const sport of ['NBA','NFL']){
  const team=sport==='NBA'?'SAS':'NE',s=C.start(data,sport,team),storage=new Map([['scopePlaybookV1',JSON.stringify({takeover:s})]]);
  const f=fixture('Franchise Takeover',true,storage);await settle();
