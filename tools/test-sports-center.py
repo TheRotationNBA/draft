@@ -9,6 +9,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
 locker={}
 award_vote=None
+alert_headlines=[]
 def feed(route):
     global award_vote
     url=route.request.url
@@ -39,7 +40,7 @@ def feed(route):
         current=locker.get(data['access_key'])
         obj=bool(current and current['rev']==data['expected'])
         if obj: del locker[data['access_key']]
-    elif 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}]
+    elif 'scope_news' in url: obj=[{'league':'nba','title':'Spurs report: team news','posted':'2026-12-28T10:00:00Z','link':'https://news.google.com/rss/articles/test','publisher':'Fixture'}, *alert_headlines]
     elif 'scope_home' in url:
         assert route.request.post_data_json.get('secret')=='a'*64
         obj={'teams':[{'sport':'NBA','title':'Fixture Fantasy League','name':'Fixture GM','stage':'season','period':4,'lock':'2026-12-30T23:00:00Z','offers':2,'activity':[]}]}
@@ -119,6 +120,10 @@ with sync_playwright() as p:
         constructor(title, options) { window.__lastTestNotification={title,options}; }
       }
       Object.defineProperty(window,'Notification',{configurable:true,value:TestNotification});
+      window.__testNotifications=[];
+      const reg={active:true,async showNotification(title,options){window.__testNotifications.push({title,options});}};
+      Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:{getRegistration:async()=>reg,ready:Promise.resolve(reg)}});
+
     })()""")
     visit('sports-center.html?view=my&league=NBA')
     page.get_by_text('San Antonio Spurs',exact=True).wait_for()
@@ -140,8 +145,22 @@ with sync_playwright() as p:
     assert notification_buttons.inner_text()=='Enable browser alerts', notification_buttons.inner_text()
     page.get_by_role('button',name='Enable browser alerts').click(timeout=5000)
     page.get_by_role('button',name='Disable browser alerts').wait_for(timeout=5000)
+    assert page.evaluate('window.__testNotifications.length')==0
+    alert_headlines.append({'league':'nba','title':'Spurs injury report: new fixture','posted':'2026-12-30T14:00:00Z','link':'https://news.google.com/rss/articles/fixture2','publisher':'Fixture'})
+    page.get_by_role('button',name='Refresh alerts').click()
+    page.get_by_text('Spurs injury report: new fixture',exact=True).wait_for()
+    page.wait_for_function('window.__testNotifications.length===1')
+    assert page.evaluate('window.__testNotifications[0].options.data.kind')=='scope-sports-alert'
+    page.get_by_role('button',name='Refresh alerts').click()
+    page.get_by_role('button',name='Refresh alerts').wait_for()
+    page.wait_for_function("!Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Refresh alerts').disabled")
+    assert page.evaluate('window.__testNotifications.length')==1
     page.get_by_role('button',name='Disable browser alerts').click()
     page.get_by_role('button',name='Enable browser alerts').wait_for(timeout=5000)
+    alert_headlines.append({'league':'nba','title':'Spurs signing report: another fixture','posted':'2026-12-30T15:00:00Z','link':'https://news.google.com/rss/articles/fixture3','publisher':'Fixture'})
+    page.get_by_role('button',name='Refresh alerts').click()
+    page.get_by_text('Spurs signing report: another fixture',exact=True).wait_for()
+    assert page.evaluate('window.__testNotifications.length')==1
     visit('sports-center.html?view=compare&league=NBA&team=SAS')
     page.get_by_role('combobox',name='Second team',exact=True).select_option('BOS')
     page.locator('.sc-compare-row').first.wait_for()

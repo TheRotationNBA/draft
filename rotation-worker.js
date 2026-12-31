@@ -30,3 +30,18 @@ self.addEventListener('fetch',event=>{
   finally{clearTimeout(timer)}
  })())
 })
+
+// A sports alert never opens an arbitrary feed URL. Return to the user's own dashboard.
+self.addEventListener('notificationclick',event=>{
+ const data=event.notification.data;
+ if(data?.kind!=='scope-sports-alert'||!['NBA','NFL'].includes(data.league))return;
+ event.notification.close();
+ const target=new URL('sports-center.html',home);
+ target.search=new URLSearchParams({view:'my',league:data.league}).toString();
+ event.waitUntil((async()=>{
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const existing=windows.find(c=>c.url===target.href);
+  if(existing){await existing.focus();return}
+  await self.clients.openWindow(target.href);
+ })());
+});
