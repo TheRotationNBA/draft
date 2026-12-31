@@ -22,7 +22,7 @@ function setup(){
    async addAll(inputs){for(const input of inputs)store.set(asKey(input),await context.fetch(input))}
   };
  };
- const context=vm.createContext({URL,URLSearchParams,Request,Response,AbortController,setTimeout,clearTimeout,Map,Set,
+ const context=vm.createContext({URL,URLSearchParams,Request,Response,Headers,AbortController,setTimeout,clearTimeout,Map,Set,
   self:{registration:{scope:base},addEventListener:(name,fn)=>events[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{},matchAll:async()=>[],openWindow:async url=>received.push(url)}},
   caches:{open:async name=>cacheFor(name),delete:async name=>stores.delete(name)},
   fetch:async input=>response('fixture',asKey(input).endsWith('.js')?'text/javascript':'text/html')
@@ -128,4 +128,14 @@ test('denied or unavailable cache storage cannot break ordinary online navigatio
  assert.equal(await (await a.networkFirst(request,rule)).text(),'online anyway');
  a.context.fetch=async()=>{throw Error('offline')};
  assert.equal((await a.networkFirst(request,rule)).type,'error');
+});
+
+test('only a delivered cached document is marked as offline; the stored original is unchanged',async()=>{
+ const a=setup(),r=new Request(base+'football.html'),rule=a.policy(r.url,r);
+ a.context.fetch=async()=>response('<!doctype html><html lang="en"><body>public</body></html>');
+ assert.doesNotMatch(await (await a.networkFirst(r,rule)).text(), /data-scope-cached/);
+ a.context.fetch=async()=>response('unavailable','text/html',503);
+ const offline=await a.networkFirst(r,rule);
+ assert.match(await offline.text(), /<html data-scope-cached="true" lang="en">/);
+ assert.doesNotMatch(await (await a.cacheFor(a.shellCache).match(rule.key)).text(),/data-scope-cached/);
 });

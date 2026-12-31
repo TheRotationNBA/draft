@@ -6,6 +6,12 @@ from playwright.sync_api import sync_playwright, expect
 
 
 class Quiet(SimpleHTTPRequestHandler):
+    unavailable=False
+    def do_GET(self):
+        if self.unavailable:
+            self.send_error(503,'Simulated public origin unavailable')
+            return
+        super().do_GET()
     def log_message(self, *_):
         pass
 
@@ -41,11 +47,13 @@ def check(browser, root, width):
         page.goto(root+'sports-center.html?view=explore&league=NFL', wait_until='domcontentloaded')
         expect(page.locator('#sc-tabs')).to_be_visible()
         cached(['sports-center.html','sports-center.js?v=6','sports-center.css?v=4','offline-support.js?v=1'])
+        Quiet.unavailable=True
         context.set_offline(True)
         page.wait_for_function('navigator.onLine===false')
         page.reload(wait_until='domcontentloaded')
         print('HQ offline diagnostic:',page.evaluate('''()=>({online:navigator.onLine,secure:isSecureContext,conn:!!document.getElementById('connection'),script:[...document.scripts].some(s=>s.src.includes('offline-support.js')),banner:!!document.getElementById('scopeOfflineStatus'),controller:!!navigator.serviceWorker.controller})'''), 'errors:', errors,flush=True)
         expect(page.locator('#scopeOfflineStatus')).to_be_visible(timeout=12000)
+        assert page.locator('html').get_attribute('data-scope-cached')=='true'
         expect(page.locator('#scopeOfflineStatus')).to_contain_text('Live scores, news')
         expect(page.locator('#sc-tabs')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth')<=width
@@ -70,6 +78,7 @@ def check(browser, root, width):
         }""")
         assert keys and all(k.startswith(root) for k in keys), keys[:8]
         assert not any('admin.html' in k or '/rpc/' in k or 'token=' in k or 'secret=' in k for k in keys)
+        Quiet.unavailable=False
         context.set_offline(False)
         page.goto(root+'football.html#draft', wait_until='domcontentloaded')
         expect(page.get_by_role('button',name='Next pick',exact=True)).to_be_visible()
@@ -77,6 +86,7 @@ def check(browser, root, width):
         assert not errors, errors
         print(f'PASS {width}px: first NFL visit, public HQ fallback, offline saved draft resume, NBA shell, online recovery, private cache exclusions',flush=True)
     finally:
+        Quiet.unavailable=False
         context.close()
 
 

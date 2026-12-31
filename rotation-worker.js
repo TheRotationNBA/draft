@@ -62,6 +62,20 @@ async function remember(cache,rule,response){
 async function cacheMatch(cache,key){
  try{return await cache.match(key)}catch{return undefined}
 }
+// When the public origin is unreachable, flag the delivered document itself.
+ // navigator.onLine may still report true (Wi-Fi connected without internet).
+async function offlineDocument(response,rule){
+ if(!response||rule.kind!=='document')return response;
+ try{
+  const html=await response.clone().text();
+  const marked=html.replace(/<html\b/i,'<html data-scope-cached="true"');
+  if(marked===html)return response;
+  const headers=new Headers(response.headers);
+  for(const name of ['content-length','content-encoding','etag','last-modified'])headers.delete(name);
+  headers.set('cache-control','no-store');
+  return new Response(marked,{status:response.status,statusText:response.statusText,headers});
+ }catch{return response}
+}
 async function networkFirst(request,rule,keepAlive){
  let cache;try{cache=await caches.open(rule.cache)}catch{return fetch(request)}
  const controller=new AbortController();
@@ -74,10 +88,10 @@ async function networkFirst(request,rule,keepAlive){
    const saved=remember(cache,rule,response);
    if(keepAlive){try{keepAlive(saved)}catch{await saved}}else await saved;
   }
-  else if(response.status>=500||response.status===408||response.status===429)return (await cacheMatch(cache,rule.key))||response;
+  else if(response.status>=500||response.status===408||response.status===429)return (await offlineDocument(await cacheMatch(cache,rule.key),rule))||response;
   // Do not mask redirects, removed files, 401/403 or other client errors.
   return response;
- }catch{return (await cacheMatch(cache,rule.key))||Response.error()}
+ }catch{return (await offlineDocument(await cacheMatch(cache,rule.key),rule))||Response.error()}
  finally{clearTimeout(timer)}
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
