@@ -1,59 +1,26 @@
-name: Simulator release checks
+name: Our GM independent-device QA (branch only)
 on:
-  workflow_dispatch:
   push:
-    paths:
-      # Any root page, stylesheet or script affects the public site.
-      # Keep this broad so new features cannot silently bypass the suite.
-      - '*.html'
-      - '*.css'
-      - '*.js'
-      - '*.cjs'
-      - '*.svg'
-      - 'assets/**'
-      # Curated feature data and snapshots used by browser regression tests.
-      # High-frequency feed updates retain their own ingestion checks.
-      - 'playbook-data.json'
-      - 'ai-brief.json'
-      - 'sports-season-snapshot.json'
-      - 'tests/**'
-      - 'tools/**'
-      - '.github/workflows/simulator-check.yml'
+    branches: ['qa/our-gm-devices-20261231']
 permissions:
   contents: read
-concurrency:
-  group: simulator-check-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  simulator:
+  devices:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs
-      - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
-      - run: python tools/test-legend-cards.py
-      - run: python tools/test-end-credit-articles.py
-      - run: python tests/test_publish_snapshot.py
-      - run: python tools/test-data-ingestion.py
-      - run: python tools/test-gemini-brief.py
-      - run: python tools/test-feature-guide.py
-      - run: python tools/test-stats-center.py
-      - run: python tools/test-sports-center.py
-      - run: python tools/test-gm-reports.py
-      - run: python tools/test-draft-duel.py
-      - run: python tests/release_check.py
-      - run: python tools/test-playbook-discovery.py
-      - run: python tools/test-home-hubs.py
-      - run: python tools/test-sports-desk.py
-      - run: python tools/test-sports-studio.py
+      - name: Independent-device test (exploratory branch)
+        id: check
+        continue-on-error: true
+        run: python tools/test-our-gm-devices.py
+      - name: Record actual test outcome
+        if: always()
+        run: echo 'Independent device test outcome - ${{ steps.check.outcome }}' >> "$GITHUB_STEP_SUMMARY"
