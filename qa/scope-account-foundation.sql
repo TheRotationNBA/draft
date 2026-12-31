@@ -11,11 +11,11 @@ grant select on public.scope_account_access to authenticated;
 create policy scope_account_access_own on public.scope_account_access for select to authenticated
  using ((select auth.uid())=user_id and (select auth.jwt()->>'is_anonymous')='false');
 -- Do not turn a current staff identity into a public fan account by accident.
-create function public.scope_account_enrollment_guard() returns trigger language plpgsql security invoker set search_path='' as $
+create function public.scope_account_enrollment_guard() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
  if new.enabled and exists(select 1 from public.scope_staff s where s.member=new.user_id) then raise exception 'Staff identity cannot be enrolled into public account access' using errcode='42501'; end if;
  return new;
-end $;
+end $$;
 revoke all on function public.scope_account_enrollment_guard() from public,anon,authenticated;
 create trigger scope_account_enrollment before insert or update on public.scope_account_access for each row execute function public.scope_account_enrollment_guard();
 -- Explicit table enrollment is separate from staff and any self-service Auth registration.
