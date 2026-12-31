@@ -1,0 +1,13 @@
+;(()=>{'use strict';
+const KEY='scopeSimulatorModeV1',valid=x=>x==='quick'||x==='advanced';let current='advanced';
+try{let v=localStorage.getItem(KEY);if(valid(v))current=v}catch{}
+const body=document.body,targets=[],toggles=[];
+function set(mode,save=true){if(!valid(mode))return;current=mode;body.dataset.scopeSimMode=current;let persisted=true;if(save)try{localStorage.setItem(KEY,current)}catch{persisted=false}for(const group of toggles){group.quick.setAttribute('aria-pressed',String(current==='quick'));group.advanced.setAttribute('aria-pressed',String(current==='advanced'));group.status.textContent=current==='quick'?'Quick Play: essentials in view. Advanced reveals all existing controls without changing your draft or trade.':'Advanced: all existing simulator controls are available.';if(!persisted)group.status.textContent+=' Mode saved only while this page is open.'}}
+function make(){const box=document.createElement('div');box.className='scope-sim-mode';const group=document.createElement('div');group.className='scope-sim-mode-buttons';group.setAttribute('role','group');group.setAttribute('aria-label','Simulator display mode');const title=document.createElement('strong');title.textContent='SIMULATOR VIEW';const quick=document.createElement('button'),advanced=document.createElement('button');quick.type=advanced.type='button';quick.textContent='Quick Play';advanced.textContent='Advanced';quick.addEventListener('click',()=>set('quick'));advanced.addEventListener('click',()=>set('advanced'));group.append(quick,advanced);const status=document.createElement('small');status.setAttribute('aria-live','polite');box.append(title,group,status);toggles.push({quick,advanced,status});return box}
+for(const id of ['mock','controls','desk']){const el=document.getElementById(id);if(el){const box=make(),heading=el.querySelector(':scope > h2,:scope > h3');if(heading)heading.after(box);else el.prepend(box);targets.push(el)}}
+const panel=document.getElementById('panel');if(panel){panel.before(make());targets.push(panel)}
+const optional=new Set(['2028 & 2029 · Two-round draft room','Personal board editor','Edit prospect board']);
+const mock=document.getElementById('mock');if(mock)for(const d of mock.querySelectorAll(':scope > details')){let text=d.querySelector(':scope > summary')?.textContent?.trim();if(optional.has(text))d.classList.add('scope-sim-advanced-only')}
+if(targets.length)set(current,false);
+window.addEventListener('storage',e=>{if(e.key===KEY)set(valid(e.newValue)?e.newValue:'advanced',false)});
+})();
