@@ -49,7 +49,11 @@ begin
  if jsonb_array_length(p->'favorites')>20 or jsonb_array_length(p->'badges')>10 then return false;end if;
  for x in select value from jsonb_array_elements(p->'favorites') loop
   if jsonb_typeof(x)<>'object' or not(x ?& array['kind','title','detail','href']) or (x-array['kind','title','detail','href'])<>'{}'::jsonb or coalesce(x->>'kind','') not in ('Player','Team','Movie','Article','Game','Game & feature') or jsonb_typeof(x->'title')<>'string' or length(x->>'title') not between 1 and 180 or jsonb_typeof(x->'detail')<>'string' or length(x->>'detail')>150 or jsonb_typeof(x->'href')<>'string' or length(x->>'href')>500 then return false;end if;
-  if x->>'href' !~ '^\./(index|football|sports-center|sports-studio|scope-universe|features|playbook|stats|standings|draft-duel|fan-lab|gm-lab|movie-matchups|scope-passport|nick-debates|scope-account|scope-notifications|scope-rivalries|scope-fan-competition|scope-editorial)\.html([?#][A-Za-z0-9%_.~=&+?#-]+)?$' and x->>'href' !~ '^https://(thefullscope\.substack\.com|endcredittakes\.substack\.com|movies\.disney\.com|www\.20thcenturystudios\.com|www\.universalpictures\.com)/[A-Za-z0-9/-]+$' then return false;end if;
+  if x->>'href' !~ '^\./(index|football|sports-center|sports-studio|scope-universe|features|playbook|stats|standings|draft-duel|support|fan-lab|gm-lab|movie-matchups|scope-passport|nick-debates|scope-account|scope-notifications|scope-fan-competition|scope-editorial-growth|start-here)\.html([?#][A-Za-z0-9%_.~=&+?#-]+)?$'
+     and x->>'href' !~* '^https://(movies\.disney\.com|www\.focusfeatures\.com)/[a-z0-9-]+/?$'
+     and x->>'href'<>'https://www.lionsgate.com/'
+     and x->>'href' !~* '^https://(www\.rottentomatoes\.com|static\.rottentomatoes\.com)/m/[a-z0-9_-]+/?$'
+     and x->>'href' !~* '^https://(thefullscope\.substack\.com|endcredittakes\.substack\.com|www\.20thcenturystudios\.com|www\.universalpictures\.com|www\.paramount\.com|www\.universalpicturesathome\.com)/(p/[a-z0-9-]+|archive|subscribe|movies(/[a-z0-9-]+)?/?)$' then return false;end if;
   if x->>'href' ~* '[?&](token|secret|password|recovery|access_key|refresh_token|apikey|manager)=' then return false;end if;
   if strpos(x->>'href','?')>0 then
    for qkey in select split_part(pair,'=',1) from regexp_split_to_table(split_part(split_part(x->>'href','?',2),'#',1),'&') as pair loop
