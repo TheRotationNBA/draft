@@ -21,7 +21,7 @@ create trigger scope_account_enrollment before insert or update on public.scope_
 -- Explicit table enrollment is separate from staff and any self-service Auth registration.
 create function public.scope_account_payload_valid(p jsonb) returns boolean
 language plpgsql immutable security invoker set search_path='' as $$
-declare d jsonb; pr jsonb; r jsonb; w jsonb; x jsonb; n jsonb; k text;
+declare d jsonb; pr jsonb; r jsonb; w jsonb; x jsonb; n jsonb; k text; qkey text;
 begin
  if jsonb_typeof(p) is distinct from 'object' or octet_length(p::text)>65536 then return false; end if;
  if not (p ?& array['version','profile','dashboard','favorites','reading','badges','notification']) or (p-array['version','profile','dashboard','favorites','reading','badges','notification'])<>'{}'::jsonb or p->'version'<>'1'::jsonb or jsonb_typeof(p->'profile') is distinct from 'string' or length(p->>'profile')>60 then return false; end if;
@@ -51,6 +51,11 @@ begin
   if jsonb_typeof(x)<>'object' or not(x ?& array['kind','title','detail','href']) or (x-array['kind','title','detail','href'])<>'{}'::jsonb or coalesce(x->>'kind','') not in ('Player','Team','Movie','Article','Game','Game & feature') or jsonb_typeof(x->'title')<>'string' or length(x->>'title') not between 1 and 180 or jsonb_typeof(x->'detail')<>'string' or length(x->>'detail')>150 or jsonb_typeof(x->'href')<>'string' or length(x->>'href')>500 then return false;end if;
   if x->>'href' !~ '^\./(index|football|sports-center|sports-studio|scope-universe|features|playbook|stats|standings|draft-duel|fan-lab|gm-lab|movie-matchups|scope-passport|nick-debates|scope-account|scope-notifications|scope-rivalries|scope-fan-competition|scope-editorial)\.html([?#][A-Za-z0-9%_.~=&+?#-]+)?$' and x->>'href' !~ '^https://(thefullscope\.substack\.com|endcredittakes\.substack\.com|movies\.disney\.com|www\.20thcenturystudios\.com|www\.universalpictures\.com)/[A-Za-z0-9/-]+$' then return false;end if;
   if x->>'href' ~* '[?&](token|secret|password|recovery|access_key|refresh_token|apikey|manager)=' then return false;end if;
+  if strpos(x->>'href','?')>0 then
+   for qkey in select split_part(pair,'=',1) from regexp_split_to_table(split_part(split_part(x->>'href','?',2),'#',1),'&') as pair loop
+    if qkey not in ('view','sport','league','hub','competition','play','fantasy','quotes','movies','gm','team','name','id','day','game','stat') then return false;end if;
+   end loop;
+  end if;
  end loop;
  for x in select value from jsonb_array_elements(p->'badges') loop if jsonb_typeof(x)<>'string' or x#>>'{}' not in ('First tip-off','First drive','Film buff','Full Scope explorer','On a roll','Bracket champion','Curator','Casting director','Front office','Fan forecaster') then return false;end if;end loop;
  r=p->'reading';if jsonb_typeof(r) is distinct from 'object' or not(r ?& array['sports','cinema']) or (r-array['sports','cinema'])<>'{}'::jsonb then return false;end if;
