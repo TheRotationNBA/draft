@@ -20,7 +20,8 @@
  }
  function csvCell(value){let x=String(value??'');if(typeof value==='string'&&(/^[\s]*[=+@-]/.test(x)||/^[\t\r\n]/.test(x)))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}
  function historyCSV(reports){const head=['Period','Status','Rank','Field','Grade','Score','Units','Wins','Losses','Ties','Median result'];return [head,...reports.map(({label,report:r})=>r.available?[label,'Finalized',r.rank,r.field,r.grade,r.score,r.unit,r.record.wins,r.record.losses,r.record.ties,r.medianResult||'']: [label,r.reason])].map(x=>x.map(csvCell).join(',')).join('\r\n')}
- const api={periodReport,historyCSV};if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeGMReports=api
+ function leagueDeletionReady(current,original,typed){return current?.me===1&&typeof original?.room==='string'&&/^[A-F0-9]{16}$/.test(original.room)&&current.room===original.room&&typeof original.title==='string'&&original.title.length>0&&current.title===original.title&&typed===original.title}
+ const api={periodReport,historyCSV,leagueDeletionReady};if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeGMReports=api
 })(typeof window!=='undefined'?window:globalThis);
 
 if(typeof document!=='undefined')(()=>{
@@ -329,18 +330,21 @@ function manageGM(a){
  tools+=input('noticeGM','Announcement or ruling',200)+btn('announceGM','Pin announcement')
  if(d.names.length>1)tools+='<h4>Transfer ownership</h4><p>Use the incoming owner’s public manager ID. Their team will appear in My teams. The previous owner loses access.</p>'+sel('oldGM',teamIds().slice(1).map(i=>[i,d.names[i-1]]))+input('managerGM','New manager ID',64)+btn('replaceGM','Transfer team')
  if(playing&&d.rollback)tools+='<h4>Reverse latest roster move</h4><p>Restores all lineups to the moment before the move and clears pending offers and claims. Only within the same lock window.</p>'+input('reasonGM','Reason',140)+btn('undoGM','Reverse move')
- tools+='<details class=tile><summary>Delete league</summary><p>This permanently removes the league, all teams, draft picks, results, chat, and season history from the site. Only this league’s commissioner can do this. This cannot be undone from the site.</p>'+input('deleteTitleGM','Type the exact league name ('+esc(d.title)+')',32)+btn('deleteGM','Delete league permanently','dangerGM')+'</details></details>'
+ tools+='</details>'
  }
- v.innerHTML='<div id=gmAlerts role=status></div>'+(d.notice?'<p class=gmNote>Commissioner · '+esc(d.notice)+'</p>':'')+'<details class=tile><summary>Alerts & draft sound</summary><p>While this room is open, get reminders for draft turns, injuries, incoming trades and the final hour before lock. Enable desktop notifications when supported.</p>'+btn('alertsGM',localStorage.gmAlert==='yes'?'Disable alerts':'Enable alerts')+btn('soundGM',localStorage.gmSound==='yes'?'Mute chime':'Test & enable chime')+'</details>'+tools
+ v.innerHTML=(admin?'<details id=deletePanelGM class=tile><summary>Delete league (commissioner)</summary><p>This permanently removes only the current league, all its teams, draft picks, results, chat, and season history from the site. Only its commissioner can do this. This cannot be undone from the site.</p>'+input('deleteTitleGM','Type the exact league name ('+esc(d.title)+')',32)+btn('deleteGM','Delete league permanently','dangerGM')+'</details>':'')+'<div id=gmAlerts role=status></div>'+(d.notice?'<p class=gmNote>Commissioner · '+esc(d.notice)+'</p>':'')+'<details class=tile><summary>Alerts & draft sound</summary><p>While this room is open, get reminders for draft turns, injuries, incoming trades and the final hour before lock. Enable desktop notifications when supported.</p>'+btn('alertsGM',localStorage.gmAlert==='yes'?'Disable alerts':'Enable alerts')+btn('soundGM',localStorage.gmSound==='yes'?'Mute chime':'Test & enable chime')+'</details>'+tools
  on('alertsGM',async()=>{localStorage.gmAlert=localStorage.gmAlert==='yes'?'no':'yes';if(localStorage.gmAlert==='yes'&&'Notification' in window)try{await Notification.requestPermission()}catch{}render()})
  on('soundGM',()=>{localStorage.gmSound=localStorage.gmSound==='yes'?'no':'yes';if(localStorage.gmSound==='yes'){audioGM??=new AudioContext();audioGM.resume();ring()}render()})
  on('publishGM',()=>call('publish',{listed:d.listed?'no':'yes'}));on('announceGM',()=>call('announce',{text:$('noticeGM').value}))
  if(admin&&$('deleteGM')&&$('deleteTitleGM')){
   const deletionTitle=$('deleteTitleGM'),deleteButton=$('deleteGM'),targetRoom=room,targetTitle=d.title
+  const ready=()=>window.ScopeGMReports.leagueDeletionReady({me,room,title:d?.title},{room:targetRoom,title:targetTitle},deletionTitle.value)
   deleteButton.disabled=true
-  deletionTitle.oninput=()=>{deleteButton.disabled=deletionTitle.value!==targetTitle}
+  deletionTitle.oninput=()=>{deleteButton.disabled=!ready()}
+  on('deleteActionGM',()=>{const panel=$('deletePanelGM');panel.open=true;panel.scrollIntoView({block:'center'});deletionTitle.focus()})
   on('deleteGM',()=>{
-   if(me!==1||room!==targetRoom||d?.title!==targetTitle||deletionTitle.value!==targetTitle)return warn('Type the exact league name and refresh if it changed.')
+   if(busy)return warn('Another league request is in progress. Wait, then try again.')
+   if(!ready())return warn('Type the exact league name and refresh if it changed.')
    if(confirm('Permanently delete "'+targetTitle+'" and its entire '+sport+' league history for all managers?'))call('delete_league',{confirmRoom:targetRoom,confirmTitle:deletionTitle.value},targetRoom)
   })
  }
@@ -919,7 +923,7 @@ function activityPanel(a){
 
 function render(){
  const cfg=d.rules.config,r=d.rules,cat=r.mode==='Categories'
- frame(d.title,'<div class=flex>'+btn('backF','My leagues')+' '+btn('reloadF','Refresh')+' '+btn('copyF','Copy invite code')+'</div><strong>'+room+' · '+d.stage.toUpperCase()+'</strong><p>'+d.names.map((x,i)=>team(i+1)+(i===0?' ★':'')+(me===i+1?' (you)':'')).join(' · ')+'</p><details><summary>'+period+' matchups · '+r.mode+' · View rules</summary><p>'+Object.entries({...configFields,...optionsF}).map(([k,v])=>v+' = '+esc(cfg[k]|| (cfg[k]===0?0:'no'))).join('<br>')+'<br>Starting slots · '+esc(cfg.slots?.join(' ')||'Utility')+'. Opponents · '+(cfg.opponents||1)+'. Salary cap · '+(cfg.budget||'off')+'. Waiver budget · '+(cfg.faab||'rolling')+'. Keepers · '+(cfg.keep||0)+'.  Trades exchange one or two players per side. Review requires commissioner approval. The commissioner can pick for a team once its timer expires. Limits of four pending offers per team and 200 completed trades per season. Our GM scoring with commissioner overrides. Round robin with ties. '+(fb?'Weekly':'Recurring')+' locks follow Eastern time. Star denotes commissioner. Rules freeze at draft start.</p>'+labels.map((x,i)=>r.weights[i]?esc(x)+' '+(cat?r.weights[i]>0?'↑':'↓':r.weights[i]):'').filter(Boolean).join(' · ')+summaryRules(r)+'</p></details><div id="actionF"></div>')
+ frame(d.title,'<div class=flex>'+btn('backF','My leagues')+' '+btn('reloadF','Refresh')+' '+btn('copyF','Copy invite code')+(me===1?' '+btn('deleteActionGM','Delete league','dangerGM'):'')+'</div><p id=gmRole>'+ (me===1?'Commissioner · this manager key controls the league.':me>1?'Team manager · only the commissioner (first team, marked ★) can delete this league.':'Guest · if you created this league, restore your private manager key under My leagues.')+'</p><strong>'+room+' · '+d.stage.toUpperCase()+'</strong><p>'+d.names.map((x,i)=>team(i+1)+(i===0?' ★':'')+(me===i+1?' (you)':'')).join(' · ')+'</p><details><summary>'+period+' matchups · '+r.mode+' · View rules</summary><p>'+Object.entries({...configFields,...optionsF}).map(([k,v])=>v+' = '+esc(cfg[k]|| (cfg[k]===0?0:'no'))).join('<br>')+'<br>Starting slots · '+esc(cfg.slots?.join(' ')||'Utility')+'. Opponents · '+(cfg.opponents||1)+'. Salary cap · '+(cfg.budget||'off')+'. Waiver budget · '+(cfg.faab||'rolling')+'. Keepers · '+(cfg.keep||0)+'.  Trades exchange one or two players per side. Review requires commissioner approval. The commissioner can pick for a team once its timer expires. Limits of four pending offers per team and 200 completed trades per season. Our GM scoring with commissioner overrides. Round robin with ties. '+(fb?'Weekly':'Recurring')+' locks follow Eastern time. Star denotes commissioner. Rules freeze at draft start.</p>'+labels.map((x,i)=>r.weights[i]?esc(x)+' '+(cat?r.weights[i]>0?'↑':'↓':r.weights[i]):'').filter(Boolean).join(' · ')+summaryRules(r)+'</p></details><div id="actionF"></div>')
  box.style.setProperty('--gmTint',/^#[a-f0-9]{6}$/i.test(d.brands?.[me]?.color)?d.brands[me].color:'var(--accent,#82efdf)')
  box.style.borderTop='4px solid var(--gmTint)'
  on('backF',lobby);on('reloadF',()=>call('view'));on('copyF',()=>copy(room))
@@ -1031,6 +1035,14 @@ async function refreshOpenLeague(){
  if(out.missing===true){forgetLeague(oldRoom);lobby();warn('This league was deleted and is no longer available.');return}
  if(out.data&&!out.me){lobby();warn('Manager access changed.');return}
  if(!out.data||!out.me)return
+ // Preserve deletion confirmation through background draft/season updates;
+ // still honor confirmed removal, changes in role, room, or title immediately.
+ if($('deletePanelGM')?.open){
+  if(out.data.room!==oldRoom){render();warn('The refreshed room did not match this league. Reopen it before retrying.');return}
+  if(out.me!==1||out.data.title!==was.title){d=out.data;me=out.me;render();warn('League identity or commissioner access changed. Review the refreshed league.');return}
+  if(JSON.stringify(out.data)!==JSON.stringify(was)){const message=$('fmsg');if(message&&!message.textContent)message.textContent='The league updated. Your deletion confirmation has been preserved. Refresh to show other changes.';const button=$('reloadF');if(button)button.textContent='Refresh · update available'}
+  return
+ }
  if($('fmsg')?.textContent==='Live refresh unavailable. Use Refresh to retry.')$('fmsg').textContent=''
  if(dirty&&d.stage!=='draft'){
   // Never discard a manager's unfinished lineup, chat or league-form input

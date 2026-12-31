@@ -782,7 +782,7 @@ visibility()
  function load(name){
   return new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src=new URL(name+'?release='+(name==='fantasy.js'?'gmdelete1':'arena260'),src).href
+   script.src=new URL(name+'?release='+(name==='fantasy.js'?'gmdelete2':'arena260'),src).href
    script.onload=resolve;script.onerror=reject;document.head.append(script)
   })
  }

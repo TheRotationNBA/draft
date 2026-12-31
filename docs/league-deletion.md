@@ -2,7 +2,7 @@
 
 ## Commissioner
 
-Open Our GM Fantasy Basketball or Football, select your league under My leagues, open **Commissioner dashboard → Delete league**. Type the exact league title to enable **Delete league permanently**, then confirm the warning. This affects the selected league only. Other managers cannot delete it. Ordinary league members do not see the control.
+Open Our GM Fantasy Basketball or Football, select your league under My leagues, select **Delete league** at the top of the league page (the separate commissioner-only confirmation panel also works). Type the exact league title to enable **Delete league permanently**, then confirm the warning. This affects the selected league only. Other managers cannot delete it. Ordinary league members do not see the control. A role label shows whether the current private manager key is the commissioner, another team manager or a guest. If you created the league with another browser/device, restore that manager key from My leagues; signing in to the Staff Studio does not authenticate the fantasy manager. While the exact-title confirmation is open, live draft or season refreshes preserve the typed confirmation, while confirmed removal or access/identity changes take precedence.
 
 ## Site administrator
 
