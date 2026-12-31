@@ -2094,7 +2094,7 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
   }
   if(location.hash.startsWith('#result='))return
   if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)
-  (window.scopeScrollTo||window.scrollTo.bind(window))({top:0,left:0,behavior:'instant'})
+  ;(window.scopeScrollTo||window.scrollTo.bind(window))({top:0,left:0,behavior:'instant'})
   navState()
  }
  if(new URLSearchParams(location.search).has('lottery')){

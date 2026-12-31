@@ -37,7 +37,7 @@ with sync_playwright() as p:
   if width<=760:
    bar=page.locator('.scope-next-bar');bar.wait_for()
    assert bar.locator('a').count()==4
-   assert page.evaluate("document.body.getBoundingClientRect().bottom<=document.querySelector('.scope-next-bar').getBoundingClientRect().top+2")
+   assert page.evaluate("document.body.getBoundingClientRect().bottom<=document.querySelector('.scope-next-bar').getBoundingClientRect().top+2"),page.evaluate("({url:location.href,body:{top:document.body.getBoundingClientRect().top,bottom:document.body.getBoundingClientRect().bottom,height:getComputedStyle(document.body).height,overflow:getComputedStyle(document.body).overflowY,scroll:document.body.scrollTop},bar:{top:document.querySelector('.scope-next-bar').getBoundingClientRect().top,bottom:document.querySelector('.scope-next-bar').getBoundingClientRect().bottom,cssTop:getComputedStyle(document.querySelector('.scope-next-bar')).top},viewport:innerHeight,winScroll:scrollY})")
    assert page.evaluate('document.body.scrollWidth<=document.body.clientWidth+1')
    bar.get_by_role('button',name='More',exact=True).click()
    box.get_by_role('link',name='Film Room',exact=True).wait_for()
@@ -65,7 +65,7 @@ with sync_playwright() as p:
   if popup.count():popup.click()
   panel=page.locator(selector);panel.wait_for(state='visible');panel.scroll_into_view_if_needed()
   target=panel.get_by_role('button',name='Next legend');target.scroll_into_view_if_needed()
-  assert page.evaluate("document.body.getBoundingClientRect().bottom<=document.querySelector('.scope-next-bar').getBoundingClientRect().top+2")
+  assert page.evaluate("document.body.getBoundingClientRect().bottom<=document.querySelector('.scope-next-bar').getBoundingClientRect().top+2"),page.evaluate("({url:location.href,body:{top:document.body.getBoundingClientRect().top,bottom:document.body.getBoundingClientRect().bottom,height:getComputedStyle(document.body).height,overflow:getComputedStyle(document.body).overflowY,scroll:document.body.scrollTop},bar:{top:document.querySelector('.scope-next-bar').getBoundingClientRect().top,bottom:document.querySelector('.scope-next-bar').getBoundingClientRect().bottom,cssTop:getComputedStyle(document.querySelector('.scope-next-bar')).top},viewport:innerHeight,winScroll:scrollY})")
   assert target.evaluate("e=>{let r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
   slug=panel.get_attribute('data-legend');target.click();assert panel.get_attribute('data-legend')!=slug
   page.evaluate("window.scopeScrollTo({top:200,left:0,behavior:'instant'})")
