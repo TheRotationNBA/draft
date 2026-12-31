@@ -75,6 +75,8 @@ async function loadDay(league,day){
  return task
 }
 function loadDays(scope,dates){return Promise.all(dates.flatMap(day=>scopedLeagues(scope).map(l=>loadDay(l,day))))}
+// Read-only public current-day scoreboard shared with navigation.
+window.rotationDeskPublicGames=async function(){const day=today();await loadDays(null,[day]);return {games:onDay(null,day),complete:statusFor(null,day)==='ready'}};
 // Share the same dated scoreboard cache with franchise pages. Never invent games.
 window.rotationDeskTeamGames=async function(league,abbr,range=7){
  if(!leagues.includes(league)||!(/^[A-Z0-9]{2,4}$/.test(abbr)))return {games:[],reportedDays:0,days:0}

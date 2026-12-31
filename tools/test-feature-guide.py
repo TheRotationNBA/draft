@@ -21,9 +21,9 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(136)
+    expect(page.locator('.featureList .featureCard')).to_have_count(143)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==138 and len(set(x['id'] for x in rows))==138
+    assert len(rows)==145 and len(set(x['id'] for x in rows))==145
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
     assert all(x['group']!='Staff only' for x in page.evaluate("[...document.querySelectorAll('.featureList .meta')].map(x=>({group:x.innerText}))"))
     hq=page.evaluate("window.FullScopeFeatures.filter(f=>f.group==='Full Scope HQ').map(({id,name,route,image,url})=>({id,name,route,image,url}))")
@@ -33,6 +33,10 @@ def check(browser,root,width):
     from urllib.parse import urlparse, parse_qs
     assert {parse_qs(urlparse(f['route']).query)['view'][0] for f in hq}==expected
     assert all(urlparse(f['route']).path=='sports-center.html' for f in hq)
+    expected_labs={'daily-gm-lab':'gm-lab.html?view=daily','historical-what-if-lab':'gm-lab.html?view=whatif','player-comparison-lab':'fan-lab.html?view=compare','free-fan-predictions':'fan-lab.html?view=predict','movie-matchups':'movie-matchups.html','scope-achievement-passport':'scope-passport.html','nicks-picks-debates':'nick-debates.html'}
+    assert {x['id']:x['route'] for x in rows if x['group']=='Fan Labs'}==expected_labs
+    page.get_by_label('Filter features').select_option('Fan Labs')
+    expect(page.locator('.featureList .featureCard')).to_have_count(7)
     page.get_by_label('Filter features').select_option('Full Scope HQ')
     expect(page.locator('.featureList .featureCard')).to_have_count(21)
     page.get_by_label('Search features').fill('Ask The Scope')
@@ -53,7 +57,7 @@ def check(browser,root,width):
     expect(page.locator('.featureFocus p',has_text='Staff use only.')).to_be_visible()
     assert page.locator('.featureFocus a',has_text='Open staff sign-in').get_attribute('href')=='admin.html'
     assert not errors,errors
-    page.close();print('PASS original feature marks, publication CTAs, biography, 138 distinct scan destinations (136 public), responsive guide and staff distinction',width,flush=True)
+    page.close();print('PASS original feature marks, publication CTAs, biography, 145 distinct scan destinations (143 public), responsive guide and staff distinction',width,flush=True)
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
