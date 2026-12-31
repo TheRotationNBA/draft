@@ -5,4 +5,5 @@ drop table public.scope_account_state;
 drop function public.scope_account_revision_guard();
 drop function public.scope_account_payload_valid(jsonb);
 drop table public.scope_account_access;
+drop function public.scope_account_enrollment_guard();
 commit;
