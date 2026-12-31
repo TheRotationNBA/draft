@@ -62,5 +62,18 @@ jobs:
       - run: python tools/test-scope-universe.py
       - run: python tools/test-universe-sync.py
       - run: python tools/test-editorial-review.py
+  experience:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
       - run: python tools/test-scope-navigation.py
       - run: python tools/test-next-experience.py
+        if: ${{ always() }}
