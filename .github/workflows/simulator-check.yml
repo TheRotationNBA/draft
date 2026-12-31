@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs
       - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-quote-games.cjs
       - uses: actions/setup-python@v5
         with:
