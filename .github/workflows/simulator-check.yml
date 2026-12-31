@@ -32,6 +32,9 @@ on:
       - 'tools/test-gemini-brief.py'
       - '.github/workflows/gemini-brief.yml'
       - 'sports-legends.js'
+      - 'legend-cards.*'
+      - 'assets/legend-cards/**'
+      - 'tools/test-legend-cards.py'
       - 'sports-editorial.*'
       - 'nick-articles.js'
       - 'assets/nick-articles/**'
@@ -91,5 +94,6 @@ jobs:
       - run: python tests/release_check.py
       - run: python tools/test-playbook-discovery.py
       - run: python tools/test-home-hubs.py
+      - run: python tools/test-legend-cards.py
       - run: python tools/test-sports-desk.py
       - run: python tools/test-sports-studio.py

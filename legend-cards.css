@@ -1,0 +1,38 @@
+/* The Full Scope archive cards: preserve the draft panel palette and compact footprint. */
+#vintage.scopeArchive, #nflVintage.scopeArchive {
+  --archive-accent:#ffc27d; --archive-detail:#9af2df; display:flex; align-items:center;
+  flex-wrap:nowrap; gap:20px; padding:14px 16px; margin:12px 0;
+  min-width:0; border:1px solid #65524f; border-top:2px solid var(--archive-accent);
+  border-radius:15px; background:linear-gradient(115deg,#301b31,#121f2a 65%,#1a312c);
+  color:#fff; box-shadow:inset 0 1px 0 #ffffff0f;
+}
+#nflVintage.scopeArchive {--archive-accent:#94c9ed;--archive-detail:#b5f5d9;background:linear-gradient(115deg,#142e48,#142333 62%,#293022)}
+#nflVintage[hidden], #vintage[hidden] {display:none!important}
+.scopeArchive .archivePhoto {position:relative;display:flex;align-items:center;justify-content:center;
+  width:84px;aspect-ratio:0.72;flex:0 0 84px;padding:4px;box-sizing:border-box;
+  background:linear-gradient(135deg,#e9b76d,#6f512d 55%,#f9df9c);
+  border:1px solid #ffe9b8;border-radius:6px;transform:rotate(-4deg);
+  box-shadow:3px 4px 0 #0a0e17,0 0 17px #ffc27d30;overflow:hidden;text-decoration:none}
+.scopeArchive .archivePhoto img {width:100%;height:100%;display:block;object-fit:contain;background:#111722;border-radius:3px}
+.scopeArchive .archivePhoto:focus-visible {outline:3px solid #b5f5d9;outline-offset:3px}
+.scopeArchive .archiveBody {flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.scopeArchive .archiveEra {color:var(--archive-accent);font-size:11px;font-weight:850;letter-spacing:.12em;line-height:1.25}
+.scopeArchive .archiveName {color:#fff;font-size:clamp(18px,2.5vw,24px);line-height:1.15;font-weight:900;overflow-wrap:anywhere}
+.scopeArchive .archiveTeam {color:var(--archive-detail);font-size:13px;line-height:1.35;margin:0}
+.scopeArchive .archiveControls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:3px}
+.scopeArchive .archiveControls button {background:#0d1822;color:#d5f6ed;border:1px solid #6d807b;border-radius:6px;
+  font:700 12px/1.2 system-ui;min-height:32px;min-width:32px;padding:5px 8px;cursor:pointer;box-shadow:none}
+.scopeArchive .archiveControls button:hover,.scopeArchive .archiveControls button:focus-visible {border-color:var(--archive-accent);color:#fff}
+.scopeArchive .archiveCount {font:700 11px/1.2 system-ui;color:#c8d5df;margin-left:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scopeArchive .archiveCredits {font:11px/1.4 system-ui;color:#c5cdd9;max-width:100%;margin:2px 0 0}
+.scopeArchive .archiveCredits summary {cursor:pointer}
+.scopeArchive .archiveCredits a {color:var(--archive-detail);overflow-wrap:anywhere}
+@media(max-width:480px){
+  #vintage.scopeArchive, #nflVintage.scopeArchive {gap:12px;padding:12px 10px}
+  .scopeArchive .archivePhoto {width:68px;flex-basis:68px}
+  .scopeArchive .archiveControls button {min-height:40px;min-width:40px;padding:5px 9px}
+  .scopeArchive .archiveName {font-size:17px}
+  .scopeArchive .archiveTeam {font-size:12px}
+  .scopeArchive .archiveEra {font-size:10px;letter-spacing:.075em}
+}
+@media(prefers-reduced-motion:reduce){.scopeArchive *{transition:none!important;animation:none!important}}
