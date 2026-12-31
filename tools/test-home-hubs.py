@@ -99,6 +99,23 @@ def check(browser, root, width):
         first=featured.locator('.fsFeaturedCount').inner_text()
         page.wait_for_function("(count)=>document.querySelector('.fsFeaturedCount').innerText!==count",arg=first,timeout=12000)
         print('PASS touch featured article rotation',flush=True)
+    # All nine actual article links rotate, wrap and use the shared publication catalog.
+    feature=page.locator('.fsFeatured')
+    page.get_by_role('button',name='Pause featured stories').click()
+    assert feature.locator('.fsFeaturedCount').inner_text().endswith(' / 9')
+    initial=feature.locator('.fsFeaturedLink').get_attribute('href')
+    seen=set()
+    for _ in range(9):
+        href=feature.locator('.fsFeaturedLink').get_attribute('href')
+        seen.add(href)
+        if href.endswith('/the-art-of-the-comeback'):
+            assert feature.locator('.fsFeaturedLink strong').inner_text()=='The Art of the Comeback'
+            assert feature.locator('.fsFeaturedPhoto').get_attribute('src').endswith('/kyrie-irving.webp')
+        page.get_by_role('button',name='Next featured story').click()
+    assert len(seen)==9 and 'https://thefullscope.substack.com/p/the-art-of-the-comeback' in seen
+    assert feature.locator('.fsFeaturedLink').get_attribute('href')==initial
+    assert page.locator('.stories .tile').first.get_attribute('href').endswith('/the-art-of-the-comeback')
+    page.get_by_role('button',name='Play featured stories').click()
     page.get_by_role('searchbox',name='Find a franchise').fill('Patriots')
     page.locator('.fsSearchResult').wait_for()
     assert 'new england patriots' in page.locator('.fsSearchResult').text_content().casefold()

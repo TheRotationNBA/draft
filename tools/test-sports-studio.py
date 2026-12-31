@@ -87,6 +87,7 @@ def check(browser,root,width):
     expect(page.get_by_role('table',name='Hypothetical championship outcomes')).to_be_visible()
     visit('media')
     expect(page.locator('.ss-media-card')).to_have_count(3)
+    expect(page.locator('.ss-media-card[href$="/the-art-of-the-comeback"]')).to_have_count(1)
     visit('fan')
     expect(page.get_by_role('heading',name='The Full Scope Hall of Fame')).to_be_visible()
     visit('cards')

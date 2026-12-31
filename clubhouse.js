@@ -178,7 +178,7 @@ if(!home)return
 const media=["https://substack-post-media.s3.amazonaws.com/public/images/7e0f6fc2-ccf0-49aa-984b-24a3332d42e9_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/fc8e7435-5214-4795-88c6-a047e80145aa_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/2d6f344e-c3ff-43a7-b05d-95b20a674ace_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/d174210b-aa8a-473f-9807-2945c0a755e1_1024x1536.png","https://substack-post-media.s3.amazonaws.com/public/images/721b2f6a-64cf-4b58-be88-bb8cb8e4152c_1672x941.png","https://substack-post-media.s3.amazonaws.com/public/images/e240f47c-994e-4185-a84a-3f3fababf9a3_1254x1254.webp","https://substack-post-media.s3.amazonaws.com/public/images/d09a77ad-d326-4461-bdab-50cbf53dc4ea_1672x941.png"]
 const base='https://thefullscope.substack.com'
 const ext='target="_blank" rel="noopener noreferrer"'
-const posts=[['The Curious Case of Chuba Hubbard','the-curious-case-of-chuba-hubbard','NFL · Dec 3, 2026'],['Guess Who’s Back, Back Again?','guess-whos-back-back-again','NBA · Nov 16, 2026'],['The Spurs Have Another Young Player Worth Watching','the-spurs-have-another-young-player','NBA · Oct 17, 2026']]
+const posts=window.ScopeNickArticles?.length?window.ScopeNickArticles.slice(0,3).map(p=>[p.title,p.slug,p.league+' · '+p.date,p.img]):[['The Curious Case of Chuba Hubbard','the-curious-case-of-chuba-hubbard','NFL · Dec 3, 2026'],['Guess Who’s Back, Back Again?','guess-whos-back-back-again','NBA · Nov 16, 2026'],['The Spurs Have Another Young Player Worth Watching','the-spurs-have-another-young-player','NBA · Oct 17, 2026']]
 const linkedin=home.querySelector('.profiles a').href
 const credits=home.querySelector('.credits')
 const subscribe='<a class="pill" '+ext+' href="'+base+'/subscribe">Subscribe free →</a>'
@@ -197,7 +197,7 @@ home.innerHTML=`
 <p>Choose an edition to read on Substack. A free subscription unlocks subscriber issues.</p>
 <div class="shelf">${['December','November','October','September'].map((m,i)=>`<a class="tile" ${ext} href="${base}/p/the-rotation-vol-${4-i}"><img src="${media[i]}" alt="The Rotation · ${m} 2026"><small>Vol. 0${4-i} &nbsp; / &nbsp; ${m} →</small></a>`).join('')}</div></div>
 <div class="block"><small>By Nick Torrey</small><div class="scopeRow"><h2>LATEST ARTICLES</h2><a href="${base}/archive" ${ext}>All articles →</a></div>
-<div class="stories">${posts.map(([title,slug,date],i)=>`<a class="tile" href="${base}/p/${slug}" ${ext}><img loading="lazy" src="${media[i+4]}" alt=""><small>${date}</small><b>${title} →</b></a>`).join('')}</div></div>
+<div class="stories">${posts.map(([title,slug,date,art],i)=>`<a class="tile" href="${base}/p/${slug}" ${ext}><img loading="lazy" src="${art||media[i+4]}" alt=""><small>${date}</small><b>${title} →</b></a>`).join('')}</div></div>
 <div class="gm scopeRow"><div><small>Draft & trade simulators</small><h2>PLAY OUR GM</h2><p>Pick your team. Make a trade. See who’s still on the board when you’re on the clock.</p></div><div><a class="pill" href="./?sport=basketball">NBA GM →</a><a class="pill" href="#draft">NFL GM →</a></div></div>
 <div class="block" id="scopeAuthor" tabindex="-1"><small>Behind The Full Scope</small><h2>MEET NICK TORREY</h2>
 <p class="bio">Nick Torrey started The Full Scope to take a closer look at the NBA and NFL. He writes about the San Antonio Spurs, the New England Patriots and players across both leagues, from overlooked prospects to veterans finding their game again.</p>

@@ -33,6 +33,8 @@ on:
       - '.github/workflows/gemini-brief.yml'
       - 'sports-legends.js'
       - 'sports-editorial.*'
+      - 'nick-articles.js'
+      - 'assets/nick-articles/**'
       - 'sports-season.js'
       - 'sports-season-snapshot.json'
       - 'tools/test-sports-center.py'

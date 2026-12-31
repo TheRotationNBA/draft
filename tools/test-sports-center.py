@@ -177,9 +177,10 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'comparison overflow '+str(width)
     page.set_viewport_size({'width':390,'height':844})
     visit('sports-center.html?view=nick&league=NBA')
-    assert page.locator('.sc-exp-story').count()==3
+    assert page.locator('.sc-exp-story').count()==9
+    assert page.locator('.sc-exp-story[href$="/the-art-of-the-comeback"]').count()==1
     page.locator('.sc-exp-controls').get_by_role('button',name='NFL',exact=True).click()
-    assert page.locator('.sc-exp-story').count()==1
+    assert page.locator('.sc-exp-story').count()==6
     assert page.locator('.sc-exp-magazines img').count()==4
     visit('sports-center.html?view=gameday&league=NBA')
     page.get_by_role('combobox',name='Choose a franchise').select_option('SAS')
