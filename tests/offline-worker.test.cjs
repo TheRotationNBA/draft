@@ -50,6 +50,8 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
  assert.equal(policy(base+'sports-center.html?view=my&league=NBA').kind,'document');
  assert.equal(policy(base+'fantasy.js?release=abc').key,base+'fantasy.js?release=abc');
  assert.equal(policy(base+'assets/legend-cards/tim-duncan.jpg').kind,'asset');
+ assert.equal(policy(base+'scope-cinema-releases.js?v=1').kind,'asset');
+ assert.equal(policy(base+'scope-cinema-releases.js?token=private'),null);
 });
 test('network first stores public pages, falls back on outage, never masks 403 or 404',async()=>{
  const a=setup(),r=new Request(base+'football.html?sport=football'),rule=a.policy(r.url,r);

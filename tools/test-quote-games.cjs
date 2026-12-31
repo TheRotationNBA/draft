@@ -16,8 +16,8 @@ class E{
  showModal(){this.open=true} close(){this.open=false} focus(){} scrollIntoView(){}
  click(){if(!this.disabled)this.onclick?.()}
 }
-function fixture(){
- const body=new E('body'),head=new E('head'),home=new E('main'),nr=new E('div'),movie=new E('section'),studio=new E('section'),studioNr=new E('div');body.append(home,studio);home.append(nr,movie);studio.append(studioNr);const storage=new Map();
+function fixture(storage=new Map()){
+ const body=new E('body'),head=new E('head'),home=new E('main'),nr=new E('div'),movie=new E('section'),studio=new E('section'),studioNr=new E('div');body.append(home,studio);home.append(nr,movie);studio.append(studioNr);
  const document={head,body,createElement:t=>new E(t),querySelector:s=>({'#home .nrShelf':nr,'.fsStudio .nrShelf':studioNr,'#home #movieStrip':movie}[s]||null),getElementById:()=>null};
  const context={document,location:{search:'',href:'https://example.com/football.html'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},navigator:{}};
  vm.runInNewContext(code,context);
@@ -39,7 +39,7 @@ for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNF
  const launcher=find(body,e=>e.tag==='button'&&e.attributes['aria-label']===t+' · '+bank.length+' '+(bank.some(q=>q[6]?.kind==='context')?'questions':c==='Movies'?'movie lines':'quotes')+' ↗');
  assert.equal(launcher.children.filter(e=>e.tag==='img').length,1);if(c==='Movies')assert.equal(launcher.parentNode.parentNode,movie);
  launcher.click();assert(dialog.open);
- let rounds=0;
+ let rounds=0,totalCorrect=0,totalHints=0;
  while(seen.size<bank.length){
   const count=Number(find(dialog,e=>e.tag==='p'&&e.textContent.startsWith('Round · ')).textContent.match(/\/ (\d+)/)[1]);let points=0;
   for(let i=0;i<count;i++){
@@ -54,19 +54,28 @@ for(const [c,t] of Object.entries({NBA:'COURTSIDE CONFESSIONS',NFL:'GRIDIRON UNF
    // Reveal in reverse order to verify the independent hint buttons.
    for(let h=2;h>=3-howMany;h--){hintButtons[h].click();hintButtons[h].click();assert(hintButtons[h].disabled);assert(find(dialog,x=>x.className==='quoteClue').textContent.includes(q[h+2]))}
    const right=find(dialog,e=>e.tag==='button'&&e.textContent===q[1]);const hit=i!==0||rounds%2!==0;
-   (hit?right:choices.find(b=>b.textContent!==q[1])).click();if(hit)points+=100-howMany*25;
+   (hit?right:choices.find(b=>b.textContent!==q[1])).click();if(hit){points+=100-howMany*25;totalCorrect++}totalHints+=howMany;
    assert(choices.every(b=>b.disabled));assert(hintButtons.every(b=>b.disabled));
    right.click(); // cannot score twice
    if(q[5])assert.equal(find(dialog,e=>e.tag==='a'&&e.className==='quoteSource').href,new URL(q[5]).href);
    else assert(find(dialog,e=>e.tag==='small'&&e.className==='quoteSource'));
-   btn(dialog,i+1===count?'Results':'Next →').click();
+   const advance=btn(dialog,i+1===count?'Results':'Next →');advance.click();advance.click();
   }
   assert.equal(find(dialog,e=>e.tag==='h3').textContent,points+' / '+count*100+' points');rounds++;
   if(seen.size<bank.length)btn(dialog,'Play again').click();
  }
  assert.equal(seen.size,bank.length);assert.equal(JSON.parse(storage.get('scopeQuoteSeenV2:'+c)).length,bank.length);
+ const statsKey='scopeQuoteStatsV1:'+c,stats=JSON.parse(storage.get(statsKey));
+ assert.equal(stats.practice.rounds,rounds);assert.equal(stats.practice.answered,250);assert.equal(stats.practice.correct,totalCorrect);assert.equal(stats.practice.hints,totalHints);assert.equal(stats.daily.rounds,0);assert.equal(stats.recent.length,10);assert(stats.recent.every(x=>x.mode==='practice'));
+ assert(find(dialog,e=>e.className==='quoteStats').textContent.includes(String(Math.round(totalCorrect/250*100))+'% accuracy'));
  btn(dialog,'Daily challenge').click();assert(find(dialog,e=>e.tag==='p'&&e.textContent.startsWith('Daily challenge · 1 / 1')));
+ const displayedDaily=find(dialog,e=>e.tag==='blockquote').textContent,dailyQuestion=bank.find(q=>q[0]===displayedDaily||'“'+q[0]+'”'===displayedDaily);
+ find(dialog,e=>e.tag==='button'&&e.textContent===dailyQuestion[1]).click();btn(dialog,'Results').click();
+ const dailyStats=JSON.parse(storage.get(statsKey));assert.equal(dailyStats.daily.rounds,1);assert.equal(dailyStats.daily.correct,1);assert.deepEqual(dailyStats.practice,stats.practice);assert.equal(dailyStats.recent[0].mode,'daily');
  btn(dialog,'Close ×').click();assert(!dialog.open);
+ const restarted=fixture(storage);find(restarted.body,e=>e.tag==='button'&&e.attributes['aria-label']===launcher.attributes['aria-label']).click();btn(restarted.dialog,'My stats').click();
+ assert(find(restarted.dialog,e=>e.className==='quoteStats').textContent.includes('Daily challenge: 1 completed · 1/1 correct'));btn(restarted.dialog,'Close ×').click();
+ assert.deepEqual(JSON.parse(storage.get(statsKey)),dailyStats);
  launcher.click();
  for(const level of ['Actual quotes','Original clues','Classic','More quotes',...(c==='Movies'?[]:['College','Pro']),'All']){
   const sel=find(dialog,e=>e.tag==='select');sel.value=level;sel.onchange();
