@@ -1,6 +1,9 @@
 -- Run only on the disposable fixture after applying the account candidate.
 begin;
 insert into public.scope_account_access(user_id) values ('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');
+do $ begin
+ begin insert into public.scope_account_access(user_id) values ('33333333-3333-4333-8333-333333333333');raise exception 'Staff enrollment succeeded';exception when insufficient_privilege then null;end;
+end $;
 create table public.account_fixture(v jsonb);
 insert into public.account_fixture values ('{"version":1,"profile":"Fixture","dashboard":{"version":1,"prefs":{"teams":["NBA:SAS"],"players":[],"ranks":{"NBA":[],"NFL":[]},"sport":"NBA"},"alerts":{"trade":true,"injury":true,"game":false,"news":true,"seen":[]},"watches":{"NBA":[],"NFL":[]}},"favorites":[],"reading":{"sports":[],"cinema":[]},"badges":[],"notification":{"topics":{"trade":false,"injury":false,"fantasy":false,"challenge":false},"quiet":{"enabled":false,"start":"22:00","end":"07:00"}}}'::jsonb);
 grant select on public.account_fixture to authenticated;
