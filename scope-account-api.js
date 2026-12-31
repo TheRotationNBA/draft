@@ -31,6 +31,15 @@ async function signOut(){const s=retrieve();sequence++;cache(null);if(s)try{awai
 async function need(){const s=await authorized();if(!s)throw Error('Sign in to an approved account first.');return s}
 async function readPreferences(){const s=await need();const r=await request('/rest/v1/scope_account_state?select=revision,payload&user_id=eq.'+encodeURIComponent(s.userId),{token:s.token});if(!Array.isArray(r)||r.length>1)throw Error('Invalid account state.');if(!r.length)return {revision:0,value:null};if(!Number.isSafeInteger(r[0].revision)||r[0].revision<1||r[0].payload?.version!==1)throw Error('Invalid account state.');return {revision:r[0].revision,value:C.normal(r[0].payload)}}
 async function savePreferences(raw,expected){if(!Number.isSafeInteger(expected)||expected<0||expected>=2147483646)throw Error('Refresh the cloud preview first.');const s=await need(),payload=C.normal(raw),update={revision:expected+1,payload},base='/rest/v1/scope_account_state',r=expected===0?await request(base,{method:'POST',token:s.token,body:{user_id:s.userId,...update},prefer:'return=representation'}):await request(base+'?user_id=eq.'+encodeURIComponent(s.userId)+'&revision=eq.'+expected,{method:'PATCH',token:s.token,body:update,prefer:'return=representation'});if(!Array.isArray(r)||r.length!==1||r[0].revision!==expected+1||r[0].user_id!==s.userId)throw Error('Cloud save not confirmed. Refresh preview before retrying.');return {revision:r[0].revision,value:C.normal(r[0].payload)}}
-const fanOps=new Set(['submit_gm','pick','vote','my_entries']);async function callFanCompetition(op,payload={}){if(!fanOps.has(op)||!payload||typeof payload!=='object'||Array.isArray(payload)||JSON.stringify(payload).length>20000)throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
+const league=s=>['NBA','NFL'].includes(s),keys=(v,a)=>Object.keys(v).length===a.length&&a.every(k=>Object.hasOwn(v,k));
+function fanPayload(op,p){
+ if(!p||typeof p!=='object'||Array.isArray(p))return false;
+ if(op==='my_entries')return keys(p,[]);
+ if(op==='submit_gm')return keys(p,['date','sport','ids'])&&typeof p.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&league(p.sport)&&Array.isArray(p.ids)&&p.ids.length===3&&p.ids.every((id,i)=>typeof id==='string'&&/^[0-2]-[0-2]$/.test(id)&&id[0]===String(i));
+ if(op==='pick')return keys(p,['sport','event_id','team_id'])&&league(p.sport)&&typeof p.event_id==='string'&&/^\d{1,16}$/.test(p.event_id)&&typeof p.team_id==='string'&&/^\d{1,12}$/.test(p.team_id);
+ if(op==='vote')return keys(p,['poll_id','choice'])&&uuid(p.poll_id)&&Number.isInteger(p.choice)&&p.choice>=0&&p.choice<=7;
+ return false
+}
+async function callFanCompetition(op,payload={}){if(!fanPayload(op,payload))throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
 return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition})
 });
