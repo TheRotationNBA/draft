@@ -34,7 +34,7 @@ with sync_playwright() as pw:
   assert workspace.locator('.fact').filter(has_text='Credits left').locator('strong').inner_text()==credits
   workspace.get_by_role('button',name='Today’s daily group',exact=True).click()
   assert selected.locator('.listrow b').inner_text()==name
-  workspace.get_by_label('Sport',exact=True).select_option('NFL')
+  workspace.locator('label').filter(has_text='Sport').locator('select').select_option('NFL')
   expect(available.locator('.listrow')).to_have_count(22)
   expect(selected.locator('.listrow')).to_have_count(0)
   initial=set(roster())
