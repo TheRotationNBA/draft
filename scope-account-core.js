@@ -9,7 +9,7 @@ function badges(s){let out=read(s,'scopeAccountPersonalBadgesV1',[]);if(!Array.i
 function notify(x){const t=x?.topics||{},q=x?.quiet||{},time=v=>typeof v==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v);return {topics:{injury:bool(t.injury),trade:bool(t.trade),fantasy:bool(t.fantasy),challenge:bool(t.challenge)},quiet:{enabled:bool(q.enabled),start:time(q.start)?q.start:'22:00',end:time(q.end)?q.end:'07:00'}}}
 function normal(v={}){
  const h=H.dashboard(v.dashboard||{});h.prefs.players=h.prefs.players.map(p=>({...p,name:safeText(p.name,99)})).filter(x=>x.name);for(const l of leagues)h.watches[l]=h.watches[l].map(x=>safeText(x)).filter(Boolean);h.alerts.seen=[];
- const favorites=N.combine(Array.isArray(v.favorites)?v.favorites:[]).filter(x=>safeText(x.title,180)&&safeText(x.detail,150)===x.detail&&safeText(x.href,500)===x.href).slice(0,20);
+ const favorites=N.combine(Array.isArray(v.favorites)?v.favorites:[]).filter(x=>{try{return safeText(x.title,180)&&safeText(x.detail,150)===x.detail&&safeText(x.href,500)===x.href&&safeText(decodeURIComponent(x.href),500)===decodeURIComponent(x.href)}catch{return false}}).slice(0,20);
  const reading={};for(const [k,host] of [['sports','thefullscope'],['cinema','endcredittakes']])reading[k]=uniq((Array.isArray(v.reading?.[k])?v.reading[k]:[]).filter(x=>typeof x==='string'&&new RegExp('^https://'+host+'\\.substack\\.com/p/[a-z0-9-]{1,150}$','i').test(x)),200);
  return {version:1,profile:safeText(v.profile,60),dashboard:h,favorites,reading,badges:badgeNames.filter(x=>Array.isArray(v.badges)&&v.badges.includes(x)),notification:notify(v.notification)}
 }
