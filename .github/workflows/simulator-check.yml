@@ -3,64 +3,21 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'index.html'
-      - 'support.html'
-      - 'playbook*.html'
-      - 'playbook*.css'
-      - 'playbook*.js'
+      # Any root page, stylesheet or script affects the public site.
+      # Keep this broad so new features cannot silently bypass the suite.
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.cjs'
+      - '*.svg'
+      - 'assets/**'
+      # Curated feature data and snapshots used by browser regression tests.
+      # High-frequency feed updates retain their own ingestion checks.
       - 'playbook-data.json'
-      - 'competition-core.js'
-      - 'clubhouse.js'
-      - 'football.html'
-      - 'fantasy.js'
-      - 'standings.html'
-      - 'sports-desk.*'
-      - 'stats.html'
-      - 'stats-center.*'
-      - 'sports-center.*'
-      - 'sports-studio.*'
-      - 'sports-studio-core.js'
-      - 'tools/test-sports-studio.py'
-      - 'sports-center-core.js'
-      - 'sports-experience*.js'
-      - 'sports-hq-*.js'
-      - 'sports-hq-*.css'
-      - 'admin.html'
-      - 'control.js'
       - 'ai-brief.json'
-      - 'tools/gemini-brief.py'
-      - 'tools/test-gemini-brief.py'
-      - '.github/workflows/gemini-brief.yml'
-      - 'sports-legends.js'
-      - 'legend-cards.*'
-      - 'assets/legend-cards/**'
-      - 'tools/test-legend-cards.py'
-      - 'tools/test-end-credit-articles.py'
-      - 'sports-editorial.*'
-      - 'nick-articles.js'
-      - 'assets/nick-articles/**'
-      - 'sports-season.js'
       - 'sports-season-snapshot.json'
-      - 'tools/test-sports-center.py'
-      - 'tools/test-gm-reports.py'
-      - 'draft-duel.*'
-      - 'features.html'
-      - 'feature-*.js'
-      - 'feature-*.css'
-      - 'tools/test-feature-guide.py'
-      - 'tools/test-draft-duel.py'
-      - 'scope-competition.js'
-      - 'tools/test-stats-center.py'
-      - 'sports-box.js'
-      - 'desk-api.js'
-      - 'tools/test-sports-desk.py'
-      - 'tools/test-playbook*'
-      - 'tools/test-home-hubs.py'
-      - 'tools/test-competition.cjs'
-      - 'tools/test-quote-games.cjs'
       - 'tests/**'
-      - 'tools/publish_snapshot.py'
-      - 'rotation-worker.js'
+      - 'tools/**'
       - '.github/workflows/simulator-check.yml'
 permissions:
   contents: read
@@ -88,6 +45,7 @@ jobs:
       - run: python tools/test-legend-cards.py
       - run: python tools/test-end-credit-articles.py
       - run: python tests/test_publish_snapshot.py
+      - run: python tools/test-data-ingestion.py
       - run: python tools/test-gemini-brief.py
       - run: python tools/test-feature-guide.py
       - run: python tools/test-stats-center.py
