@@ -1,0 +1,52 @@
+name: Isolated account foundation QA
+on:
+  push:
+    branches: [qa/account-foundation-20261231]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: fixture
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: fixture
+      PGDATABASE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node unit tests
+        run: node --test tests/scope-account.test.cjs
+      - name: Isolated SQL install, role isolation, rollback
+        run: |
+          psql -v ON_ERROR_STOP=1 -f qa/scope-account-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f qa/scope-account-foundation.sql
+          psql -v ON_ERROR_STOP=1 -f qa/scope-account-test.sql
+          psql -v ON_ERROR_STOP=1 -f qa/scope-account-rollback.sql
+      - name: Browser local portal
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tools/test-scope-account.py
+      - name: Public Auth settings (read only; no credentials or login)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import re,json,urllib.request
+          from pathlib import Path
+          text=Path('scope-account-config.js').read_text()
+          base=re.search(r"url:'([^']+)'",text).group(1)
+          key=re.search(r"publishableKey:'([^']+)'",text).group(1)
+          req=urllib.request.Request(base+'/auth/v1/settings',headers={'apikey':key})
+          with urllib.request.urlopen(req,timeout=15) as r: settings=json.load(r)
+          ext=settings.get('external',{})
+          print(json.dumps({'disable_signup':settings.get('disable_signup'),'mailer_autoconfirm':settings.get('mailer_autoconfirm'),'external_enabled':[k for k,v in ext.items() if v is True]},sort_keys=True))
+          PY
