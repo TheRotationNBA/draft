@@ -81,9 +81,9 @@ def test(browser, root, width):
     sport=page.locator('#workspace select').nth(0)
     year=page.locator('#workspace select').nth(1)
     year.wait_for()
-    assert year.locator('option').count()==42
+    assert year.locator('option').count()==43
     sport.select_option('NFL')
-    assert year.locator('option').count()==46
+    assert year.locator('option').count()==47
     year.select_option('2000')
     page.get_by_role('button',name='Start redraft',exact=True).click()
     page.get_by_role('searchbox',name='Find a historical player').fill('Tom Brady')
@@ -105,6 +105,18 @@ def test(browser, root, width):
     assert page.get_by_text('#1 · Michael Jordan',exact=True).is_visible()
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     assert not errors, errors
+    page.get_by_role('button',name='New redraft',exact=True).click()
+    sport.select_option('NFL')
+    year.select_option('2026')
+    assert page.get_by_text('Draft-day practice: no career grades yet.',exact=False).is_visible()
+    page.get_by_role('button',name='Start redraft',exact=True).click()
+    assert page.get_by_text('2026 draft-day practice:',exact=False).is_visible()
+    assert page.get_by_role('button',name='Draft',exact=True).count()==40
+    page.get_by_role('button',name='Show more players',exact=True).click()
+    assert page.get_by_role('button',name='Draft',exact=True).count()==80
+    page.get_by_role('searchbox',name='Find a historical player').fill('Red Murdock')
+    assert 'Originally #257' in page.locator('#workspace .listrow').filter(has_text='Red Murdock').inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.close()
     print('PASS discovery, all 35 links, search, favorites persistence, recents, mobile artwork, cinema placement:',width)
 

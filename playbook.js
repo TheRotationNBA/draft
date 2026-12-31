@@ -150,28 +150,28 @@ function drawFrenzy(){heading('Trade Deadline Frenzy','A 90-second, three-trade 
  for(let t of s.moves)if(t.kind==='trade')root.append(listRow(t.in,t.out+' sent · value '+t.delta));root.append(B('New deadline',()=>{delete S.frenzy;save();drawFrenzy()}))
 }
 R['Trade Deadline Frenzy']=async v=>{await getData();if(v===serial)drawFrenzy()};
-let histYear=1996,histQuery='',histSort='Original draft order';
+let histYear=1996,histQuery='',histSort='Original draft order',histLimit=40;
 const historyYears=league=>C.historical.filter(x=>x.sport===league).sort((a,b)=>b.year-a.year);
 const historyFold=x=>String(x).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 function drawRedraft(){
  const nbaCount=historyYears('NBA').length,nflCount=historyYears('NFL').length,allCount=C.historical.reduce((n,c)=>n+c.players.length,0);
- heading('Historical Redraft','Pick with hindsight from '+nbaCount+' NBA and '+nflCount+' NFL draft classes. '+allCount.toLocaleString()+' verified-source selections feature real original draft numbers and selecting teams. Career proxy scores are game-only measures within each class, based on recorded career totals to date; they are not official ratings or forecasts.');
+ heading('Historical Redraft','Pick with hindsight from '+nbaCount+' NBA and '+nflCount+' NFL draft classes. '+allCount.toLocaleString()+' verified-source selections feature real original draft numbers and selecting teams. Scores are game-only measures within each class, based on career totals to date through the historical snapshots. The 2026 draft-day practice class uses original selection order because careers and their first seasons are incomplete. No score is an official rating or forecast.');
  let game=S.redraft;
- const reset=()=>{if(game&&['NBA','NFL'].includes(game.sport)){sport=game.sport;histYear=game.year}delete S.redraft;histQuery='';histSort='Original draft order';save();drawRedraft()};
+ const reset=()=>{if(game&&['NBA','NFL'].includes(game.sport)){sport=game.sport;histYear=game.year}delete S.redraft;histQuery='';histSort='Original draft order';histLimit=40;save();drawRedraft()};
  if(!game){const years=historyYears(sport);if(!years.some(x=>x.year===histYear))histYear=years[0].year;const selected=years.find(x=>x.year===histYear);
-  root.append(row(fact('NBA classes',nbaCount+' · 1984–2025'),fact('NFL classes',nflCount+' · 1980–2025'),fact('Playable selections',allCount.toLocaleString())),row(choice('Sport',['NBA','NFL'],sport,v=>{sport=v;team=sport==='NBA'?'SAS':'NE';filter='';drawRedraft()})[0],choice('Draft class',years.map(y=>[String(y.year),y.year+' · '+y.players.length+' players']),String(histYear),v=>{histYear=+v;drawRedraft()})[0]),card(sport+' '+histYear,selected.players.length+' players · '+selected.poolMode),B('Start redraft',()=>{S.redraft={sport,year:histYear,selected:[],cpu:[]};histQuery='';histSort='Original draft order';save();drawRedraft()},'primary'),row(A('Original draft history',selected.source),A('Draft data source',selected.dataSource),A('Scoring & source notes','https://github.com/TheRotationNBA/draft/blob/main/docs/historical-redraft-data.md')));
+  root.append(row(fact('NBA classes',nbaCount+' · 1984–2026'),fact('NFL classes',nflCount+' · 1980–2026'),fact('Playable selections',allCount.toLocaleString())),row(choice('Sport',['NBA','NFL'],sport,v=>{sport=v;team=sport==='NBA'?'SAS':'NE';filter='';drawRedraft()})[0],choice('Draft class',years.map(y=>[String(y.year),y.year+' · '+y.players.length+' players']),String(histYear),v=>{histYear=+v;drawRedraft()})[0]),card(sport+' '+histYear,selected.players.length+' players · '+selected.poolMode+(selected.scoreMode==='draft_order'?' · Draft-day practice: no career grades yet.':'')),B('Start redraft',()=>{S.redraft={sport,year:histYear,selected:[],cpu:[]};histQuery='';histSort='Original draft order';histLimit=40;save();drawRedraft()},'primary'),row(A('Original draft history',selected.source),A('Draft data source',selected.dataSource),A('Scoring & source notes','https://github.com/TheRotationNBA/draft/blob/main/docs/historical-redraft-data.md')));
   return;
  }
  const cls=C.historical.find(x=>x.sport===game.sport&&x.year===game.year);
  if(!cls||!Array.isArray(game.selected)||!Array.isArray(game.cpu)){root.append(msg('Saved draft could not be read. Start a new draft when ready.',true),B('New redraft',reset));return}
  const nameMap=new Map(cls.players.map(x=>[x[1],x])),taken=[...game.selected,...game.cpu],available=cls.players.filter(x=>!taken.includes(x[1])),picks=game.selected.map(n=>nameMap.get(n));
  if(taken.some(n=>!nameMap.has(n))){root.append(msg('Some selections in this saved draft could not be matched to the verified class. Your saved draft is unchanged; start a new one when ready.',true),B('New redraft',reset));return}
- const score=picks.length?C.round(picks.reduce((a,b)=>a+b[3],0)/picks.length):'—',finished=picks.length>=4||!available.length;
- root.append(row(fact('Class',game.sport+' '+game.year),fact('Your picks',picks.length+'/4'),fact('Average career proxy',score)),E('p',cls.players.length+' players · '+cls.poolMode+'. Team abbreviations reflect draft data, not current clubs. NBA position is displayed only where already recorded; otherwise the original drafting team is shown.','muted'),row(A('Original draft history',cls.source),A('Draft data source',cls.dataSource),A('Scoring & source notes','https://github.com/TheRotationNBA/draft/blob/main/docs/historical-redraft-data.md')));
- const review=card('Draft board');game.selected.forEach((n,i)=>{let p=nameMap.get(n);review.append(listRow('#'+(i*2+1)+' · '+n,'Original #'+p[0]+' · '+p[4]+' · career model '+p[3]));if(game.cpu[i]){const cpu=nameMap.get(game.cpu[i]);review.append(listRow('#'+(i*2+2)+' · '+game.cpu[i],'CPU · Original #'+cpu[0]+' · '+cpu[4]))}});
- if(finished){root.append(review);if(picks.length)root.append(gameShare('Historical Redraft',game.sport+' '+game.year+' · '+picks.map(x=>x[1]).join(', '),score));root.append(B('New redraft',reset));return}
+ const draftDay=cls.scoreMode==='draft_order',modelLabel=draftDay?'Draft position proxy':'Career proxy',score=picks.length?C.round(picks.reduce((a,b)=>a+b[3],0)/picks.length):'—',finished=picks.length>=4||!available.length;
+ put(root,row(fact('Class',game.sport+' '+game.year),fact('Your picks',picks.length+'/4'),fact('Average '+modelLabel.toLowerCase(),score)),E('p',cls.players.length+' players · '+cls.poolMode+'. Team abbreviations reflect draft data, not current clubs. NBA position is displayed only where already recorded; otherwise the original drafting team is shown.','muted'),draftDay?msg('2026 draft-day practice: original pick order supplies the game score, not rookie performance or career outcomes. CPU follows that original order. Careers and their first seasons are incomplete.'):null,row(A('Original draft history',cls.source),A('Draft data source',cls.dataSource),A('Scoring & source notes','https://github.com/TheRotationNBA/draft/blob/main/docs/historical-redraft-data.md')));
+ const review=card('Draft board');game.selected.forEach((n,i)=>{let p=nameMap.get(n);review.append(listRow('#'+(i*2+1)+' · '+n,'Original #'+p[0]+' · '+p[4]+' · '+modelLabel.toLowerCase()+' '+p[3]));if(game.cpu[i]){const cpu=nameMap.get(game.cpu[i]);review.append(listRow('#'+(i*2+2)+' · '+game.cpu[i],'CPU · Original #'+cpu[0]+' · '+cpu[4]))}});
+ if(finished){root.append(review);if(picks.length)root.append(gameShare('Historical Redraft',game.sport+' '+game.year+(draftDay?' draft-day practice':'')+' · '+picks.map(x=>x[1]).join(', '),score));root.append(B('New redraft',reset));return}
  const pool=card('Available players','One CPU selection follows each of yours. Up to four user picks, with no duplicate selections.');
- const [searchLabel,search]=input('Find a historical player',histQuery,'search',100),[sortLabel,sort]=choice('Sort available players',['Original draft order','Career proxy (high to low)','Name A–Z'],histSort,v=>{histSort=v;renderPool()}),results=E('div','','stack');
+ const [searchLabel,search]=input('Find a historical player',histQuery,'search',100),[sortLabel,sort]=choice('Sort available players',['Original draft order','Model score (high to low)','Name A–Z'],histSort,v=>{histSort=v;histLimit=40;renderPool()}),results=E('div','','stack');
  pool.append(row(searchLabel,sortLabel),results);
  function draftPlayer(p){
   if(game.selected.length>=4||game.selected.includes(p[1])||game.cpu.includes(p[1]))return;
@@ -179,12 +179,12 @@ function drawRedraft(){
  }
  function renderPool(){
   const q=historyFold(histQuery.trim());let list=available.filter(p=>!q||historyFold([p[1],p[2],p[4],String(p[0]),'#'+p[0]].join(' ')).includes(q));
-  if(histSort==='Career proxy (high to low)')list.sort((a,b)=>b[3]-a[3]||a[0]-b[0]);else if(histSort==='Name A–Z')list.sort((a,b)=>a[1].localeCompare(b[1]));else list.sort((a,b)=>a[0]-b[0]);
-  const status=E('p',list.length+' matching players · '+available.length+' available','muted');status.setAttribute('role','status');
-  results.replaceChildren(status,...list.map(p=>listRow(p[1]+(p[2]?' · '+p[2]:''),'Originally #'+p[0]+' · '+p[4]+(histSort==='Career proxy (high to low)'?' · model '+p[3]:''),B('Draft',()=>draftPlayer(p)))));
-  if(!list.length)results.append(msg('No matching players. Change your search.'));
+  if(histSort==='Model score (high to low)')list.sort((a,b)=>b[3]-a[3]||a[0]-b[0]);else if(histSort==='Name A–Z')list.sort((a,b)=>a[1].localeCompare(b[1]));else list.sort((a,b)=>a[0]-b[0]);
+  const status=E('p',list.length+' matching players · '+available.length+' available'+(list.length>histLimit?' · showing first '+histLimit:''),'muted');status.setAttribute('role','status');
+  results.replaceChildren(status,...list.slice(0,histLimit).map(p=>listRow(p[1]+(p[2]?' · '+p[2]:''),'Originally #'+p[0]+' · '+p[4]+(histSort==='Model score (high to low)'?' · model '+p[3]:''),B('Draft',()=>draftPlayer(p)))));
+  if(list.length>histLimit)results.append(B('Show more players',()=>{histLimit+=40;renderPool()}));if(!list.length)results.append(msg('No matching players. Change your search.'));
  }
- search.oninput=()=>{histQuery=search.value;renderPool()};renderPool();root.append(review,pool,B('New redraft',reset));
+ search.oninput=()=>{histQuery=search.value;histLimit=40;renderPool()};renderPool();root.append(review,pool,B('New redraft',reset));
 }
 R['Historical Redraft']=()=>drawRedraft();
 let expandTeam='';
