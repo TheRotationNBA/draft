@@ -52,6 +52,8 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
  assert.equal(policy(base+'assets/legend-cards/tim-duncan.jpg').kind,'asset');
  assert.equal(policy(base+'scope-cinema-releases.js?v=1').kind,'asset');
  assert.equal(policy(base+'scope-cinema-releases.js?token=private'),null);
+ assert.equal(policy(base+'nba-expansion-core.js?release=1').kind,'asset');
+ assert.equal(policy(base+'nba-expansion-core.js?token=private'),null);
  for(const doc of ['gm-lab.html?view=daily&sport=NBA&date=2026-12-31','fan-lab.html?view=predict&league=NFL','movie-matchups.html','scope-passport.html','nick-debates.html'])assert.equal(policy(base+doc).kind,'document');
  for(const asset of ["gm-lab-core.js","gm-lab.js","fan-lab-core.js","fan-lab.js","fan-lab.css","movie-passport.js","movie-passport.css","nick-debates.js","nick-debates.css","simulator-mode.js","simulator-mode.css","scope-navigation-core.js","scope-navigation-next.js","scope-navigation-next.css"])assert.equal(policy(base+asset+'?v=1').kind,'asset');
  for(const url of ['gm-lab.html?date=private-code','gm-lab.html?date=2026-12-31&secret=code','football.html?date=2026-12-31','gm-lab.html?date=2026-12-31&date=2026-12-30','scope-passport.html?token=private','scope-navigation-next.js?token=private'])assert.equal(policy(base+url),null,url);

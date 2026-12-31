@@ -35,8 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/season-snapshot.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs tests/offline-worker.test.cjs tests/scope-universe.test.cjs tests/scope-universe-sync.test.cjs tests/editorial-review.test.cjs tests/notification-delivery-policy.test.cjs tests/gm-deletion-confirmation.test.cjs tests/gm-draft-request.test.cjs tests/navigation.test.cjs tests/fan-lab.test.cjs tests/gm-lab.test.cjs tests/gm-lab-ui.test.cjs tests/nick-debates-simulator-mode.test.cjs tests/personal-home.test.cjs tests/scope-notifications.test.cjs tests/scope-account.test.cjs tests/editorial-growth.test.cjs tests/fan-competition-ingest.test.cjs tests/fan-competition-ui.test.cjs
-      - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-rivalries.cjs && node tools/test-weekly-gm-report.cjs && node tools/test-quote-games.cjs && node tools/test-movie-passport.cjs && node tools/test-launch-readiness.cjs
+      - run: node --test tests/simulator.test.cjs tests/season.test.cjs tests/season-snapshot.test.cjs tests/experience.test.cjs tests/hq.test.cjs tests/gm-reports.test.cjs tests/staff-analytics.test.cjs tests/studio.test.cjs tests/fantasy-season.test.cjs tests/offline-worker.test.cjs tests/scope-universe.test.cjs tests/scope-universe-sync.test.cjs tests/editorial-review.test.cjs tests/notification-delivery-policy.test.cjs tests/gm-deletion-confirmation.test.cjs tests/gm-draft-request.test.cjs tests/navigation.test.cjs tests/fan-lab.test.cjs tests/gm-lab.test.cjs tests/gm-lab-ui.test.cjs tests/nick-debates-simulator-mode.test.cjs tests/personal-home.test.cjs tests/scope-notifications.test.cjs tests/scope-account.test.cjs tests/editorial-growth.test.cjs tests/fan-competition-ingest.test.cjs tests/fan-competition-ui.test.cjs tests/nba-expansion.test.cjs
+      - run: node tools/test-playbook.cjs && node tools/test-playbook-ui.cjs && node tools/test-competition.cjs && node tools/test-rivalries.cjs && node tools/test-weekly-gm-report.cjs && node tools/test-quote-games.cjs && node tools/test-movie-passport.cjs && node tools/test-launch-readiness.cjs && node tools/test-greatest-team-pool.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -78,6 +78,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tools/test-scope-navigation.py
       - run: python tools/test-community-launch.py
+      - run: python tools/test-greatest-team-browser.py
       - run: python tools/test-next-experience.py
         if: ${{ always() }}
   community-security:
@@ -94,3 +95,4 @@ jobs:
       - run: FAN_PGLITE=/tmp/fan-qa/node_modules/@electric-sql/pglite node tests/fan-competition-sql.test.cjs
       - run: node /tmp/fan-qa/node_modules/playwright/cli.js install --with-deps chromium
       - run: NODE_PATH=/tmp/fan-qa/node_modules node tests/fan-competition.browser.cjs
+      - run: NODE_PATH=/tmp/fan-qa/node_modules node tests/nba-expansion.browser.cjs
