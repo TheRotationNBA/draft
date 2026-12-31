@@ -33,9 +33,10 @@ test('retained draft prospects develop across seasons without changing earlier r
 
 const R=require('../scope-cinema-releases.js');
 test('studio-announced releases are source-linked, unique and date-precise',()=>{
- assert.equal(R.entries.length,14);assert.equal(new Set(R.entries.map(x=>x.id)).size,14);
+ assert.equal(R.entries.length,22);assert.equal(new Set(R.entries.map(x=>x.id)).size,22);
  assert.equal(R.select(R.entries,'2026-12-31',{kind:'streaming'}).map(x=>x.id).join(','),'painter');
- assert.equal(R.select(R.entries,'2026-12-31',{month:'2027-02'}).length,3);
+ assert.equal(R.select(R.entries,'2026-12-31',{month:'2027-02'}).length,4);
+ assert.equal(R.select(R.entries,'2026-12-31',{studio:'Paramount Pictures'}).length,4);assert.equal(R.select(R.entries,'2026-12-31',{studio:'Focus Features'}).length,2);assert.equal(R.select(R.entries,'2026-12-31',{studio:'Lionsgate'}).length,2);
  const shrek=R.entries.find(x=>x.id==='shrek-5');assert.equal(R.watchDate(shrek),'');assert.equal(R.formatDate(shrek.date),'June 2027 (day not announced)');
  assert.equal(R.endOfDate(shrek.date),'2027-06-30');assert(R.select(R.entries,'2027-06-30',{query:'shrek'}).length===1);assert.equal(R.select(R.entries,'2027-07-01',{query:'shrek'}).length,0);
  assert.equal(R.select(R.entries,'2027-07-01',{query:'Shrek',period:'all'}).length,1);

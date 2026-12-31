@@ -136,8 +136,37 @@ function drawTakes(b,data){b.replaceChildren(block('Nick’s Hot Takes','Nick an
  if(!data.length)b.append(status('No Hot Takes published yet. Nick can post the first one from Staff sign in.'));for(const t of data){const a=block(t.title,t.body);a.append(el('small',t.sport+' · Closes '+new Date(t.closes).toLocaleString()+(t.outcome?' · Result: '+t.outcome.toUpperCase():'')));
  const can=t.mine==null&&!t.outcome&&Date.parse(t.closes)>Date.now();const buttons=row();for(const [op,label] of [['yes','Agree / Yes'],['no','Disagree / No']]){const z=button(label+' · '+count(t[op]),async()=>{z.disabled=true;try{drawTakes(b,await api('vote_take',{id:t.id,choice:op}))}catch(e){z.disabled=false;a.append(status(e.message,'bad'))}},t.mine===op?'on':'');z.disabled=!can;buttons.append(z)}a.append(buttons);if(t.mine)a.append(el('p','Your pick: '+t.mine.toUpperCase()+(t.outcome&&t.outcome!=='void'?(t.mine===t.outcome?' · Correct':' · Incorrect'):'')));b.append(a)}}
 renderers['Head to Head']=async(b,n)=>{loading(b);const p=await api('profile');if(n!==serial)return;b.replaceChildren(block('Challenge a friend','Share your public GM code and compare the same dates. Each person completes the ranked daily challenge; no private access code is shared.'),row(fact('Your public code',p.code),button('Invite friend',()=>share('Challenge me at The Full Scope! GM code '+p.code+' https://therotationnba.github.io/draft/?competition=Head%20to%20Head&opponent='+p.code),'primary')));
- const input=el('input');input.type='text';input.maxLength=12;input.placeholder='12-character GM code';input.setAttribute('aria-label','Opponent public GM code');const q=new URLSearchParams(location.search).get('opponent');if(/^[a-f0-9]{12}$/.test(q||''))input.value=q;
- const output=el('div');const invite=block('Draft live with friends','Challenge one friend to a five-round private NBA or NFL draft, or join an Our GM shared season. These are separate from the ranked daily score comparison.');invite.append(row(link('Private 1-v-1 Draft Duel','./draft-duel.html'),link('NBA shared draft','./?sport=basketball&fantasy=1'),link('NFL shared draft','./football.html?fantasy=1#draft')));b.append(invite);b.append(row(input,button('Compare scores',async()=>{output.replaceChildren(status('Checking…'));try{const d=await api('duel',{code:input.value.trim().toLowerCase()});output.replaceChildren(row(fact('Common days',d.common),fact('Wins',d.wins),fact('Losses',d.losses),fact('Ties',d.ties)),row(fact('You',d.your_points),fact('Opponent',d.their_points)));if(!d.common)output.append(status('No shared days yet. Both GMs must complete the same daily challenge.'))}catch(e){output.replaceChildren(status(e.message,'bad'))}},'primary')),output)
+ const key='scopeCompRivalsV1:'+p.code,normalize=x=>typeof x==='string'?x.trim().toLowerCase():'',valid=x=>/^[a-f0-9]{12}$/.test(x)&&x!==p.code;
+ const existing=read(key,[]);let saved=Array.isArray(existing)?[...new Set(existing.map(normalize).filter(valid))].slice(0,20):[],request=0;
+ const input=el('input');input.type='text';input.maxLength=12;input.placeholder='12-character GM code';input.setAttribute('aria-label','Opponent public GM code');const q=normalize(new URLSearchParams(location.search).get('opponent'));if(valid(q))input.value=q;
+ const output=el('div'),rivals=block('Your rivalry list','Save public GM codes on this browser. Compare again after each daily challenge. A saved code does not establish a confirmed opponent; only completed shared challenge dates count.');
+ function drawRivals(){
+   rivals.replaceChildren(el('h3','Your rivalry list'),el('p','Saved on this browser for your current GM code. Open a rival to fetch current shared-day results; these are not shared rankings.'));
+   if(!saved.length){rivals.append(status('No saved rivals yet.'));return}
+   for(const code of saved)rivals.append(row(fact('Opponent code',code),button('Compare '+code,()=>{input.value=code;compare()}),button('Remove',()=>{saved=saved.filter(x=>x!==code);const ok=write(key,saved);drawRivals();rivals.append(status(ok?'Rival removed.':'Browser storage unavailable; removal is for this session.'))})));
+ }
+ async function compare(){
+   const code=normalize(input.value),id=++request;
+   if(!valid(code)){output.replaceChildren(status('Enter another GM’s 12-character public code.','bad'));return}
+   output.replaceChildren(status('Checking shared challenge scores…'));
+   try{
+     const d=await api('duel',{code});if(n!==serial||id!==request)return;
+     const fields=['common','wins','losses','ties','your_points','their_points'];
+     if(d.code!==code||fields.some(k=>!Number.isSafeInteger(d[k])||d[k]<0)||d.wins+d.losses+d.ties!==d.common||d.your_points>d.common*600||d.their_points>d.common*600)throw Error('Incomplete score comparison. Try again.');
+     const result=block('Head-to-head · '+code,'Only server-reported ranked scores on dates both GMs completed count.');
+     result.append(row(fact('Common days',d.common),fact('Wins',d.wins),fact('Losses',d.losses),fact('Ties',d.ties)),row(fact('You',d.your_points),fact('Opponent',d.their_points)));
+     if(d.common){const margin=d.your_points-d.their_points;result.append(row(fact('Win rate',Math.round(100*d.wins/d.common)+'%'),fact('Point differential',(margin>0?'+':'')+margin)),status(d.wins===d.losses?'Series tied on wins.':d.wins>d.losses?'You lead the series on wins.':'Your opponent leads the series on wins.'))}
+     else result.append(status('No shared days yet. This code may be new or unrecognized. Both GMs must complete the same daily challenge.'));
+     const saveRival=button(saved.includes(code)?'Rival saved':'Save rival code',()=>{
+       if(saved.includes(code))return;
+       if(saved.length>=20){result.append(status('Your rivalry list is full. Remove one code before adding another.','bad'));return}
+       saved=[...saved,code];const ok=write(key,saved);drawRivals();saveRival.textContent='Rival saved';saveRival.disabled=true;result.append(status(ok?'Rival saved on this browser.':'Browser storage unavailable; saved only for this session.'));
+     });saveRival.disabled=saved.includes(code);result.append(saveRival);
+     output.replaceChildren(result);
+   }catch(e){if(n===serial&&id===request)output.replaceChildren(status(e.message,'bad'))}
+ }
+ const invite=block('Draft live with friends','Challenge one friend to a five-round private NBA or NFL draft, or join an Our GM shared season. These are separate from the ranked daily score comparison.');invite.append(row(link('Private 1-v-1 Draft Duel','./draft-duel.html'),link('NBA shared draft','./?sport=basketball&fantasy=1'),link('NFL shared draft','./football.html?fantasy=1#draft')));
+ drawRivals();b.append(invite,row(input,button('Compare scores',compare,'primary')),output,rivals);
 };
 function getLegacy(){const s=read(SAVE);try{return C.ensure(s)}catch{return null}}
 renderers.Achievements=async(b,n)=>{loading(b);const p=await api('profile');if(n!==serial)return;const unlocked=new Set(read('scopeCompBadgesV1',[]));const badges=C.badges(p,getLegacy()).map(a=>{if(a[1])unlocked.add(a[0]);return [a[0],unlocked.has(a[0]),a[2]]});write('scopeCompBadgesV1',[...unlocked]);b.replaceChildren(row(fact('Unlocked',badges.filter(a=>a[1]).length+' / '+badges.length),fact('Current streak',C.streak(p.history,p.day)+' days')));const cards=grid();badges.forEach(a=>{const c=block((a[1]?'✓ ':'')+a[0],a[2]);c.classList.add('scBadge');if(a[1])c.classList.add('earned');cards.append(c)});b.append(cards,button('Play daily challenge',()=>open('Daily Challenge'),'primary'))};

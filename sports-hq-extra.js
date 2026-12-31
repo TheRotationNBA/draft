@@ -66,35 +66,46 @@ function ask(){pageHero('Ask The Scope','Ask a sports statistics question or exp
  query.onkeydown=e=>{if(e.key==='Enter')find()};Q.loadSnapshot().then(s=>{snap=s;status(answer,s?'Enter a question to begin.':'Published snapshot unavailable.');ask.disabled=!s}).catch(()=>status(answer,'Published snapshot unavailable.'));const gem=section('AI-assisted editorial analysis','Published AI-assisted editorial content is labeled separately from Nick’s original writing. This site does not send visitors’ questions or account data to an AI model.');gem.append(button('Read published AI-assisted analysis',url('analysis')))
 }
 function sync(){
- pageHero('My Full Scope Sync','Connect devices using an encrypted dashboard code. Only sports follows, custom rankings, read-alert preferences and prospect watchlists are included.',[button('Open My Full Scope',url('my'))]);
- const n=section('Private cloud preferences','Manual, encrypted sync. Keep your code private: anyone with it can read or change this copy. Your private GM identity, account credentials and browser notification permission are never included.'),f=E('input','','sc-search');
+ pageHero('My Full Scope Sync','Connect devices using an encrypted dashboard code. Only sports follows, custom rankings, read-alert preferences and prospect watchlists are included.',[button('Open My Full Scope',url('my')),button('Universe Cloud Saves','./scope-universe.html?view=sync'),button('Our GM account recovery','./football.html?gm=1#home')]);
+ const n=section('Private cloud preferences','Private, encrypted sync for this open page session. Newer cloud versions are previewed when you return to this tab. Nothing is restored or saved automatically. Keep your code private: anyone with it can read or change this copy. Universe saves and Our GM recovery use separate credentials and controls.'),f=E('input','','sc-search');
  f.type='password';f.autocomplete='off';f.spellcheck=false;f.setAttribute('aria-label','Private HQ sync code');f.placeholder='HQ-…';f.maxLength=46;
- let session=null,busy=false,pending=null,msg=E('p','','sc-hq-answer');msg.setAttribute('role','status');
- const create=B('Create encrypted sync code',()=>run('create')),copy=B('Copy private code',async()=>{if(!f.value)return;try{await navigator.clipboard.writeText(f.value);msg.textContent='Private HQ code copied. Store it safely.'}catch{f.type='text';f.select();msg.textContent='Copy the selected code privately.'}}),
- connect=B('Connect and preview',()=>run('connect')),apply=B('Restore to this device',()=>run('apply')),merge=B('Merge cloud and device',()=>run('merge')),keep=B('Keep this device only',()=>run('keep')),update=B('Save changes to cloud',()=>run('update')),refresh=B('Refresh cloud preview',()=>run('refresh')),disconnect=B('Disconnect',()=>{session=null;pending=null;f.value='';f.type='password';msg.textContent='Disconnected. Your local preferences remain saved.';paint()}),remove=B('Delete cloud copy',()=>run('remove'));
- const preview=E('div');n.append(f,controls(create,copy,connect),controls(refresh,disconnect),msg,preview,controls(apply,merge,keep),controls(update,remove));
+ let session=null,busy=false,pending=null,undo=null,msg=E('p','','sc-hq-answer');msg.setAttribute('role','status');
+ const create=B('Create encrypted sync code',()=>run('create')),copy=B('Copy private code',async()=>{if(!f.value)return;try{await navigator.clipboard.writeText(f.value);msg.textContent='Private HQ code copied. Store it safely.'}catch{f.select();msg.textContent='Clipboard unavailable. Select and copy the masked code privately; never share it in a message or URL.'}}),
+ connect=B('Connect and preview',()=>run('connect')),apply=B('Restore to this device',()=>run('apply')),merge=B('Merge cloud and device',()=>run('merge')),keep=B('Keep this device only',()=>run('keep')),update=B('Save changes to cloud',()=>run('update')),refresh=B('Refresh cloud preview',()=>run('refresh')),undoButton=B('Undo last device change',()=>run('undo')),disconnect=B('Disconnect',()=>{session=null;pending=null;undo=null;f.value='';f.type='password';msg.textContent='Disconnected. Your local preferences remain saved.';paint()}),remove=B('Delete cloud copy',()=>run('remove'));
+ const preview=E('div');n.append(f,controls(create,copy,connect),controls(refresh,disconnect),msg,preview,controls(apply,merge,keep,undoButton),controls(update,remove));
  function stats(title,p){return add(E('article','','sc-exp-card'),E('h3',title),add(E('div','','sc-metrics'),metric('Followed teams',String(p.prefs.teams.length)),metric('Followed players',String(p.prefs.players.length)),metric('Watched prospects',String(p.watches.NBA.length+p.watches.NFL.length))))}
+ function fingerprint(value){return JSON.stringify(value)}
+ function stage(remote){pending={...remote,device:fingerprint(Sync.local(localStorage))}}
  function paint(){
   create.disabled=busy||Boolean(session);copy.disabled=busy||!C.validCode(f.value);connect.disabled=busy||!C.validCode(f.value)||Boolean(session);
-  apply.disabled=merge.disabled=keep.disabled=busy||!pending;
+  apply.disabled=merge.disabled=keep.disabled=busy||!pending;undoButton.disabled=busy||!undo;
   update.disabled=remove.disabled=busy||!session||Boolean(pending);refresh.disabled=busy||!session;disconnect.disabled=busy||!session;f.disabled=busy||Boolean(session);
   preview.replaceChildren();
   if(pending){let current=Sync.local(localStorage),merged=Sync.merge(current,pending.value);
    preview.append(E('h3','Cloud preference preview'),add(E('div','','sc-exp-grid'),stats('This device',current),stats('Cloud version '+pending.rev,pending.value),stats('Merged preview',merged)),note('Restore replaces this device’s sports preferences. Merge combines unique follows, watched prospects and read-alert history (up to storage limits), retaining this device’s alert settings, sport and nonempty ranking lists. Keep this device leaves local preferences unchanged. Neither option changes fantasy leagues, changes browser permissions or saves to the cloud automatically.'));
-  }else if(session)preview.append(note('Connected to encrypted cloud version '+session.rev+'. Saving changes affects the cloud copy only. You can refresh the preview before deciding.'));
+  }else if(session)preview.append(note('Connected to encrypted cloud version '+session.rev+'. Saving changes affects the cloud copy only. You can refresh the preview before deciding. Your code and undo checkpoint stay only in this open page.'));
+  if(undo)preview.append(note('Undo restores the previous local preferences only if this device has not changed since your last restore or merge. It never rolls back the cloud copy.'));
  }
  f.oninput=paint;paint();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&n.isConnected&&session&&!pending&&!busy)run('check')});
  async function readCloud(code){const {access}=await Sync.derive(code),r=await window.rotationHQCloud('read',{access_key:access});if(!r||!Number.isInteger(r.rev)||r.rev<1||typeof r.body!=='string')throw Error('No valid cloud copy found.');return {rev:r.rev,value:await Sync.unseal(code,r.body)}}
  async function run(op){
   if(busy)return;busy=true;paint();const code=op==='create'?Sync.code():f.value.trim();
   try{
    if(op==='create'){let raw=await Sync.seal(code,Sync.local(localStorage)),r=await window.rotationHQCloud('save',{...raw,expected:0});if(!Number.isInteger(r?.rev)||r.rev!==1)throw Error();session={code,rev:r.rev};f.value=code;msg.textContent='Encrypted cloud version '+r.rev+' created. Copy your private code before leaving.'}
-   else if(op==='connect'||op==='refresh'){const c=op==='connect'?code:session.code;let value=await readCloud(c);session={code:c,rev:value.rev};pending=value;msg.textContent='Connected to cloud version '+value.rev+'. Review the preview, then choose how to proceed.'}
+   else if(op==='connect'||op==='refresh'||op==='check'){const c=op==='connect'?code:session.code;let value=await readCloud(c);if(op==='check'&&value.rev===session.rev)return;session={code:c,rev:value.rev};stage(value);msg.textContent=(op==='check'?'A newer cloud copy is available. ':'Connected to cloud version '+value.rev+'. ')+'Review the preview, then choose how to proceed.'}
    else if(op==='apply'||op==='merge'||op==='keep'){
     if(!pending||!session)return;
-    if(op!=='keep')Sync.restore(localStorage,op==='merge'?Sync.merge(Sync.local(localStorage),pending.value):pending.value);
+    const before=Sync.local(localStorage);
+    if(op!=='keep'&&fingerprint(before)!==pending.device){stage(pending);msg.textContent='This device changed since the preview. Review the refreshed side-by-side preview, then choose again.';return}
+    if(op!=='keep'){const after=Sync.restore(localStorage,op==='merge'?Sync.merge(before,pending.value):pending.value);undo={before,after:fingerprint(after)}}
     session.rev=pending.rev;pending=null;
     msg.textContent=op==='apply'?'Dashboard preferences restored. Open My Full Scope to view them.':op==='merge'?'Dashboard preferences merged on this device. Save changes separately to update the encrypted cloud copy.':'This device’s preferences were kept. You may save them to replace the cloud copy.';
+   }
+   else if(op==='undo'){
+    if(!undo)return;
+    if(fingerprint(Sync.local(localStorage))!==undo.after){msg.textContent='Undo was not applied because this device changed. Your newer preferences are safe.';undo=null;return}
+    Sync.restore(localStorage,undo.before);undo=null;if(pending)stage(pending);msg.textContent='Previous device preferences restored. The cloud copy was not changed.'
    }
    else if(op==='update'){
     if(!session||pending)return;
@@ -102,13 +113,13 @@ function sync(){
     try{r=await window.rotationHQCloud('save',{...raw,expected:session.rev});if(!Number.isInteger(r?.rev)||r.rev!==session.rev+1)throw Error('Cloud update not confirmed.')}
     catch{
      // A slower device must not overwrite a newer cloud version. Refresh and require an explicit new decision.
-     try{const latest=await readCloud(session.code);pending=latest;session.rev=latest.rev;msg.textContent='Cloud save was not confirmed. Review the latest cloud version before saving again. Your device preferences are unchanged.';return}
+     try{const latest=await readCloud(session.code);stage(latest);session.rev=latest.rev;msg.textContent='Cloud save was not confirmed. Review the latest cloud version before saving again. Your device preferences are unchanged.';return}
      catch{throw Error('Cloud update not confirmed.')}
     }
     session.rev=r.rev;msg.textContent='Encrypted cloud version '+r.rev+' saved.'
    }
-   else if(op==='remove'){if(!session||pending||!confirm('Permanently remove this encrypted cloud preference copy? Your local dashboard stays intact.'))return;const {access}=await Sync.derive(session.code);if(await window.rotationHQCloud('remove',{access_key:access,expected:session.rev})!==true)throw Error('Cloud copy has changed.');session=null;f.value='';f.type='password';msg.textContent='Cloud copy deleted. Your local preferences remain.'}
-  }catch(err){msg.textContent=op==='connect'?'Unable to open that encrypted sync copy. Verify your code and connection.':op==='update'?'Cloud update was not saved. Your local preferences remain. Refresh the cloud preview before retrying.':'The requested cloud action was not completed. Your local dashboard stays intact.'}
+   else if(op==='remove'){if(!session||pending||!confirm('Permanently remove this encrypted cloud preference copy? Your local dashboard stays intact.'))return;const {access}=await Sync.derive(session.code);if(await window.rotationHQCloud('remove',{access_key:access,expected:session.rev})!==true)throw Error('Cloud copy has changed.');session=null;undo=null;f.value='';f.type='password';msg.textContent='Cloud copy deleted. Your local preferences remain.'}
+  }catch(err){msg.textContent=op==='connect'?'Unable to open that encrypted sync copy. Verify your code and connection.':op==='check'?'Cloud version check unavailable. Your device is unchanged; refresh when connected.':op==='update'?'Cloud update was not saved. Your local preferences remain. Refresh the cloud preview before retrying.':'The requested cloud action was not completed. Your local dashboard stays intact.'}
   finally{busy=false;paint()}
  }
 }
