@@ -55,3 +55,8 @@
 #home .fsCastlePrimary{background:#87f3dc;color:#081f29;border:1px solid #87f3dc}
 #home .fsCastleSecondary{color:#d9fff5;background:#153949;border:1px solid #678e99}
 @media(max-width:520px){#home .fsCastleSpotlight{grid-template-columns:minmax(0,1fr);gap:13px;padding:13px}#home .fsCastleFigure{width:min(100%,205px);margin:auto}#home .fsCastleCopy{gap:6px}#home .fsCastleCopy h3{font-size:clamp(31px,8vw,38px)}#home .fsCastleMeta{font-size:13px}#home .fsCastleActions a{font-size:13px;padding:9px;min-height:40px}}
+
+/* Decorative reuse of the licensed Castle game photo: very subtle, fixed
+   behind existing masthead content, never interactive or part of its layout. */
+#home > .rd-brand-masthead .fsCastleMastheadWash{position:absolute!important;inset:0 0 0 auto!important;width:clamp(100px,22vw,288px);height:100%;max-width:45%;z-index:-1;display:block;pointer-events:none;background-image:url('./assets/stephon-castle-2026.png');background-repeat:no-repeat;background-position:72% 22%;background-size:cover;opacity:.22;filter:saturate(.7);mask-image:linear-gradient(90deg,transparent 0%,#0003 35%,#000b 70%,black 100%);mix-blend-mode:screen}
+@media(max-width:520px){#home > .rd-brand-masthead .fsCastleMastheadWash{width:120px;max-width:40%;opacity:.13;background-position:72% 18%;mask-image:linear-gradient(90deg,transparent 0%,#0003 48%,black 100%)}}

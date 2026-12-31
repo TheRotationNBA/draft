@@ -55,6 +55,9 @@ const castleFigure=put(E('figure','','fsCastleFigure'),castlePhoto,castleCredit)
 const castleTitle=E('h3','Stephon Castle');castleTitle.id='castleTitle';
 const castleCopy=put(E('div','','fsCastleCopy'),E('small','SPURS SPOTLIGHT · NBA','fsCastleLabel'),castleTitle,E('p','San Antonio Spurs · Guard · #5','fsCastleMeta'),E('p','The 2025 NBA Rookie of the Year. Follow Castle’s game and explore his player profile, season and career numbers, and the San Antonio roster.','fsCastleDesc'),put(E('div','','fsCastleActions'),a('View Castle’s player profile ↗',url('player','NBA',{team:'SAS',name:'Stephon Castle',id:'4845367'}),'fsCastlePrimary'),a('San Antonio Spurs ↗',url('team','NBA',{team:'SAS'}),'fsCastleSecondary')));
 castle.append(castleFigure,castleCopy);panel.append(castle);
+const castleMasthead=home.querySelector(':scope > .rd-brand-masthead');
+if(castleMasthead){const wash=E('span','','fsCastleMastheadWash');wash.setAttribute('aria-hidden','true');castleMasthead.append(wash)}
+
 
 const cols=E('div','','fsMediaCols'),feature=E('div','','fsFeatured'),news=E('div','','fsMediaNews');news.id='fs-top-stories';
 /* Rotate Nick's actual published articles and the exact artwork already in his site. */
