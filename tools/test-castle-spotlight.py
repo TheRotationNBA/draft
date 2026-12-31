@@ -33,7 +33,7 @@ try:
             wash=masthead.locator('.fsCastleMastheadWash')
             expect(wash).to_have_count(1)
             expect(wash).to_have_attribute('aria-hidden','true')
-            assert wash.evaluate("""e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return s.backgroundImage.includes('stephon-castle-2026.png')&&s.position==='absolute'&&s.pointerEvents==='none'&&s.zIndex==='-1'&&Number(s.opacity)>=.3&&Number(s.opacity)<.4&&s.backgroundSize==='100% auto'&&s.maskImage!=='none'&&r.width>=75&&r.width<=p.width*.46&&r.height>50&&r.left>=p.left&&r.right<=p.right+1}"""),width
+            assert wash.evaluate("""e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return s.backgroundImage.includes('stephon-castle-2026.png')&&s.position==='absolute'&&s.pointerEvents==='none'&&s.zIndex==='-1'&&Number(s.opacity)>=.3&&Number(s.opacity)<.4&&['100%','100% auto'].includes(s.backgroundSize)&&s.maskImage!=='none'&&r.width>=75&&r.width<=p.width*.46&&r.height>50&&r.left>=p.left&&r.right<=p.right+1}"""),(width,wash.evaluate("""e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {opacity:s.opacity,backgroundSize:s.backgroundSize,position:s.position,z:s.zIndex,width:r.width,parentWidth:p.width,height:r.height,left:r.left,parentLeft:p.left,right:r.right,parentRight:p.right}}"""))
             assert masthead.locator('.seal').is_visible() and masthead.locator('.tag h1').is_visible()
             if width>=1051:assert masthead.bounding_box()['height']<150
             assert card.bounding_box()['y'] >= coverage.bounding_box()['y']+coverage.bounding_box()['height']
