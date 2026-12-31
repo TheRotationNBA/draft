@@ -86,6 +86,8 @@ function decorate(){
    }
   }
   const nav=home.querySelector('.scopeTop .links');if(nav&&!nav.querySelector('[data-feature-guide]')){let a=link('Feature guide','./features.html',true);a.className='fsGuideLink';a.dataset.featureGuide='yes';nav.append(a)}
+  if(nav&&!nav.querySelector('[data-scope-universe]')){const more=link('Universe','./scope-universe.html',true);more.dataset.scopeUniverse='yes';more.className='fsGuideLink';nav.append(more)}
+  if(isHome&&home.dataset.scopePage==='cinema'){const shelf=home.querySelector('.fsCinemaArticles .fsCinemaHead');if(shelf&&!shelf.querySelector('[data-film-room]')){const a=link('Film Room','./scope-universe.html?view=cinema',true);a.dataset.filmRoom='yes';shelf.append(a)}}
   author();
   for(const b of home.querySelectorAll('.scopeHubCard')){const f=byId.get(aliases[b.dataset.hub]||b.dataset.hub);const m=b.querySelector('.scopeHubMark');if(f&&m&&!m.querySelector('img')){m.replaceChildren(mark(f));m.classList.add('fsFeatureGraphic')}}
  }
