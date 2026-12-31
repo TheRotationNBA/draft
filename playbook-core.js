@@ -12,6 +12,26 @@ NBA:[['Magic Johnson','G',5,98],['Stephen Curry','G',5,99],['Michael Jordan','G'
 NFL:[['Tom Brady','QB',5,100],['Joe Montana','QB',4,98],['Peyton Manning','QB',4,98],['Patrick Mahomes','QB',5,99],['Dan Marino','QB',3,93],['Drew Brees','QB',3,94],['Walter Payton','RB',5,99],['Barry Sanders','RB',5,99],['Jim Brown','RB',5,100],['Emmitt Smith','RB',4,97],['LaDainian Tomlinson','RB',3,95],['Marshall Faulk','RB',3,94],['Jerry Rice','WR',5,100],['Randy Moss','WR',5,99],['Terrell Owens','WR',4,97],['Marvin Harrison','WR',3,94],['Larry Fitzgerald','WR',3,95],['Steve Largent','WR',2,89],['Tony Gonzalez','TE',4,97],['Rob Gronkowski','TE',5,98],['Shannon Sharpe','TE',3,92],['Antonio Gates','TE',2,91],['Lawrence Taylor','DEF',5,100],['Reggie White','DEF',5,99],['Deion Sanders','DEF',5,99],['Ray Lewis','DEF',4,97],['Ed Reed','DEF',4,97],['Aaron Donald','DEF',5,99],['Bruce Smith','DEF',3,95],['Rod Woodson','DEF',3,95],['Troy Polamalu','DEF',2,91],['Brian Urlacher','DEF',2,90],['Derrick Brooks','DEF',1,85],['Jason Witten','TE',1,83],['Frank Gore','RB',1,82],['Steve Smith Sr.','WR',1,83],['Kurt Warner','QB',1,86]]
 };
 const roles={NBA:{G:2,F:2,C:1},NFL:{QB:1,RB:1,WR:2,TE:1,DEF:2}};
+// Greatest Team Ever only: keep existing legend records and reserve every position.
+// Stable shuffled cycles ensure an adjacent Eastern date changes the daily deal.
+function legendPool(sport,date,attempt=0,keep=[],previous=[]){
+ if(!Object.hasOwn(legends,sport)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T00:00:00Z')))throw Error('Choose a valid sport and date.');
+ const ordinal=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
+ const pinned=new Set(keep.map(p=>p[0]));
+ const selected=Object.entries(roles[sport]).flatMap(([pos,slots])=>{
+  const group=legends[sport].filter(p=>p[1]===pos),size=Math.min(group.length,slots+3);
+  const fixed=shuffle(group,'greatest-team-v1:'+sport+':'+pos);
+  const offset=((ordinal%fixed.length)+fixed.length)%fixed.length;
+  const order=attempt?shuffle(group,'greatest-team-v1:'+sport+':'+date+':'+attempt+':'+pos):fixed.slice(offset).concat(fixed.slice(0,offset));
+  return group.filter(p=>pinned.has(p[0])).concat(order.filter(p=>!pinned.has(p[0]))).slice(0,size)
+ });
+ // A reroll must actually change at least one available legend, not merely reorder them.
+ if(attempt&&previous.length===selected.length&&selected.every(p=>previous.some(x=>x[0]===p[0]))){
+  const i=selected.findIndex(p=>!pinned.has(p[0])&&legends[sport].some(x=>x[1]===p[1]&&!selected.includes(x)));
+  if(i>=0)selected[i]=legends[sport].find(x=>x[1]===selected[i][1]&&!selected.includes(x));
+ }
+ return selected;
+}
 function lineup(sport,players,limit){let counts={},cost=0,power=0;for(const p of players){if(!legends[sport].some(x=>x[0]===p[0])||players.filter(x=>x[0]===p[0]).length!==1)throw Error('Select unique players.');let row=legends[sport].find(x=>x[0]===p[0]);counts[row[1]]=(counts[row[1]]||0)+1;cost+=row[2];power+=row[3]}if(cost>limit)throw Error('Budget exceeded.');if(Object.keys(counts).some(k=>counts[k]>roles[sport][k]))throw Error('Position slots are full.');let complete=Object.entries(roles[sport]).every(([k,n])=>counts[k]===n);return {cost,power:players.length?round(power/players.length):0,counts,complete}}
 const groups={NBA:['G','F','C'],NFL:['QB','RB','WR','TE','OL','DL','LB','DB','ST']};
 function group(sport,p){let x=String(p).toUpperCase().split(/[-/]/)[0].trim();if(sport==='NBA')return x.includes('C')?'C':x.includes('G')?'G':'F';if(['QB','RB','WR','TE'].includes(x))return x;if(['FB','HB'].includes(x))return 'RB';if(['T','G','C','OL','OT','OG','IOL','LS'].includes(x))return 'OL';if(['DT','DE','DL','EDGE','NT'].includes(x))return 'DL';if(['LB','ILB','OLB'].includes(x))return 'LB';if(['CB','S','DB','FS','SS'].includes(x))return 'DB';return 'ST'}
@@ -90,5 +110,5 @@ let fit=clamp(round((strengths[scheme]||0)*9+(against===scheme?5:0)),0,100);retu
 function bracket(arr,seed,choice){if(arr.length<2||(arr.length&(arr.length-1)))throw Error('Use a power of two.');let state={round:1,remaining:[...arr],winners:[],history:[],seed,done:false};return state}
 function bracketPick(s,index){if(s.done||![0,1].includes(index))throw Error('Invalid matchup.');let [a,b]=s.remaining.splice(0,2);let win=[a,b][index];s.winners.push(win);s.history.push({round:s.round,a,b,win});if(!s.remaining.length){if(s.winners.length===1){s.done=true;s.champion=s.winners[0]}else{s.round++;s.remaining=s.winners;s.winners=[]}}return s}
 const letter=n=>n>=95?'A+':n>=90?'A':n>=85?'B':n>=75?'C':'D';
-return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,lineup,start,stats,payroll,value,offers,trade,previewTrade,depth,outlook,draftClass,draft,extensionOptions,previewExtension,extend,advance,sign,coach,bracket,bracketPick,letter,charge,round}
+return {historical,legends,roles,groups,group,clone,rng,shuffle,hash,legendPool,lineup,start,stats,payroll,value,offers,trade,previewTrade,depth,outlook,draftClass,draft,extensionOptions,previewExtension,extend,advance,sign,coach,bracket,bracketPick,letter,charge,round}
 });
