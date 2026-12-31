@@ -1,0 +1,64 @@
+name: Isolated community guard QA
+on:
+  push:
+    branches: [qa/community-guard-20261231]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-local-only
+          POSTGRES_DB: scope_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixture -d scope_fixture"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: fixture
+      PGPASSWORD: fixture-local-only
+      PGDATABASE: scope_fixture
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply prior RPC definitions and candidate in isolated PostgreSQL
+        id: apply
+        continue-on-error: true
+        run: |
+          psql -v ON_ERROR_STOP=1 -f docs/qa/community-guard-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f docs/qa/community-guard-original.sql
+          psql -v ON_ERROR_STOP=1 -c "revoke execute on all functions in schema public from public; grant execute on all functions in schema public to anon,authenticated"
+          psql -v ON_ERROR_STOP=1 -f docs/qa/community-guard.sql
+      - name: Existing community permission regression
+        id: regression
+        if: steps.apply.outcome == 'success'
+        continue-on-error: true
+        run: psql -v ON_ERROR_STOP=1 -f docs/qa/community-role-check.sql
+      - name: Burst, duplicate and rejection-side-effect regression
+        id: guards
+        if: steps.apply.outcome == 'success'
+        continue-on-error: true
+        run: psql -v ON_ERROR_STOP=1 -f docs/qa/community-guard-test.sql
+      - name: Verify rollback can restore prior RPCs
+        id: rollback
+        if: steps.apply.outcome == 'success'
+        continue-on-error: true
+        run: |
+          psql -v ON_ERROR_STOP=1 -f docs/qa/community-guard-rollback.sql
+          psql -v ON_ERROR_STOP=1 -f docs/qa/community-role-check.sql
+      - name: Record actual QA outcomes
+        if: always()
+        run: |
+          echo 'Candidate apply: ${{ steps.apply.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Existing community: ${{ steps.regression.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'New guards: ${{ steps.guards.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Rollback: ${{ steps.rollback.outcome }}' >> "$GITHUB_STEP_SUMMARY"
