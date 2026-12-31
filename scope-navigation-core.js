@@ -1,0 +1,54 @@
+/* Search, device-local favorites and non-destructive navigation across the Full Scope. */
+;(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeNavigation=api})(typeof window!=='undefined'?window:globalThis,function(){
+'use strict';
+const types=['Player','Team','Movie','Article','Game','Game & feature'];
+const pages=new Set(['index.html','football.html','sports-center.html','sports-studio.html','scope-universe.html','features.html','playbook.html','stats.html','standings.html','draft-duel.html','fan-lab.html','gm-lab.html','movie-matchups.html','scope-passport.html','nick-debates.html']);
+const extra=[
+['Daily GM Lab','GM Lab daily strategy','gm-lab.html?view=daily'],['What If Lab','GM Lab hypothetical scenarios','gm-lab.html?view=whatif'],['Fan comparisons','Fan Lab player comparisons','fan-lab.html?view=compare'],['Fan predictions','Fan Lab local predictions','fan-lab.html?view=predict'],['Movie Matchups','Cinema bracket battles and rankings','movie-matchups.html'],['Fan Passport','Local progress and achievements','scope-passport.html'],['Nick’s Picks & Debates','Editorial debate','nick-debates.html']
+].map(([title,detail,href])=>({kind:'Game & feature',title,detail,href}));
+const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const knownHosts=new Set(['thefullscope.substack.com','endcredittakes.substack.com','movies.disney.com','www.20thcenturystudios.com','www.universalpictures.com']);
+const params=new Set(['view','sport','league','hub','competition','play','fantasy','quotes','movies','gm','team','name','id','day','game','stat']);
+const base='https://scope.invalid/draft/';
+function route(raw){
+ if(typeof raw!=='string'||!raw||raw.length>500||/[\x00-\x20\\]/.test(raw)||raw.startsWith('//'))return null;
+ let u;try{u=new URL(raw,base)}catch{return null}
+ if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+ if(u.origin!=='https://scope.invalid'){
+  if(!knownHosts.has(u.hostname)||u.search||u.hash||!(u.hostname==='movies.disney.com'?/^\/[a-z0-9-]+\/?$/i.test(u.pathname):/^\/(?:p\/[a-z0-9-]+|archive|subscribe|movies(?:\/[a-z0-9-]+)?\/?)$/i.test(u.pathname)))return null;
+  return u.href;
+ }
+ const file=u.pathname.startsWith('/draft/')?(u.pathname.slice(7)||'index.html'):'';
+ if(!pages.has(file)||[...u.searchParams.keys()].some(k=>!params.has(k))||u.hash&&!/^#[a-z0-9_-]{1,40}$/i.test(u.hash))return null;
+ // Do not store arbitrary permission/token parameters or unbounded values.
+ for(const [k,v] of u.searchParams){if(v.length>100||/[\x00-\x1f<>]/.test(v)||/(token|secret|password|recovery|private.?key)/i.test(k))return null;if(['game','id'].includes(k)&&!/^\d+$/.test(v))return null}
+ return './'+file+u.search+u.hash;
+}
+function item(x){
+ if(!x||!types.includes(x.kind)||typeof x.title!=='string'||!x.title.trim()||x.title.length>180)return null;
+ const href=route(x.href);if(!href)return null;
+ return{kind:x.kind,title:x.title.trim(),detail:typeof x.detail==='string'?x.detail.slice(0,150):'',href};
+}
+function combine(...lists){
+ const users=new Map();
+ for(const x of lists.flat()) {const v=item(x);if(!v)continue;const key=v.kind+'|'+norm(v.title)+'|'+v.href;if(!users.has(key))users.set(key,v)}
+ return [...users.values()];
+}
+function search(rows,q,kind='All',limit=26){
+ const words=norm(q).split(' ').filter(Boolean);const score=x=>{const title=norm(x.title),all=title+' '+norm(x.detail)+' '+norm(x.kind);if(words.some(w=>!all.includes(w)))return -1;return title===words.join(' ')?100:title.startsWith(words.join(' '))?80:words.every(w=>title.includes(w))?60:20};
+ return rows.filter(x=>kind==='All'||kind===x.kind).map(x=>[x,score(x)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]||a[0].title.localeCompare(b[0].title)).slice(0,limit).map(x=>x[0]);
+}
+function roster(data){
+ const result=[];for(const league of ['NBA','NFL'])for(const [team,t] of Object.entries(data?.[league]?.teams||{})){if(!/^[A-Z0-9]{2,5}$/.test(team)||typeof t.name!=='string')continue;
+ result.push({kind:'Team',title:t.name,detail:league+' · '+team,href:'sports-center.html?view=team&league='+league+'&team='+team});
+ for(const p of (Array.isArray(t.roster)?t.roster:[])){if(typeof p.name!=='string')continue;result.push({kind:'Player',title:p.name,detail:league+' · '+team+' · '+(p.pos||''),href:'sports-center.html?view=player&league='+league+'&team='+team+'&name='+encodeURIComponent(p.name)+(/^\d+$/.test(p.id)?'&id='+p.id:'')})}
+ }return result;
+}
+function catalog(rows){return(Array.isArray(rows)?rows:[]).map(x=>({kind:'Game & feature',title:x.name,detail:x.group,href:x.route}))}
+function game(g){if(!g||!['NBA','NFL'].includes(g.s)||!/^\d+$/.test(g.id)||!['pre','in','post'].includes(g.phase)||!/^([A-Z0-9]{2,5})$/.test(g.a)||!/^([A-Z0-9]{2,5})$/.test(g.b)||!Number.isFinite(Date.parse(g.tip)))return null;const day=new Date(g.tip).toLocaleDateString('sv-SE',{timeZone:'America/New_York'});return {kind:'Game',title:g.a+' @ '+g.b,detail:g.s+' · '+day+' · '+(g.phase==='post'?'Final':g.phase==='in'?'Reported in progress':'Scheduled'),href:'sports-studio.html?view=prime&league='+g.s+'&day='+day+'&game='+g.id}}
+const read=(storage,key)=>{try{return combine(JSON.parse(storage.getItem(key)||'[]')).slice(0,20)}catch{return[]}};
+function save(storage,key,entries){const clean=combine(entries).slice(0,20);try{storage.setItem(key,JSON.stringify(clean));return true}catch{return false}}
+function addRecent(storage,row){const v=item(row);return !!v&&save(storage,'scopeNavRecentV1',[v,...read(storage,'scopeNavRecentV1').filter(x=>x.href!==v.href)])}
+function toggleFavorite(storage,row){const v=item(row);if(!v)return false;const current=read(storage,'scopeNavFavoriteV1'),exists=current.some(x=>x.href===v.href);return save(storage,'scopeNavFavoriteV1',exists?current.filter(x=>x.href!==v.href):[v,...current])}
+return{types,pages,extra,route,item,combine,search,roster,catalog,game,read,save,addRecent,toggleFavorite};
+});
