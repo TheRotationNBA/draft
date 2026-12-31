@@ -997,19 +997,40 @@ on('fantasyOpen',async()=>{
 let dirty=false
 box.addEventListener('input',()=>dirty=true)
 box.addEventListener('close',()=>{d=null;dirty=false;loadId++})
-setInterval(async()=>{
- if(!box.open||!d||document.hidden||busy||!me||!['ready','season','draft','lobby'].includes(d.stage))return
- const was=d,oldRoom=room
+// Returning to a foreground tab should not wait for the next 12-second tick.
+let refreshingLeague=false
+async function refreshOpenLeague(){
+ if(refreshingLeague||!box.open||!d||document.hidden||busy||!me||!['ready','season','draft','lobby'].includes(d.stage))return
+ refreshingLeague=true
+ const was=d,oldRoom=room,oldSecret=secret
+ const stillOpen=()=>d===was&&box.open&&!busy&&room===oldRoom&&secret===oldSecret
  try{
  const out=await requestData('scope_club',{sport_id:sport,secret,act:'view',room:oldRoom,payload:{}})
- if(d===was&&box.open&&!busy&&room===oldRoom){
- if(out.data&&out.me&&d.stage==='season'&&dirty&&out.data.past.length===d.past.length&&JSON.stringify(out.data.stats)!==JSON.stringify(d.stats)&&$('liveGMStats')){const prior=d;try{d=out.data;$('liveGMStats').innerHTML=gameCenter(d.past.length)}finally{d=prior}}
+ if(!stillOpen())return
  if(out.data&&!out.me){lobby();warn('Manager access changed.');return}
- if(out.data&&out.me&&dirty&&d.stage!=='draft'){d.activity=out.data.activity;drawActivity(d);return}
+ if(!out.data||!out.me)return
+ if($('fmsg')?.textContent==='Live refresh unavailable. Use Refresh to retry.')$('fmsg').textContent=''
+ if(dirty&&d.stage!=='draft'){
+  // Never discard a manager's unfinished lineup, chat or league-form input
+  // when another session advances the league. Surface the update instead.
+  const next=out.data
+  const changed=out.me!==me||next.stage!==d.stage||next.past?.length!==d.past?.length||next.lock!==d.lock||JSON.stringify(next.names)!==JSON.stringify(d.names)||JSON.stringify(next.picks)!==JSON.stringify(d.picks)
+  if(changed){
+   const message=$('fmsg'),refresh=$('reloadF')
+   if(message&&!message.textContent)message.textContent='The league changed on another device. Refresh when ready; your current input has not been replaced.'
+   if(refresh)refresh.textContent='Refresh · update available'
+  }
+  if(d.stage==='season'&&next.past?.length===d.past?.length&&JSON.stringify(next.stats)!==JSON.stringify(d.stats)&&$('liveGMStats')){const prior=d;try{d=next;$('liveGMStats').innerHTML=gameCenter(d.past.length)}finally{d=prior}}
+  d.activity=next.activity;drawActivity(d);return
  }
- if(busy||(dirty&&d.stage!=='draft')||d!==was||!box.open||oldRoom!==room||!out.data||!out.me||JSON.stringify(out.data)===JSON.stringify(d))return
+ if(JSON.stringify(out.data)===JSON.stringify(d))return
  const y=box.scrollTop;d=out.data;me=out.me;render();box.scrollTop=y
- }catch{warn('Live refresh unavailable. Use Refresh to retry.')}
-},12000)
+ }catch{
+  if(stillOpen()&&$('fmsg')&&!$('fmsg').textContent)$('fmsg').textContent='Live refresh unavailable. Use Refresh to retry.'
+ }finally{refreshingLeague=false}
+}
+setInterval(refreshOpenLeague,12000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOpenLeague()})
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshOpenLeague()})
 if(new URLSearchParams(location.search).get("fantasy")==="1")$("fantasyOpen").click()
 })()

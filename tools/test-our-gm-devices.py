@@ -126,6 +126,10 @@ def assert_stage(page, stage):
     expect(page.locator('#fantasyRoom')).to_contain_text(' · ' + stage.upper())
 
 
+def expect_pick(page, number, timeout=12000):
+    expect(page.locator('#actionF h3.xpWin')).to_contain_text(f'Pick {number} /', timeout=timeout)
+
+
 def check(browser, base, sport, size):
     fixture = Fixture(sport, size)
     contexts, errors = [], []
@@ -156,8 +160,19 @@ def check(browser, base, sport, size):
             expect(page.locator('#fantasyRoom')).to_contain_text(f'Manager {i} (you)')
         commissioner.locator('#reloadF').click()
         expect(commissioner.locator('#draftF')).to_be_visible()
+        # Manager 2 is preparing a chat message when the commissioner starts.
+        # Switching that device back to the foreground should update its status
+        # immediately, without erasing the unfinished message.
+        waiting = pages[1]
+        waiting.locator('details').filter(has=waiting.locator('#chatText')).locator('summary').click()
+        waiting.locator('#chatText').fill('Unsent fixture message')
         commissioner.locator('#draftF').click()
         assert_stage(commissioner, 'draft')
+        waiting.bring_to_front()
+        waiting.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        expect(waiting.locator('#reloadF')).to_contain_text('update available', timeout=6000)
+        expect(waiting.locator('#fmsg')).to_contain_text('league changed on another device')
+        expect(waiting.locator('#chatText')).to_have_value('Unsent fixture message')
         # Check independent views: non-owners get no pick button on turn one.
         for page in pages[1:]:
             page.locator('#reloadF').click()
@@ -166,16 +181,19 @@ def check(browser, base, sport, size):
         expect(commissioner.locator('#pF0')).to_be_visible()
         commissioner.locator('#searchF').fill('Fixture Player 01')
         commissioner.locator('#pF0').click()
-        expect(commissioner.locator('#actionF')).to_contain_text('Fixture Player 01')
+        expect_pick(commissioner, 2)
+        expect(commissioner.locator('#actionF')).to_contain_text('1. Commissioner · Fixture Player 01')
         # One independent device must see the new pick through real auto refresh,
         # not a manual reload (the UI polls every 12 seconds).
         next_page = pages[1]
         next_page.bring_to_front()
-        expect(next_page.locator('#actionF')).to_contain_text('Fixture Player 01', timeout=20000)
+        expect_pick(next_page, 2, timeout=20000)
+        expect(next_page.locator('#actionF')).to_contain_text('1. Commissioner · Fixture Player 01')
         expect(next_page.locator('#pF0')).to_be_visible()
         next_page.locator('#searchF').fill('Fixture Player 02')
         next_page.locator('#pF0').click()
-        expect(next_page.locator('#actionF')).to_contain_text('Fixture Player 02')
+        expect_pick(next_page, 3)
+        expect(next_page.locator('#actionF')).to_contain_text('2. Manager 2 · Fixture Player 02')
         assert fixture.data['picks'] == ['Fixture Player 01', 'Fixture Player 02']
         # Complete the first round and start the reverse round. Each new turn
         # is loaded on the independently signed-in browser for that manager.
@@ -183,10 +201,12 @@ def check(browser, base, sport, size):
             owner = size - 1 if turn == size else turn
             page = pages[owner]
             page.locator('#reloadF').click()
+            expect_pick(page, turn + 1)
             expect(page.locator('#pF0')).to_be_visible()
             name = f'Fixture Player {turn + 1:02}'
             page.locator('#searchF').fill(name)
             page.locator('#pF0').click()
+            expect_pick(page, turn + 2)
             expect(page.locator('#actionF')).to_contain_text(name)
         assert len(fixture.data['picks']) == size + 1
         assert len(set(fixture.data['picks'])) == size + 1
@@ -223,7 +243,7 @@ def check(browser, base, sport, size):
             expect(recovered.locator('#actionF')).to_contain_text('Fixture Player 01')
             expect(recovered.locator('#actionF')).to_contain_text(f'Fixture Player {size + 1:02}')
         assert not errors, errors
-        print(f'PASS {sport}: {size} independent managers; lobby, commissioner permissions, automatic turn refresh, snake draft, protected cross-device recovery.', flush=True)
+        print(f'PASS {sport}: {size} independent managers; lobby, commissioner permissions, automatic turn refresh, protected unsent input, snake draft, protected cross-device recovery.', flush=True)
     finally:
         for context in contexts:
             context.close()
