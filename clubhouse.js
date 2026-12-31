@@ -215,7 +215,7 @@ home.querySelectorAll('.tile img').forEach((img,i)=>{
 if(credits){credits.insertAdjacentHTML('beforeend',' · Action photos via <a href="https://unsplash.com/photos/OMO6uwToK2k">Unsplash (basketball)</a> and <a href="https://unsplash.com/photos/v9PASz_C7o8">Unsplash (football)</a>.');home.append(credits)}
 home.querySelector('[data-fantasy]').onclick=e=>{e.preventDefault();home.querySelector('#fantasyLeagues').scrollIntoView({block:'center'});home.querySelector('#fantasyLeagues a').focus({preventScroll:true})}
 home.querySelector('[data-about]').onclick=e=>{e.preventDefault();const bio=home.querySelector('#scopeAuthor');bio.focus({preventScroll:true});bio.scrollIntoView()}
-home.querySelectorAll('a[href="#home"]:not([data-about])').forEach(a=>a.addEventListener('click',()=>window.scrollTo(0,0)))
+home.querySelectorAll('a[href="#home"]:not([data-about])').forEach(a=>a.addEventListener('click',()=>(window.scopeScrollTo||window.scrollTo.bind(window))(0,0)))
 const wire=home.querySelector('.wire'),headline=wire.querySelector('a'),toggle=wire.querySelector('button')
 let items=['nba','nfl'].map(k=>[k.toUpperCase()+' news on ESPN →','https://www.espn.com/'+k+'/']),pos=0
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches

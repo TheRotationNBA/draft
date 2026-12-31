@@ -8,7 +8,15 @@ const b=(title,fn,cls='')=>{const n=E('button',title,cls);n.type='button';n.addE
 const a=(title,href,cls='')=>{const n=E('a',title,cls);n.href=href;if(href.startsWith('https://')){n.target='_blank';n.rel='noopener noreferrer'}return n};
 const key=location.pathname.split('/').pop()||'index.html',q=new URLSearchParams(location.search),homeActive=()=>key==='football.html'&&!q.get('hub')&&location.hash==='#home'&&!q.has('gm')&&!q.has('quotes')&&!q.has('movies')&&!q.has('fantasy')&&!q.has('play');
 const isHome=homeActive(),currentType=q.get('hub')==='cinema'||key==='movie-matchups.html'||key==='scope-universe.html'&&q.get('view')==='cinema'?'cinema':key==='football.html'&&!isHome||(q.get('league')==='NFL'||q.get('sport')==='NFL')?'nfl':'nba';
+const mobileViewport=matchMedia('(max-width:760px)');let mobileScroll=mobileViewport.matches,restoreScroll=false,lastWindowY=window.scrollY||0,lastBodyY=0;
 document.documentElement.classList.add('scope-next-enabled');document.documentElement.dataset.nextTheme=currentType;
+window.scopeScrollTo=(...args)=>{const r=mobileViewport.matches?document.body.scrollTo(...args):window.scrollTo(...args);rememberScroll();return r};
+function rememberScroll(){if(restoreScroll||mobileViewport.matches!==mobileScroll)return;if(mobileScroll)lastBodyY=document.body.scrollTop;else lastWindowY=window.scrollY;}
+window.addEventListener('scroll',rememberScroll,{passive:true});document.body.addEventListener('scroll',rememberScroll,{passive:true});
+if(mobileScroll&&lastWindowY>0){document.body.scrollTop=lastWindowY;lastBodyY=document.body.scrollTop;}
+const changeScroll=e=>{if(e.matches===mobileScroll)return;const y=mobileScroll?lastBodyY:lastWindowY;mobileScroll=e.matches;restoreScroll=true;requestAnimationFrame(()=>{window.scopeScrollTo({top:y,left:0,behavior:'instant'});restoreScroll=false;rememberScroll()})};
+if(mobileViewport.addEventListener)mobileViewport.addEventListener('change',changeScroll);else if(mobileViewport.addListener)mobileViewport.addListener(changeScroll);
+rememberScroll();
 let store;try{store=window.localStorage}catch{store={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable')}}}
 let rows=[],loading,loaded=false,lastFocus,mode='search',type='All',gamePromise,gameRows=[],gameStatus='Not checked';
 const dialog=E('dialog','','scope-next-dialog');dialog.setAttribute('aria-labelledby','scope-next-title');const heading=E('h2','Explore The Full Scope');heading.id='scope-next-title';
