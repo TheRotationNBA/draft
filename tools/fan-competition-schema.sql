@@ -109,7 +109,9 @@ begin
   stamp:=clock_timestamp();
   if not found or g.state<>'pre' or g.starts<=stamp or g.starts>stamp+interval '7 days' or g.observed<stamp-interval '10 minutes' or p->>'team_id' is null or p->>'team_id' not in(g.home_id,g.away_id) then raise exception 'Game unavailable or locked';end if;
   insert into scope_fan_private.participants(user_id) values(u) on conflict do nothing;
-  insert into scope_fan_private.predictions(user_id,sport,event_id,team_id) values(u,s,e,p->>'team_id') on conflict do nothing;
+  stamp:=clock_timestamp();
+  if g.starts<=stamp or g.observed<stamp-interval '10 minutes' then raise exception 'Game unavailable or locked';end if;
+  insert into scope_fan_private.predictions(user_id,sport,event_id,team_id,created) values(u,s,e,p->>'team_id',stamp) on conflict do nothing;
   if not found then raise exception 'Prediction already locked';end if;
   return jsonb_build_object('saved',true);
  elsif op='vote' then
@@ -124,7 +126,7 @@ begin
   if p<>'{}'::jsonb then raise exception 'Invalid payload';end if;
   return jsonb_build_object('code',(select code from scope_fan_private.participants where user_id=u),
    'gm',coalesce((select jsonb_agg(jsonb_build_object('date',to_char(a.day,'YYYY-MM-DD'),'sport',a.sport,'score',a.score,'ids',a.ids)) from (select * from scope_fan_private.gm_entries where user_id=u order by day desc limit 62)a),'[]'::jsonb),
-   'picks',coalesce((select jsonb_agg(jsonb_build_object('sport',a.sport,'event_id',a.event_id,'team_id',a.team_id,'result',case when b.state='void' or (b.state='final' and b.winner is null) then 'void' when b.state<>'final' then 'pending' when b.winner=a.team_id then 'correct' else 'incorrect' end)) from (select * from scope_fan_private.predictions where user_id=u order by created desc limit 300)a join scope_fan_private.games b using(sport,event_id)),'[]'::jsonb),
+   'picks',coalesce((select jsonb_agg(jsonb_build_object('sport',a.sport,'event_id',a.event_id,'team_id',a.team_id,'result',case when a.created>=b.starts or b.state='void' or (b.state='final' and b.winner is null) then 'void' when b.state<>'final' then 'pending' when b.winner=a.team_id then 'correct' else 'incorrect' end)) from (select * from scope_fan_private.predictions where user_id=u order by created desc limit 300)a join scope_fan_private.games b using(sport,event_id)),'[]'::jsonb),
    'votes',coalesce((select jsonb_agg(jsonb_build_object('poll_id',a.poll_id,'choice',a.choice)) from (select * from scope_fan_private.votes where user_id=u order by created desc limit 50)a),'[]'::jsonb));
  else raise exception 'Unsupported operation';end if;
 end$$;
