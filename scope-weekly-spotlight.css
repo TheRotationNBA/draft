@@ -1,0 +1,41 @@
+/* Fully namespaced: no changes to current scoreboard, navigation or article layouts. */
+.swSpotlight{box-sizing:border-box;max-width:1120px;margin:18px auto;padding:18px;color:#f8f5fa;background:radial-gradient(ellipse at 98% 4%,#572b4b66,transparent 59%),linear-gradient(135deg,#241b2c,#151923 65%);border:1px solid #80506f;border-top:3px solid #ff9147;border-radius:20px;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left;min-width:0;overflow:hidden}
+.swSpotlight *{box-sizing:border-box}
+.swSpotlight .swHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.swSpotlight .swEyebrow,.swSpotlight .swTag{color:#68f2df;font-size:.72rem;font-weight:850;letter-spacing:.12em;line-height:1.35;margin:0 0 6px}
+.swSpotlight h2{margin:0;font:850 clamp(1.35rem,3vw,2.05rem)/1.1 system-ui,sans-serif;letter-spacing:-.035em;color:#fff}
+.swSpotlight .swLead{color:#c6bdcc;margin:6px 0 0}
+.swSpotlight .swFilters,.swSpotlight .swControls,.swSpotlight .swActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swSpotlight .swFilters{margin-bottom:13px}
+.swSpotlight button,.swSpotlight a.swAll,.swSpotlight a.swPrimary,.swSpotlight a.swSecondary{border:1px solid #8a648a;border-radius:11px;padding:10px 13px;min-height:44px;background:#30263c;color:#f7f4fb;font:750 .85rem/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;max-width:100%}
+.swSpotlight button[aria-pressed=true]{border-color:#65f2de;color:#65f2de;background:#163b40}
+.swSpotlight button:disabled{opacity:.5;cursor:default}
+.swSpotlight a.swPrimary{color:#101923;background:#65f2de;border-color:#65f2de}
+.swSpotlight a.swSecondary{color:#ffd36a}
+.swSpotlight :is(a,button):focus-visible{outline:3px solid #ffd36a;outline-offset:3px}
+.swSpotlight .swCard{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:234px;gap:16px;padding:12px;background:linear-gradient(115deg,#272030,#251d2a);border:1px solid #60455f;border-radius:15px}
+.swSpotlight .swMedia{margin:0;display:grid;place-items:center;position:relative;overflow:hidden;min-width:0;border-radius:10px;background:#101521;min-height:166px}
+.swSpotlight .swMedia img{display:block;width:100%;height:220px;object-fit:contain;max-width:100%;object-position:center;background:#121622}
+.swSpotlight .swBody{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:5px 3px}
+.swSpotlight .swBody h3{color:#fff;font:850 clamp(1.2rem,2.6vw,1.8rem)/1.15 system-ui,sans-serif;letter-spacing:-.025em;margin:4px 0 8px;overflow-wrap:anywhere}
+.swSpotlight .swBody p{color:#e0d8e5;margin:0 0 12px;max-width:64ch;overflow-wrap:anywhere}
+.swSpotlight .swRefs{color:#c9bccd;font-size:.76rem;line-height:1.5;margin-top:10px;overflow-wrap:anywhere}
+.swSpotlight .swRefs a{color:#f4cfdc;text-decoration:underline}
+.swSpotlight .swFallback{background:radial-gradient(ellipse at 72% 0%,#8d3465,transparent 70%),linear-gradient(135deg,#122a36,#24162e);align-content:center;gap:0}
+.swSpotlight .swMark{color:#65f2de;font:900 clamp(4rem,10vw,7rem)/1 system-ui,sans-serif;letter-spacing:-.09em;text-shadow:3px 3px #ff9147}
+.swSpotlight .swMarkText{color:#ffd36a;font-size:.72rem;font-weight:800;letter-spacing:.18em}
+.swSpotlight .swControls{margin-top:12px;justify-content:flex-end}
+.swSpotlight .swControls button:first-child{margin-right:auto}
+.swSpotlight .swCount{color:#ffd36a;font-weight:800;font-variant-numeric:tabular-nums}
+.swSpotlight .swDisclaimer{color:#c6bdcc;font-size:.8rem;margin:12px 0 0}
+.swSpotlight .swSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.swSpotlight[data-compact=true]{margin:14px 0;max-width:100%}
+.swSpotlight[data-compact=true] .swMedia img{height:172px}
+.swSpotlight[data-compact=true] .swCard{min-height:198px}
+.swPage{margin:0;background:#151923;color:#f8f5fa;font:16px/1.5 system-ui,sans-serif}
+.swPage > header,.swPage > footer{max-width:1150px;margin:auto;padding:16px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.swPage > header img{display:block;width:74px;height:74px}
+.swPage > header nav{display:flex;gap:12px;flex-wrap:wrap}
+.swPage > header a,.swPage > footer a{color:#65f2de;font-weight:750}
+.swPage > main{padding:0 16px}
+@media(max-width:650px){.swSpotlight{padding:12px;margin:10px auto;border-radius:15px}.swSpotlight .swCard{grid-template-columns:minmax(0,1fr);gap:7px;padding:8px}.swSpotlight .swMedia{min-height:120px}.swSpotlight .swMedia img,.swSpotlight[data-compact=true] .swMedia img{height:150px}.swSpotlight .swBody{padding:5px 3px}.swSpotlight .swActions>*{flex:1 1 140px}.swSpotlight button{padding:9px 10px}.swSpotlight .swControls{justify-content:space-between;gap:5px}.swSpotlight .swControls button:first-child{margin-right:0}.swSpotlight .swFilters button{flex:1 1 120px}.swSpotlight .swLead{font-size:.9rem}.swPage > main{padding:0 8px}}
