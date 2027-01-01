@@ -30,7 +30,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHa
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/'
 def UI(browser,ident,route):
-    context=browser.new_context(viewport={'width':820,'height':660},device_scale_factor=1,reduced_motion='reduce',accept_downloads=True)
+    context=browser.new_context(viewport={'width':820,'height':660},device_scale_factor=1,reduced_motion='reduce',accept_downloads=True,service_workers='block')
     context.grant_permissions(['clipboard-read','clipboard-write'],origin=base.rstrip('/'))
     page=context.new_page();errors=[];blocked=[];calls=[];mine={};inbox=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -111,7 +111,7 @@ def make_scenes(p,ident,calls):
         p.get_by_label('Your rating').first.select_option('4');named(p,'Save rating').first.click();p.wait_for_function("document.querySelector('#workspace select[aria-label]')!==null || document.querySelector('#workspace select')!==null")
         p.wait_for_timeout(300)
         s('Choose your stars','Select one to five stars. Here four stars are saved to an isolated test service, not a real public rating or community average.','#workspace .card')
-        p.get_by_label('Filter').select_option('My watchlist')
+        root(p).get_by_label('Filter').select_option('My watchlist')
         assert 'The Shawshank Redemption' in root(p).inner_text()
         s('Filter your collection','Switch the filter to your watchlist or personal ratings to review the titles you selected. No real rating was submitted here.','#workspace .row')
     elif ident=='oscar-predictor':
@@ -277,7 +277,7 @@ def render(entry,scenes):
     print(f'{ident}: {actual:.2f}s, {video.stat().st_size} bytes, 4 frames, audio {match.group(1)} dB',flush=True)
     return row
 
-rows=[]
+rows=[];captured=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     for entry in CATALOG:
@@ -285,10 +285,12 @@ with sync_playwright() as p:
         try:
             scenes=make_scenes(page,entry[0],calls)
             assert not errors,(entry[0],errors)
-            row=render(entry,scenes);row['blockedNetworkAttemptCount']=len(blocked);row['mockServiceCallCount']=len(calls);row['externalRequestsSent']=0;rows.append(row)
+            captured.append((entry,scenes,len(blocked),len(calls)));print('Captured and verified '+entry[0],flush=True)
         finally:ctx.close()
     browser.close()
 server.shutdown()
+for entry,scenes,blocked_count,mock_count in captured:
+    row=render(entry,scenes);row['blockedNetworkAttemptCount']=blocked_count;row['mockServiceCallCount']=mock_count;row['externalRequestsSent']=0;rows.append(row)
 manifest={'sourceCommit':SOURCE,'tutorials':rows,'validation':'Exact candidate browser UI; all remote requests intercepted or blocked; original Flite slt speech only; H264 AAC decoded at 720p, four VTT cues and four representative decoded frames compared per tutorial; no real email, account, vote, rating or submission. Script Flip captures only original scene clues and practice results.'}
 (OUT/'editorial-cinema-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 assert len(rows)==8 and len({r['id'] for r in rows})==8
