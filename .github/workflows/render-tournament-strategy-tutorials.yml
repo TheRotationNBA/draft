@@ -1,0 +1,43 @@
+name: Render Tournament Strategy tutorials
+on:
+  push:
+    branches: [chatty/tournament-strategy-tutorials-20270101]
+    paths:
+      - 'qa/render-tournament-strategy-tutorials.py'
+      - '.github/workflows/render-tournament-strategy-tutorials.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python qa/render-tournament-strategy-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tournament-strategy-tutorial-assets
+          path: |
+            tutorials/tournament-swiss-pairing.*
+            tutorials/tournament-two-loss.*
+            tutorials/tournament-group-advancement.*
+            tutorials/tournament-challenge-ladder.*
+            tutorials/tournament-doubles-rotation.*
+            tutorials/tournament-points-series.*
+            tutorials/tournament-court-slotting.*
+            tutorials/tournament-tiered-draw.*
+            tutorials/tournament-bye-balance.*
+            tutorials/tournament-qualification.*
+            tutorials/tournament-strategy-tutorial-manifest.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/{tournament-swiss-pairing,tournament-two-loss,tournament-group-advancement,tournament-challenge-ladder,tournament-doubles-rotation,tournament-points-series,tournament-court-slotting,tournament-tiered-draw,tournament-bye-balance,tournament-qualification}.{mp4,vtt,jpg} tutorials/tournament-strategy-tutorial-manifest.json
+          git commit -m "Add ten verified Tournament Strategy instructional videos"
+          git push origin HEAD:refs/heads/chatty/tournament-strategy-tutorials-20270101
