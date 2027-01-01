@@ -16,7 +16,7 @@ const fixture={events:[{id:'771234',date:new Date(stamp+3600000).toISOString(),c
   const hub=origin+'/daily-challenges.html';const goHub=async()=>{await page.goto(hub);await page.getByRole('heading',{name:'Personal weekly standings'}).waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Hub horizontal overflow at '+viewport.width);};
   const count=async(n)=>assert.equal((await page.locator('.dc-stat').filter({hasText:'Today’s activities'}).locator('strong').textContent()).trim(),n+'/3');
   await goHub();await count(0);
-  await page.getByRole('link',{name:'Play NBA trivia',exact:true}).click();const dialog=page.locator('#scopeQuoteGame');await dialog.waitFor({state:'visible'});assert.ok((await dialog.textContent()).includes('Daily challenge · '+date));
+  await page.getByRole('link',{name:'Play NBA trivia',exact:true}).click();const dialog=page.locator('#scopeQuoteGame');await dialog.waitFor({state:'visible'});assert.ok((await dialog.textContent()).includes('Daily challenge · 1 / 1 · 0 points · '+date+' Eastern'));
   await dialog.locator('.choices button').first().click();await dialog.getByRole('button',{name:'Results',exact:true}).click();await dialog.getByRole('button',{name:'Close ×',exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('scopeDailyTriviaV1')).length),1);
   await dialog.getByRole('button',{name:'Daily challenge',exact:true}).click();await dialog.locator('.choices button').first().click();await dialog.getByRole('button',{name:'Results',exact:true}).click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('scopeDailyTriviaV1')).length),1);
