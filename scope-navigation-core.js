@@ -2,13 +2,13 @@
 ;(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeNavigation=api})(typeof window!=='undefined'?window:globalThis,function(){
 'use strict';
 const types=['Player','Team','Movie','Article','Game','Game & feature'];
-const pages=new Set(['index.html','football.html','sports-center.html','sports-studio.html','scope-universe.html','features.html','playbook.html','stats.html','standings.html','draft-duel.html','support.html','fan-lab.html','gm-lab.html','movie-matchups.html','scope-passport.html','nick-debates.html','scope-account.html','scope-fan-competition.html','scope-notifications.html','scope-editorial-growth.html','start-here.html']);
+const pages=new Set(['index.html','football.html','sports-center.html','sports-studio.html','scope-universe.html','features.html','playbook.html','stats.html','standings.html','draft-duel.html','support.html','fan-lab.html','gm-lab.html','movie-matchups.html','scope-passport.html','nick-debates.html','scope-account.html','scope-fan-competition.html','scope-notifications.html','scope-editorial-growth.html','start-here.html','daily-challenges.html']);
 const extra=[
-['Daily GM Lab','GM Lab daily strategy','gm-lab.html?view=daily'],['What If Lab','GM Lab hypothetical scenarios','gm-lab.html?view=whatif'],['Fan comparisons','Fan Lab player comparisons','fan-lab.html?view=compare'],['Fan predictions','Fan Lab local predictions','fan-lab.html?view=predict'],['Movie Matchups','Cinema bracket battles and rankings','movie-matchups.html'],['Fan Passport','Local progress and achievements','scope-passport.html'],['Nick’s Picks & Debates','Editorial debate','nick-debates.html'],["My Full Scope Account","Account setup and local preferences","scope-account.html"],["Verified Fan Competition","Verified Fan Competition","scope-fan-competition.html"],["Personalized Homepage","Personalized Homepage","football.html#home"],["Notification Center","Notification Center","scope-notifications.html"],["Nick’s Editorial Hub","Nick’s Editorial Hub","scope-editorial-growth.html"],["Start Here","Start Here","start-here.html"]
+['Daily Challenges','Today’s trivia, GM challenges, predictions and personal streaks','daily-challenges.html'],['Daily GM Lab','GM Lab daily strategy','gm-lab.html?view=daily'],['What If Lab','GM Lab hypothetical scenarios','gm-lab.html?view=whatif'],['Fan comparisons','Fan Lab player comparisons','fan-lab.html?view=compare'],['Fan predictions','Fan Lab local predictions','fan-lab.html?view=predict'],['Movie Matchups','Cinema bracket battles and rankings','movie-matchups.html'],['Fan Passport','Local progress and achievements','scope-passport.html'],['Nick’s Picks & Debates','Editorial debate','nick-debates.html'],["My Full Scope Account","Account setup and local preferences","scope-account.html"],["Verified Fan Competition","Verified Fan Competition","scope-fan-competition.html"],["Personalized Homepage","Personalized Homepage","football.html#home"],["Notification Center","Notification Center","scope-notifications.html"],["Nick’s Editorial Hub","Nick’s Editorial Hub","scope-editorial-growth.html"],["Start Here","Start Here","start-here.html"]
 ].map(([title,detail,href])=>({kind:'Game & feature',title,detail,href}));
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const knownHosts=new Set(['thefullscope.substack.com','endcredittakes.substack.com','movies.disney.com','www.20thcenturystudios.com','www.universalpictures.com','www.paramount.com','www.focusfeatures.com','www.lionsgate.com','www.rottentomatoes.com','static.rottentomatoes.com','www.universalpicturesathome.com']);
-const params=new Set(['view','sport','league','hub','competition','play','fantasy','quotes','movies','gm','team','name','id','day','game','stat']);
+const params=new Set(['view','sport','league','hub','competition','play','fantasy','quotes','movies','gm','team','name','id','day','game','stat','daily']);
 const base='https://scope.invalid/draft/';
 function route(raw){
  if(typeof raw!=='string'||!raw||raw.length>500||/[\x00-\x20\\]/.test(raw)||raw.startsWith('//'))return null;
@@ -21,7 +21,7 @@ function route(raw){
  const file=u.pathname.startsWith('/draft/')?(u.pathname.slice(7)||'index.html'):'';
  if(!pages.has(file)||[...u.searchParams.keys()].some(k=>!params.has(k))||u.hash&&!/^#[a-z0-9_-]{1,40}$/i.test(u.hash))return null;
  // Do not store arbitrary permission/token parameters or unbounded values.
- for(const [k,v] of u.searchParams){if(v.length>100||/[\x00-\x1f<>]/.test(v)||/(token|secret|password|recovery|private.?key)/i.test(k))return null;if(['game','id'].includes(k)&&!/^\d+$/.test(v))return null}
+ for(const [k,v] of u.searchParams){if(v.length>100||/[\x00-\x1f<>]/.test(v)||/(token|secret|password|recovery|private.?key)/i.test(k))return null;if(k==='daily'&&(v!=='1'||file!=='football.html'||!['NBA','NFL','Movies'].includes(u.searchParams.get('quotes'))||u.searchParams.getAll('daily').length!==1))return null;if(['game','id'].includes(k)&&!/^\d+$/.test(v))return null}
  return './'+file+u.search+u.hash;
 }
 function item(x){

@@ -1,5 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),C=require('../scope-navigation-core.js');
 test('Public routes allow known destinations and reject private, malformed, unsafe routes',()=>{
+ assert.equal(C.route('daily-challenges.html'),'./daily-challenges.html');
+ assert.equal(C.route('football.html?quotes=NBA&daily=1'),'./football.html?quotes=NBA&daily=1');
+ assert.equal(C.route('football.html?quotes=NBA&daily=private'),null);
  assert.equal(C.route('?sport=basketball#saved'),'./index.html?sport=basketball#saved');
  assert.equal(C.route('./scope-universe.html?view=sync'),'./scope-universe.html?view=sync');
  assert.equal(C.route('https://movies.disney.com/gatto'),'https://movies.disney.com/gatto');
@@ -26,7 +29,7 @@ test('Actual game links preserve exact league, date and identifier, no fabricate
  assert.equal(C.item(C.game(g)).href,'./sports-studio.html?view=prime&league=NFL&day=2026-12-31&game=123');assert.equal(C.game({...g,id:'secret'}),null);assert.equal(C.game({...g,tip:'bad'}),null)
 });
 test('All new feature links remain valid, catalog omits private admin routes and exact duplicates',()=>{
- assert.equal(C.combine(C.extra).length,13);assert.equal(C.combine(C.extra,C.extra).length,13);assert.equal(C.combine(C.catalog([{name:'Private',group:'Staff',route:'admin.html'}])).length,0)
+ assert.equal(C.combine(C.extra).length,14);assert.equal(C.combine(C.extra,C.extra).length,14);assert.equal(C.combine(C.catalog([{name:'Private',group:'Staff',route:'admin.html'}])).length,0)
 });
 
 test('Existing film references surface only movie titles and verified source routes, never clue text',()=>{const rows=C.combine(C.movieReferences({movies:[['Private test clue','Fixture Film','1999','Comedy','Actor','https://www.rottentomatoes.com/m/fixture_film'],['Other clue','Bad Source','2020','Drama','Actor','https://evil.test/m/film']]}));assert.equal(rows.length,1);assert.equal(rows[0].title,'Fixture Film');assert.ok(!JSON.stringify(rows).includes('Private test clue'));assert.equal(C.route('https://www.rottentomatoes.com/m/fixture_film?token=secret'),null)});

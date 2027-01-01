@@ -1,0 +1,26 @@
+name: Fan engagement integration QA
+on:
+  push:
+    branches:
+      - main
+      - feature/fan-engagement-next-2026-12-31
+jobs:
+  fan-engagement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm --version && node --test tests/navigation.test.cjs tests/personal-home.test.cjs tests/offline-worker.test.cjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: npm install --prefix /tmp/scope-engagement-qa --ignore-scripts --no-audit --no-fund playwright@1.62.0
+      - run: node tools/test-daily-challenges.cjs
+      - run: NODE_PATH=/tmp/scope-engagement-qa/node_modules node tests/daily-challenges.browser.cjs
+      - run: python tools/test-engagement-personal.py
+      - run: python tools/test-scope-navigation.py
+      - run: python tools/test-sport-page-polish.py

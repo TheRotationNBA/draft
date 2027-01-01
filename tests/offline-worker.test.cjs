@@ -32,6 +32,12 @@ function setup(){
 }
 test('only allowlisted public same-origin GETs and harmless queries reach caching',()=>{
  const {policy}=setup();
+ assert.equal(policy(base+'daily-challenges.html').kind,'document');
+ assert.equal(policy(base+'daily-challenges.js?v=1').kind,'asset');
+ assert.equal(policy(base+'daily-challenges.css?v=1').kind,'asset');
+ assert.equal(policy(base+'football.html?quotes=NBA&daily=1').kind,'document');
+ assert.equal(policy(base+'football.html?quotes=NBA&daily=private'),null);
+ assert.equal(policy(base+'daily-challenges.html?daily=1'),null);
  for(const input of [
   'https://third-party.test/draft/football.html','https://example.test/another/index.html',
   base+'admin.html',base+'control.js',base+'scope-account.html',base+'scope-account-api.js',base+'scope-notifications.html',base+'scope-fan-competition.html?token=fixture',base+'rest/v1/rpc/scope_club',

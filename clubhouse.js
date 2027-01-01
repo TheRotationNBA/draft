@@ -1974,6 +1974,16 @@ const readStats=l=>{let o;try{o=JSON.parse(read(statsKey(l))||'{}')}catch{o={}}
  const recent=Array.isArray(o?.recent)?o.recent.filter(x=>x&&['practice','daily'].includes(x.mode)&&Number.isSafeInteger(x.at)&&x.at>0&&x.at<=8640000000000000&&Number.isSafeInteger(x.questions)&&x.questions>=1&&x.questions<=5&&Number.isSafeInteger(x.score)&&x.score>=0&&x.score<=x.questions*100&&Number.isSafeInteger(x.correct)&&x.correct>=0&&x.correct<=x.questions&&levels.includes(x.level)).slice(0,10):[];
  return {practice:cleanTotals(o?.practice),daily:cleanTotals(o?.daily),recent}
 };
+// Daily hub tracks only the first completed all-question daily round per Eastern day.
+const dailyTriviaDay=ms=>new Date(ms).toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
+function recordDailyTrivia(league,date,score){
+ const at=Date.now();if(dailyTriviaDay(at)!==date)return false;
+ const key='scopeDailyTriviaV1';let rows;try{rows=JSON.parse(read(key)||'[]')}catch{rows=[]}
+ if(!Array.isArray(rows))rows=[];
+ rows=rows.filter(r=>r&&['NBA','NFL','Movies'].includes(r.league)&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.at)&&r.at>0&&r.at<=8640000000000000&&dailyTriviaDay(r.at)===r.date&&[0,25,50,75,100].includes(r.score));
+ if(!rows.some(r=>r.date===date&&r.league===league))rows.unshift({date,league,score,at});
+ write(key,JSON.stringify(rows.sort((a,b)=>b.at-a.at).slice(0,1095)));return true;
+}
 function recordStats(l,mode,level,questions,score,correct,hints,max){
  const s=readStats(l),r=s[mode];r.rounds++;r.answered+=questions;r.correct+=correct;r.hints+=hints;r.bestStreak=Math.max(r.bestStreak,max);
  s.recent=[{mode,level,questions,score,correct,at:Date.now()},...s.recent].slice(0,10);write(statsKey(l),JSON.stringify(s));return s;
@@ -1996,7 +2006,7 @@ const isCollege=q=>q[6]?.scope==='College';
 function play(l,daily=false,level='All'){
  if(!Object.hasOwn(banks,l))return;
  d.style.setProperty('--q',colors[l]);d.setAttribute('aria-label',titles[l]+(l==='Movies'?' · End Credit Takes':''));if(!d.open)d.showModal();
- const full=banks[l],filtered=full.filter((q,i)=>level==='All'||(level==='Actual quotes'?!isContext(q):level==='Original clues'?isContext(q):level==='Classic'?i<6&&!isContext(q):level==='More quotes'?i>=6&&!isContext(q):level==='College'?isCollege(q):!isCollege(q))),bank=filtered.length?filtered:full,day=Math.floor(Date.now()/86400000);
+ const full=banks[l],filtered=full.filter((q,i)=>level==='All'||(level==='Actual quotes'?!isContext(q):level==='Original clues'?isContext(q):level==='Classic'?i<6&&!isContext(q):level==='More quotes'?i>=6&&!isContext(q):level==='College'?isCollege(q):!isCollege(q))),bank=filtered.length?filtered:full,dailyDate=dailyTriviaDay(Date.now()),day=Math.floor(Date.parse(dailyDate+'T00:00:00Z')/86400000);
  if(!bank.length){d.replaceChildren(button('Close ×',()=>d.close()),make('h2',titles[l]),make('p','No quotes available yet.'));return}
  const seenKey='scopeQuoteSeenV2:'+l;
  let seen=new Set(readList(seenKey));
@@ -2026,7 +2036,7 @@ function play(l,daily=false,level='All'){
   base();let hints=0,locked=false,advanced=false;const q=round[i];const revealed=new Set();
   if(l!=='Movies'){const tag=make('small',isCollege(q)?(l==='NBA'?'COLLEGE BASKETBALL':'COLLEGE FOOTBALL'):l);tag.className='quoteScope';d.append(tag)}
   const context=isContext(q),kind=make('small',context?(l==='Movies'?'ORIGINAL SCENE CLUE · NOT DIALOGUE':'ORIGINAL CONTEXT CLUE · NOT A QUOTE'):(l==='Movies'?'ACTUAL MOVIE LINE':'ACTUAL QUOTE'));kind.className='quoteKind';d.append(kind);
-  d.append(make('p',(daily?'Daily challenge':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'),make('p',context?(l==='Movies'?'Which movie contains this scene?':'Which player or coach fits this context?'):(l==='Movies'?'What movie is this from?':'Who said this?')),make('blockquote',context?q[0]:'“'+q[0]+'”'));
+  d.append(make('p',(daily?'Daily challenge · '+dailyDate+' Eastern':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'),make('p',context?(l==='Movies'?'Which movie contains this scene?':'Which player or coach fits this context?'):(l==='Movies'?'What movie is this from?':'Who said this?')),make('blockquote',context?q[0]:'“'+q[0]+'”'));
   const hintBar=make('div','');hintBar.className='quoteHints';hintBar.setAttribute('aria-label','Three available hints');
   const clue=make('p','');clue.className='quoteClue';clue.setAttribute('aria-live','polite');
   const value=make('small','Correct answer: 100 points. Each hint costs 25.');
@@ -2064,11 +2074,11 @@ function play(l,daily=false,level='All'){
   d.append(choices,feedback);
  }
  function finish(){
-  if(finished)return;finished=true;recordStats(l,daily?'daily':'practice',level,round.length,score,correct,hintsUsed,max);
+  if(finished)return;finished=true;recordStats(l,daily?'daily':'practice',level,round.length,score,correct,hintsUsed,max);if(daily&&level==='All')recordDailyTrivia(l,dailyDate,score);
   if(typeof window!=='undefined')window.scopeCompetitionEvent?.('Quote practice');
-  base();const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);write(key,best);
+  base();if(daily)d.append(make('small','Only the first completed daily round per category on the same Eastern date counts toward the Daily Challenges streak. Practice and repeats remain separate.'));const key='scopeQuoteBest:'+l+(daily?':daily':''),best=Math.max(get(key),score);write(key,best);
   d.append(make('h3',score+' / '+round.length*100+' points'),make('p','Device best: '+best+' · Longest streak: '+max),make('p',score===round.length*100?'Perfect round!':'Keep playing!'),statsPanel(l),button('Play again',()=>play(l,false,level)),button('Daily challenge',()=>play(l,true)),button('Share result',async()=>{
-   const shareUrl=new URL(location.href);shareUrl.searchParams.set('quotes',l);if(l==='Movies'){shareUrl.searchParams.set('movies','1');shareUrl.hash='home'}
+   const shareUrl=new URL(location.href);shareUrl.searchParams.set('quotes',l);if(daily)shareUrl.searchParams.set('daily','1');else shareUrl.searchParams.delete('daily');if(l==='Movies'){shareUrl.searchParams.set('movies','1');shareUrl.hash='home'}
    const msg=titles[l]+' — '+score+'/'+round.length*100+' points! '+shareUrl.href;
    try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);d.append(make('p','Result copied.'))}}catch{d.append(make('p',msg))}
   }));
@@ -2091,8 +2101,8 @@ function shelf(anchor,leagues,inside=false){
 const home=document.querySelector('#home .nrShelf');shelf(home,['NBA','NFL']);
 shelf(document.querySelector('.fsStudio .nrShelf'),[document.getElementById('app')?'NFL':'NBA']);
 const movieStrip=document.querySelector('#home #movieStrip');shelf(movieStrip,['Movies'],true);
-const mode=new URLSearchParams(location.search).get('quotes');
-if(Object.hasOwn(banks,mode)){document.querySelector('#scopePopup[open]')?.close();if(mode==='Movies'&&movieStrip)movieStrip.scrollIntoView({block:'center'});play(mode)}
+const quoteParams=new URLSearchParams(location.search),mode=quoteParams.get('quotes');
+if(Object.hasOwn(banks,mode)){document.querySelector('#scopePopup[open]')?.close();if(mode==='Movies'&&movieStrip)movieStrip.scrollIntoView({block:'center'});play(mode,quoteParams.get('daily')==='1')}
 })();
 
 ;(()=>{
