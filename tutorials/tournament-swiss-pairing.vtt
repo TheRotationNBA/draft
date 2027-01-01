@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.792
+Enter fictional participant aliases, current points, and prior idle rounds. List any opponents who have already played each other.
+
+00:00:08.792 --> 00:00:16.667
+The fictional sample excludes a repeat between Example A and Example B. The exact small-group search tries complete opponent pairings.
+
+00:00:16.667 --> 00:00:23.833
+Calculate the next Swiss-style round. The tool displays a no-rematch set with the total points gap and the selected bye.
+
+00:00:23.833 --> 00:00:32.208
+If all match options for one participant are excluded, the tool reports no complete legal pairing rather than silently adding a rematch.

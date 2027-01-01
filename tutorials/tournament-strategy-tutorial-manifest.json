@@ -1,0 +1,316 @@
+{
+  "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+  "tutorials": [
+    {
+      "id": "tournament-swiss-pairing",
+      "title": "Swiss Round Opponent Pairing",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=swiss",
+      "help": "Find a no-rematch next-round pairing using entered points and prior opponents.",
+      "teaser": "Find a no-rematch next-round pairing using entered points and prior opponents.",
+      "steps": [
+        "Enter fictional participant aliases, current points, and prior idle rounds. List any opponents who have already played each other.",
+        "The fictional sample excludes a repeat between Example A and Example B. The exact small-group search tries complete opponent pairings.",
+        "Calculate the next Swiss-style round. The tool displays a no-rematch set with the total points gap and the selected bye.",
+        "If all match options for one participant are excluded, the tool reports no complete legal pairing rather than silently adding a rematch."
+      ],
+      "durationSeconds": 32.21,
+      "videoDurationSeconds": 32.167318,
+      "audioDurationSeconds": 32.167,
+      "avDurationGapSeconds": 0.000318,
+      "video": "tutorials/tournament-swiss-pairing.mp4",
+      "captions": "tutorials/tournament-swiss-pairing.vtt",
+      "poster": "tutorials/tournament-swiss-pairing.jpg",
+      "bytes": 311278,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.13,
+        2.84,
+        2.59,
+        3.05
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-two-loss",
+      "title": "Two-Loss Elimination Progression",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=two",
+      "help": "Manually record rounds in a two-loss elimination progression and undo entries.",
+      "teaser": "Manually record rounds in a two-loss elimination progression and undo entries.",
+      "steps": [
+        "Start a friendly two-loss elimination progression with original aliases. It is a simplified round model, not an official double-elimination bracket.",
+        "Each participant starts with zero losses. The next pairs are prepared within loss bands; manually choose the winner of each match.",
+        "After the first recorded round, check the updated loss records and the next groups. A single recorded loss does not eliminate a participant.",
+        "After a second recorded loss, that participant is eliminated. Download your worksheet or undo the last round if you entered a result incorrectly."
+      ],
+      "durationSeconds": 34.67,
+      "videoDurationSeconds": 34.625,
+      "audioDurationSeconds": 34.625,
+      "avDurationGapSeconds": 0.0,
+      "video": "tutorials/tournament-two-loss.mp4",
+      "captions": "tutorials/tournament-two-loss.vtt",
+      "poster": "tutorials/tournament-two-loss.jpg",
+      "bytes": 313571,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.2,
+        2.68,
+        2.76,
+        2.76
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-group-advancement",
+      "title": "Group Stage Advancement & Tie Rules",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=group",
+      "help": "Calculate entered group scores and resolve only mathematical cutline standings.",
+      "teaser": "Calculate entered group scores and resolve only mathematical cutline standings.",
+      "steps": [
+        "Enter the groups and fictional participants. This sample includes two groups of three, with one qualifying place per group.",
+        "Enter same-group match scores only once. The rule gives three points for a win, one for a draw, and none for a loss.",
+        "The first sample group has an exact tie at the cutoff after points, score differential and points for. The tool leaves the tie unresolved.",
+        "The other sample group has a clear advancing participant. Download the entered standings. Incomplete groups remain provisional, not official results."
+      ],
+      "durationSeconds": 32.75,
+      "videoDurationSeconds": 32.70931,
+      "audioDurationSeconds": 32.709,
+      "avDurationGapSeconds": 0.00031,
+      "video": "tutorials/tournament-group-advancement.mp4",
+      "captions": "tutorials/tournament-group-advancement.vtt",
+      "poster": "tutorials/tournament-group-advancement.jpg",
+      "bytes": 323019,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        3.17,
+        3.05,
+        3.07,
+        2.99
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-challenge-ladder",
+      "title": "Club Challenge Ladder Standings",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=ladder",
+      "help": "Record upward challenges and see the resulting positional shifts.",
+      "teaser": "Record upward challenges and see the resulting positional shifts.",
+      "steps": [
+        "Enter the initial fictional club ladder and a maximum upward challenge gap. A challenger must be below the defender and within that gap.",
+        "Start the ladder and review the current rank order. The manual challenge controls list only the higher-ranked options in range.",
+        "Choose the challenger and defender. In this fictional example, the lower-ranked Example C beats Example A and moves into that position.",
+        "The ladder shifts the intervening positions and records the outcome. Download the local record or undo the last challenge."
+      ],
+      "durationSeconds": 31.29,
+      "videoDurationSeconds": 31.250651,
+      "audioDurationSeconds": 31.251,
+      "avDurationGapSeconds": 0.000349,
+      "video": "tutorials/tournament-challenge-ladder.mp4",
+      "captions": "tutorials/tournament-challenge-ladder.vtt",
+      "poster": "tutorials/tournament-challenge-ladder.jpg",
+      "bytes": 284878,
+      "meanAudioDb": -15.7,
+      "representativeFrameMeanDifferences": [
+        3.22,
+        2.48,
+        2.56,
+        2.56
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-doubles-rotation",
+      "title": "Doubles Partner Rotation",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=doubles",
+      "help": "Generate individual partner rotations with no repeated partner pairs.",
+      "teaser": "Generate individual partner rotations with no repeated partner pairs.",
+      "steps": [
+        "Enter four, eight or twelve fictional individual aliases. The round count cannot exceed the number of individuals minus one.",
+        "Calculate two doubles rounds. Each individual has a different partner across both rounds; the opponent pair can repeat.",
+        "This four-person sample can run three rounds, producing all six distinct partner pairings without any repeats.",
+        "A fourth round with four people would repeat a partner, so the tool refuses it. Use a valid round count and export the plan."
+      ],
+      "durationSeconds": 30.63,
+      "videoDurationSeconds": 30.58431,
+      "audioDurationSeconds": 30.584,
+      "avDurationGapSeconds": 0.00031,
+      "video": "tutorials/tournament-doubles-rotation.mp4",
+      "captions": "tutorials/tournament-doubles-rotation.vtt",
+      "poster": "tutorials/tournament-doubles-rotation.jpg",
+      "bytes": 293422,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        2.98,
+        2.77,
+        2.75,
+        2.81
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-points-series",
+      "title": "Multi-Event Points Series",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=series",
+      "help": "Aggregate entered event placements with transparent scoring weights.",
+      "teaser": "Aggregate entered event placements with transparent scoring weights.",
+      "steps": [
+        "Enter each fictional event and its weight. This example weights the first event twice as much as the second.",
+        "Enter one place per participant per event, then the place-point scale. The score for each event is its place points times its weight.",
+        "The sample leader has twenty-six weighted points, ahead of the other participant. Equal totals would share rank, without a monetary reward.",
+        "Adjust the place-point scale to compare a different transparent scoring rule. Export any valid local worksheet for your own review."
+      ],
+      "durationSeconds": 31.75,
+      "videoDurationSeconds": 31.708333,
+      "audioDurationSeconds": 31.708,
+      "avDurationGapSeconds": 0.000333,
+      "video": "tutorials/tournament-points-series.mp4",
+      "captions": "tutorials/tournament-points-series.vtt",
+      "poster": "tutorials/tournament-points-series.jpg",
+      "bytes": 298150,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.87,
+        2.92,
+        2.84,
+        2.84
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-court-slotting",
+      "title": "Constraint-Based Match Slotting",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=court",
+      "help": "Find an earliest feasible small schedule with entered court and participant constraints.",
+      "teaser": "Find an earliest feasible small schedule with entered court and participant constraints.",
+      "steps": [
+        "Enter each court and its available numbered slots. Every fictional match takes one equal-length slot, not a real venue booking.",
+        "Enter both participant aliases and allowed courts for each match. Choose the number of completely idle slots needed between a shared participant\u2019s matches.",
+        "The exact small-group search finds a sample schedule finishing in slot three, respecting court availability and the selected idle-slot rule.",
+        "Increasing the required idle time makes these sample constraints impossible. The tool reports no feasible schedule instead of overlapping a participant."
+      ],
+      "durationSeconds": 35.08,
+      "videoDurationSeconds": 35.041667,
+      "audioDurationSeconds": 35.042,
+      "avDurationGapSeconds": 0.000333,
+      "video": "tutorials/tournament-court-slotting.mp4",
+      "captions": "tutorials/tournament-court-slotting.vtt",
+      "poster": "tutorials/tournament-court-slotting.jpg",
+      "bytes": 338345,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.26,
+        3.09,
+        3.12,
+        3.07
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-tiered-draw",
+      "title": "Tier-Balanced Participant Draw",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=tier",
+      "help": "Allocate one participant from each equally sized tier per reproducible group.",
+      "teaser": "Allocate one participant from each equally sized tier per reproducible group.",
+      "steps": [
+        "Enter fictional participant aliases with the same number of people in each tier. The sample has two participants in each of three tiers.",
+        "Enter a seed label. Identical ordered inputs and the same seed reproduce the same group allocation. This is not a contest or prize draw.",
+        "Calculate the tier-balanced allocation, with exactly one participant from every tier in each group. The result is stored locally.",
+        "Reuse the seed to reproduce the result, or try a different seed label. Review the resulting groups and download your private worksheet."
+      ],
+      "durationSeconds": 34.25,
+      "videoDurationSeconds": 34.20931,
+      "audioDurationSeconds": 34.209,
+      "avDurationGapSeconds": 0.00031,
+      "video": "tutorials/tournament-tiered-draw.mp4",
+      "captions": "tutorials/tournament-tiered-draw.vtt",
+      "poster": "tutorials/tournament-tiered-draw.jpg",
+      "bytes": 336499,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.22,
+        3.18,
+        3.08,
+        3.06
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-bye-balance",
+      "title": "Multi-Round Bye Balance",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=bye",
+      "help": "Distribute upcoming idle rounds and inspect fairness totals.",
+      "teaser": "Distribute upcoming idle rounds and inspect fairness totals.",
+      "steps": [
+        "Enter the fictional participants and their earlier idle-round counts. This example begins with six participants who have none.",
+        "Enter the number of planned rounds and idle places per round. The example assigns two idle places across three rounds.",
+        "The tool avoids consecutive idle rounds when enough participants are available, then prioritizes the fewest accumulated idle rounds.",
+        "Inspect the prior, planned and total idle counts. The example gives each of the six participants one planned idle round."
+      ],
+      "durationSeconds": 31.33,
+      "videoDurationSeconds": 31.291667,
+      "audioDurationSeconds": 31.292,
+      "avDurationGapSeconds": 0.000333,
+      "video": "tutorials/tournament-bye-balance.mp4",
+      "captions": "tutorials/tournament-bye-balance.vtt",
+      "poster": "tutorials/tournament-bye-balance.jpg",
+      "bytes": 298912,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.01,
+        3.12,
+        2.91,
+        2.76
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tournament-qualification",
+      "title": "Championship Qualification Scenarios",
+      "group": "Tournament Strategy Studio",
+      "sourceCommit": "a3d36298093b0ca7f6fa2ce1cca95d03d0cf6b39",
+      "sourceRoute": "scope-tournament-strategy.html?tool=qualify",
+      "help": "Enumerate hypothetical completion outcomes, with unresolved ties rather than predictions.",
+      "teaser": "Enumerate hypothetical completion outcomes, with unresolved ties rather than predictions.",
+      "steps": [
+        "Enter your fictional participants and their current points. No current standings or game forecasts are fetched.",
+        "Enter each remaining match and the number of qualifying places. This model gives one point to each winner, with no draws or tie-breaks.",
+        "The two matches create four hypothetical completion scenarios. The table identifies assured, possible and eliminated classifications, not probabilities.",
+        "In this equal-points sample with one qualifying place and no matches left, neither participant is assured. The unresolved tie is not guessed."
+      ],
+      "durationSeconds": 34.54,
+      "videoDurationSeconds": 34.5,
+      "audioDurationSeconds": 34.5,
+      "avDurationGapSeconds": 0.0,
+      "video": "tutorials/tournament-qualification.mp4",
+      "captions": "tutorials/tournament-qualification.vtt",
+      "poster": "tutorials/tournament-qualification.jpg",
+      "bytes": 325693,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        3.05,
+        2.85,
+        3.03,
+        3.15
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "A/V duration difference at most 0.08 seconds; actual isolated browser UI with concrete synthetic input, original fictional entries and transparent local outcomes, no outbound requests; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No official results, wagering, payments, prizes, bookings or external contacts."
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.625
+Enter the fictional participants and their earlier idle-round counts. This example begins with six participants who have none.
+
+00:00:07.625 --> 00:00:15.208
+Enter the number of planned rounds and idle places per round. The example assigns two idle places across three rounds.
+
+00:00:15.208 --> 00:00:23.708
+The tool avoids consecutive idle rounds when enough participants are available, then prioritizes the fewest accumulated idle rounds.
+
+00:00:23.708 --> 00:00:31.333
+Inspect the prior, planned and total idle counts. The example gives each of the six participants one planned idle round.

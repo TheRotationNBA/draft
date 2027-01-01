@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.083
+Enter each court and its available numbered slots. Every fictional match takes one equal-length slot, not a real venue booking.
+
+00:00:08.083 --> 00:00:17.292
+Enter both participant aliases and allowed courts for each match. Choose the number of completely idle slots needed between a shared participant’s matches.
+
+00:00:17.292 --> 00:00:25.667
+The exact small-group search finds a sample schedule finishing in slot three, respecting court availability and the selected idle-slot rule.
+
+00:00:25.667 --> 00:00:35.083
+Increasing the required idle time makes these sample constraints impossible. The tool reports no feasible schedule instead of overlapping a participant.

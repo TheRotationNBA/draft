@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.667
+Enter fictional participant aliases with the same number of people in each tier. The sample has two participants in each of three tiers.
+
+00:00:08.667 --> 00:00:17.708
+Enter a seed label. Identical ordered inputs and the same seed reproduce the same group allocation. This is not a contest or prize draw.
+
+00:00:17.708 --> 00:00:25.500
+Calculate the tier-balanced allocation, with exactly one participant from every tier in each group. The result is stored locally.
+
+00:00:25.500 --> 00:00:34.250
+Reuse the seed to reproduce the result, or try a different seed label. Review the resulting groups and download your private worksheet.

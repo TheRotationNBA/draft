@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.917
+Enter four, eight or twelve fictional individual aliases. The round count cannot exceed the number of individuals minus one.
+
+00:00:07.917 --> 00:00:15.458
+Calculate two doubles rounds. Each individual has a different partner across both rounds; the opponent pair can repeat.
+
+00:00:15.458 --> 00:00:22.625
+This four-person sample can run three rounds, producing all six distinct partner pairings without any repeats.
+
+00:00:22.625 --> 00:00:30.625
+A fourth round with four people would repeat a partner, so the tool refuses it. Use a valid round count and export the plan.
