@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.200
+Learn game-clock restarts, play-clock intervals, and the timeout inventory.
+
+2
+00:00:06.250 --> 00:00:11.125
+Start with the quarter, time remaining, elapsed time, and team timeouts.
+
+3
+00:00:12.175 --> 00:00:18.125
+Calculate the game seconds, choose when timing restarts, then enter the play clock and timeouts.
+
+4
+00:00:19.175 --> 00:00:24.030
+The checker shows each field and why its clock result follows from the described event.
+
+5
+00:00:25.080 --> 00:00:31.110
+Follow the official league references and practice the next example. No live game ruling is claimed.
+
