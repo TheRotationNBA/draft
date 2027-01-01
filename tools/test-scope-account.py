@@ -68,7 +68,7 @@ with sync_playwright() as p:
  page.get_by_label('Password',exact=True).fill('fixture-only-password')
  page.get_by_role('button',name='Sign in',exact=True).click()
  page.get_by_text('Approved account signed in.',exact=False).wait_for()
- assert page.locator('input[name=password]').input_value()==''
+ assert page.locator('#account-form input[name=password]').input_value()==''
  assert page.evaluate("!JSON.stringify(sessionStorage).includes('never-cache-refresh')&&!JSON.stringify(sessionStorage).includes('fixture-only-password')")
  page.get_by_role('button',name='Read cloud preview').click()
  page.get_by_text('No cloud preferences yet.',exact=False).wait_for()

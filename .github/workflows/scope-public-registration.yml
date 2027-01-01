@@ -15,6 +15,7 @@ on:
       - 'tests/scope-public-*'
       - 'tests/scope-account-setup.test.cjs'
       - 'tools/test-scope-public-auth.py'
+      - 'tools/test-scope-account.py'
       - '.github/workflows/scope-public-registration.yml'
 permissions:
   contents: read
