@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.680
+One extreme value can shift measures of a dataset's center. Compare three measures with fictional drill scores.
+
+2
+00:00:07.730 --> 00:00:12.960
+Set the original data, an extra observation, and the fraction trimmed from each end.
+
+3
+00:00:14.010 --> 00:00:19.735
+Use one, one, two, two, three, add one hundred, and trim twenty percent per end.
+
+4
+00:00:20.785 --> 00:00:27.070
+Run the experiment. The arithmetic mean moves markedly while the median stays close to typical values.
+
+5
+00:00:28.120 --> 00:00:35.240
+Review the before-and-after table. Extreme observations may be valid, so the tool does not remove them automatically.
+

@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.280
+Conditional reasoning updates a fictional equipment-label estimate when a toy checker gives a positive signal.
+
+2
+00:00:07.330 --> 00:00:12.640
+Set the initial label share and the checker positive rate both when a label is present and absent.
+
+3
+00:00:13.690 --> 00:00:19.805
+Make half the items labeled, with a positive rate of eighty percent when present and twenty percent when absent.
+
+4
+00:00:20.855 --> 00:00:25.890
+Run the experiment. The positive signal updates the label-present share to eighty percent.
+
+5
+00:00:26.940 --> 00:00:35.250
+The chart splits positive signals by label status. This is an educational classification exercise, not sports forecasting.
+

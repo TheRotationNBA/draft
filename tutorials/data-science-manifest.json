@@ -1,0 +1,452 @@
+{
+  "science-sample": {
+    "seconds": 35.9,
+    "video_seconds": 35.9,
+    "audio_seconds": 35.895,
+    "av_gap": 0.005,
+    "peak_db": -2.8,
+    "mean_db": -16.7,
+    "teaser": "Compare repeated sampling at two sizes",
+    "bytes": 440034,
+    "caption_end": 34.845,
+    "poster": 137339,
+    "route": "sports-data-science.html?view=sample",
+    "steps": [
+      "Compare sample sizes",
+      "Review the population and seed",
+      "Enter two sample sizes",
+      "Read sampling variation",
+      "Compare repeated-sample spread"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.125,
+      7.965,
+      6.075,
+      6.025,
+      8.705
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-sample.mp4",
+        "sha": "1a364af16c1903ef7926f93bc5557983f7f230e8"
+      },
+      "jpg": {
+        "path": "tutorials/science-sample.jpg",
+        "sha": "6ab305e618e7ac0bc6470a0d9eaf95964c109617"
+      },
+      "vtt": {
+        "path": "tutorials/science-sample.vtt",
+        "sha": "340d4b9730cab73b42f398213b537bd953c68832"
+      }
+    }
+  },
+  "science-histogram": {
+    "seconds": 33.5,
+    "video_seconds": 33.5,
+    "audio_seconds": 33.475,
+    "av_gap": 0.025,
+    "peak_db": -2.5,
+    "mean_db": -16.9,
+    "teaser": "Explore a distribution by binning scores",
+    "bytes": 405259,
+    "caption_end": 32.425,
+    "poster": 142185,
+    "route": "sports-data-science.html?view=histogram",
+    "steps": [
+      "Explore the distribution",
+      "Inspect original scores and bins",
+      "Enter six scores and three bins",
+      "Check the sample summary",
+      "Read the frequency distribution"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.22,
+      7.225,
+      5.01,
+      7,
+      7.02
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-histogram.mp4",
+        "sha": "bcf46098fce09c9b406dba1601c32e8a2c874000"
+      },
+      "jpg": {
+        "path": "tutorials/science-histogram.jpg",
+        "sha": "1a0273187526e7a675b7842d4c1c7030208945d2"
+      },
+      "vtt": {
+        "path": "tutorials/science-histogram.vtt",
+        "sha": "f4f5a9956f3ddd80f859eb3c4235b371d77db979"
+      }
+    }
+  },
+  "science-correlation": {
+    "seconds": 35.46,
+    "video_seconds": 35.45,
+    "audio_seconds": 35.46,
+    "av_gap": 0.01,
+    "peak_db": -2.2,
+    "mean_db": -17.6,
+    "teaser": "Explore association in paired numbers",
+    "bytes": 417739,
+    "caption_end": 34.41,
+    "poster": 137360,
+    "route": "sports-data-science.html?view=correlation",
+    "steps": [
+      "Compare paired values",
+      "Inspect both starting lists",
+      "Enter perfectly increasing pairs",
+      "Read Pearson correlation",
+      "Inspect the scatterplot"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.12,
+      6.09,
+      6.25,
+      7.05,
+      8.95
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-correlation.mp4",
+        "sha": "a5aabca7d2b75d2eb36a5a2051647139e3f15151"
+      },
+      "jpg": {
+        "path": "tutorials/science-correlation.jpg",
+        "sha": "c957a32895c12ce21b48c9604abc19a234495853"
+      },
+      "vtt": {
+        "path": "tutorials/science-correlation.vtt",
+        "sha": "ff0e494c94bd459733a81bbb0bcfe14558dfcdbc"
+      }
+    }
+  },
+  "science-bias": {
+    "seconds": 33.51,
+    "video_seconds": 33.5,
+    "audio_seconds": 33.51,
+    "av_gap": 0.01,
+    "peak_db": -3.3,
+    "mean_db": -17,
+    "teaser": "Compare sample and population mixtures",
+    "bytes": 419518,
+    "caption_end": 32.46,
+    "poster": 142347,
+    "route": "sports-data-science.html?view=bias",
+    "steps": [
+      "Explore sample representation",
+      "Inspect group scores and weights",
+      "Change sample representation",
+      "Compare weighted averages",
+      "Review fixed group means"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.95,
+      6.195,
+      4.94,
+      6.315,
+      8.11
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-bias.mp4",
+        "sha": "4bc4286bea77822077a139f1c1476a5b2c578952"
+      },
+      "jpg": {
+        "path": "tutorials/science-bias.jpg",
+        "sha": "60e99e8d56ee7f0b311fb647a5fb079f80aaf302"
+      },
+      "vtt": {
+        "path": "tutorials/science-bias.vtt",
+        "sha": "e217172c08649f7e0b20fcf9b51bfc2e9b865c00"
+      }
+    }
+  },
+  "science-quantile": {
+    "seconds": 34.8,
+    "video_seconds": 34.8,
+    "audio_seconds": 34.775,
+    "av_gap": 0.025,
+    "peak_db": -1.5,
+    "mean_db": -17,
+    "teaser": "Locate a percentile in ordered values",
+    "bytes": 411753,
+    "caption_end": 33.725,
+    "poster": 136818,
+    "route": "sports-data-science.html?view=quantile",
+    "steps": [
+      "Locate the percentile",
+      "Inspect scores and percentile",
+      "Choose the median",
+      "Read interpolated value",
+      "Review ordered observations"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      6.685,
+      7.525,
+      5.71,
+      7.205,
+      7.65
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-quantile.mp4",
+        "sha": "bf2619b3225f09367c700c0ad58ebc27aa579647"
+      },
+      "jpg": {
+        "path": "tutorials/science-quantile.jpg",
+        "sha": "b4b44c1846736668ecaeefdcc31028cb73e2fc01"
+      },
+      "vtt": {
+        "path": "tutorials/science-quantile.vtt",
+        "sha": "9b6ab0ac697499c2f5e6d8767ae6669e10c0de99"
+      }
+    }
+  },
+  "science-bayes": {
+    "seconds": 36.3,
+    "video_seconds": 36.3,
+    "audio_seconds": 36.3,
+    "av_gap": 0,
+    "peak_db": -2.1,
+    "mean_db": -17.2,
+    "teaser": "Update a fictional equipment-label estimate",
+    "bytes": 440707,
+    "caption_end": 35.25,
+    "poster": 138791,
+    "route": "sports-data-science.html?view=bayes",
+    "steps": [
+      "Explore conditional reasoning",
+      "Inspect fictional checker rates",
+      "Change starting share and rates",
+      "Read the conditional update",
+      "Compare positive signals"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.33,
+      6.36,
+      7.165,
+      6.085,
+      9.36
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-bayes.mp4",
+        "sha": "76ee73b5dd2bafafda958efc7f86870c83a10d81"
+      },
+      "jpg": {
+        "path": "tutorials/science-bayes.jpg",
+        "sha": "412d3e6cbe5e5db8a749b9a75c04b827e0f85409"
+      },
+      "vtt": {
+        "path": "tutorials/science-bayes.vtt",
+        "sha": "887dca3fce19271fb88c4f0357b49ffc3f7774e6"
+      }
+    }
+  },
+  "science-rolling": {
+    "seconds": 35.82,
+    "video_seconds": 35.8,
+    "audio_seconds": 35.82,
+    "av_gap": 0.02,
+    "peak_db": -2.4,
+    "mean_db": -16.9,
+    "teaser": "Smooth a series without forecasting",
+    "bytes": 431540,
+    "caption_end": 34.77,
+    "poster": 144361,
+    "route": "sports-data-science.html?view=rolling",
+    "steps": [
+      "Explore trailing averages",
+      "Inspect practice order",
+      "Set a two-observation window",
+      "Read the latest average",
+      "Compare raw and smoothed values"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      6.315,
+      8.235,
+      5.49,
+      6.625,
+      9.155
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-rolling.mp4",
+        "sha": "157dbf35041387d3c56a4efcc2d2c607e1e34e55"
+      },
+      "jpg": {
+        "path": "tutorials/science-rolling.jpg",
+        "sha": "82f85d35362d7deb6775f55b3622a77c5f0ee3ac"
+      },
+      "vtt": {
+        "path": "tutorials/science-rolling.vtt",
+        "sha": "a7a125b46dec8cfdcc2e9acb431b9f782e1b4ca3"
+      }
+    }
+  },
+  "science-outlier": {
+    "seconds": 36.3,
+    "video_seconds": 36.3,
+    "audio_seconds": 36.29,
+    "av_gap": 0.01,
+    "peak_db": -1.7,
+    "mean_db": -16.8,
+    "teaser": "Compare robust measures after an outlier",
+    "bytes": 437730,
+    "caption_end": 35.24,
+    "poster": 138813,
+    "route": "sports-data-science.html?view=outlier",
+    "steps": [
+      "Explore sensitivity to extremes",
+      "Inspect original scores and trim",
+      "Add an extreme observation",
+      "Compare changes in center",
+      "Review before-and-after statistics"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.73,
+      6.28,
+      6.775,
+      7.335,
+      8.17
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-outlier.mp4",
+        "sha": "0db3180690f4e67355f7bc2d0c46fd00e9a7bb84"
+      },
+      "jpg": {
+        "path": "tutorials/science-outlier.jpg",
+        "sha": "6373c0ff9ab5b4d7552479e31ff61eb5ce45305c"
+      },
+      "vtt": {
+        "path": "tutorials/science-outlier.vtt",
+        "sha": "78a0d50adde28df4a3cacf3045a87423f44218d8"
+      }
+    }
+  },
+  "science-network": {
+    "seconds": 34.52,
+    "video_seconds": 34.5,
+    "audio_seconds": 34.52,
+    "av_gap": 0.02,
+    "peak_db": -1.7,
+    "mean_db": -16.8,
+    "teaser": "Map the structure of a fictional schedule",
+    "bytes": 415832,
+    "caption_end": 33.47,
+    "poster": 142246,
+    "route": "sports-data-science.html?view=network",
+    "steps": [
+      "Explore fictional matchups",
+      "Inspect fixture pairs",
+      "Enter four distinct matchups",
+      "Read degree and fixture counts",
+      "Inspect the network"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.715,
+      5.365,
+      5.205,
+      7.15,
+      8.085
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-network.mp4",
+        "sha": "c4e7bf4a94a3214ce060ea8220bbb1d3107f2fba"
+      },
+      "jpg": {
+        "path": "tutorials/science-network.jpg",
+        "sha": "37cab1d0688f210eff206e30f5fa837f6257ae2a"
+      },
+      "vtt": {
+        "path": "tutorials/science-network.vtt",
+        "sha": "1b979baaeac63ea721756e7850fc1895350d19e8"
+      }
+    }
+  },
+  "science-count": {
+    "seconds": 35.76,
+    "video_seconds": 35.75,
+    "audio_seconds": 35.76,
+    "av_gap": 0.01,
+    "peak_db": -1.6,
+    "mean_db": -16.8,
+    "teaser": "Count ordered roles and unordered groups",
+    "bytes": 421782,
+    "caption_end": 34.71,
+    "poster": 142488,
+    "route": "sports-data-science.html?view=count",
+    "steps": [
+      "Explore arrangement counts",
+      "Inspect participant selection",
+      "Select four of eight",
+      "Read exact arrangement counts",
+      "Review choices by role"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.17,
+      6.89,
+      6.53,
+      7.81,
+      7.36
+    ],
+    "caption_cues": 5,
+    "source": "Actual isolated Chromium screen captures from c97cf0f1f4bcdcd61c78ff7523d143d0d304ff6b (desktop unchanged from 66414a4)",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; fictional data only",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/science-count.mp4",
+        "sha": "bc518cbadb7bd001ab7e7b10b25241d08103c5e0"
+      },
+      "jpg": {
+        "path": "tutorials/science-count.jpg",
+        "sha": "e35b4cfab3739da3edf379a67f155eef622b3282"
+      },
+      "vtt": {
+        "path": "tutorials/science-count.vtt",
+        "sha": "4191f2b55404218f1b3699830d73d6fdc6cd9345"
+      }
+    }
+  }
+}

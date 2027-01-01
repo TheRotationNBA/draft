@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.170
+Histograms group numbers by range. Start with fictional drill scores to see the shape of the distribution.
+
+2
+00:00:07.220 --> 00:00:13.395
+The sample uses equal-width bins. All values are counted exactly once, including the maximum.
+
+3
+00:00:14.445 --> 00:00:18.405
+Enter the six scores from one through six, and select three bins.
+
+4
+00:00:19.455 --> 00:00:25.405
+Run the experiment. Confirm six observations, with one as the minimum and six as the maximum.
+
+5
+00:00:26.455 --> 00:00:32.425
+Each of the three bins contains two observations. Change the number of bins to reveal or hide detail.
+

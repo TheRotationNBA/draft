@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.265
+A trailing moving average makes short-term patterns easier to see in a fictional drill series.
+
+2
+00:00:06.315 --> 00:00:13.500
+Scores are entered in practice order, not sorted. Choose how many observations contribute to the average.
+
+3
+00:00:14.550 --> 00:00:18.990
+Enter one, two, five, eight, and select a two-observation window.
+
+4
+00:00:20.040 --> 00:00:25.615
+Run the experiment. The last raw score is eight and the last trailing average is six point five.
+
+5
+00:00:26.665 --> 00:00:34.770
+Teal shows raw observations and orange shows completed trailing averages. This descriptive smoothing does not predict future values.
+

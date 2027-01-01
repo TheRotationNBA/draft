@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.075
+Practice with synthetic drill scores and see how sample size changes repeated sampling variation.
+
+2
+00:00:07.125 --> 00:00:14.040
+The scores define a fictional population. Set trial count and seed to make the simulation reproducible.
+
+3
+00:00:15.090 --> 00:00:20.115
+Compare a sample of four observations with one of twenty, drawn with replacement.
+
+4
+00:00:21.165 --> 00:00:26.140
+Run the experiment and read the population mean and spread of each set of sample means.
+
+5
+00:00:27.190 --> 00:00:34.845
+The chart compares variation. These are fictional empirical repeated-sample ranges, not real athlete confidence intervals.
+

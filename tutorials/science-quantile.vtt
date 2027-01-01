@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.635
+Percentiles describe position in an ordered dataset. Try this with fictional drill scores.
+
+2
+00:00:06.685 --> 00:00:13.160
+Enter scores and select the percentile you want to examine. The calculation uses linear interpolation.
+
+3
+00:00:14.210 --> 00:00:18.870
+Enter one, two, three, four, and choose the fiftieth percentile.
+
+4
+00:00:19.920 --> 00:00:26.075
+Run the experiment. The selected value and median are two point five, between the two middle observations.
+
+5
+00:00:27.125 --> 00:00:33.725
+Review the ordered list and interpolation index. Other percentile conventions may differ for a small sample.
+

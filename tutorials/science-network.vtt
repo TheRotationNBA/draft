@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.665
+Turn a fictional set of team matchups into a simple undirected network. This explores structure, not team strength.
+
+2
+00:00:08.715 --> 00:00:13.030
+Enter team codes connected by hyphens. Repeated pairings count only once.
+
+3
+00:00:14.080 --> 00:00:18.235
+Use four links: A and B, B and C, C and D, and C and A.
+
+4
+00:00:19.285 --> 00:00:25.385
+Run the experiment. Team C has three distinct opponents, while the network has four unique matchups.
+
+5
+00:00:26.435 --> 00:00:33.470
+Review the drawn links and degree table. Centrality here counts distinct opponents, not wins or quality.
+

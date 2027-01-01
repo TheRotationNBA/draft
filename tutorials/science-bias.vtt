@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.900
+A sample can misrepresent its population. This toy experiment isolates the effect of group representation.
+
+2
+00:00:07.950 --> 00:00:13.095
+The two fictional groups have different average drill scores. Their individual scores stay fixed.
+
+3
+00:00:14.145 --> 00:00:18.035
+Set group A to half the population but all of the sample.
+
+4
+00:00:19.085 --> 00:00:24.350
+Run the experiment and see the four-point gap between weighted population and sample means.
+
+5
+00:00:25.400 --> 00:00:32.460
+The group averages remain the same. Only representation changed, illustrating why a biased sample can mislead.
+
