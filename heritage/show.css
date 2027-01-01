@@ -13,3 +13,6 @@
 .ha-roof figure{border-top:2px solid silver;background:radial-gradient(ellipse at top,#ffffff20,transparent 70%)}
 .ha-roof b{display:grid;place-items:center;margin:auto;width:76px;height:86px;clip-path:polygon(0 28%,12% 0,32% 0,40% 10%,60% 10%,68% 0,88% 0,100% 28%,92% 34%,92% 100%,8% 100%,8% 34%);background:linear-gradient(100deg,#a1abb4,#fff,#b2bac2);color:#121824;font:bold 32px Georgia;border-bottom:6px double #151922}
 @media(max-width:680px){.ha-portraits,.ha-roof{grid-template-columns:repeat(2,1fr)}.ha-cups svg{width:36px}.ha-cups strong{font-size:13px}}
+@media(min-width:681px){.ha-portraits:has(figure:last-child:nth-child(4)){grid-template-columns:repeat(4,1fr);max-width:900px;margin:auto}}
+.ha-roof b.long{font-size:17px}
+.ha-cups strong{min-width:0}

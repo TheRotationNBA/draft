@@ -8,10 +8,10 @@ window.showHeritage=(root,t)=>{
  box.innerHTML=`<small>FRANCHISE HERITAGE · ILLUSTRATED SERIES</small>
  <h2>${esc(t.name)} through the years</h2>
  <div class="ha-portraits">${d.names.map((n,i)=>`<figure><div><img alt="Illustration of ${esc(n)}" src="./heritage/${d.sheet}.webp" style="width:${d.cols*100}%;left:-${(i%d.cols)*100}%;top:-${(d.row+Math.floor(i/d.cols))*100}%"></div><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>
- <h3>NBA championships · ${d.years.length}</h3><div class="ha-cups">${d.years.map(y=>`<strong>${gold}${y}</strong>`).join('')||'No NBA championships yet.'}</div>
- <details ${t.abbr==='SAS'?'open':''}><summary>In the rafters · ${d.jerseys.length} franchise honors</summary>
- <div class="ha-roof">${d.jerseys.map(([num,n])=>`<figure><b>${esc(num)}</b><figcaption>${esc(n)}</figcaption></figure>`).join('')||'No franchise-specific numbers retired.'}</div>
+ <h3>NBA franchise championships · ${d.years.length}</h3><div class="ha-cups">${d.years.map(y=>`<strong>${gold}${y}</strong>`).join('')||'No NBA championships yet.'}</div>
+ ${t.abbr==="OKC"?"<p>1979 and the honors before Nick Collison belong to the Seattle SuperSonics era.</p>":""}<details ${t.abbr==='SAS'?'open':''}><summary>In the rafters · Retired numbers &amp; honors</summary>
+ <div class="ha-roof">${d.jerseys.map(([num,n])=>`<figure><b class="${num.length>2?"long":""}">${esc(num)}</b><figcaption>${esc(n)}</figcaption></figure>`).join('')||'No franchise-specific numbers retired.'}</div>
  <p>${t.abbr==='SAS'?'Coach Gregg Popovich is honored separately for 1,390 regular-season wins. ':''}The NBA also retired Bill Russell’s No. 6 league-wide.</p></details>
- <small>Original AI illustrations · <a href="${d.source}">Team honors</a> · <a href="https://www.nba.com/news/history-nba-champions">Title history</a></small>`;
+ <small>Original AI portraits · Illustrated trophies and rafters · <a href="${d.source}">Team honors</a> · <a href="https://www.nba.com/news/history-nba-champions">Title history</a></small>`;
  root.append(box)
 }
