@@ -1,0 +1,54 @@
+/* Original, local-only fan creator mechanics; no scores from a live league. */
+;(function(root,f){const api=f();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScopeFanCreator=api})(typeof window!=='undefined'?window:globalThis,function(){
+'use strict';
+const KEY='scopeFanCreatorV1',views=['rundown','bingo','persona','debate'],themed=['NBA','NFL','Cinema','Mixed'],safe=(v,n=120)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim().slice(0,n):'',num=(v,min,max,d)=>Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):d;
+const segments=['Opening hook','News rundown','Deep dive','Counterpoint','Quick picks','Audience question','Film spotlight','Closing take'];
+const bingoPrompts={
+ NBA:['Three-pointer from the corner','A fast-break assist','A coach calls timeout','A player high-fives a teammate','A blocked shot','An offensive rebound','A tie score','A substitution changes momentum','A replay review','A player makes both free throws','A bench player scores','A defensive steal','A crowd reaction','A loose-ball scramble','A driving layup','A shot-clock countdown','A team runs a pick and roll','A player makes a pass behind the back'],
+ NFL:['First down on a rush','A completed short pass','A third-down stop','A coach challenges a call','A special-teams return','A red-zone possession','A sideline catch','A defensive pressure','A penalty flag','A timeout called','A kickoff','A tipped pass','A teammate celebration','A fourth-down decision','A field goal attempt','A two-minute warning','A play-action pass','An instant replay review'],
+ Cinema:['A memorable opening shot','A character changes their mind','A visual callback','A sudden change of pace','An unexpected prop returns','A quiet conversation matters','A striking costume detail','A wide establishing shot','A character makes a difficult choice','A scene without dialogue','A clever transition','A surprising reveal','A strong use of color','An ending echoes the beginning','A supporting character shines','A meaningful glance','A change in location','A moment that invites discussion'],
+ Mixed:['A surprising comeback','A moment worth discussing','A smart tactical decision','A memorable opening','A supporting role shines','A reaction from the crowd or audience','A change of momentum','A difficult decision','A creative detail','A moment of teamwork','An unexpected turning point','A standout individual performance','A debate-worthy choice','A clever transition','A close call','A moment of suspense','A strong finish','A detail you noticed on a second look']
+};
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const dimensions=['Strategist','Analyst','Storyteller','Competitor'];
+const questions=[
+ {q:'You have a free hour. What sounds most fun?',a:[['Build a roster or plan a strategy',0],['Dig into a stat or breakdown',1],['Discuss a great film or athlete story',2],['Take on a timed challenge',3]]},
+ {q:'What makes a game unforgettable?',a:[['The adjustment that changed everything',0],['The numbers that reveal why it happened',1],['The drama and human moments',2],['The tension of a close finish',3]]},
+ {q:'Your friends disagree about a big moment. You…',a:[['Explain what you would have done',0],['Ask for evidence and context',1],['Tell both sides of the story',2],['Turn it into a friendly debate game',3]]},
+ {q:'Which creator project would you start?',a:[['A dream franchise plan',0],['A data-led comparison',1],['A sports or cinema mini-show',2],['A challenge tournament',3]]},
+ {q:'What do you notice first?',a:[['Tactics and substitutions',0],['Patterns and measurable trends',1],['Atmosphere, characters and stakes',2],['The score, clock and outcome',3]]},
+ {q:'What is your ideal fan night?',a:[['Plan a draft or tactical scenario',0],['Review a game with friends',1],['Watch a film and talk afterward',2],['Play trivia or head-to-head games',3]]},
+ {q:'What do you like to share?',a:[['A carefully designed team plan',0],['A useful number with context',1],['An original story or creative take',2],['A result from a challenge',3]]},
+ {q:'Pick your favorite kind of question.',a:[['What would you change?',0],['What does the evidence show?',1],['Why does this story matter?',2],['Can you beat your previous result?',3]]}
+];
+const debateTopics={
+ NBA:['Should teams prioritize depth over a second superstar?','Is a versatile defender more valuable than a pure scorer?','Should a rebuilding team keep a veteran mentor?'],
+ NFL:['Should a team prioritize offensive line depth before skill-position talent?','Is aggressive fourth-down decision making always worthwhile?','Should a young quarterback sit before starting?'],
+ Cinema:['Can a film succeed with a simple plot and exceptional performances?','Is practical production design more important than spectacle?','Does a great ending outweigh a slow first act?'],
+ Mixed:['Is preparation more valuable than improvisation?','Should a great individual be judged primarily by team outcomes?','Does a sequel need to change its style to succeed?']
+};
+const debateFields=[['claim','Your opening claim'],['opposition','The strongest opposing case'],['rebuttal','Your fair rebuttal'],['closing','Your closing nuance']];
+const checkLabels=['I stated a clear position','I gave a reason or source note','I represented the opposing view fairly','I acknowledged a limitation or tradeoff'];
+function randomSeed(){try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch{return Math.floor(Math.random()*4294967296)}}
+function shuffle(theme,seed){const list=[...(bingoPrompts[theme]||bingoPrompts.Mixed)];let x=Number(seed)>>>0;for(let i=list.length-1;i>0;i--){x=(Math.imul(1664525,x)+1013904223)>>>0;const j=x%(i+1);[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,9)}
+function defaultState(){const seed=randomSeed();return{version:1,rundown:{title:'My fan show',budget:12,segments:[{title:'Opening hook',minutes:2,notes:''},{title:'Deep dive',minutes:6,notes:''},{title:'Closing take',minutes:2,notes:''}]},bingo:{theme:'Mixed',seed,squares:shuffle('Mixed',seed),marks:Array(9).fill(false)},persona:{answers:Array(questions.length).fill(null)},debate:{theme:'Mixed',topic:debateTopics.Mixed[0],seconds:60,claim:'',opposition:'',rebuttal:'',closing:'',source:'',checks:[false,false,false,false]}}}
+function normalize(raw){
+ const d=defaultState(),v=raw&&typeof raw==='object'?raw:{},r=v.rundown||{},b=v.bingo||{},p=v.persona||{},x=v.debate||{};
+ const rs=Array.isArray(r.segments)?r.segments.filter(y=>y&&typeof y==='object').slice(0,12).map(y=>({title:safe(y.title,64)||'Untitled segment',minutes:num(y.minutes,1,30,3),notes:safe(y.notes,240)})):d.rundown.segments;
+ const theme=themed.includes(b.theme)?b.theme:'Mixed',seed=num(b.seed,0,4294967295,d.bingo.seed),validSquares=Array.isArray(b.squares)&&b.squares.length===9&&b.squares.every(t=>safe(t,80));
+ return{version:1,rundown:{title:safe(r.title,64)||d.rundown.title,budget:num(r.budget,3,60,12),segments:rs},bingo:{theme,seed,squares:validSquares?b.squares.map(t=>safe(t,80)):shuffle(theme,seed),marks:validSquares&&Array.isArray(b.marks)&&b.marks.length===9?b.marks.map(v=>v===true):Array(9).fill(false)},persona:{answers:questions.map((_,i)=>Number.isInteger(p.answers?.[i])&&p.answers[i]>=0&&p.answers[i]<4?p.answers[i]:null)},debate:{theme:themed.includes(x.theme)?x.theme:'Mixed',topic:safe(x.topic,180)||debateTopics.Mixed[0],seconds:[45,60,90].includes(x.seconds)?x.seconds:60,...Object.fromEntries(debateFields.map(([k])=>[k,safe(x[k],500)])),source:safe(x.source,300),checks:checkLabels.map((_,i)=>x.checks?.[i]===true)}};
+}
+function load(s){try{return normalize(JSON.parse(s.getItem(KEY)||'null'))}catch{return defaultState()}}
+function save(s,v){try{s.setItem(KEY,JSON.stringify(normalize(v)));return true}catch{return false}}
+function rundownStats(r){let total=0;const timeline=(r.segments||[]).map((x,i)=>{const start=total;total+=x.minutes;return{index:i,start,end:total,title:x.title}});return{total,remaining:r.budget-total,over:total>r.budget,timeline}}
+function move(items,index,direction){if(!Array.isArray(items)||!Number.isInteger(index)||![1,-1].includes(direction)||index<0||index>=items.length)return [...(items||[])];const j=index+direction;if(j<0||j>=items.length)return[...items];const out=items.slice();[out[index],out[j]]=[out[j],out[index]];return out}
+function locateSegment(r,elapsed){const st=rundownStats(r),t=Math.max(0,Number(elapsed)||0);const row=st.timeline.find(x=>t<x.end*60);return row?{...row,remainingSeconds:Math.ceil(row.end*60-t),done:false}:{done:true,remainingSeconds:0}}
+function bingoStats(b){const m=Array.isArray(b.marks)?b.marks:[],completed=lines.filter(l=>l.every(i=>m[i]===true));return{marked:m.filter(x=>x===true).length,lines:completed,length:completed.length,all:completed.length===8}}
+function personaStats(p){const scores=[0,0,0,0];let answered=0;questions.forEach((q,i)=>{const a=p.answers?.[i];if(Number.isInteger(a)&&a>=0&&a<q.a.length){scores[q.a[a][1]]++;answered++}});const highest=Math.max(...scores);return{answered,complete:answered===questions.length,scores:scores.map((n,i)=>({label:dimensions[i],points:n,percent:answered?100*n/answered:0})),leaders:highest?dimensions.filter((_,i)=>scores[i]===highest):[]}}
+function debateStats(d){const written=debateFields.filter(([k])=>safe(d[k],500)).length,checked=checkLabels.filter((_,i)=>d.checks?.[i]===true).length;return{written,checked,total:4}};
+function rundownText(r){const s=rundownStats(r);return [r.title,'Budget: '+r.budget+' minutes · Planned: '+s.total+' minutes'+(s.over?' · Over budget':''),...s.timeline.map(x=>x.start+'–'+x.end+' min · '+x.title+(r.segments[x.index].notes?' — '+r.segments[x.index].notes:''))].join('\n')}
+function bingoText(b){const s=bingoStats(b);return [b.theme+' fan bingo · '+s.marked+'/9 marked · '+s.length+' completed lines',...b.squares.map((t,i)=>(b.marks[i]?'✓ ':'□ ')+t),'Personal observations, not verified event outcomes.'].join('\n')}
+function personaText(p){const s=personaStats(p);return ['My fan taste map · '+(s.complete?s.leaders.join(' + '):'Quiz unfinished'),...s.scores.map(x=>x.label+': '+x.points+' of '+s.answered+' answers'),'Self-described preferences, not a psychological assessment.'].join('\n')}
+function debateText(d){const s=debateStats(d);return [d.topic,...debateFields.map(([k,t])=>t+': '+(d[k]||'Not written')),'Source notes: '+(d.source||'None supplied'),'Completion: '+s.written+'/4 written · '+s.checked+'/4 self-checks. This is a personal practice worksheet, not a judged debate.'].join('\n')}
+return{KEY,views,themed,segments,bingoPrompts,dimensions,questions,debateTopics,debateFields,checkLabels,safe,randomSeed,shuffle,defaultState,normalize,load,save,rundownStats,move,locateSegment,bingoStats,personaStats,debateStats,rundownText,bingoText,personaText,debateText};
+});
