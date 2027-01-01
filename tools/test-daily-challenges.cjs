@@ -31,7 +31,7 @@ assert.deepEqual(Object.values(banks).map(x=>x.length),[250,250,250]);
 const body=new E('body'),head=new E('head'),home=new E('main'),nr=new E('div'),movie=new E('section'),studio=new E('section'),studioNr=new E('div');body.append(home,studio);home.append(nr,movie);studio.append(studioNr);
 const document={head,body,createElement:t=>new E(t),querySelector:s=>({'#home .nrShelf':nr,'.fsStudio .nrShelf':studioNr,'#home #movieStrip':movie}[s]||null),getElementById:()=>null};
 vm.runInNewContext(code,{document,location:{search:'?quotes=NBA&daily=1',href:'https://example.com/football.html?quotes=NBA&daily=1'},URL,URLSearchParams,localStorage:quoteStore,navigator:{},Date:FixedDate});
-const dialog=body.children.find(x=>x.id==='scopeQuoteGame'),question=banks.NBA[D.ordinal(day)%250];assert.ok(dialog.open);assert.ok(dialog.textContent.includes('Daily challenge · '+day));btn(dialog,question[1]).click();btn(dialog,'Results').click();
+const dialog=body.children.find(x=>x.id==='scopeQuoteGame'),question=banks.NBA[D.ordinal(day)%250];assert.ok(dialog.open);assert.ok(dialog.textContent.includes('Daily challenge · 1 / 1 · 0 points · '+day+' Eastern'));btn(dialog,question[1]).click();btn(dialog,'Results').click();
 let logged=JSON.parse(quoteStore.getItem(D.KEYS.trivia));assert.equal(logged.length,1);assert.equal(logged[0].date,day);assert.equal(logged[0].score,100);
 btn(dialog,'Daily challenge').click();btn(dialog,question[1]).click();btn(dialog,'Results').click();assert.equal(JSON.parse(quoteStore.getItem(D.KEYS.trivia)).length,1);
 const gmSrc=read('gm-lab.js'),begin=gmSrc.indexOf('function creditDailyGM('),end=gmSrc.indexOf('function save(rec)',begin),ctx={Date:FixedDate,localStorage:quoteStore,C:G};
