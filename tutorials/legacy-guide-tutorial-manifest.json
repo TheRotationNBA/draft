@@ -1,0 +1,347 @@
+{
+  "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+  "tutorials": [
+    {
+      "id": "home-sports-gateways",
+      "title": "Home & Sports Gateways",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html#home",
+      "help": "Navigate the homepage, sport gateways, score desk and destinations.",
+      "teaser": "Navigate the homepage, sport gateways, score desk and destinations.",
+      "steps": [
+        "Start on the home page. The Full Scope organizes sports coverage, front-office simulations, fan games and original editorial links in one place.",
+        "The shared scoreboard and headline strip sit near the top. Availability depends on reported sources; this isolated walkthrough does not load live feeds.",
+        "The basketball and football gateways lead to the respective simulation experiences. Choose the sport you want to explore.",
+        "Explore the other category destinations and the feature guide. This is a navigation walkthrough, not a separate scored game or membership service."
+      ],
+      "durationSeconds": 35.37,
+      "videoDurationSeconds": 35.333333,
+      "audioDurationSeconds": 35.333,
+      "avDurationGapSeconds": 0.000333,
+      "video": "tutorials/home-sports-gateways.mp4",
+      "captions": "tutorials/home-sports-gateways.vtt",
+      "poster": "tutorials/home-sports-gateways.jpg",
+      "bytes": 348202,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.4,
+        3.51,
+        3.02,
+        3.47
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "meet-nick-torrey",
+      "title": "Meet Nick Torrey",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html?hub=about#home",
+      "help": "Explore the on-site author introduction and publication links.",
+      "teaser": "Explore the on-site author introduction and publication links.",
+      "steps": [
+        "The About destination introduces Nick Torrey, founder and writer of The Full Scope. It links his editorial coverage to the site experiences.",
+        "Read the published author introduction and the sports interests described directly on the site. This walkthrough makes no outside outreach.",
+        "The creator section describes basketball, football, and movies and television. These cards explain the editorial areas, rather than make new claims.",
+        "The page includes publication links and a LinkedIn link. You choose whether to visit them. Nothing is sent, subscribed or connected in this walkthrough."
+      ],
+      "durationSeconds": 35.79,
+      "videoDurationSeconds": 35.75,
+      "audioDurationSeconds": 35.75,
+      "avDurationGapSeconds": 0.0,
+      "video": "tutorials/meet-nick-torrey.mp4",
+      "captions": "tutorials/meet-nick-torrey.vtt",
+      "poster": "tutorials/meet-nick-torrey.jpg",
+      "bytes": 386345,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.35,
+        4.08,
+        4.01,
+        3.58
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "subscribe-to-the-full-scope",
+      "title": "Subscribe to The Full Scope",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html#home",
+      "help": "Locate the verified on-site link to the separate external sports subscription page.",
+      "teaser": "Locate the verified on-site link to the separate external sports subscription page.",
+      "steps": [
+        "The home page offers an invitation to Nick\u2019s sports publication. The subscription itself is handled externally by Substack.",
+        "The Subscribe free link points to the Full Scope publication subscription page on Substack. No external page or registration is opened here.",
+        "You can find the same external sports subscription link from the Meet Nick page. The original site link is verified, but no subscription is created.",
+        "Browse the magazine editions and published writing first if you prefer. Any decision to subscribe, confirm an email or sign in belongs to you on Substack."
+      ],
+      "durationSeconds": 36.75,
+      "videoDurationSeconds": 36.708659,
+      "audioDurationSeconds": 36.709,
+      "avDurationGapSeconds": 0.000341,
+      "video": "tutorials/subscribe-to-the-full-scope.mp4",
+      "captions": "tutorials/subscribe-to-the-full-scope.vtt",
+      "poster": "tutorials/subscribe-to-the-full-scope.jpg",
+      "bytes": 372368,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.47,
+        3.48,
+        3.66,
+        3.05
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "the-rotation-magazine",
+      "title": "The Rotation Magazine",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html?hub=magazines#home",
+      "help": "Browse the issue shelf and related reader destinations.",
+      "teaser": "Browse the issue shelf and related reader destinations.",
+      "steps": [
+        "The Rotation destination collects Nick\u2019s sports magazine editions and associated articles. The issues are published through the external Substack service.",
+        "Browse the dated issue cards on the shelf. The guide does not publish or reproduce the contents of the linked magazine editions.",
+        "Each issue card points to its original published Substack edition. Selecting it is your choice; this walkthrough does not open or subscribe to it.",
+        "The destination also links to reader and interactive magazine experiences. Some depend on staff publication or available content; no active vote is claimed."
+      ],
+      "durationSeconds": 35.79,
+      "videoDurationSeconds": 35.75,
+      "audioDurationSeconds": 35.75,
+      "avDurationGapSeconds": 0.0,
+      "video": "tutorials/the-rotation-magazine.mp4",
+      "captions": "tutorials/the-rotation-magazine.vtt",
+      "poster": "tutorials/the-rotation-magazine.jpg",
+      "bytes": 340758,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.44,
+        2.91,
+        3.01,
+        3.22
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "latest-articles",
+      "title": "Latest Articles",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html?hub=magazines#home",
+      "help": "Find the external original article archive and the on-site article search.",
+      "teaser": "Find the external original article archive and the on-site article search.",
+      "steps": [
+        "On the magazine and article destination, browse Nick\u2019s published article titles. These are links to his original writing, not copies of complete articles.",
+        "Open the full archive through its actual Substack link when you choose. The external publication controls the article access. We do not open it here.",
+        "For an on-site alternative before visiting Substack, use the editorial hub to search or filter the curated article index.",
+        "Filter the on-site list by NBA or NFL and inspect a story card. The source links go to the publication. Popularity is not inferred from the order."
+      ],
+      "durationSeconds": 36.96,
+      "videoDurationSeconds": 36.916992,
+      "audioDurationSeconds": 36.917,
+      "avDurationGapSeconds": 8e-06,
+      "video": "tutorials/latest-articles.mp4",
+      "captions": "tutorials/latest-articles.vtt",
+      "poster": "tutorials/latest-articles.jpg",
+      "bytes": 337179,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        2.72,
+        2.82,
+        3.18,
+        3.06
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "end-credit-takes",
+      "title": "End Credit Takes",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html?hub=cinema#home",
+      "help": "Explore the cinema destination and published article carousel.",
+      "teaser": "Explore the cinema destination and published article carousel.",
+      "steps": [
+        "End Credit Takes is Nick\u2019s movie and television destination. It organizes his published commentary and links to the site\u2019s cinema features.",
+        "The article carousel lists dated published story titles. Images are omitted in this walkthrough; the actual story links remain available.",
+        "Advance to the next published story using the carousel controls, or use the play and pause control to navigate at your pace.",
+        "The cinema destination also links to original site experiences such as film brackets, ranking and challenges. The external publication remains separate."
+      ],
+      "durationSeconds": 34.33,
+      "videoDurationSeconds": 34.291667,
+      "audioDurationSeconds": 34.292,
+      "avDurationGapSeconds": 0.000333,
+      "video": "tutorials/end-credit-takes.mp4",
+      "captions": "tutorials/end-credit-takes.vtt",
+      "poster": "tutorials/end-credit-takes.jpg",
+      "bytes": 325936,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.23,
+        2.99,
+        3.03,
+        3.54
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "subscribe-to-end-credit-takes",
+      "title": "Subscribe to End Credit Takes",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "football.html?hub=cinema#home",
+      "help": "Locate the verified external cinema subscription link without opening or subscribing.",
+      "teaser": "Locate the verified external cinema subscription link without opening or subscribing.",
+      "steps": [
+        "End Credit Takes has its own external Substack publication and subscription page, separate from Nick\u2019s sports publication.",
+        "The cinema subscription link points to the End Credit Takes Substack page. In this walkthrough no subscription, contact or sign-in occurs.",
+        "Browse the published movie and television article titles on the on-site carousel before deciding to visit the separate publication.",
+        "The creator page also includes the same external End Credit Takes subscription link. Substack handles any email confirmation or account setup you choose."
+      ],
+      "durationSeconds": 34.62,
+      "videoDurationSeconds": 34.583984,
+      "audioDurationSeconds": 34.584,
+      "avDurationGapSeconds": 1.6e-05,
+      "video": "tutorials/subscribe-to-end-credit-takes.mp4",
+      "captions": "tutorials/subscribe-to-end-credit-takes.vtt",
+      "poster": "tutorials/subscribe-to-end-credit-takes.jpg",
+      "bytes": 341266,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.32,
+        3.37,
+        3.04,
+        3.68
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "my-scope-account",
+      "title": "My Full Scope Account",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "scope-account.html",
+      "help": "Review approved-account access and private local nickname options; public signup remains closed.",
+      "teaser": "Review approved-account access and private local nickname options; public signup remains closed.",
+      "steps": [
+        "My Full Scope account sign-in is available only to separately approved accounts. Public registration and password reset are not available in this build.",
+        "The local fan experience is still usable without an account. Onboarding lets you choose teams, players and interests for the device.",
+        "This walkthrough saves an invented nickname locally, not an email address. It does not open an account or call cloud preference services.",
+        "Existing recovery links are separate from the approved account locker. Never enter your private recovery codes in a sign-in form or share them elsewhere."
+      ],
+      "durationSeconds": 35.04,
+      "videoDurationSeconds": 35.000651,
+      "audioDurationSeconds": 35.001,
+      "avDurationGapSeconds": 0.000349,
+      "video": "tutorials/my-scope-account.mp4",
+      "captions": "tutorials/my-scope-account.vtt",
+      "poster": "tutorials/my-scope-account.jpg",
+      "bytes": 334567,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        3.34,
+        3.22,
+        3.3,
+        3.62
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "public-fan-competition",
+      "title": "Verified Fan Competition",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "scope-fan-competition.html",
+      "help": "Review the inactive account-ranked feature and separate practice links.",
+      "teaser": "Review the inactive account-ranked feature and separate practice links.",
+      "steps": [
+        "The account-ranked competition experience is staged and currently not accepting entries. No verified public ranks or poll votes are being represented here.",
+        "The page links to separate browser practice experiences. These routes do not activate the account-ranked competition or transfer local results to it.",
+        "The local Daily GM Challenge offers fictional model choices for practice. Any local score remains separate from an official account-ranked entry.",
+        "The separate local Fan Lab link offers personal activity rather than account-ranked submission. This walkthrough sends no picks or public competition entries."
+      ],
+      "durationSeconds": 37.25,
+      "videoDurationSeconds": 37.208984,
+      "audioDurationSeconds": 37.209,
+      "avDurationGapSeconds": 1.6e-05,
+      "video": "tutorials/public-fan-competition.mp4",
+      "captions": "tutorials/public-fan-competition.vtt",
+      "poster": "tutorials/public-fan-competition.jpg",
+      "bytes": 360524,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.48,
+        3.5,
+        3.2,
+        3.13
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "start-here",
+      "title": "Start Here",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "start-here.html",
+      "help": "Use the four welcome paths to choose an on-site experience.",
+      "teaser": "Use the four welcome paths to choose an on-site experience.",
+      "steps": [
+        "Start Here is a welcome guide. Choose a sports or cinema trivia path if you want an activity that is easy to begin.",
+        "Choose the front-office path to discover the NBA or NFL simulator or the fictional Daily GM Lab. The guide itself is not a separate simulation.",
+        "The Game Day path links to sports schedules and statistics. Feed availability is separate from this guide, and no predictions are submitted by visiting it.",
+        "The cinema path links to film matchups, the Film Room and personal achievements. Use the feature guide to explore the other site experiences whenever you like."
+      ],
+      "durationSeconds": 34.67,
+      "videoDurationSeconds": 34.625,
+      "audioDurationSeconds": 34.625,
+      "avDurationGapSeconds": 0.0,
+      "video": "tutorials/start-here.mp4",
+      "captions": "tutorials/start-here.vtt",
+      "poster": "tutorials/start-here.jpg",
+      "bytes": 350532,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        3.15,
+        3.19,
+        3.51,
+        3.54
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "video-playbook",
+      "title": "Video Playbook",
+      "group": "Guide Walkthroughs",
+      "sourceCommit": "847c7448656c3c920690584cf49e7dac2e3a699e",
+      "sourceRoute": "tutorials.html",
+      "help": "Find a tutorial, read written steps and captions, and choose its feature link.",
+      "teaser": "Find a tutorial, read written steps and captions, and choose its feature link.",
+      "steps": [
+        "The Video Playbook lists individual narrated tutorials with English captions. It is a help guide, and nothing plays automatically.",
+        "Search a feature name or category to narrow the tutorial catalog. This example looks for the NBA Draft tutorial.",
+        "Open the chosen tutorial. It includes a video player, captions and a written step list. This example does not start video or audio playback.",
+        "Read the English transcript or download the captions. The Try this feature link leads to the corresponding local tool; you choose when to open it."
+      ],
+      "durationSeconds": 34.08,
+      "videoDurationSeconds": 34.041992,
+      "audioDurationSeconds": 34.042,
+      "avDurationGapSeconds": 8e-06,
+      "video": "tutorials/video-playbook.mp4",
+      "captions": "tutorials/video-playbook.vtt",
+      "poster": "tutorials/video-playbook.jpg",
+      "bytes": 334227,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        2.68,
+        3.11,
+        2.9,
+        3.2
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "A/V duration difference at most 0.08 seconds; actual isolated browser UI with concrete synthetic input, exact-source navigation, public on-site link targets, current account gates and local sample nickname, no outbound requests; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. External requests blocked; no subscriptions, account activation, external destination visits, public submissions or copied media."
+}
