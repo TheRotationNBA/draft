@@ -142,5 +142,5 @@ function sync(){
 }
 sync();
 window.addEventListener('load',sync,{once:true});window.addEventListener('hashchange',()=>setTimeout(sync,0));window.addEventListener('popstate',()=>setTimeout(sync,0));
-if(key==='stats.html')document.addEventListener('click',e=>{if(e.target.closest('button[data-league]'))setTimeout(sync,0)});
+if(key==='stats.html')document.addEventListener('click',e=>{if(e.target.closest('.st-hero .st-tabs button[data-league]'))setTimeout(sync,0)});
 })();

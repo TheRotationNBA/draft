@@ -28,6 +28,7 @@ try:
   browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
   for width in (390,1440):
    for path,league in paths:
+    print('Checking',width,path,flush=True)
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600,service_workers='block')
     page.route('https://**',lambda r:r.abort())
     page.goto(base+path,wait_until='domcontentloaded')
@@ -44,10 +45,10 @@ try:
      assert cards.evaluate_all("els=>els.every(e=>e.target==='_blank'&&e.rel.includes('noopener')&&e.getBoundingClientRect().height>=44)")
      assert rail.locator('iframe,video,audio').count()==0
      if path.startswith('stats.html') and league=='NBA':
-      page.locator('button[data-league="NFL"]').click()
+      page.locator('.st-hero .st-tabs button[data-league="NFL"]').click()
       expect(rail).to_have_attribute('data-league','NFL')
       expect(rail.locator('.scope-sport-highlight-card')).to_have_count(2)
-      page.locator('button[data-league="NBA"]').click()
+      page.locator('.st-hero .st-tabs button[data-league="NBA"]').click()
       expect(rail).to_have_attribute('data-league','NBA')
     else:
      assert rail.count()==0 or not rail.is_visible(),(width,path)
