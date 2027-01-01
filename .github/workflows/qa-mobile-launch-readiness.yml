@@ -6,6 +6,9 @@ on:
       - tools/mobile-launch-budget.py
       - docs/mobile-launch-readiness.md
       - .github/workflows/qa-mobile-launch-readiness.yml
+      - sports.css
+      - assets/sports-art/**
+      - tools/test-sports-art-bytes.py
 permissions:
   contents: read
 jobs:
@@ -18,6 +21,8 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Original artwork integrity
+        run: python tools/test-sports-art-bytes.py
       - name: Public shell mobile measurement
         run: python tools/mobile-launch-budget.py --output mobile-launch-baseline.json
       - name: Preserve synthetic measurements
