@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.575
+Open Circuit Reset. The target pattern is shown beside your current circuit. On and off states are labeled.
+
+2
+00:00:06.925 --> 00:00:13.515
+Select any tile to flip it and its immediate up, down, left and right neighbors. Diagonals do not change.
+
+3
+00:00:13.865 --> 00:00:20.905
+Each move changes several tiles, so compare your current board against the target. The count shows matches out of sixteen.
+
+4
+00:00:21.255 --> 00:00:27.835
+Keep experimenting to restore the target states. Undo or reset the same board if you need to rethink a move.
+
+5
+00:00:28.185 --> 00:00:34.505
+When every on and off state matches its target, you solve the board. Your first local daily result is saved.
+

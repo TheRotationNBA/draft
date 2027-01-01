@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.840
+Open Schedule Strength Sandbox. The example ratings range from zero to one hundred and are invented, not official rankings.
+
+2
+00:00:08.190 --> 00:00:15.770
+The meeting-weighted rating multiplies each opponent rating by meeting count. The equal-opponent mean gives each distinct opponent the same weight.
+
+3
+00:00:16.120 --> 00:00:23.130
+Increase the meetings with a higher-rated opponent. This changes the schedule weights but not the underlying invented ratings.
+
+4
+00:00:23.480 --> 00:00:30.850
+Calculate the schedule again. Compare the weighted result to the unchanged equal-opponent mean, then review each contribution.
+
+5
+00:00:31.200 --> 00:00:40.210
+Add another opponent or remove the last one. This is a transparent arithmetic sandbox, not a prediction, real schedule ranking or wagering metric.
+

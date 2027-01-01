@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.710
+Open Alt Text Drafts. Enter the surrounding context in words, without uploading an image, and choose the image purpose.
+
+00:00:07.710 --> 00:00:16.285
+Write two alternatives. A generic placeholder previews the accessible name you entered. Compare the words with the actual intended image.
+
+00:00:16.285 --> 00:00:25.552
+Choose Functional for an image used as a control. Describe its action or destination, rather than only its appearance.
+
+00:00:25.552 --> 00:00:35.517
+Choose Decorative for imagery that adds no information. The generic preview is hidden from assistive technology. This is practice, not automated alt-text grading.
+

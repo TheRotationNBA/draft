@@ -31,11 +31,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test tests/scope-coach-lab.test.cjs tests/scope-fan-night.test.cjs tests/fan-creator-studio.test.cjs tests/scope-fan-polls.test.cjs tests/scope-identity.test.cjs tests/scope-party.test.cjs tests/sports-analytics.test.cjs tests/fan-research-desk.test.cjs tests/scope-game-day-trip.test.cjs tests/scope-rule-decision.test.cjs tests/scope-tactics.test.cjs tests/fan-venue-ops.test.cjs tests/scope-rec-league.test.cjs tests/fan-word-puzzle.test.cjs qa/tv-companion.test.cjs tests/five-minute-arcade.test.cjs
-      - run: node tools/test-scope-arcade.cjs && node tools/test-scope-discovery.cjs
+      - run: node --test tests/scope-coach-lab.test.cjs tests/scope-fan-night.test.cjs tests/fan-creator-studio.test.cjs tests/scope-fan-polls.test.cjs tests/scope-identity.test.cjs tests/scope-party.test.cjs tests/sports-analytics.test.cjs tests/fan-research-desk.test.cjs tests/scope-game-day-trip.test.cjs tests/scope-rule-decision.test.cjs tests/scope-tactics.test.cjs tests/fan-venue-ops.test.cjs tests/scope-rec-league.test.cjs tests/fan-word-puzzle.test.cjs qa/tv-companion.test.cjs tests/five-minute-arcade.test.cjs tests/scope-scorebook.test.cjs tests/sports-physics.test.cjs qa/collection-lab.test.cjs tests/scope-access-lab.test.cjs
+      - run: node tools/test-scope-arcade.cjs && node tools/test-scope-discovery.cjs && node tools/test-sports-logic-arcade.cjs && node tools/test-sports-data-detective.cjs
       - run: pip install 'playwright==1.52.0'
       - run: python -m playwright install --with-deps chromium
       - run: python tests/scope-coach-lab-browser.py
       - run: python tests/scope-next-play-browser.py
       - run: python tests/scope-weekly-spotlight-browser.py
       - run: python tests/story-workshop-browser.py
+      - run: python tests/fan-illustration-studio-browser.py
+      - run: python tests/scope-scorebook.browser.py
+      - run: python qa/collection-lab-browser.py
+      - run: python tests/scope-access-lab.browser.py

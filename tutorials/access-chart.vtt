@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.605
+Open Chart Palette. Three original sample bars have direct labels and selectable patterns, so their information need not depend on color alone.
+
+00:00:09.605 --> 00:00:18.445
+Choose similar colors for two categories. The displayed pair ratios measure luminance contrast, and differing patterns help identify the bars.
+
+00:00:18.445 --> 00:00:27.865
+Turn on Grayscale Preview to see a simple luminance illustration. Patterns and direct data labels remain available. This is not a vision simulation.
+
+00:00:27.865 --> 00:00:37.845
+Download the actual sample chart as standalone SVG artwork. Use labels, patterns and further real testing; the preview does not certify accessibility.
+

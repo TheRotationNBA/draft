@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.830
+Open Playoff Machine to explore how selected upcoming outcomes would change published starting records. This demonstration uses an explicitly fictional schedule entry, not a real upcoming game.
+
+2
+00:00:12.180 --> 00:00:20.965
+Set Start date and Through date, then choose Load schedule. Leave unselected games unplayed. Actual schedule availability depends on the source feed.
+
+3
+00:00:21.315 --> 00:00:30.160
+Select a winner from the outcome menu. Our fictional sample gives San Antonio one additional win and Boston a loss. The standings update both records.
+
+4
+00:00:30.510 --> 00:00:42.105
+Inspect baseline versus scenario records, win percentages and postseason zones. Equal records use simplified provisional positions, not official tiebreakers or predictions.
+

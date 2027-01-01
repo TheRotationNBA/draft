@@ -21,6 +21,8 @@ def check(browser, root, width):
     all_data=games+[historical,previous]
     news=[dict(league='nba',publisher='NBA.com',topic='site:nba.com',title='Denver roster update',link='https://news.google.com/rss/articles/test1',posted=stamp),dict(league='nfl',publisher='NFL.com',topic='site:nfl.com',title='Football injury report',link='https://news.google.com/rss/articles/test2',posted=stamp),dict(league='nba',publisher='ESPN',topic='site:espn.com',title='Basketball preview',link='https://news.google.com/rss/articles/test3',posted=stamp)]
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
+    # Freeze Date only so the fixture's Eastern day cannot change mid-test; timers still run.
+    page.clock.set_fixed_time(now)
     page.set_default_timeout(12000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))

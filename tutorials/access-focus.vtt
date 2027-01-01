@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.580
+Open Keyboard Focus Order. Edit the sample control labels and choose whether each control is enabled or disabled.
+
+00:00:07.580 --> 00:00:16.190
+Move items up or down to change their natural document order. In this example, Filters is disabled and Save moves before Results.
+
+00:00:16.190 --> 00:00:24.080
+Start the keyboard test and press Tab. The browser moves through enabled native buttons, skipping the disabled Filters control.
+
+00:00:24.080 --> 00:00:33.515
+Press Tab or Shift plus Tab to move through the controls. Native focus can also leave the preview. Export your layout and test the real interface separately.
+

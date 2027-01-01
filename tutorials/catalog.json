@@ -1768,6 +1768,556 @@
         "Complete the round",
         "Review your score and stats"
       ]
+    },
+    {
+      "id": "logic-equipment",
+      "seconds": 33.83,
+      "steps": [
+        "Find the two storage bays",
+        "Move the operator",
+        "Push, never pull",
+        "Recover from a blocked path",
+        "Dock both carts"
+      ]
+    },
+    {
+      "id": "logic-circuit",
+      "seconds": 34.875,
+      "steps": [
+        "Compare your two boards",
+        "Flip a tile and its neighbors",
+        "Watch matching states",
+        "Adjust the pattern",
+        "Match all sixteen tiles"
+      ]
+    },
+    {
+      "id": "logic-routes",
+      "seconds": 33.58,
+      "steps": [
+        "Find the matching entrances",
+        "Trace your first route",
+        "Connect the other pairs",
+        "Fill the entire concourse",
+        "Finish the network"
+      ]
+    },
+    {
+      "id": "logic-scoregrid",
+      "seconds": 34.65,
+      "steps": [
+        "Read the arithmetic clues",
+        "Use the given digits",
+        "Avoid repeating digits",
+        "Check the remaining totals",
+        "Solve the unique grid"
+      ]
+    },
+    {
+      "id": "scorebook-basketball",
+      "seconds": 35.54,
+      "steps": [
+        "Enter fictional team and player aliases",
+        "Record made and missed shots",
+        "Review recalculated team and player totals",
+        "Export or correct the log"
+      ]
+    },
+    {
+      "id": "scorebook-football",
+      "seconds": 37.08,
+      "steps": [
+        "Enter aliases",
+        "Record pass yards and receiver",
+        "Log explicit scoring events",
+        "Review stat box and export"
+      ]
+    },
+    {
+      "id": "scorebook-scouting",
+      "seconds": 33.15,
+      "steps": [
+        "Select criteria",
+        "Choose weights and ratings",
+        "Add evidence",
+        "Export your weighted exercise"
+      ]
+    },
+    {
+      "id": "scorebook-recap",
+      "seconds": 39.54,
+      "steps": [
+        "Select local sport log",
+        "Enter headline",
+        "Add context, observations and next look",
+        "Export the actual text"
+      ]
+    },
+    {
+      "id": "scorebook-calls",
+      "seconds": 34.59,
+      "steps": [
+        "Choose sport, period, clock and call",
+        "Record the call",
+        "Update status and review note",
+        "Export the log"
+      ]
+    },
+    {
+      "id": "physics-ball-arc",
+      "seconds": 42.25,
+      "steps": [
+        "Explore a gentle ball toss",
+        "Set the sample inputs",
+        "Calculate the illustrative arc",
+        "Inspect the moving ball",
+        "Read the modeled quantities"
+      ]
+    },
+    {
+      "id": "physics-wall-reflection",
+      "seconds": 39.35,
+      "steps": [
+        "Explore a mirrored ball path",
+        "Choose wall and angle",
+        "Read the two vectors",
+        "Change the angle",
+        "Switch the wall"
+      ]
+    },
+    {
+      "id": "physics-spin-visualizer",
+      "seconds": 34.95,
+      "steps": [
+        "Follow an illustrated ball seam",
+        "Set angle, rate and time",
+        "Observe the initial seam",
+        "Advance the time slider",
+        "Reverse the direction"
+      ]
+    },
+    {
+      "id": "physics-court-geometry",
+      "seconds": 39.65,
+      "steps": [
+        "Measure the space between points",
+        "Choose two coordinate positions",
+        "Draw the measurement",
+        "Read the result",
+        "Move a point directly"
+      ]
+    },
+    {
+      "id": "physics-visual-response",
+      "seconds": 44.62,
+      "steps": [
+        "Try a private visual timing activity",
+        "Understand device latency",
+        "Start and wait",
+        "Activate at the cue",
+        "Review local samples"
+      ]
+    },
+    {
+      "id": "illustration-card",
+      "seconds": 34.89,
+      "steps": [
+        "Enter a fictional alias, role, and number. Choose an original geometric avatar instead of a real player photo or likeness.",
+        "Select a palette and change the invented design attributes. These numbers are fictional artistic choices, not actual player statistics or collectible values.",
+        "Review the original artwork and its clear fictional label. Save on this browser, or download the editable SVG vector card for your private creative work."
+      ]
+    },
+    {
+      "id": "illustration-comic",
+      "seconds": 31.04,
+      "steps": [
+        "Choose an illustrated setting, original geometric character, and action. Write your own original short dialogue and a title for the comic.",
+        "Add panels and give each one its own scene and action. Move panels earlier or later until the sequence tells your original story.",
+        "Review the multi panel comic in its new order. Save your draft privately or download the complete original SVG strip."
+      ]
+    },
+    {
+      "id": "illustration-stickers",
+      "seconds": 33.54,
+      "steps": [
+        "Choose an original geometric sticker shape and color palette. Add an optional short original label; no protected team logo or purchased artwork is used.",
+        "Add independent sticker designs, change their colors or shapes, and move them earlier or later. The grid adjusts to fit your working sheet.",
+        "Review the full sticker sheet, including its illustrative dotted cut guides. Download the original SVG artwork. The guides are not machine calibration."
+      ]
+    },
+    {
+      "id": "illustration-animation",
+      "seconds": 38.54,
+      "steps": [
+        "Select an original geometric shape and palette. Change the horizontal position, vertical position, rotation, and transition duration of your keyframes.",
+        "Press Play to preview the interpolated movement. Scrub the timeline to inspect any moment, pause, or return to the first keyframe. Motion starts only on request.",
+        "Choose looping or one playback. Save the original project, download its actual animated SVG, or export a still frame strip of your keyframes. No audio is generated."
+      ]
+    },
+    {
+      "id": "collection-shelf-grid",
+      "seconds": 32.92,
+      "steps": [
+        "Set the shelf width, height and a consistent unit. This is only a two-dimensional rectangle, not an actual shelf safety or capacity check.",
+        "Add an item using its measured width, height and left and top positions. The grid shows its planned rectangle at the entered scale.",
+        "The second example overlaps the first. The planner rejects the overlapping placement instead of changing your existing layout.",
+        "Move the example to a valid position. Review the occupied area and download the worksheet. The grid cannot verify depth, support or load."
+      ]
+    },
+    {
+      "id": "collection-wishlist-priorities",
+      "seconds": 33.46,
+      "steps": [
+        "Use a personal item label, then rate meaning, collection fit and display readiness from zero to five. No market prices are involved.",
+        "This example rates meaning five, fit four, and readiness two. The visible fixed weights are five, three and two respectively.",
+        "The example totals forty-one out of fifty personal alignment points. It represents only your entries, not item value or purchase advice.",
+        "Add another item to compare personal alignment. Edit any criterion and download the worksheet when ready. Nothing is bought or posted."
+      ]
+    },
+    {
+      "id": "collection-condition-log",
+      "seconds": 34.75,
+      "steps": [
+        "Use one item label and the date you personally observed it. Five observation areas help structure your own notes, without calculating a grade.",
+        "Choose an observation label for each area and save a dated record. The example uses fictional observations, not an appraisal.",
+        "Create a second entry using precisely the same item label. Keep your actual original observations and avoid guessing a grade or cause.",
+        "Compare both entries to see one of five observation labels differ. The tool does not diagnose damage, assign a grade or assess value."
+      ]
+    },
+    {
+      "id": "collection-provenance-record",
+      "seconds": 35.17,
+      "steps": [
+        "Use your own item label, source date, source type and claim topic. Enter a short original claim summary, rather than supplying an authentication.",
+        "Save the source and its personal review status. This fictional source is unreviewed, which is distinct from verified evidence.",
+        "A second fictional summary with the same item and topic uses different wording. It is flagged for review, not a finding of fraud or authenticity.",
+        "Record your own custody events and review them in date order. Download a personal worksheet, not a certificate. Nothing is sent to others."
+      ]
+    },
+    {
+      "id": "hq-war-room",
+      "seconds": 40.79,
+      "steps": [
+        "Choose a franchise and strategy",
+        "Enter private notes",
+        "Save your plan",
+        "Calculate the target win percentage"
+      ]
+    },
+    {
+      "id": "hq-daily-scope",
+      "seconds": 39.45,
+      "steps": [
+        "Open the daily briefing",
+        "Review dated sample headlines and leaders",
+        "Set your preferred reminder time",
+        "Download the calendar file"
+      ]
+    },
+    {
+      "id": "hq-ask",
+      "seconds": 39.45,
+      "steps": [
+        "Open Ask The Scope",
+        "Ask a team question",
+        "Try a leader lookup",
+        "Read the unsupported-question fallback"
+      ]
+    },
+    {
+      "id": "studio-playoff",
+      "seconds": 42.45,
+      "steps": [
+        "Open a dated scenario",
+        "Choose a future fixture",
+        "Change a hypothetical outcome",
+        "Review the adjusted records"
+      ]
+    },
+    {
+      "id": "studio-rivalry",
+      "seconds": 41.83,
+      "steps": [
+        "Choose the first team",
+        "Choose the second team",
+        "Load documented meetings",
+        "Explore an alternate team pair"
+      ]
+    },
+    {
+      "id": "studio-franchise",
+      "seconds": 41.01,
+      "steps": [
+        "Choose a franchise",
+        "Set your seeded strategy",
+        "Run hypothetical seasons",
+        "Export the scenario JSON"
+      ]
+    },
+    {
+      "id": "studio-whatif",
+      "seconds": 38.91,
+      "steps": [
+        "Choose a season",
+        "Inspect the published actual outcome",
+        "Flip the hypothetical winner",
+        "Compare an alternate season"
+      ]
+    },
+    {
+      "id": "studio-cards",
+      "seconds": 40.83,
+      "steps": [
+        "Choose two teams",
+        "Enter custom title",
+        "Preview the artwork",
+        "Download your PNG"
+      ]
+    },
+    {
+      "id": "detective-axis",
+      "seconds": 36.95,
+      "steps": [
+        "Compare two charts",
+        "Inspect Chart A's scale",
+        "Inspect Chart B's scale",
+        "Identify the cropped axis",
+        "Review the actual gap"
+      ]
+    },
+    {
+      "id": "detective-denominator",
+      "seconds": 39.405,
+      "steps": [
+        "Read the fictional survey",
+        "Find the first denominator",
+        "Compare the second sample",
+        "Choose the higher rate",
+        "Review the calculation"
+      ]
+    },
+    {
+      "id": "detective-missing",
+      "seconds": 37.205,
+      "steps": [
+        "Inspect the reported values",
+        "Identify the unknown",
+        "Select supported statements",
+        "Check the evidence",
+        "Review the possible bounds"
+      ]
+    },
+    {
+      "id": "detective-simpson",
+      "seconds": 39.89,
+      "steps": [
+        "Explore two contexts",
+        "Read the pooled reversal",
+        "Equalize sample weights",
+        "Review the changed result",
+        "Experiment with sample weights"
+      ]
+    },
+    {
+      "id": "detective-schedule",
+      "seconds": 40.56,
+      "steps": [
+        "Enter hypothetical opponents",
+        "Read both averages",
+        "Change encounter frequency",
+        "Recalculate and compare",
+        "Expand the hypothetical schedule"
+      ]
+    },
+    {
+      "id": "access-contrast",
+      "seconds": 34.98,
+      "steps": [
+        "Choose foreground and background",
+        "Compare numeric ratio thresholds",
+        "Adjust colors",
+        "Export numeric result"
+      ]
+    },
+    {
+      "id": "access-chart",
+      "seconds": 37.89,
+      "steps": [
+        "Enter synthetic data",
+        "Select palette and patterns",
+        "Preview grayscale",
+        "Export SVG"
+      ]
+    },
+    {
+      "id": "access-alt",
+      "seconds": 35.56,
+      "steps": [
+        "Describe the text context",
+        "Compare alternatives",
+        "Try a functional purpose",
+        "Check decorative hidden behavior"
+      ]
+    },
+    {
+      "id": "access-focus",
+      "seconds": 33.56,
+      "steps": [
+        "Edit controls",
+        "Reorder and disable controls",
+        "Run native Tab navigation",
+        "Inspect the sequence and export"
+      ]
+    },
+    {
+      "id": "news-wire",
+      "seconds": 30.67,
+      "steps": [
+        "The news wire rotates links from available sources. This isolated example uses clearly labeled fictional sample headlines, never live news.",
+        "Advance to another headline, or use the play and pause control to manage the ticker at your own pace.",
+        "Open All news to browse the available headline list. Each item shows its league, publisher and posted time.",
+        "Filter by league and publisher. The sample narrows to one NBA headline. In real use, the link opens the original source."
+      ]
+    },
+    {
+      "id": "scoreboard-game-calendar",
+      "seconds": 35.21,
+      "steps": [
+        "The scoreboard is organized by Eastern dates. This tutorial uses fictional matchups and scores to demonstrate controls, not today’s actual schedule.",
+        "Go back a day and open All games. The fictional previous-day matchup is final, with its sample score and box-score link.",
+        "Move forward to a future date. Upcoming matchups display start times rather than invented final scores. All data here are instructional samples.",
+        "Return to today and select NFL, NBA or all sports. In normal use, availability follows the reported source feed."
+      ]
+    },
+    {
+      "id": "box-scores-game-center",
+      "seconds": 33.75,
+      "steps": [
+        "Open a box score from a game result or the daily leader list. This instructional feed uses invented players and totals, not actual game records.",
+        "The example opens the quarter scores and team totals. The display marks a missing figure with a dash rather than assume zero.",
+        "Select the first team’s players to view their supplied stat columns. In real games, available data may differ by sport and reporting source.",
+        "Switch to the other team to compare individual figures, and use Refresh to check reporting again. This example does not represent a real game."
+      ]
+    },
+    {
+      "id": "nba-nfl-standings",
+      "seconds": 31.38,
+      "steps": [
+        "The Stats Center shows league standings. This isolated example contains invented franchise labels and records, not current NBA or NFL results.",
+        "Search for a team by name or abbreviation. Here the table narrows to one example team and its sample record.",
+        "Clear the search to review the full sample group. The table shows reported standings columns for the selected league.",
+        "Select NFL to see its relevant columns, including points for and against. The real site reports sourced statistics when available."
+      ]
+    },
+    {
+      "id": "daily-player-leaders",
+      "seconds": 33.71,
+      "steps": [
+        "Select Daily Leaders and a game date. This isolated illustrative feed has invented athlete names and values, not actual current statistics.",
+        "The points table ranks the available sample values. The date and source coverage distinguish the games that actually loaded.",
+        "Switch to rebounds. The sample leader changes because the available fictional players now rank by rebounds rather than points.",
+        "Select Today. This sample has only scheduled games, so there are no daily player leaders to report. Missing values never become invented statistics."
+      ]
+    },
+    {
+      "id": "team-game-logs",
+      "seconds": 31.46,
+      "steps": [
+        "Choose Team Game Log to see completed results and upcoming games for an individual team. All examples shown here are fictional.",
+        "A completed sample matchup shows the result from this example team’s perspective. A box-score link is available for reported games.",
+        "Choose the other example team. The same final game now shows the opposite result, based on the selected team’s own score.",
+        "Review the upcoming and live section separately from completed results. Scheduled matchups never receive an invented final score."
+      ]
+    },
+    {
+      "id": "head-to-head-team-comparisons",
+      "seconds": 32.71,
+      "steps": [
+        "The team comparison view compares two sets of reported standings values. This isolated feed uses only invented example teams.",
+        "Read the side-by-side wins and losses, with labeled bars. These values reflect a sample record, never a predicted winner.",
+        "Choose another example team to recalculate the visible comparisons. The bars are scaled from the displayed values, not a forecast.",
+        "Inspect the points-for, points-against and differential values when reported. The source may omit measures; the tool does not invent them."
+      ]
+    },
+    {
+      "id": "nba-draft-order-lottery-projection",
+      "seconds": 34.42,
+      "steps": [
+        "This page displays a published NBA order snapshot from the exact archived tutorial source. Check its dated label; it is not a live refresh.",
+        "Choose a team to highlight its listed pick ownership and incoming or outgoing selections. Projected rights are estimates until officially confirmed.",
+        "Switch to the original standings view to review the dated conference records underlying the projection. This is not a new lottery draw.",
+        "Return to the published draft order and inspect the second round. Run your own lottery separately if you want a different simulation."
+      ]
+    },
+    {
+      "id": "my-gm-saves-recovery",
+      "seconds": 37.84,
+      "steps": [
+        "Open local saves",
+        "Start a practice draft",
+        "Name and save the draft",
+        "Resume the saved draft"
+      ]
+    },
+    {
+      "id": "weekly-performance",
+      "seconds": 39.04,
+      "steps": [
+        "Open weekly report",
+        "Opt into local game activity",
+        "Review or copy the private preview",
+        "Download the text report"
+      ]
+    },
+    {
+      "id": "shareable-graphics",
+      "seconds": 38.71,
+      "steps": [
+        "Open the result maker",
+        "Select your saved result",
+        "Review the private preview",
+        "Download the original PNG"
+      ]
+    },
+    {
+      "id": "universe-legends",
+      "seconds": 39.33,
+      "steps": [
+        "Open the legends collection",
+        "Explore a lineup",
+        "Earn a Daily Passport card",
+        "Filter to collected legends"
+      ]
+    },
+    {
+      "id": "free-fan-predictions",
+      "seconds": 40.7,
+      "steps": [
+        "Open the sample non-wagering pick",
+        "Choose an upcoming fixture",
+        "Save the local pending choice",
+        "Review the clearly synthetic final result"
+      ]
+    },
+    {
+      "id": "movie-cast-director-challenge",
+      "seconds": 38.48,
+      "steps": [
+        "Find Cast and Director Challenge",
+        "Choose a category and start",
+        "Answer and inspect the source reference",
+        "Finish and review your score"
+      ]
+    },
+    {
+      "id": "personalized-home",
+      "seconds": 44.05,
+      "steps": [
+        "Open the personal area",
+        "Choose a favorite team",
+        "Adjust dashboard priorities and display",
+        "Reload to verify local preferences"
+      ]
     }
   ]
 }

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.375
+Set the shelf width, height and a consistent unit. This is only a two-dimensional rectangle, not an actual shelf safety or capacity check.
+
+00:00:08.375 --> 00:00:16.250
+Add an item using its measured width, height and left and top positions. The grid shows its planned rectangle at the entered scale.
+
+00:00:16.250 --> 00:00:23.958
+The second example overlaps the first. The planner rejects the overlapping placement instead of changing your existing layout.
+
+00:00:23.958 --> 00:00:32.918
+Move the example to a valid position. Review the occupied area and download the worksheet. The grid cannot verify depth, support or load.
