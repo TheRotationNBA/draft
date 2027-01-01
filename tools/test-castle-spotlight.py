@@ -45,7 +45,9 @@ try:
             assert hero.locator('.fsFeaturedPhoto').get_attribute('src').endswith('/kyrie-irving.webp')
             assert dock.locator('a').count()==4
             assert dock.locator('a').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=100&&e.getBoundingClientRect().height>=44)")
-            assert highlights.locator('.fsHighlightCard').count()==3
+            assert highlights.locator('.fsHighlightCard').count()==5
+            assert highlights.locator('.fsHighlightCard').evaluate_all("els=>els.map(e=>e.dataset.league).join(',')==='NBA,NBA,NBA,NFL,NFL'")
+            assert highlights.get_by_role('link',name='Watch Dallas Cowboys vs. Jaguars — official source').get_attribute('href')=='https://www.nfl.com/videos/game-highlights-jaguars-vs-cowboys-week-16'
             assert highlights.locator('.fsHighlightCard').evaluate_all("els=>els.every(e=>(e.hostname==='www.nba.com'||e.hostname==='www.nfl.com')&&e.target==='_blank'&&e.rel.includes('noopener'))")
             assert highlights.locator('iframe,video,audio').count()==0
             assert card.locator('.fsSpursChoices img').count()==3

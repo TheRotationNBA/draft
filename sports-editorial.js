@@ -147,11 +147,13 @@ const video=E('section','','fsHighlightPanel');video.id='fs-highlights';video.se
 video.append(put(E('div','','fsHighlightHead'),E('h3','Featured highlights'),E('small','OFFICIAL SOURCES')));
 const videos=[
  {league:'NBA',title:'Spurs vs. Hornets',note:'Team highlights · Dec 31, 2026 · San Antonio Spurs',url:'https://www.nba.com/spurs/videos/team-highlights-vs-charlotte-hornets-12-31-26',img:'./assets/stephon-castle-2026.png'},
- {league:'NFL',title:'Patriots vs. Jets',note:'Week 16 · NFL official highlights',url:'https://www.nfl.com/videos/game-highlights-patriots-vs-jets-week-16',img:''},
- {league:'NBA',title:'Castle, Harper & Johnson',note:'2026 Western Conference Finals · NBA.com',url:'https://www.nba.com/watch/video/castle-harper-and-johhson-come-up-clutch-for-spurs-in-the-4th-quarter',img:'./assets/dylan-harper-2026.jpg'}
+ {league:'NBA',title:'Castle, Harper & Johnson',note:'2026 Western Conference Finals · NBA.com',url:'https://www.nba.com/watch/video/castle-harper-and-johhson-come-up-clutch-for-spurs-in-the-4th-quarter',img:'./assets/dylan-harper-2026.jpg'},
+ {league:'NBA',title:'Spurs vs. Kings: Wembanyama & team',note:'NBA Cup · Nov 6, 2026 · Official game highlights',url:'https://www.nba.com/game/sas-vs-sac-0022600033?watch=',img:'./assets/victor-wembanyama-2025.jpg'},
+ {league:'NFL',title:'Dallas Cowboys vs. Jaguars',note:'Week 16 · NFL official highlights',url:'https://www.nfl.com/videos/game-highlights-jaguars-vs-cowboys-week-16',img:''},
+ {league:'NFL',title:'Patriots vs. Jets',note:'Week 16 · NFL official highlights',url:'https://www.nfl.com/videos/game-highlights-patriots-vs-jets-week-16',img:''}
 ];
 for(const v of videos){const link=a('',v.url,'fsHighlightCard',true);link.dataset.league=v.league;link.setAttribute('aria-label','Watch '+v.title+' — official source');const thumb=E('span','','fsHighlightThumb');if(v.img)thumb.append(photo(v.img,'','fsHighlightPhoto'));const play=E('span','▶','fsHighlightPlay');play.setAttribute('aria-hidden','true');thumb.append(play);link.append(thumb,put(E('span','','fsHighlightCopy'),E('small',v.league+' · OFFICIAL VIDEO'),E('strong',v.title),E('span',v.note)),E('span','↗','fsHighlightArrow'));video.append(link)}
-video.append(put(E('div','','fsHighlightMore'),a('More NBA highlights ↗','https://www.nba.com/watch', '',true),a('More NFL highlights ↗','https://www.nfl.com/videos/channel/game-highlights-vc','',true)));
+video.append(put(E('div','','fsHighlightMore'),a('More Spurs highlights ↗','https://www.nba.com/spurs/videos/', '',true),a('More Cowboys highlights ↗','https://www.dallascowboys.com/video/game-highlights','',true),a('More NBA highlights ↗','https://www.nba.com/watch', '',true),a('More NFL highlights ↗','https://www.nfl.com/videos/channel/game-highlights-vc','',true)));
 video.append(E('p','Watch on the official publisher; videos are not copied, rehosted or autoplayed.','fsHighlightNote'));
 cols.append(feature,castle,dock,news,video);panel.insertBefore(cols,coverage);
 const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';
