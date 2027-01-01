@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "source": "Exact committed Analytics Workshop UI; actual Chromium capture and validated manual input/export; Flite slt local narration; clearly fictional demonstration data. No external recording, music, live account or gambling.",
+  "features": {
+    "analytics-lineups": {
+      "seconds": 37.965,
+      "bytes": 455827,
+      "caption_end": 36.915,
+      "poster": 111765,
+      "route": "sports-analytics-workshop.html?view=lineups",
+      "steps": [
+        "Track lineup changes",
+        "Enter a completed stint",
+        "Read the difference",
+        "Record a substitution",
+        "Review and export"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.27,
+        7.885,
+        6.34,
+        7.245,
+        8.225
+      ],
+      "caption_count": 5,
+      "mean_db": -15.7,
+      "peak_db": -0.7,
+      "title": "NBA Lineup Stint Recorder",
+      "teaser": "Use the Analytics Workshop to record your own five-player basketball stints. These are fictional sample entries.",
+      "video": "tutorials/analytics-lineups.mp4",
+      "caption": "tutorials/analytics-lineups.vtt",
+      "poster_file": "tutorials/analytics-lineups.jpg",
+      "source_view_commit": "683c462bc32c3a526f312e130ed4c4984e8393eb",
+      "blobs": {
+        "mp4": "c97a92b2bf8ffa51586ef57683abe001567763e5",
+        "vtt": "6d307afc511164885059bca6112b7a9112559267",
+        "jpg": "0dbaf0e5f3c26f897c81708d0829df59c942e8d2"
+      }
+    },
+    "analytics-drives": {
+      "seconds": 37.355,
+      "bytes": 473913,
+      "caption_end": 36.305,
+      "poster": 118104,
+      "route": "sports-analytics-workshop.html?view=drives",
+      "steps": [
+        "Analyze completed drives",
+        "Enter the drive result",
+        "Build your multi-drive ledger",
+        "Review weighted averages",
+        "Export your drive summaries"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        7.515,
+        7.575,
+        6.465,
+        7.985,
+        7.815
+      ],
+      "caption_count": 5,
+      "mean_db": -15.3,
+      "peak_db": -0.7,
+      "title": "NFL Drive Efficiency Ledger",
+      "teaser": "Study football offensive efficiency using your own completed drive summaries. The example entries are fictional.",
+      "video": "tutorials/analytics-drives.mp4",
+      "caption": "tutorials/analytics-drives.vtt",
+      "poster_file": "tutorials/analytics-drives.jpg",
+      "source_view_commit": "683c462bc32c3a526f312e130ed4c4984e8393eb",
+      "blobs": {
+        "mp4": "c24d1e596fcebe9c79117d5426d2240e4d246bc9",
+        "vtt": "96c9cafe09f9ea590bed6d5ea55f31641273eeda",
+        "jpg": "b983968c9bec1bc2d3a3eb9c4bdcde17ec2e286f"
+      }
+    },
+    "analytics-pace": {
+      "seconds": 39.24,
+      "bytes": 526635,
+      "caption_end": 38.19,
+      "poster": 116111,
+      "route": "sports-analytics-workshop.html?view=pace",
+      "steps": [
+        "Compare scoring pace",
+        "Enter the counted possessions",
+        "Calculate pace and ratings",
+        "Try another interval",
+        "Read the calculation notes"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.715,
+        8.63,
+        7.895,
+        7.005,
+        8.995
+      ],
+      "caption_count": 5,
+      "mean_db": -15.1,
+      "peak_db": -0.7,
+      "title": "NBA Possession Pace Calculator",
+      "teaser": "Explore how different possession counts affect scoring, using the same game-time interval.",
+      "video": "tutorials/analytics-pace.mp4",
+      "caption": "tutorials/analytics-pace.vtt",
+      "poster_file": "tutorials/analytics-pace.jpg",
+      "source_view_commit": "683c462bc32c3a526f312e130ed4c4984e8393eb",
+      "blobs": {
+        "mp4": "81c39e52a925e40512f131f69fee3c2e2a5bca1b",
+        "vtt": "b14856441e7e411eac979bdd4f53aa3a5f58f45d",
+        "jpg": "c265ba5da1c3f632c988d3457ac8333a4cb8e196"
+      }
+    },
+    "analytics-scoring": {
+      "seconds": 34.14,
+      "bytes": 402309,
+      "caption_end": 33.09,
+      "poster": 115012,
+      "route": "sports-analytics-workshop.html?view=scoring",
+      "steps": [
+        "Understand scoring weights",
+        "Enter sample statistics",
+        "Compare initial totals",
+        "Change a category weight",
+        "Examine new contributions"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.165,
+        7.72,
+        6.625,
+        5.38,
+        8.25
+      ],
+      "caption_count": 5,
+      "mean_db": -15.2,
+      "peak_db": -1.7,
+      "title": "Scoring Sensitivity Workshop",
+      "teaser": "Experiment with two fictional basketball stat lines under your own scoring rules.",
+      "video": "tutorials/analytics-scoring.mp4",
+      "caption": "tutorials/analytics-scoring.vtt",
+      "poster_file": "tutorials/analytics-scoring.jpg",
+      "source_view_commit": "683c462bc32c3a526f312e130ed4c4984e8393eb",
+      "blobs": {
+        "mp4": "728a02eda3ba7443cbcbd09f2863c5d6c8bdba95",
+        "vtt": "b0d7607ad40dd9526417ba7a491e649a8982265e",
+        "jpg": "a36f013d4f5bd61b951005a3f3ebced9a4256365"
+      }
+    },
+    "analytics-chart": {
+      "seconds": 35.715,
+      "bytes": 444406,
+      "caption_end": 34.665,
+      "poster": 111540,
+      "route": "sports-analytics-workshop.html?view=chart",
+      "steps": [
+        "Build an original chart",
+        "Name your chart and labels",
+        "Enter equal-length series",
+        "Build the line chart",
+        "Export and inspect values"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.43,
+        5.53,
+        6.81,
+        7.915,
+        9.03
+      ],
+      "caption_count": 5,
+      "mean_db": -14.9,
+      "peak_db": -0.6,
+      "title": "Multi-Series Chart Builder",
+      "teaser": "Visualize your own sports observations. The example uses fictional practice points.",
+      "video": "tutorials/analytics-chart.mp4",
+      "caption": "tutorials/analytics-chart.vtt",
+      "poster_file": "tutorials/analytics-chart.jpg",
+      "source_view_commit": "683c462bc32c3a526f312e130ed4c4984e8393eb",
+      "blobs": {
+        "mp4": "9ce70179291d62fd1d4e178afeaf0471d9bb7a96",
+        "vtt": "4580caa6164845892972e76f26c218bc3ba316be",
+        "jpg": "c981863b2dfee97921e127faefdfbe01a98ddfd0"
+      }
+    }
+  }
+}
