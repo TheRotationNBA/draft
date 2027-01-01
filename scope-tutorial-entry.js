@@ -19,5 +19,5 @@ function place(){frame=0;const file=location.pathname.split('/').pop()||'index.h
  link.setAttribute('aria-label',feature?'Watch how '+feature.title+' works':'Explore video tutorials');link.title=feature?.teaser||'Short, narrated walkthroughs of the site';
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(place)}
- place();window.addEventListener('hashchange',schedule);window.addEventListener('popstate',schedule);window.addEventListener('load',schedule,{once:true});document.addEventListener('click',schedule,{passive:true});const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
+ place();window.addEventListener('hashchange',place);window.addEventListener('popstate',place);window.addEventListener('load',schedule,{once:true});document.addEventListener('click',schedule,{passive:true});const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
 })();

@@ -30,6 +30,7 @@ with sync_playwright() as p:
   for route,id in routes:
    page.goto(base+route,wait_until='domcontentloaded')
    entry=page.locator('#scope-tutorial-entry');expect(entry).to_be_visible()
+   expect(entry).to_have_attribute('href','./tutorials.html'+('?view='+id if id else ''),timeout=10000)
    href=entry.get_attribute('href')
    assert href=='./tutorials.html'+('?view='+id if id else ''),(route,href)
    assert page.locator('#scope-tutorial-entry').count()==1
