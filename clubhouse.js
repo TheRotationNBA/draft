@@ -2036,7 +2036,7 @@ function play(l,daily=false,level='All'){
   base();let hints=0,locked=false,advanced=false;const q=round[i];const revealed=new Set();
   if(l!=='Movies'){const tag=make('small',isCollege(q)?(l==='NBA'?'COLLEGE BASKETBALL':'COLLEGE FOOTBALL'):l);tag.className='quoteScope';d.append(tag)}
   const context=isContext(q),kind=make('small',context?(l==='Movies'?'ORIGINAL SCENE CLUE · NOT DIALOGUE':'ORIGINAL CONTEXT CLUE · NOT A QUOTE'):(l==='Movies'?'ACTUAL MOVIE LINE':'ACTUAL QUOTE'));kind.className='quoteKind';d.append(kind);
-  d.append(make('p',(daily?'Daily challenge · '+dailyDate+' Eastern':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'),make('p',context?(l==='Movies'?'Which movie contains this scene?':'Which player or coach fits this context?'):(l==='Movies'?'What movie is this from?':'Who said this?')),make('blockquote',context?q[0]:'“'+q[0]+'”'));
+  d.append(make('p',(daily?'Daily challenge':'Round')+' · '+(i+1)+' / '+round.length+' · '+score+' points'+(daily?' · '+dailyDate+' Eastern':'')),make('p',context?(l==='Movies'?'Which movie contains this scene?':'Which player or coach fits this context?'):(l==='Movies'?'What movie is this from?':'Who said this?')),make('blockquote',context?q[0]:'“'+q[0]+'”'));
   const hintBar=make('div','');hintBar.className='quoteHints';hintBar.setAttribute('aria-label','Three available hints');
   const clue=make('p','');clue.className='quoteClue';clue.setAttribute('aria-live','polite');
   const value=make('small','Correct answer: 100 points. Each hint costs 25.');
