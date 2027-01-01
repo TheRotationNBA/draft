@@ -24,8 +24,8 @@ with sync_playwright() as p:
   assert page.evaluate("JSON.parse(localStorage.getItem('scopeAccountProfileV1'))")=='John'
   page.reload(wait_until='domcontentloaded')
   expect(heading).to_have_text('Welcome, John')
-  assert page.get_by_role('link',name='Find teams',exact=True).is_visible()
-  assert page.get_by_role('link',name='Find players',exact=True).is_visible()
+  assert page.locator('.sc-hero').get_by_role('link',name='Find teams',exact=True).is_visible()
+  assert page.locator('.sc-hero').get_by_role('link',name='Find players',exact=True).is_visible()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
   page.get_by_role('button',name='Edit display name').click()
   page.get_by_label('What should we call you?').fill('not-a-name@example.test')
