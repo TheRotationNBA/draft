@@ -1,0 +1,14 @@
+#home .scopeWelcomeReel{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;width:100%;max-width:none;margin:16px 0;padding:18px;text-align:left;align-items:center;border:1px solid #437a87;border-radius:18px;background:radial-gradient(ellipse at 5% 0%,#124051 0,transparent 60%),linear-gradient(120deg,#101a2b,#201528);box-shadow:0 14px 36px #050b1659;overflow:hidden}
+#home .scopeWelcomeReel h2{font:800 clamp(21px,2.6vw,34px)/1.12 system-ui;margin:4px 0 12px;color:#f3fbff}
+#home .scopeWelcomeReel h3{font:800 clamp(20px,2.2vw,30px)/1.18 system-ui;color:#f4feff;margin:4px 0 12px}
+#home .scopeWelcomeReel small{color:#79f3df;font-size:11px;letter-spacing:.13em}
+#home .scopeWelcomeReel p{font:400 13px/1.5 system-ui;color:#c7d9e8;margin:8px 0}
+#home .scopeWelcomeVideo{display:block;width:100%;aspect-ratio:16/9;background:#07111c;object-fit:contain;border:1px solid #507180;border-radius:14px;max-height:340px}
+#home .scopeWelcomeControls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#home .scopeWelcomeControls button{font-size:12px;padding:8px 12px}
+#home .scopeWelcomeLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#home .scopeWelcomeLinks a{display:flex;align-items:center;justify-content:center;text-align:center;font:700 13px/1.3 system-ui;text-decoration:none;padding:10px 8px;min-height:44px;background:#173347;color:#e0f7f6;border:1px solid #52707f;border-radius:9px}
+#home .scopeWelcomeLinks a:first-child{background:#60e6d3;color:#031e26;border-color:#60e6d3}
+#home .scopeWelcomeLinks a:focus-visible,#home .scopeWelcomeControls button:focus-visible{outline:2px solid #ffb86d;outline-offset:2px}
+#home .scopeWelcomeReel .scopeWelcomeNote{font-size:11px}
+@media(max-width:760px){#home .scopeWelcomeReel{grid-template-columns:1fr;gap:12px;padding:12px;margin:12px 0}#home .scopeWelcomeLinks a{font-size:12px}#home .scopeWelcomeVideo{max-height:none}}
