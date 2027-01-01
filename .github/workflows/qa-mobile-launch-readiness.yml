@@ -7,6 +7,7 @@ on:
       - docs/mobile-launch-readiness.md
       - .github/workflows/qa-mobile-launch-readiness.yml
       - sports.css
+      - sports-center.css
       - assets/sports-art/**
       - tools/test-sports-art-bytes.py
 permissions:
