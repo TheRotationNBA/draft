@@ -1,0 +1,234 @@
+{
+  "sourceCommit": "b09f5681aea5c1285389c1f1b8b66ed711dbf8f0",
+  "narration": "Original synthetic Flite slt speech; no music. Isolated read-only preview, no live data or submissions.",
+  "tutorials": [
+    {
+      "id": "community-hub",
+      "durationSeconds": 33.83,
+      "video": "tutorials/community-hub.mp4",
+      "captions": "tutorials/community-hub.vtt",
+      "poster": "tutorials/community-hub.jpg",
+      "sourceRoute": "football.html?hub=community#home",
+      "bytes": 651930,
+      "cues": 7,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01533,
+      "steps": [
+        "Open the Community hub and find Members and challenges. The hub links to your dashboard, personalized news, profiles, and other fan tools.",
+        "Find Draft with friends for private one versus one and multiplayer draft routes. Real participation depends on the relevant access and active room.",
+        "The Rotation interactive section leads to Nick\u2019s questions, mailbag, fan awards and player spotlights. Availability depends on genuine published material."
+      ],
+      "teaser": "Explore the Full Scope community hub and find the fan tools you want to use."
+    },
+    {
+      "id": "my-dashboard",
+      "durationSeconds": 36.89,
+      "video": "tutorials/my-dashboard.mp4",
+      "captions": "tutorials/my-dashboard.vtt",
+      "poster": "tutorials/my-dashboard.jpg",
+      "sourceRoute": "football.html?hub=community&competition=My%20Dashboard#home",
+      "bytes": 686485,
+      "cues": 7,
+      "meanDb": -14.6,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01802,
+      "steps": [
+        "My Dashboard displays your public GM code, points, ranked entries and best score when available. This isolated preview has no real profile or ranked data.",
+        "Review saved local game results separately from ranked challenges. Favorites and achievements can also appear; zero values here are preview placeholders, not actual activity.",
+        "The history area shows recent completed ranked results when they exist. This empty sample demonstrates the layout without creating or claiming any live result."
+      ],
+      "teaser": "My Dashboard brings ranked activity and local practice results into one place."
+    },
+    {
+      "id": "fan-forum-share-results",
+      "durationSeconds": 35.72,
+      "video": "tutorials/fan-forum-share-results.mp4",
+      "captions": "tutorials/fan-forum-share-results.vtt",
+      "poster": "tutorials/fan-forum-share-results.jpg",
+      "sourceRoute": "index.html?sport=basketball#community",
+      "bytes": 723582,
+      "cues": 10,
+      "meanDb": -14.1,
+      "peakDb": -1.4,
+      "avGapSeconds": 0.01366,
+      "steps": [
+        "Open the NBA community forum. Anyone may read available discussion threads, but publishing and commenting depend on GitHub sign in. This preview is not signed in.",
+        "Review the community rules before participating. Posts and comments are public. Do not share private information or recovery codes.",
+        "The Post draft and Post trade controls are available for supported sign in. Refresh posts or open threads when the feed is available. Nothing is posted in this preview."
+      ],
+      "teaser": "Explore the fan forum and learn how public discussion and result sharing work."
+    },
+    {
+      "id": "public-profiles",
+      "durationSeconds": 37.71,
+      "video": "tutorials/public-profiles.mp4",
+      "captions": "tutorials/public-profiles.vtt",
+      "poster": "tutorials/public-profiles.jpg",
+      "sourceRoute": "playbook.html?view=Public%20Profiles",
+      "bytes": 653004,
+      "cues": 9,
+      "meanDb": -14.5,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.00269,
+      "steps": [
+        "Public visibility is off until you opt in. The code shown here is a nonfunctional preview placeholder, not a real GM identity.",
+        "A public profile uses a nickname, never a real name, contact information or private recovery key. Choose favorite teams if desired, and review the explicit visibility option.",
+        "The directory contains only eligible opted in profiles. Save only if you choose to publish your own preferences. In this isolated example, the profile is not saved."
+      ],
+      "teaser": "Review nickname profiles and the explicit choice to become visible in the public directory."
+    },
+    {
+      "id": "friends-challenges",
+      "durationSeconds": 35.72,
+      "video": "tutorials/friends-challenges.mp4",
+      "captions": "tutorials/friends-challenges.vtt",
+      "poster": "tutorials/friends-challenges.jpg",
+      "sourceRoute": "playbook.html?view=Friends%20%26%20Challenges",
+      "bytes": 581823,
+      "cues": 8,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01466,
+      "steps": [
+        "Friends and private challenges use opted in nicknames and public GM codes. You can open the public profile page to review your visibility choices.",
+        "A friend request uses a public GM code only. Do not share private access or recovery codes. The example code is a placeholder and no request is sent.",
+        "Accepted friends can use the existing head to head comparison on matching ranked dates. No friends or requests are shown here because this is an isolated empty preview."
+      ],
+      "teaser": "Understand how private friend challenges use public GM codes and accepted friends."
+    },
+    {
+      "id": "personalized-news",
+      "durationSeconds": 33.44,
+      "video": "tutorials/personalized-news.mp4",
+      "captions": "tutorials/personalized-news.vtt",
+      "poster": "tutorials/personalized-news.jpg",
+      "sourceRoute": "playbook.html?view=Personalized%20News",
+      "bytes": 595200,
+      "cues": 8,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01834,
+      "steps": [
+        "Personalized Team News lets you select basketball and football favorites. The filter uses available source headlines rather than inventing stories.",
+        "This isolated browser selects two favorite teams and saves local preferences only. The app attempts to refresh matching available headlines.",
+        "The live feed is blocked in this tutorial, so the actual unavailable message appears with official team or league links. No headlines are fabricated."
+      ],
+      "teaser": "Set favorite teams and discover relevant news when the source feed is available."
+    },
+    {
+      "id": "referral-competition",
+      "durationSeconds": 37.93,
+      "video": "tutorials/referral-competition.mp4",
+      "captions": "tutorials/referral-competition.vtt",
+      "poster": "tutorials/referral-competition.jpg",
+      "sourceRoute": "playbook.html?view=Referral%20Competition",
+      "bytes": 699761,
+      "cues": 9,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01735,
+      "steps": [
+        "Referral Competition starts with an opted in public profile. The empty isolated preview shows a placeholder code, no actual participants, and no real referrals.",
+        "An eligible profile can copy a referral link or share an invitation. These controls are displayed with a fictional read only fixture; no link is copied or invitation sent.",
+        "Referral standings count actual participating profiles when available, not verified people or paid subscribers. There are no prizes. This example does not claim activity."
+      ],
+      "teaser": "Review the referral competition and its public profile requirement."
+    },
+    {
+      "id": "nicks-hot-takes",
+      "durationSeconds": 34.97,
+      "video": "tutorials/nicks-hot-takes.mp4",
+      "captions": "tutorials/nicks-hot-takes.vtt",
+      "poster": "tutorials/nicks-hot-takes.jpg",
+      "sourceRoute": "football.html?hub=community&competition=Hot%20Takes#home",
+      "bytes": 569823,
+      "cues": 11,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01269,
+      "steps": [
+        "Open Nick\u2019s Hot Takes in the Competition Center. Only genuine staff published predictions belong here, and this isolated tutorial does not invent a take.",
+        "A real published take has a closing time and allows eligible yes or no voting before it closes. Staff record actual outcomes afterward. No vote is made here.",
+        "In this empty preview, no published takes are supplied. Use the real columns and community links when browsing; never infer Nick\u2019s opinion or a result."
+      ],
+      "teaser": "Find Nick\u2019s genuine published Hot Takes, without inventing takes or results."
+    },
+    {
+      "id": "agree-or-disagree",
+      "durationSeconds": 34.14,
+      "video": "tutorials/agree-or-disagree.mp4",
+      "captions": "tutorials/agree-or-disagree.vtt",
+      "poster": "tutorials/agree-or-disagree.jpg",
+      "sourceRoute": "playbook.html?view=Agree%20or%20Disagree",
+      "bytes": 559140,
+      "cues": 8,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01001,
+      "steps": [
+        "Agree or Disagree displays genuine interactive article questions when staff publish them. This isolated empty preview does not claim any current question.",
+        "This read only fictional example shows how options and counts would appear. It is not a published article question or a live result.",
+        "Eligible users can choose a published option before its closing time. Nick\u2019s genuine Hot Takes are linked separately. No option is selected or submitted in this preview."
+      ],
+      "teaser": "Review how an editorial opinion ballot appears when staff publishes a question."
+    },
+    {
+      "id": "reader-mailbag",
+      "durationSeconds": 34.21,
+      "video": "tutorials/reader-mailbag.mp4",
+      "captions": "tutorials/reader-mailbag.vtt",
+      "poster": "tutorials/reader-mailbag.jpg",
+      "sourceRoute": "playbook.html?view=Reader%20Mailbag",
+      "bytes": 494466,
+      "cues": 8,
+      "meanDb": -14.5,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01731,
+      "steps": [
+        "Reader Mailbag lets you prepare a question for Nick. Staff review submissions privately, and users should never enter private contact or recovery information.",
+        "Write a clear title and details. The public consideration checkbox is optional and off by default. This fictional practice draft is not submitted.",
+        "The submission status area is available only in the appropriate browser. It is empty here because no message was sent and no actual submission was made."
+      ],
+      "teaser": "Find the reader mailbag and learn what a private question submission involves."
+    },
+    {
+      "id": "the-rotation-awards",
+      "durationSeconds": 32.68,
+      "video": "tutorials/the-rotation-awards.mp4",
+      "captions": "tutorials/the-rotation-awards.vtt",
+      "poster": "tutorials/the-rotation-awards.jpg",
+      "sourceRoute": "playbook.html?view=The%20Rotation%20Awards",
+      "bytes": 533843,
+      "cues": 8,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01832,
+      "steps": [
+        "The Rotation Awards are fan choice ballots, not official league awards. An empty editorial preview does not imply a live round or winner.",
+        "The fictional practice ballot shows where published category options and vote counts would appear. No award, nomination, vote or winner is claimed.",
+        "When real ballots are published, eligible visitors can review the choices and participate according to the closing rules. No choice is submitted in this walkthrough."
+      ],
+      "teaser": "Explore fan voted award ballots, separate from official league awards."
+    },
+    {
+      "id": "player-of-the-week",
+      "durationSeconds": 32.71,
+      "video": "tutorials/player-of-the-week.mp4",
+      "captions": "tutorials/player-of-the-week.vtt",
+      "poster": "tutorials/player-of-the-week.jpg",
+      "sourceRoute": "playbook.html?view=Player%20of%20the%20Week",
+      "bytes": 537211,
+      "cues": 8,
+      "meanDb": -14.3,
+      "peakDb": -1.6,
+      "avGapSeconds": 0.01831,
+      "steps": [
+        "Player of the Week uses a shortlist published by Nick or staff. This isolated empty preview does not claim a current selection or a winner.",
+        "This clearly fictional example shows the layout for options and counts. The example labels are not real athletes, editorial picks or fan votes.",
+        "On the real page, wait for eligible published content and compare a fan choice with any genuine published selection. Nothing is selected or submitted here."
+      ],
+      "teaser": "Explore player spotlights and staff published shortlists when available."
+    }
+  ]
+}
