@@ -26,5 +26,24 @@ function unfinished(storage,today=day()){
  for(const l of leagues){const status=new Map(r.filter(x=>x?.league===l&&validId(x.eventId)).map(x=>[String(x.eventId),x]));const needs=new Set(p.filter(x=>x?.league===l&&validId(x.eventId)&&Number.isFinite(x.start)&&x.start<=Date.now()).filter(x=>{const v=status.get(String(x.eventId));return !v||v.status==='pending'||v.status==='unverified'||(['correct','incorrect'].includes(v.status)&&!(v.verifiedFinal===true&&v.source==='ESPN scoreboard'))}).map(x=>String(x.eventId)));if(needs.size)out.push({title:l+' Fan Predictions',detail:needs.size+' saved '+(needs.size===1?'game needs':'games need')+' a result check',href:'fan-lab.html?view=predict&league='+l})}
  return out;
 }
-return{day,shift,teams,followed,news,upcoming,unfinished};
+/* Layout controls never alter the existing follows, shortcuts or challenge records. */
+const LAYOUT_KEY='scopePersonalHomeLayoutV1',CARD_ORDER=['teams','news','games','challenges','favorites','resume'],optional=CARD_ORDER.filter(k=>k!=='teams');
+function normalizeLayout(raw){
+ const v=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+ return{filter:typeof v.filter==='string'&&/^(ALL|NBA|NFL|(?:NBA|NFL):[A-Z0-9]{2,4})$/.test(v.filter)?v.filter:'ALL',
+ priority:optional.includes(v.priority)?v.priority:'balanced',hidden:[...new Set(Array.isArray(v.hidden)?v.hidden.filter(k=>optional.includes(k)):[])],
+ compact:v.compact===true,days:v.days===3?3:7};
+}
+function readLayout(storage){return normalizeLayout(read(storage,LAYOUT_KEY,null))}
+function saveLayout(storage,value){try{storage.setItem(LAYOUT_KEY,JSON.stringify(normalizeLayout(value)));return true}catch{return false}}
+function resetLayout(storage){try{storage.removeItem(LAYOUT_KEY);return true}catch{return false}}
+function cardOrder(layout){const v=normalizeLayout(layout),rest=CARD_ORDER.filter(k=>!v.hidden.includes(k));
+ return v.priority!=='balanced'&&rest.includes(v.priority)?[v.priority,...rest.filter(k=>k!==v.priority)]:rest}
+function focus(layout,selected,prefs){
+ const v=normalizeLayout(layout),teams=Array.isArray(selected)?selected:[],players=Array.isArray(prefs?.players)?prefs.players:[];
+ const filter=v.filter.includes(':')&&!teams.some(t=>t.key===v.filter)?'ALL':v.filter;
+ const include=(l,abbr)=>filter==='ALL'||filter===l||filter===l+':'+abbr;
+ return{filter,teams:teams.filter(t=>include(t.league,t.abbr)),prefs:{...prefs,players:players.filter(p=>include(p.league,p.team))}};
+}
+return{day,shift,teams,followed,news,upcoming,unfinished,LAYOUT_KEY,normalizeLayout,readLayout,saveLayout,resetLayout,cardOrder,focus};
 });
