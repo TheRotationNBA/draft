@@ -18,6 +18,7 @@ try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
         for width in (320,390,1440):
+            print('Cinematic viewport',width,flush=True)
             page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600,service_workers='block')
             page.emulate_media(reduced_motion='reduce')
             page.route('https://**',lambda r:r.abort())
@@ -42,6 +43,7 @@ try:
             dock=page.locator('#sports-hq .fsBroadcastDock')
             highlights=page.locator('#fs-highlights')
             assert hero.is_visible() and dock.is_visible() and highlights.is_visible()
+            assert hero.evaluate("e=>e.parentElement.classList.contains('fsBroadcastGrid')")
             assert hero.locator('.fsFeaturedPhoto').get_attribute('src').endswith('/kyrie-irving.webp')
             assert dock.locator('a').count()==4
             assert dock.locator('a').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=100&&e.getBoundingClientRect().height>=44)")

@@ -154,3 +154,14 @@ html[data-scope-palette] body #home .fsCinematic .fsCoverage{margin-top:17px}
 
 html[data-scope-palette] body #home .fsCinematic nav.fsBroadcastDock a.fsBroadcastTile{width:auto;aspect-ratio:auto;height:auto;max-width:100%;text-align:left;flex-direction:initial;justify-content:initial;position:relative}
 html[data-scope-palette] body #home .fsCinematic nav.fsBroadcastDock a.fsBroadcastTile:after{content:none!important;display:none!important}
+
+/* Keep the existing featured-game widget below the cinematic stage so live score
+   updates cannot resize the row containing the article and spotlight controls. */
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastGrid{overflow-anchor:none}
+html[data-scope-palette] body #home .fsCinematic .fsCastleSpotlight{align-content:start;overflow-anchor:none}
+html[data-scope-palette] body #home .fsCinematic .fsCastlePhoto{aspect-ratio:3/4;object-fit:contain}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedPhoto[hidden]{display:none}
+html[data-scope-palette] body #home .fsCinematic .fsCinematicGame{margin:12px 0}
+html[data-scope-palette] body #home .fsCinematic .fsCinematicGame .scope-next-feature-game{min-height:0;padding:12px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px}
+html[data-scope-palette] body #home .fsCinematic .fsCinematicGame .scope-next-feature-game img{width:42px;height:42px;object-fit:contain}
+@media(max-width:520px){html[data-scope-palette] body #home .fsCinematic .fsCinematicGame .scope-next-feature-game{padding:9px;gap:8px;flex-direction:column}}
