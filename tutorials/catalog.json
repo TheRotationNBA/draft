@@ -475,6 +475,721 @@
         "Save the item and view your actual inventory totals. Search or filter by category, and edit details as your collection changes.",
         "Download the filtered inventory as a spreadsheet file. Private location and notes are omitted unless you deliberately include them."
       ]
+    },
+    {
+      "id": "coach-play-board",
+      "seconds": 30.505,
+      "steps": [
+        "Draw your own play",
+        "Choose a sport and name",
+        "Choose a player and route mode",
+        "Refine your illustration",
+        "Export the diagram"
+      ]
+    },
+    {
+      "id": "coach-shot-map",
+      "seconds": 33.485,
+      "steps": [
+        "Chart a practice session",
+        "Choose make or miss",
+        "Record your attempts",
+        "Read your shot session",
+        "Export your own data"
+      ]
+    },
+    {
+      "id": "coach-drive-tracker",
+      "seconds": 34.11,
+      "steps": [
+        "Track a football drive",
+        "Set the starting yard",
+        "Record the first play",
+        "Continue the drive",
+        "Take the drive log with you"
+      ]
+    },
+    {
+      "id": "coach-film-notebook",
+      "seconds": 34.855,
+      "steps": [
+        "Take useful film notes",
+        "Describe the moment",
+        "Add the entry",
+        "Find the right detail",
+        "Export your analysis"
+      ]
+    },
+    {
+      "id": "scope-weekly-spotlight",
+      "seconds": 33.09,
+      "steps": [
+        "Explore the latest highlights",
+        "Filter What’s New",
+        "Move between releases",
+        "Find an editorial spotlight",
+        "Pick a fan challenge"
+      ]
+    },
+    {
+      "id": "feedback-bug-reports",
+      "seconds": 42.435,
+      "steps": [
+        "Report a problem responsibly",
+        "Describe the issue",
+        "Review before sending",
+        "Choose explicit consent",
+        "Check private history"
+      ]
+    },
+    {
+      "id": "gm-report-card",
+      "seconds": 36.075,
+      "steps": [
+        "Review your GM career",
+        "Start your franchise",
+        "Review the model snapshot",
+        "Simulate a season",
+        "Open your report card again"
+      ]
+    },
+    {
+      "id": "film-craft-frame",
+      "seconds": 32.46,
+      "steps": [
+        "Start with a delivery aspect ratio. The pink border shows the intended crop; the teal thirds grid and gold margin are optional planning guides.",
+        "Move the subject horizontally, vertically, or change its scale. Try shifting it to an edge and notice the safe margin warning.",
+        "Bring the subject back within the illustrative margin, or deliberately crop for creative effect. Save your study locally and download the original vector artwork."
+      ]
+    },
+    {
+      "id": "film-craft-light",
+      "seconds": 34.63,
+      "steps": [
+        "Adjust key and fill intensity. Start with gentle modeled contrast and watch the original geometric subject respond to the two light controls.",
+        "Raise the key and reduce fill for a stronger shadow. Adjust the key direction to change the highlight side. These are illustrative, not measured exposure values.",
+        "Choose warm amber, cool teal, or neutral. Adjust the background and rim to separate the subject, then save and download your original vector study."
+      ]
+    },
+    {
+      "id": "film-craft-continuity",
+      "seconds": 34.88,
+      "steps": [
+        "Study both original matched illustrations. Compare the lamp, cup, book, clock, chair, and plant. Accessible prop descriptions are available below the pictures.",
+        "Select each prop you think changed, then check your answer. The result separates correct findings, false alarms, and differences that you missed.",
+        "Retry the case and use the evidence to catch all three changes. Save or download your result, then move to a new independent case."
+      ]
+    },
+    {
+      "id": "film-craft-edit",
+      "seconds": 34.56,
+      "steps": [
+        "Choose clarity or tension as your storytelling goal. Six original shot cards are already available, with descriptions that explain what each shot does.",
+        "Move a shot earlier or later, and check which of the four prompts are met. The prompts explain the selected goal instead of predicting film quality.",
+        "Try a second arrangement, then review the result. More than one order can work for the same goal. Download your numbered sequence and its reasoning."
+      ]
+    },
+    {
+      "id": "film-craft-production",
+      "seconds": 36.29,
+      "steps": [
+        "Choose a fictional scene assignment. A conversation, movement sequence, or prop detail requires different levels of coverage, sound attention, and continuity.",
+        "Select camera, sound, and script supervisor approaches. The model shows how crew time and creative targets change. This plan exceeds the fictional window.",
+        "Revise the choices until the remaining time and practice targets fit your goal. Save or download the fictional plan, not instructions for a real crew."
+      ]
+    },
+    {
+      "id": "movie-bracket-battles",
+      "seconds": 30.46,
+      "steps": [
+        "Open Movie Bracket Battles and select your personal tournament. This is a free favorite film exercise, not a wager or prize competition.",
+        "Select a genre or all films from the existing film collection. Start a local eight film bracket with three rounds.",
+        "Choose the film you prefer in each matchup. Your choices advance through the rounds in this personal practice bracket.",
+        "After the final matchup, the tool displays your chosen champion and the tournament results. No community vote was cast in this tutorial."
+      ]
+    },
+    {
+      "id": "movie-rankings",
+      "seconds": 31.13,
+      "steps": [
+        "Movie Rankings lets you search real film titles, organize a private watchlist, and choose personal ratings. This tutorial uses a mock service.",
+        "Search for a title and add it to your watchlist. This local action keeps a film ready for later review.",
+        "Select one to five stars. Here four stars are saved to an isolated test service, not a real public rating or community average.",
+        "Switch the filter to your watchlist or personal ratings to review the titles you selected. No real rating was submitted here."
+      ]
+    },
+    {
+      "id": "oscar-predictor",
+      "seconds": 34.21,
+      "steps": [
+        "Oscar Predictor is a free personal opinion activity. Official ballots depend on published nominees and staff resolution; this tutorial uses no live ballot.",
+        "Write preliminary choices in the private draft area. These example names are fictional and are not official nominees or odds.",
+        "Save private draft stores this text on your own device. It is separate from published ballots, and nothing is posted publicly.",
+        "Reopen the predictor to see your saved preliminary opinions. You can revise the text whenever you want, without betting or prizes."
+      ]
+    },
+    {
+      "id": "script-flip",
+      "seconds": 32.88,
+      "steps": [
+        "In Script Flip, select the Original scene clues collection. This tutorial uses original context descriptions only, with no movie dialogue or footage.",
+        "Read the scene description and choose a hint if you need help. Hints reduce the available practice points by twenty five.",
+        "Choose a film title. The game reveals the answer, your earned points, and a reference link when one is available.",
+        "Finish the five original clues to review your practice score and local device stats. No competitive entry or real public submission is made."
+      ]
+    },
+    {
+      "id": "universe-film-room",
+      "seconds": 34.96,
+      "steps": [
+        "The Film Room includes a fictional film studio. Create your own original project using a fixed entertainment model, not a real movie budget.",
+        "Give your fictional project an original title and choose a genre. The model uses one hundred simulated credits.",
+        "Adjust production, cast, marketing, and development until the total returns to one hundred. These are fictional credits, not money.",
+        "Release the fictional film and review its simulated quality, appeal, revenue and profit. The result stays local and is not a real box office forecast."
+      ]
+    },
+    {
+      "id": "interactive-magazine",
+      "seconds": 33,
+      "steps": [
+        "The interactive magazine connects Rotation editions and articles with related reader activities. This tutorial uses a clearly labeled local example card.",
+        "Use the Rotation editions link for actual published issues, or the Full Scope archive to find original articles and commentary.",
+        "A staff published card can link an article or related challenge. This synthetic tutorial card is not a real editorial publication or ballot.",
+        "Copy the playable page link to use in your own reading list or message. Nothing is published or sent automatically."
+      ]
+    },
+    {
+      "id": "ask-nick",
+      "seconds": 33.96,
+      "steps": [
+        "Ask Nick is an editorial question form. Use it to suggest a sports or film topic, without including personal data or recovery codes.",
+        "Write a clear title and useful details. This sample question is fictional and is not being sent to Nick or staff.",
+        "The publication consideration checkbox is off by default. Leave it off unless you explicitly want staff to consider sharing the question.",
+        "This confirmation comes from an intercepted local test response. In real use staff review is separate; no question was actually sent during this tutorial."
+      ]
+    },
+    {
+      "id": "receipt-check",
+      "seconds": 36.67,
+      "steps": [
+        "Receipt Check revisits published predictions after staff records an outcome. The visible record in this walkthrough is a synthetic local test fixture.",
+        "A resolved prediction card marks the outcome next to the choices. The example does not represent Nick’s opinion or real participant totals.",
+        "The sample feedback shows how a matching choice is recognized. These are fictional practice values, not a real score, wager, or prize.",
+        "When actual staff resolved content exists, open its cited outcome source. This local example links only to a synthetic fixture, with no real prediction claimed."
+      ]
+    },
+    {
+      "id": "identity-badge",
+      "seconds": 29.31,
+      "steps": [
+        "Enter fictional name",
+        "Choose badge shape and emblem",
+        "Set palette",
+        "Export SVG"
+      ]
+    },
+    {
+      "id": "identity-jersey",
+      "seconds": 30.3,
+      "steps": [
+        "Enter name and number",
+        "Choose stripes",
+        "Set colors",
+        "Download front/back vector"
+      ]
+    },
+    {
+      "id": "identity-sign",
+      "seconds": 30.56,
+      "steps": [
+        "Write headline",
+        "Add message",
+        "Choose layout and colors",
+        "Export SVG"
+      ]
+    },
+    {
+      "id": "identity-bracket",
+      "seconds": 31.58,
+      "steps": [
+        "Choose 4 or 8 slots",
+        "Enter participant names",
+        "Manually advance winners",
+        "Export bracket"
+      ]
+    },
+    {
+      "id": "hq-teams",
+      "seconds": 35.79,
+      "steps": [
+        "Explore directory",
+        "Search team",
+        "Open and follow franchise",
+        "Explore roster and details"
+      ]
+    },
+    {
+      "id": "hq-players",
+      "seconds": 37.62,
+      "steps": [
+        "Open directory",
+        "Find player",
+        "Open profile",
+        "Follow on device"
+      ]
+    },
+    {
+      "id": "hq-history",
+      "seconds": 38.83,
+      "steps": [
+        "Discover archive",
+        "Filter champions and find team",
+        "Review achievements",
+        "Filter timeline"
+      ]
+    },
+    {
+      "id": "hq-comparison-lab",
+      "seconds": 37.19,
+      "steps": [
+        "Open stats lab",
+        "Choose two teams",
+        "Read categories",
+        "Review matchup summary"
+      ]
+    },
+    {
+      "id": "hq-game-day",
+      "seconds": 35,
+      "steps": [
+        "Visit team game day",
+        "Select franchise",
+        "Find recent results and box scores",
+        "Explore activities (sample)"
+      ]
+    },
+    {
+      "id": "hq-prospects",
+      "seconds": 36.8,
+      "steps": [
+        "Open tracker",
+        "Search",
+        "Save to watchlist",
+        "Review list"
+      ]
+    },
+    {
+      "id": "hq-rankings",
+      "seconds": 35.67,
+      "steps": [
+        "Open rankings",
+        "Review starting order",
+        "Move franchise up",
+        "Keep or reset"
+      ]
+    },
+    {
+      "id": "hq-news-moves",
+      "seconds": 37.95,
+      "steps": [
+        "Open news desk",
+        "Browse reported headlines",
+        "Filter trade or signing reports",
+        "Review transaction snapshot (sample headlines)"
+      ]
+    },
+    {
+      "id": "start-bench-cut",
+      "seconds": 40.735,
+      "steps": [
+        "Select matchup",
+        "Choose start",
+        "Assign distinct bench and cut",
+        "Review before voting",
+        "See recorded choices in isolated demo"
+      ]
+    },
+    {
+      "id": "blind-player-rankings",
+      "seconds": 39.645,
+      "steps": [
+        "Deal five",
+        "Place first player",
+        "Keep previous picks",
+        "Fill remaining ranks",
+        "Review personal list"
+      ]
+    },
+    {
+      "id": "15-dream-team",
+      "seconds": 40.82,
+      "steps": [
+        "Choose league",
+        "Add affordable legends",
+        "Meet position needs",
+        "Finish within 15 fictional credits",
+        "Review subjective rival model"
+      ]
+    },
+    {
+      "id": "sports-connections",
+      "seconds": 43.458,
+      "steps": [
+        "Scan sixteen names",
+        "Select four linked players",
+        "Submit",
+        "Solve remaining categories",
+        "Review groups"
+      ]
+    },
+    {
+      "id": "cinema-connections",
+      "seconds": 40.49,
+      "steps": [
+        "Scan titles",
+        "Identify shared film link",
+        "Submit four",
+        "Solve remaining groups",
+        "Review solutions"
+      ]
+    },
+    {
+      "id": "guess-the-movie",
+      "seconds": 40.43,
+      "steps": [
+        "Select genre",
+        "Read original clue",
+        "Choose answer",
+        "Continue five clues",
+        "Review score/source"
+      ]
+    },
+    {
+      "id": "nba-sports-trivia",
+      "seconds": 45.292,
+      "steps": [
+        "Open round",
+        "Read category",
+        "Choose answer/learn correction",
+        "Finish five",
+        "Review device result"
+      ]
+    },
+    {
+      "id": "nfl-sports-trivia",
+      "seconds": 42.405,
+      "steps": [
+        "Open round",
+        "Select answer",
+        "Read feedback",
+        "Finish five",
+        "Review answers"
+      ]
+    },
+    {
+      "id": "movie-trivia",
+      "seconds": 41.98,
+      "steps": [
+        "Choose Play Movie Trivia",
+        "Read factual question",
+        "Select answer/review feedback",
+        "Complete five",
+        "See device results"
+      ]
+    },
+    {
+      "id": "career-portfolio",
+      "seconds": 30.12,
+      "steps": [
+        "Add a project title, format, and the actual contribution you made. A valid optional work reference stays private and is never fetched.",
+        "Add another project and filter by its format. Edit an entry if your contribution or sample reference needs to be corrected.",
+        "Review your self reported work index. Save it on this browser or download the text to include in your own private application materials."
+      ]
+    },
+    {
+      "id": "career-interview",
+      "seconds": 33.38,
+      "steps": [
+        "Select an original interviewer role and practice duration. Read the question and helpful prompt before starting. There is no microphone or recording.",
+        "Start the countdown and practice an answer out loud, on your own. Pause if you need to think, or finish when your response is complete.",
+        "Enter private response notes and check the reflection prompts. Your self assessment is not a hiring score. Save, print, or export the practice notes."
+      ]
+    },
+    {
+      "id": "career-pitch",
+      "seconds": 36.88,
+      "steps": [
+        "Start with a clear subject, original editorial angle, intended audience, and a reason the idea matters now. This is a draft for a hypothetical editor.",
+        "Include a research and verification plan, publication format, proposed scope, delivery timing, and relevant work samples. Avoid unsupported claims.",
+        "Review your proposed editorial draft. Copy, print, or download it privately. No editor is contacted, and no email or other submission is sent."
+      ]
+    },
+    {
+      "id": "career-calendar",
+      "seconds": 33.67,
+      "steps": [
+        "Add a project title, format, release deadline, current workflow status, and next action. This calendar is a private production plan.",
+        "Add more projects and filter upcoming or past deadlines. Edit the workflow status and next action when a project progresses.",
+        "Switch back to all deadlines to view the chronological plan. Export or print it for personal planning. The tool does not publish content or send reminders."
+      ]
+    },
+    {
+      "id": "career-media-kit",
+      "seconds": 35.88,
+      "steps": [
+        "Enter your actual creator name, focus, bio, skills, and role credits. This demonstration uses fictional sample entries.",
+        "Audience details are excluded unless you provide a metric, observed value, source, and valid measurement date. Never invent numbers or infer audience size.",
+        "A complete dated manual report is marked self reported, not independently verified. Review every claim before copying, printing, or downloading your introduction."
+      ]
+    },
+    {
+      "id": "analytics-lineups",
+      "seconds": 37.965,
+      "steps": [
+        "Track lineup changes",
+        "Enter a completed stint",
+        "Read the difference",
+        "Record a substitution",
+        "Review and export"
+      ]
+    },
+    {
+      "id": "analytics-drives",
+      "seconds": 37.355,
+      "steps": [
+        "Analyze completed drives",
+        "Enter the drive result",
+        "Build your multi-drive ledger",
+        "Review weighted averages",
+        "Export your drive summaries"
+      ]
+    },
+    {
+      "id": "analytics-pace",
+      "seconds": 39.24,
+      "steps": [
+        "Compare scoring pace",
+        "Enter the counted possessions",
+        "Calculate pace and ratings",
+        "Try another interval",
+        "Read the calculation notes"
+      ]
+    },
+    {
+      "id": "analytics-scoring",
+      "seconds": 34.14,
+      "steps": [
+        "Understand scoring weights",
+        "Enter sample statistics",
+        "Compare initial totals",
+        "Change a category weight",
+        "Examine new contributions"
+      ]
+    },
+    {
+      "id": "analytics-chart",
+      "seconds": 35.715,
+      "steps": [
+        "Build an original chart",
+        "Name your chart and labels",
+        "Enter equal-length series",
+        "Build the line chart",
+        "Export and inspect values"
+      ]
+    },
+    {
+      "id": "trip-outing-comparison",
+      "seconds": 32.46,
+      "steps": [
+        "Start with the outing name and number of attendees. All costs are your own estimates, never current ticket quotes or recommendations.",
+        "Enter ticket, fees and food per person, with travel and other costs for the whole group. Review every input before calculating.",
+        "This hypothetical three-person example totals one hundred fifteen dollars and one cent. The tool distributes leftover cents exactly.",
+        "Add another option, compare each group total and per-person share, then download the worksheet. No tickets or services are purchased."
+      ]
+    },
+    {
+      "id": "trip-expense-sharing",
+      "seconds": 30.33,
+      "steps": [
+        "Enter nicknames rather than contact details. This tool divides already paid expenses using your own relative share weights.",
+        "Here, Fan A paid one dollar and three participants have equal share weights. The example uses exact cents.",
+        "The allocated shares are thirty four, thirty three, and thirty three cents. Every cent is assigned with no rounding loss.",
+        "The settlement worksheet shows the arithmetic each participant can review. Download it yourself; no transfer or payment request is made."
+      ]
+    },
+    {
+      "id": "trip-season-budget",
+      "seconds": 32.21,
+      "steps": [
+        "Enter your own season budget as a personal tracking limit. This example is five hundred dollars, not a financial recommendation.",
+        "Add a named outing commitment, date if you have one, amount and planned or paid status. Your entries stay on this device.",
+        "The example has one hundred dollars paid and one hundred twenty dollars fifty cents planned, leaving two hundred seventy nine dollars and fifty cents.",
+        "Mark a commitment paid when it actually changes, edit or delete it, and export the whole ledger. This is arithmetic only."
+      ]
+    },
+    {
+      "id": "trip-access-checklist",
+      "seconds": 34.75,
+      "steps": [
+        "Select practical access topics that matter to your visit. This worksheet creates questions to verify, not venue-specific advice or guarantees.",
+        "This example selects step-free access and arrival. Add an optional private planning note without entering diagnoses or contact details.",
+        "Build the checklist to see concrete questions about entrances, route, and venue door procedures. Verify information directly with official venue resources.",
+        "Mark an item reviewed only after you have checked it yourself. Download the worksheet to keep your remaining questions handy."
+      ]
+    },
+    {
+      "id": "trip-transport-worksheet",
+      "seconds": 33.71,
+      "steps": [
+        "Add your own transport leg labels, mode, departure time and estimated duration. This worksheet does not provide live directions or bookings.",
+        "This first hypothetical leg starts at eleven thirty at night and includes thirty travel minutes plus a fifteen minute buffer, after midnight.",
+        "The next departure overlaps the previous estimate by ten minutes. Review and edit the times using your own confirmed information.",
+        "Add and mark items on your private pack list, then download the transport worksheet. Times are user estimates in one local zone."
+      ]
+    },
+    {
+      "id": "party-quiz",
+      "seconds": 32.82,
+      "steps": [
+        "Create original prompt and options",
+        "Mark correct answer",
+        "Play checked quiz",
+        "Review local result and export"
+      ]
+    },
+    {
+      "id": "party-pairs",
+      "seconds": 30.64,
+      "steps": [
+        "Write original pairs",
+        "Start shuffled board",
+        "Uncover two",
+        "Find all and export"
+      ]
+    },
+    {
+      "id": "party-tiers",
+      "seconds": 31.47,
+      "steps": [
+        "Enter your own entries",
+        "Choose tier selectors",
+        "Review board",
+        "Download text"
+      ]
+    },
+    {
+      "id": "party-score",
+      "seconds": 30.04,
+      "steps": [
+        "Choose teams",
+        "Manually enter round scores",
+        "Review totals",
+        "Export"
+      ]
+    },
+    {
+      "id": "party-words",
+      "seconds": 29.79,
+      "steps": [
+        "Enter target and three taboo words",
+        "Reveal to clue-giver",
+        "Mark guessed or pass",
+        "Review private result"
+      ]
+    },
+    {
+      "id": "research-evidence-ledger",
+      "seconds": 41.62,
+      "steps": [
+        "Start with checkable claim",
+        "Record source's actual account",
+        "Add another source",
+        "Review or copy research"
+      ]
+    },
+    {
+      "id": "research-source-compare",
+      "seconds": 36.88,
+      "steps": [
+        "Choose shared topic",
+        "Describe first source",
+        "Evaluate second source",
+        "Review side-by-side comparison"
+      ]
+    },
+    {
+      "id": "research-chronology",
+      "seconds": 36.29,
+      "steps": [
+        "Open source-linked timeline",
+        "Record referenced event",
+        "Add earlier event",
+        "Export chronology"
+      ]
+    },
+    {
+      "id": "research-citations",
+      "seconds": 37.25,
+      "steps": [
+        "Start reading list",
+        "Enter source info",
+        "Keep unknown details honest",
+        "Copy or download references"
+      ]
+    },
+    {
+      "id": "research-interview",
+      "seconds": 42.17,
+      "steps": [
+        "Choose interview topic",
+        "Record public background",
+        "Draft question and follow-up",
+        "Save preparation"
+      ]
+    },
+    {
+      "id": "discovery-market-map",
+      "seconds": 35.83,
+      "steps": [
+        "Choose a league",
+        "Locate the franchise market",
+        "Reveal the answer",
+        "Complete five questions",
+        "Review your local score"
+      ]
+    },
+    {
+      "id": "discovery-roster-path",
+      "seconds": 30.705,
+      "steps": [
+        "Open roster graph",
+        "Choose your players",
+        "Find the connection",
+        "Read graph links",
+        "Explore other league"
+      ]
+    },
+    {
+      "id": "discovery-film-path",
+      "seconds": 35.965,
+      "steps": [
+        "Open film graph",
+        "Pick two performers",
+        "Find shortest chain",
+        "Check source reference",
+        "Try another pair"
+      ]
+    },
+    {
+      "id": "discovery-distance",
+      "seconds": 36.64,
+      "steps": [
+        "Choose two franchise markets",
+        "Compare first distance",
+        "Add another market",
+        "Compare distance units",
+        "Review entire circuit"
+      ]
     }
   ]
 }

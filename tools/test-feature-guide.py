@@ -21,9 +21,10 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(186)
+    expect(page.locator('.featureList .featureCard')).to_have_count(224)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==188 and len(set(x['id'] for x in rows))==188
+    assert len(rows)==226 and len(set(x['id'] for x in rows))==226
+    assert {'identity-badge','identity-jersey','identity-sign','identity-bracket','film-craft-frame','film-craft-light','film-craft-continuity','film-craft-edit','film-craft-production','party-quiz','party-pairs','party-tiers','party-score','party-words','career-portfolio','career-interview','career-pitch','career-calendar','career-media-kit','analytics-lineups','analytics-drives','analytics-pace','analytics-scoring','analytics-chart','research-evidence-ledger','research-source-compare','research-chronology','research-citations','research-interview','trip-outing-comparison','trip-expense-sharing','trip-season-budget','trip-access-checklist','trip-transport-worksheet','discovery-market-map','discovery-roster-path','discovery-film-path','discovery-distance'}.issubset({x['id'] for x in rows})
     assert {'scope-weekly-spotlight','video-playbook','fan-night-scheduler','fan-night-replay','fan-night-ready','fan-night-crew','fan-night-draw','fan-night-timer','arcade-roster-relay','arcade-memory','arcade-draft-order','arcade-stat-sprint','arcade-film-lockbox','creator-rundown','creator-match-bingo','creator-taste-map','creator-debate-rehearsal','coach-play-board','coach-shot-map','coach-drive-tracker','coach-film-notebook','daily-take','story-pitch','story-trailer','story-character','story-scene','story-review','journal-sports-outings','journal-film-viewings','journal-moments','journal-year-recap','journal-memorabilia','literacy-nba-clock','literacy-nfl-clock','literacy-nba-box','literacy-nfl-box','literacy-catch'}.issubset({x['id'] for x in rows})
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
     assert all(x['group']!='Staff only' for x in page.evaluate("[...document.querySelectorAll('.featureList .meta')].map(x=>({group:x.innerText}))"))

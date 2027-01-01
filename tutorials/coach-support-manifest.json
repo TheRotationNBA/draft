@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "source": "Exact tested committed UI; actual Chromium captures; local Flite slt voice; mock-only feedback submission; no external recording, music, real contact or private data.",
+  "features": {
+    "coach-play-board": {
+      "seconds": 30.505,
+      "bytes": 394174,
+      "caption_end": 29.455,
+      "poster": 91681,
+      "route": "scope-coach-lab.html?view=board",
+      "steps": [
+        "Draw your own play",
+        "Choose a sport and name",
+        "Choose a player and route mode",
+        "Refine your illustration",
+        "Export the diagram"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.43,
+        5.075,
+        5.905,
+        7.235,
+        6.86
+      ],
+      "caption_count": 5,
+      "mean_db": -16,
+      "peak_db": -1,
+      "title": "Play Design Board",
+      "teaser": "Open Coach Lab to build your original basketball or football diagram.",
+      "video": "tutorials/coach-play-board.mp4",
+      "caption": "tutorials/coach-play-board.vtt",
+      "poster_file": "tutorials/coach-play-board.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "5dcd83b2c2a8a2b575206e3caa732d2af38d2e68",
+        "vtt": "b2a6fe45252e16c07d616f514d9e4f0c846cbc12",
+        "jpg": "82347c229a28336f382d1bd40cc8f12fcb2aa226"
+      }
+    },
+    "coach-shot-map": {
+      "seconds": 33.485,
+      "bytes": 384724,
+      "caption_end": 32.435,
+      "poster": 99707,
+      "route": "scope-coach-lab.html?view=shots",
+      "steps": [
+        "Chart a practice session",
+        "Choose make or miss",
+        "Record your attempts",
+        "Read your shot session",
+        "Export your own data"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.395,
+        6.435,
+        6,
+        7.06,
+        7.595
+      ],
+      "caption_count": 5,
+      "mean_db": -15.9,
+      "peak_db": -0.5,
+      "title": "Basketball Shot Map",
+      "teaser": "Track a fictional example or your own basketball practice, one shot at a time.",
+      "video": "tutorials/coach-shot-map.mp4",
+      "caption": "tutorials/coach-shot-map.vtt",
+      "poster_file": "tutorials/coach-shot-map.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "01549341fa705476d862c6753871cb6059103a57",
+        "vtt": "7443d203d91bce1a47b078d3107f9e214ffd8af4",
+        "jpg": "87a9151adda8af706df1db43749253e9953fc19d"
+      }
+    },
+    "coach-drive-tracker": {
+      "seconds": 34.11,
+      "bytes": 396646,
+      "caption_end": 33.06,
+      "poster": 96406,
+      "route": "scope-coach-lab.html?view=drive",
+      "steps": [
+        "Track a football drive",
+        "Set the starting yard",
+        "Record the first play",
+        "Continue the drive",
+        "Take the drive log with you"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.53,
+        6.195,
+        6.305,
+        9.035,
+        7.045
+      ],
+      "caption_count": 5,
+      "mean_db": -15.6,
+      "peak_db": -1.3,
+      "title": "Football Drive Tracker",
+      "teaser": "Learn how a drive develops with a simplified, illustrative play tracker.",
+      "video": "tutorials/coach-drive-tracker.mp4",
+      "caption": "tutorials/coach-drive-tracker.vtt",
+      "poster_file": "tutorials/coach-drive-tracker.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "d29619c3a1b1f9ca3a9c5f9a3259adf4e8dafe70",
+        "vtt": "4c617cde39cb304a29e96870882bbdf326d35a83",
+        "jpg": "0b476f3e2acb5755c96d9d5080ce454cba73d789"
+      }
+    },
+    "coach-film-notebook": {
+      "seconds": 34.855,
+      "bytes": 404315,
+      "caption_end": 33.805,
+      "poster": 93733,
+      "route": "scope-coach-lab.html?view=film",
+      "steps": [
+        "Take useful film notes",
+        "Describe the moment",
+        "Add the entry",
+        "Find the right detail",
+        "Export your analysis"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.64,
+        7.21,
+        6.915,
+        7.575,
+        7.515
+      ],
+      "caption_count": 5,
+      "mean_db": -15,
+      "peak_db": -2.2,
+      "title": "Film Study Notebook",
+      "teaser": "Create a private, timestamped notebook while watching your own game or a legal clip.",
+      "video": "tutorials/coach-film-notebook.mp4",
+      "caption": "tutorials/coach-film-notebook.vtt",
+      "poster_file": "tutorials/coach-film-notebook.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "b5e432bd8f3dd28f6ba95dd93f3aebcfce42b03a",
+        "vtt": "86ee1aee46b01fa2b884464d7e090f182ee69583",
+        "jpg": "1fcf088840f098c9ce5e6ac605c6516075b9a9ee"
+      }
+    },
+    "scope-weekly-spotlight": {
+      "seconds": 33.09,
+      "bytes": 536351,
+      "caption_end": 32.04,
+      "poster": 87397,
+      "route": "scope-weekly-spotlight.html",
+      "steps": [
+        "Explore the latest highlights",
+        "Filter What’s New",
+        "Move between releases",
+        "Find an editorial spotlight",
+        "Pick a fan challenge"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.69,
+        5.34,
+        6.16,
+        7.02,
+        7.88
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -0.9,
+      "title": "What’s New & Weekly Spotlight",
+      "teaser": "Find dated Full Scope releases, featured stories, and ways to join fan challenges.",
+      "video": "tutorials/scope-weekly-spotlight.mp4",
+      "caption": "tutorials/scope-weekly-spotlight.vtt",
+      "poster_file": "tutorials/scope-weekly-spotlight.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "910ae38f1c01d11c62cc1ecee099af807d3fc829",
+        "vtt": "e69bf79b59d6b6854db62b3ad5a01c9439d3dc94",
+        "jpg": "8575442f3ae1da561cd031589fc62009eb2efb21"
+      }
+    },
+    "feedback-bug-reports": {
+      "seconds": 42.435,
+      "bytes": 570488,
+      "caption_end": 41.385,
+      "poster": 99803,
+      "route": "playbook.html?view=Feedback%20%26%20Bug%20Reports",
+      "steps": [
+        "Report a problem responsibly",
+        "Describe the issue",
+        "Review before sending",
+        "Choose explicit consent",
+        "Check private history"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.265,
+        9.91,
+        7.35,
+        8.275,
+        8.635
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -1,
+      "title": "Feedback & Bug Reports",
+      "teaser": "The private feedback center helps you prepare a reproducible issue or feature suggestion. This is a local demonstration.",
+      "video": "tutorials/feedback-bug-reports.mp4",
+      "caption": "tutorials/feedback-bug-reports.vtt",
+      "poster_file": "tutorials/feedback-bug-reports.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "mock_only": true,
+      "blobs": {
+        "mp4": "72440a3d1400bf54280aa10b76de0f425e6fc3ac",
+        "vtt": "897e88e64d4c60d4037a19be0385b6a97b4dc170",
+        "jpg": "955ce011ace51d76daafef1df6e7e870bfccd29b"
+      }
+    },
+    "gm-report-card": {
+      "seconds": 36.075,
+      "bytes": 440069,
+      "caption_end": 35.025,
+      "poster": 71222,
+      "route": "playbook.html?view=GM%20Report%20Card",
+      "steps": [
+        "Review your GM career",
+        "Start your franchise",
+        "Review the model snapshot",
+        "Simulate a season",
+        "Open your report card again"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.015,
+        6.475,
+        8.025,
+        7.485,
+        8.075
+      ],
+      "caption_count": 5,
+      "mean_db": -15.3,
+      "peak_db": -1.4,
+      "title": "GM Report Card",
+      "teaser": "The report card displays results of your own local Playbook franchise model.",
+      "video": "tutorials/gm-report-card.mp4",
+      "caption": "tutorials/gm-report-card.vtt",
+      "poster_file": "tutorials/gm-report-card.jpg",
+      "source_view_commit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "blobs": {
+        "mp4": "748a3ec6ac9694dccdf89b327a86a14ab91761d3",
+        "vtt": "ab3cd7b73ec9cb0199a951f938ad323511b7e118",
+        "jpg": "e085e48a7ee14febba7adbae83c10468fd6518a1"
+      }
+    }
+  }
+}

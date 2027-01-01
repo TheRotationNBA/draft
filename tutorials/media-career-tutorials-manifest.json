@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "038f6554ea3858e87f1370c5e75441c33648261f",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "career-portfolio",
+      "durationSeconds": 30.12,
+      "video": "tutorials/career-portfolio.mp4",
+      "captions": "tutorials/career-portfolio.vtt",
+      "poster": "tutorials/career-portfolio.jpg",
+      "sourceRoute": "media-career-kit.html?tool=portfolio",
+      "bytes": 510148,
+      "cues": 8,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "steps": [
+        "Add a project title, format, and the actual contribution you made. A valid optional work reference stays private and is never fetched.",
+        "Add another project and filter by its format. Edit an entry if your contribution or sample reference needs to be corrected.",
+        "Review your self reported work index. Save it on this browser or download the text to include in your own private application materials."
+      ],
+      "teaser": "Build a private portfolio that shows your own work and the skills behind it."
+    },
+    {
+      "id": "career-interview",
+      "durationSeconds": 33.38,
+      "video": "tutorials/career-interview.mp4",
+      "captions": "tutorials/career-interview.vtt",
+      "poster": "tutorials/career-interview.jpg",
+      "sourceRoute": "media-career-kit.html?tool=interview",
+      "bytes": 614933,
+      "cues": 9,
+      "meanDb": -14.6,
+      "peakDb": -1.5,
+      "steps": [
+        "Select an original interviewer role and practice duration. Read the question and helpful prompt before starting. There is no microphone or recording.",
+        "Start the countdown and practice an answer out loud, on your own. Pause if you need to think, or finish when your response is complete.",
+        "Enter private response notes and check the reflection prompts. Your self assessment is not a hiring score. Save, print, or export the practice notes."
+      ],
+      "teaser": "Practice an original interview prompt and reflect on your own response."
+    },
+    {
+      "id": "career-pitch",
+      "durationSeconds": 36.88,
+      "video": "tutorials/career-pitch.mp4",
+      "captions": "tutorials/career-pitch.vtt",
+      "poster": "tutorials/career-pitch.jpg",
+      "sourceRoute": "media-career-kit.html?tool=pitch",
+      "bytes": 584279,
+      "cues": 10,
+      "meanDb": -14.8,
+      "peakDb": -1.3,
+      "steps": [
+        "Start with a clear subject, original editorial angle, intended audience, and a reason the idea matters now. This is a draft for a hypothetical editor.",
+        "Include a research and verification plan, publication format, proposed scope, delivery timing, and relevant work samples. Avoid unsupported claims.",
+        "Review your proposed editorial draft. Copy, print, or download it privately. No editor is contacted, and no email or other submission is sent."
+      ],
+      "teaser": "Give your editorial idea a clear audience, angle, and research plan before you pitch it."
+    },
+    {
+      "id": "career-calendar",
+      "durationSeconds": 33.67,
+      "video": "tutorials/career-calendar.mp4",
+      "captions": "tutorials/career-calendar.vtt",
+      "poster": "tutorials/career-calendar.jpg",
+      "sourceRoute": "media-career-kit.html?tool=calendar",
+      "bytes": 542882,
+      "cues": 8,
+      "meanDb": -14.6,
+      "peakDb": -1.6,
+      "steps": [
+        "Add a project title, format, release deadline, current workflow status, and next action. This calendar is a private production plan.",
+        "Add more projects and filter upcoming or past deadlines. Edit the workflow status and next action when a project progresses.",
+        "Switch back to all deadlines to view the chronological plan. Export or print it for personal planning. The tool does not publish content or send reminders."
+      ],
+      "teaser": "Use a private release calendar to prioritize upcoming work and track progress."
+    },
+    {
+      "id": "career-media-kit",
+      "durationSeconds": 35.88,
+      "video": "tutorials/career-media-kit.mp4",
+      "captions": "tutorials/career-media-kit.vtt",
+      "poster": "tutorials/career-media-kit.jpg",
+      "sourceRoute": "media-career-kit.html?tool=media-kit",
+      "bytes": 612170,
+      "cues": 8,
+      "meanDb": -14.1,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter your actual creator name, focus, bio, skills, and role credits. This demonstration uses fictional sample entries.",
+        "Audience details are excluded unless you provide a metric, observed value, source, and valid measurement date. Never invent numbers or infer audience size.",
+        "A complete dated manual report is marked self reported, not independently verified. Review every claim before copying, printing, or downloading your introduction."
+      ],
+      "teaser": "Create a concise introduction using your real experience and truthful manual information."
+    }
+  ]
+}

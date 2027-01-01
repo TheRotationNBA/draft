@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.250
+Movie Rankings lets you search real film titles, organize a private watchlist, and choose personal ratings. This tutorial uses a mock service.
+
+00:00:09.250 --> 00:00:15.875
+Search for a title and add it to your watchlist. This local action keeps a film ready for later review.
+
+00:00:15.875 --> 00:00:23.708
+Select one to five stars. Here four stars are saved to an isolated test service, not a real public rating or community average.
+
+00:00:23.708 --> 00:00:31.126
+Switch the filter to your watchlist or personal ratings to review the titles you selected. No real rating was submitted here.

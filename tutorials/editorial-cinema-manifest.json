@@ -1,0 +1,254 @@
+{
+  "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+  "tutorials": [
+    {
+      "id": "movie-bracket-battles",
+      "title": "Movie Bracket Battles",
+      "group": "Cinema",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Movie%20Bracket%20Battles",
+      "help": "Run an eight-film local favorite bracket and crown your own champion.",
+      "teaser": "Run an eight-film local favorite bracket and crown your own champion.",
+      "steps": [
+        "Open Movie Bracket Battles and select your personal tournament. This is a free favorite film exercise, not a wager or prize competition.",
+        "Select a genre or all films from the existing film collection. Start a local eight film bracket with three rounds.",
+        "Choose the film you prefer in each matchup. Your choices advance through the rounds in this personal practice bracket.",
+        "After the final matchup, the tool displays your chosen champion and the tournament results. No community vote was cast in this tutorial."
+      ],
+      "durationSeconds": 30.46,
+      "video": "tutorials/movie-bracket-battles.mp4",
+      "captions": "tutorials/movie-bracket-battles.vtt",
+      "poster": "tutorials/movie-bracket-battles.jpg",
+      "bytes": 304166,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.49,
+        3.03,
+        3.07,
+        3.28
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 6,
+      "mockServiceCallCount": 1,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "movie-rankings",
+      "title": "Movie Rankings",
+      "group": "Cinema",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Movie%20Rankings",
+      "help": "Search real films, manage your local watchlist, and understand personal rating controls.",
+      "teaser": "Search real films, manage your local watchlist, and understand personal rating controls.",
+      "steps": [
+        "Movie Rankings lets you search real film titles, organize a private watchlist, and choose personal ratings. This tutorial uses a mock service.",
+        "Search for a title and add it to your watchlist. This local action keeps a film ready for later review.",
+        "Select one to five stars. Here four stars are saved to an isolated test service, not a real public rating or community average.",
+        "Switch the filter to your watchlist or personal ratings to review the titles you selected. No real rating was submitted here."
+      ],
+      "durationSeconds": 31.13,
+      "video": "tutorials/movie-rankings.mp4",
+      "captions": "tutorials/movie-rankings.vtt",
+      "poster": "tutorials/movie-rankings.jpg",
+      "bytes": 308318,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        3.19,
+        3.05,
+        3.07,
+        3.23
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 6,
+      "mockServiceCallCount": 3,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "oscar-predictor",
+      "title": "Oscar Predictor",
+      "group": "Cinema",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Oscar%20Predictor",
+      "help": "Save your own preliminary awards opinions privately, separate from actual published ballots.",
+      "teaser": "Save your own preliminary awards opinions privately, separate from actual published ballots.",
+      "steps": [
+        "Oscar Predictor is a free personal opinion activity. Official ballots depend on published nominees and staff resolution; this tutorial uses no live ballot.",
+        "Write preliminary choices in the private draft area. These example names are fictional and are not official nominees or odds.",
+        "Save private draft stores this text on your own device. It is separate from published ballots, and nothing is posted publicly.",
+        "Reopen the predictor to see your saved preliminary opinions. You can revise the text whenever you want, without betting or prizes."
+      ],
+      "durationSeconds": 34.21,
+      "video": "tutorials/oscar-predictor.mp4",
+      "captions": "tutorials/oscar-predictor.vtt",
+      "poster": "tutorials/oscar-predictor.jpg",
+      "bytes": 319724,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        3.04,
+        2.95,
+        2.93,
+        3.01
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 12,
+      "mockServiceCallCount": 2,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "script-flip",
+      "title": "Script Flip",
+      "group": "Cinema",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "football.html?movies=1&quotes=Movies#home",
+      "help": "Choose original scene clues, reveal hints, answer and review local practice results.",
+      "teaser": "Choose original scene clues, reveal hints, answer and review local practice results.",
+      "steps": [
+        "In Script Flip, select the Original scene clues collection. This tutorial uses original context descriptions only, with no movie dialogue or footage.",
+        "Read the scene description and choose a hint if you need help. Hints reduce the available practice points by twenty five.",
+        "Choose a film title. The game reveals the answer, your earned points, and a reference link when one is available.",
+        "Finish the five original clues to review your practice score and local device stats. No competitive entry or real public submission is made."
+      ],
+      "durationSeconds": 32.88,
+      "video": "tutorials/script-flip.mp4",
+      "captions": "tutorials/script-flip.vtt",
+      "poster": "tutorials/script-flip.jpg",
+      "bytes": 293723,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.08,
+        3.18,
+        3.03,
+        2.99
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 32,
+      "mockServiceCallCount": 0,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "universe-film-room",
+      "title": "End Credit Takes Film Room",
+      "group": "Cinema",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "scope-universe.html?view=cinema",
+      "help": "Create an original fictional film, allocate 100 modeled credits, and review its simulated result.",
+      "teaser": "Create an original fictional film, allocate 100 modeled credits, and review its simulated result.",
+      "steps": [
+        "The Film Room includes a fictional film studio. Create your own original project using a fixed entertainment model, not a real movie budget.",
+        "Give your fictional project an original title and choose a genre. The model uses one hundred simulated credits.",
+        "Adjust production, cast, marketing, and development until the total returns to one hundred. These are fictional credits, not money.",
+        "Release the fictional film and review its simulated quality, appeal, revenue and profit. The result stays local and is not a real box office forecast."
+      ],
+      "durationSeconds": 34.96,
+      "video": "tutorials/universe-film-room.mp4",
+      "captions": "tutorials/universe-film-room.vtt",
+      "poster": "tutorials/universe-film-room.jpg",
+      "bytes": 319490,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        2.97,
+        3.04,
+        2.96,
+        3.1
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 8,
+      "mockServiceCallCount": 0,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "interactive-magazine",
+      "title": "Interactive Magazine",
+      "group": "Editorial",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Interactive%20Magazine",
+      "help": "Find original issues, linked activity cards, and copy a playable deep link.",
+      "teaser": "Find original issues, linked activity cards, and copy a playable deep link.",
+      "steps": [
+        "The interactive magazine connects Rotation editions and articles with related reader activities. This tutorial uses a clearly labeled local example card.",
+        "Use the Rotation editions link for actual published issues, or the Full Scope archive to find original articles and commentary.",
+        "A staff published card can link an article or related challenge. This synthetic tutorial card is not a real editorial publication or ballot.",
+        "Copy the playable page link to use in your own reading list or message. Nothing is published or sent automatically."
+      ],
+      "durationSeconds": 33.0,
+      "video": "tutorials/interactive-magazine.mp4",
+      "captions": "tutorials/interactive-magazine.vtt",
+      "poster": "tutorials/interactive-magazine.jpg",
+      "bytes": 331039,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        3.43,
+        3.42,
+        3.36,
+        3.14
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 6,
+      "mockServiceCallCount": 1,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "ask-nick",
+      "title": "Ask Nick",
+      "group": "Editorial",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Ask%20Nick",
+      "help": "Draft a private editorial question and review optional publication consent; mock only.",
+      "teaser": "Draft a private editorial question and review optional publication consent; mock only.",
+      "steps": [
+        "Ask Nick is an editorial question form. Use it to suggest a sports or film topic, without including personal data or recovery codes.",
+        "Write a clear title and useful details. This sample question is fictional and is not being sent to Nick or staff.",
+        "The publication consideration checkbox is off by default. Leave it off unless you explicitly want staff to consider sharing the question.",
+        "This confirmation comes from an intercepted local test response. In real use staff review is separate; no question was actually sent during this tutorial."
+      ],
+      "durationSeconds": 33.96,
+      "video": "tutorials/ask-nick.mp4",
+      "captions": "tutorials/ask-nick.vtt",
+      "poster": "tutorials/ask-nick.jpg",
+      "bytes": 303165,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        2.78,
+        2.86,
+        2.95,
+        2.61
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 6,
+      "mockServiceCallCount": 2,
+      "externalRequestsSent": 0
+    },
+    {
+      "id": "receipt-check",
+      "title": "Receipt Check",
+      "group": "Editorial",
+      "sourceCommit": "03534eb088248b7f25d38b1fe7253552973efd14",
+      "sourceRoute": "playbook.html?view=Receipt%20Check",
+      "help": "Understand resolved prediction records and their source links with an explicitly synthetic example.",
+      "teaser": "Understand resolved prediction records and their source links with an explicitly synthetic example.",
+      "steps": [
+        "Receipt Check revisits published predictions after staff records an outcome. The visible record in this walkthrough is a synthetic local test fixture.",
+        "A resolved prediction card marks the outcome next to the choices. The example does not represent Nick\u2019s opinion or real participant totals.",
+        "The sample feedback shows how a matching choice is recognized. These are fictional practice values, not a real score, wager, or prize.",
+        "When actual staff resolved content exists, open its cited outcome source. This local example links only to a synthetic fixture, with no real prediction claimed."
+      ],
+      "durationSeconds": 36.67,
+      "video": "tutorials/receipt-check.mp4",
+      "captions": "tutorials/receipt-check.vtt",
+      "poster": "tutorials/receipt-check.jpg",
+      "bytes": 366117,
+      "meanAudioDb": -16.7,
+      "representativeFrameMeanDifferences": [
+        3.23,
+        3.01,
+        2.97,
+        2.93
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage.",
+      "blockedNetworkAttemptCount": 6,
+      "mockServiceCallCount": 1,
+      "externalRequestsSent": 0
+    }
+  ],
+  "validation": "Exact candidate browser UI; all remote requests intercepted or blocked; original Flite slt speech only; H264 AAC decoded at 720p, four VTT cues and four representative decoded frames compared per tutorial; no real email, account, vote, rating or submission. Script Flip captures only original scene clues and practice results."
+}
