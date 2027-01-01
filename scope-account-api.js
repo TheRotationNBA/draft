@@ -16,13 +16,14 @@ async function authorized(){
  try{const u=await request('/auth/v1/user',{token:s.token});if(!uuid(u?.id)||u.is_anonymous===true||!u.email_confirmed_at)throw Error('Unapproved');
  const a=await request('/rest/v1/scope_account_access?select=user_id,enabled&user_id=eq.'+encodeURIComponent(u.id),{token:s.token});
  if(!Array.isArray(a)||a.length!==1||a[0].user_id!==u.id||a[0].enabled!==true)throw Error('Unapproved');
- if(ticket!==sequence||current!==s)return null;return {token:s.token,userId:u.id}
+ if(ticket!==sequence||current!==s)return null;return {token:s.token,userId:u.id,displayName:typeof u.user_metadata?.display_name==='string'?C.normal({profile:u.user_metadata.display_name}).profile:''}
  }catch(e){if(ticket===sequence&&current===s&&(!e.status||[401,403].includes(e.status)))cache(null);return null}
 }
-async function getSession(){const s=await authorized();return s?{authenticated:true,userId:s.userId}:null}
-async function signIn(email,password){if(!enabled)throw Error('Activation pending.');if(typeof email!=='string'||email.length>320||!email.includes('@')||typeof password!=='string'||!password||password.length>512)throw Error('Enter your approved email and password.');
+async function getSession(){const s=await authorized();return s?{authenticated:true,userId:s.userId,...(s.displayName?{displayName:s.displayName}:{})}:null}
+async function signIn(email,password,captchaToken){if(!enabled)throw Error('Activation pending.');if(typeof email!=='string'||email.length>320||!email.includes('@')||typeof password!=='string'||!password||password.length>512)throw Error('Enter your approved email and password.');
  if(retrieve())throw Error('Sign out of this tab before changing accounts.');
- const ticket=++sequence;const x=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email:email.trim(),password}});if(ticket!==sequence)throw Error('Sign-in canceled.');
+ const requireCaptcha=typeof config.turnstileSiteKey==='string'&&/^[A-Za-z0-9_-]{15,100}$/.test(config.turnstileSiteKey);if(requireCaptcha&&(typeof captchaToken!=='string'||captchaToken.length<10||captchaToken.length>4096))throw Error('Complete the security check first.');
+ const ticket=++sequence;const x=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email:email.trim(),password,...(requireCaptcha?{gotrue_meta_security:{captcha_token:captchaToken}}:{})}});if(ticket!==sequence)throw Error('Sign-in canceled.');
  if(typeof x?.access_token!=='string'||x.access_token.length>12000||!Number.isFinite(x.expires_in)||x.expires_in<=0)throw Error('Authentication not confirmed.');
  const token=x.access_token,expiry=Date.now()+Math.min(x.expires_in*1000,3600000);
  cache({token,expiry});const s=await getSession();if(!s){try{await request('/auth/v1/logout?scope=local',{method:'POST',token})}catch{}throw Error('Account not approved or sign-in unavailable.');}return s

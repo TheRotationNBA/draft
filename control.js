@@ -50,6 +50,7 @@ function downloadAggregate(csv,filename){
 }
 let invite=new URLSearchParams(location.hash.slice(1)).get('invite'),session,model,admin,dirty=false,locked=false,view='Library',refreshing,resetTimer
 if(window!==window.top){document.body.replaceChildren();return}
+const staffCaptcha=window.ScopeCaptcha?.mount($('staff-login-captcha'),'staff_login');let staffReauth=null;
 if(invite){
  history.replaceState(null,'',location.pathname)
  $('welcome').textContent='Set your password'
@@ -84,21 +85,21 @@ async function load(){
 }
 $('gate').onsubmit=e=>{
  e.preventDefault();run(async()=>{
- const data={email:$('email').value.toLowerCase().trim(),password:$('pw').value}
- if(invite){
+ const data={email:$('email').value.toLowerCase().trim(),password:$('pw').value};const token=staffCaptcha?.consume();
+ try{if(invite){
   if(data.password!==$('confirmPw').value)throw Error('The passwords do not match.')
   await call('activate',{...data,invite});invite=null
   $('intro').textContent='Password saved. Sign in with the new password.';$('again').hidden=true;$('login').textContent='Sign in';$('welcome').textContent='The Full Scope Media Studio'
  }
- session=await send('/auth/v1/token?grant_type=password',data)
- await load();$('gate').reset();$('gate').hidden=true;$('out').hidden=false;$('desk').hidden=false;library()
+ session=await send('/auth/v1/token?grant_type=password',{...data,...(token?{gotrue_meta_security:{captcha_token:token}}:{})})
+ try{await load()}catch(e){const denied=session;session=null;try{await send('/auth/v1/logout?scope=local',{},denied?.access_token)}catch{}throw e};$('gate').reset();$('gate').hidden=true;$('out').hidden=false;$('desk').hidden=false;staffCaptcha?.remove();library()}finally{staffCaptcha?.reset()}
  })
 }
 const leave=()=>!dirty||confirm('Leave without saving these edits?')
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
 $('out').onclick=async()=>{if(!leave())return;dirty=false;const old=session;session=null;document.body.replaceChildren();try{await send('/auth/v1/logout?scope=local',{},old?.access_token)}finally{location.replace(location.pathname)}}
 function nav(name){
- view=name;dirty=false;message();root.oninput=null
+ staffReauth?.remove();staffReauth=null;view=name;dirty=false;message();root.oninput=null
  $('nav').innerHTML=tabs.slice(0,admin?5:2).map((v,i)=>btn('tab'+i,v,v===name?'on':'')).join('')+link('./football.html#home','View site')
  tabs.forEach((v,i)=>{if($('tab'+i))$('tab'+i).onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(i===0)library();else if(i===1)edit();else if(i===4)access();else if(i===2){leagueSearch='';dashboard(await call('stats'),i)}else dashboard(await call('stats'),i)})}})
  if(admin&&window.ScopePlaybookAdmin){const b=document.createElement('button');b.type='button';b.textContent='Playbook desk';b.className=name==='Playbook desk'?'on':'';b.onclick=()=>{if(locked||!leave())return;run(async()=>{await load();if(!admin)throw Error('Administrator required.');nav('Playbook desk');await window.ScopePlaybookAdmin(root,async(op,payload={})=>{if(!admin||!session)throw Error('Administrator sign-in required.');if(session.expires_at*1000<Date.now()+60000)await call('list');return send('/functions/v1/scope-playbook',{op,payload},session.access_token)},run,message)})};$('nav').append(b)}
@@ -266,11 +267,12 @@ async function competitionAdmin(){
 }
 function access(){
  nav('Access')
- root.innerHTML='<small>Private workspace</small><h1>Two administrators</h1><p>You both have full publishing, analytics and league controls. This workspace is restricted to these two accounts.</p><div class="grid">'+model.team.map(u=>'<article><small>Administrator</small><h3>'+h(u.email)+'</h3><p>'+(!u.enabled?'Disabled':u.member?'Active':Date.parse(u.expires)>Date.now()?'Invited until '+date(u.expires):'Invitation expired')+'</p></article>').join('')+'</div><br><div class="panel"><h2>Change your password</h2><p>This changes only your own staff password.</p>'+field('oldPw','Current password','','password',72)+field('newPw','New password · at least 12 characters','','password',72)+field('newConfirm','Confirm new password','','password',72)+btn('changePw','Update password','primary')+'</div>'
+ root.innerHTML='<small>Private workspace</small><h1>Two administrators</h1><p>You both have full publishing, analytics and league controls. This workspace is restricted to these two accounts.</p><div class="grid">'+model.team.map(u=>'<article><small>Administrator</small><h3>'+h(u.email)+'</h3><p>'+(!u.enabled?'Disabled':u.member?'Active':Date.parse(u.expires)>Date.now()?'Invited until '+date(u.expires):'Invitation expired')+'</p></article>').join('')+'</div><br><div class="panel"><h2>Change your password</h2><p>This changes only your own staff password.</p>'+field('oldPw','Current password','','password',72)+field('newPw','New password · at least 12 characters','','password',72)+field('newConfirm','Confirm new password','','password',72)+ '<div id="staff-reauth-captcha" hidden></div>'+btn('changePw','Update password','primary')+'</div>'
+ staffReauth=window.ScopeCaptcha?.mount($('staff-reauth-captcha'),'staff_reauth');
  $('changePw').onclick=()=>run(async()=>{
   const password=$('newPw').value
   if(password.length<12||new TextEncoder().encode(password).length>72||password!==$('newConfirm').value)throw Error('Use a matching password of 12 characters or more and at most 72 bytes.')
-  const verified=await send('/auth/v1/token?grant_type=password',{email:session.user.email,password:$('oldPw').value})
+  const token=staffReauth?.consume();let verified;try{verified=await send('/auth/v1/token?grant_type=password',{email:session.user.email,password:$('oldPw').value,...(token?{gotrue_meta_security:{captcha_token:token}}:{})})}finally{staffReauth?.reset()}
   const r=await fetch(api+'/auth/v1/user',{method:'PUT',headers:{apikey:key,Authorization:'Bearer '+verified.access_token,'Content-Type':'application/json'},body:JSON.stringify({password})})
   if(!r.ok)throw Error('Could not update password. Try a different password.')
   session=verified;access();message('Password changed.')

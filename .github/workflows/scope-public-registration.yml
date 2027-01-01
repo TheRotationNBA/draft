@@ -1,0 +1,39 @@
+name: Public registration readiness
+on:
+  push:
+    branches:
+      - feature/public-registration-2026-12-31
+      - main
+    paths:
+      - 'scope-public-*'
+      - 'scope-account*'
+      - 'scope-captcha.js'
+      - 'scope-display-name.js'
+      - 'admin.html'
+      - 'control.js'
+      - 'qa/scope-public-signup-*.sql'
+      - 'tests/scope-public-*'
+      - 'tests/scope-account-setup.test.cjs'
+      - 'tools/test-scope-public-auth.py'
+      - '.github/workflows/scope-public-registration.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-registration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/public-auth-qa --no-audit --no-fund --ignore-scripts @electric-sql/pglite@0.6.4 playwright@1.62.0
+      - run: NODE_PATH=/tmp/public-auth-qa/node_modules node tests/scope-public-signup-sql.cjs
+      - run: NODE_PATH=/tmp/public-auth-qa/node_modules node tests/scope-account-pilot-sql.cjs
+      - run: node --test tests/scope-public-auth.test.cjs tests/scope-account-setup.test.cjs tests/scope-account.test.cjs tests/scope-display-name.test.cjs
+      - run: node /tmp/public-auth-qa/node_modules/playwright/cli.js install --with-deps chromium
+      - run: NODE_PATH=/tmp/public-auth-qa/node_modules node tests/scope-account-setup.browser.cjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python tools/test-scope-public-auth.py
+      - run: python tools/test-scope-account.py
+      - run: python tools/test-scope-welcome.py
+      - run: python tools/test-editorial-review.py
