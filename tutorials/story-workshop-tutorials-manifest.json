@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "522806ea9936103f0c9563183b80b8bb0ea93f90",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "story-pitch",
+      "durationSeconds": 27.79,
+      "video": "tutorials/story-pitch.mp4",
+      "captions": "tutorials/story-pitch.vtt",
+      "poster": "tutorials/story-pitch.jpg",
+      "sourceRoute": "story-workshop.html?tool=pitch",
+      "bytes": 452043,
+      "cues": 7,
+      "meanDb": -15.1,
+      "peakDb": -1.5,
+      "steps": [
+        "Start with an original working title, a protagonist, and a goal. Describe the action your character needs to take.",
+        "Add an obstacle, what could be lost, and a distinctive hook. The preview updates as you write.",
+        "Review your generated logline and pitch sheet. Save privately on this device, or copy and download the text to revise later."
+      ],
+      "teaser": "An original logline connects a hero, goal, obstacle and stakes."
+    },
+    {
+      "id": "story-trailer",
+      "durationSeconds": 30.1,
+      "video": "tutorials/story-trailer.mp4",
+      "captions": "tutorials/story-trailer.vtt",
+      "poster": "tutorials/story-trailer.jpg",
+      "sourceRoute": "story-workshop.html?tool=trailer",
+      "bytes": 517309,
+      "cues": 10,
+      "meanDb": -14.1,
+      "peakDb": -1.5,
+      "steps": [
+        "Give the trailer a title. Enter a duration in seconds, an original visual description, and optional sound or on screen text notes.",
+        "Use Move earlier or Move later to reorder tiles. Add or remove shots to plan your sequence. Timing is recalculated automatically.",
+        "Review the total duration and each time range. Copy or download your storyboard as a working document. No media is generated."
+      ],
+      "teaser": "Plan the trailer before you shoot a single frame."
+    },
+    {
+      "id": "story-character",
+      "durationSeconds": 28.33,
+      "video": "tutorials/story-character.mp4",
+      "captions": "tutorials/story-character.vtt",
+      "poster": "tutorials/story-character.jpg",
+      "sourceRoute": "story-workshop.html?tool=character",
+      "bytes": 469081,
+      "cues": 8,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "steps": [
+        "Name your original character and give them a role. Separate their external goal from the internal change they need.",
+        "Describe the starting belief, a strength, and a contradiction. Add an event that will force a meaningful choice.",
+        "Write the decisive action and ending belief. Check how the three act outline contrasts the beginning with the ending, then save or export."
+      ],
+      "teaser": "A strong character arc moves from belief, through pressure, to change."
+    },
+    {
+      "id": "story-scene",
+      "durationSeconds": 29.38,
+      "video": "tutorials/story-scene.mp4",
+      "captions": "tutorials/story-scene.vtt",
+      "poster": "tutorials/story-scene.jpg",
+      "sourceRoute": "story-workshop.html?tool=scene",
+      "bytes": 485400,
+      "cues": 8,
+      "meanDb": -15.0,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose a project format. Enter a beat label, location, action, conflict, and the transition to the next scene.",
+        "Add story beats and reorder them as the structure develops. Each beat keeps its own purpose, conflict, and transition.",
+        "Review your numbered scene or episode plan. Download a text outline for your next writing session, or save the draft privately on this device."
+      ],
+      "teaser": "Give every scene a purpose, a conflict, and a transition."
+    },
+    {
+      "id": "story-review",
+      "durationSeconds": 33.76,
+      "video": "tutorials/story-review.mp4",
+      "captions": "tutorials/story-review.vtt",
+      "poster": "tutorials/story-review.jpg",
+      "sourceRoute": "story-workshop.html?tool=review",
+      "bytes": 514386,
+      "cues": 9,
+      "meanDb": -14.6,
+      "peakDb": -1.5,
+      "steps": [
+        "Use your own original words. Write a spoiler safe take, observations about the performances and craft, and who might enjoy the film.",
+        "Keep private spoiler notes in their separate field. Rate the five categories from one to five. The displayed average is your personal rubric.",
+        "Review the generated draft for accidental spoilers before sharing. Private spoiler notes are always excluded from the copied or downloaded document."
+      ],
+      "teaser": "Use a private rubric to organize an original, spoiler safe film review."
+    }
+  ]
+}
