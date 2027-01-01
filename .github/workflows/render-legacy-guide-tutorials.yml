@@ -1,0 +1,44 @@
+name: Render legacy guide walkthroughs
+on:
+  push:
+    branches: [chatty/legacy-guide-tutorials-20270101]
+    paths:
+      - 'qa/render-legacy-guide-tutorials.py'
+      - '.github/workflows/render-legacy-guide-tutorials.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python qa/render-legacy-guide-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-guide-tutorial-assets
+          path: |
+            tutorials/home-sports-gateways.*
+            tutorials/meet-nick-torrey.*
+            tutorials/subscribe-to-the-full-scope.*
+            tutorials/the-rotation-magazine.*
+            tutorials/latest-articles.*
+            tutorials/end-credit-takes.*
+            tutorials/subscribe-to-end-credit-takes.*
+            tutorials/my-scope-account.*
+            tutorials/public-fan-competition.*
+            tutorials/start-here.*
+            tutorials/video-playbook.*
+            tutorials/legacy-guide-tutorial-manifest.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/{home-sports-gateways,meet-nick-torrey,subscribe-to-the-full-scope,the-rotation-magazine,latest-articles,end-credit-takes,subscribe-to-end-credit-takes,my-scope-account,public-fan-competition,start-here,video-playbook}.{mp4,vtt,jpg} tutorials/legacy-guide-tutorial-manifest.json
+          git commit -m "Add eleven honest guide walkthroughs"
+          git push origin HEAD:refs/heads/chatty/legacy-guide-tutorials-20270101
