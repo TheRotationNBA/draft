@@ -1,0 +1,8 @@
+.gridiron-history .ha-portraits{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;margin:auto}
+.gridiron-history .season-years{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;color:#ffdb95;font-size:1.2rem}
+.gridiron-history .football-archive{display:flex;justify-content:center;flex-wrap:wrap;margin:20px auto 0}
+.football-archive figure{flex:1 1 290px;max-width:480px}
+.football-archive figure div{aspect-ratio:4/3;background:#090e13}
+.gridiron-history .football-archive img.real{object-fit:contain;object-position:center}
+.gridiron-history .ha-credit p{overflow-wrap:anywhere}
+@media(max-width:680px){.gridiron-history .ha-portraits{grid-template-columns:repeat(2,minmax(0,1fr))}}
