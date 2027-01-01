@@ -1,0 +1,15 @@
+.franchise-art{margin:18px 0;padding:clamp(12px,2vw,26px);border-radius:18px;background:#111922;color:#fafafa;border:1px solid #49515a;text-align:center}
+.franchise-art small,.franchise-art a{color:#c6d3df;letter-spacing:.05em}
+.franchise-art h2,.franchise-art h3{color:white;margin:12px auto}
+.ha-portraits,.ha-roof{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.franchise-art figure{margin:0;min-width:0}
+.ha-portraits figure div{position:relative;overflow:hidden;aspect-ratio:1;border-radius:10px}
+.ha-portraits img{position:absolute;max-width:none;height:auto}
+.franchise-art figcaption{font-size:clamp(12px,1.2vw,15px);font-weight:700;padding:6px 0}
+.ha-cups{display:flex;justify-content:center;gap:clamp(6px,2vw,30px);flex-wrap:wrap;color:#ffd889}
+.ha-cups svg{display:block;margin:auto}
+.franchise-art summary{cursor:pointer;padding:16px;font-weight:700}
+.ha-roof{background:repeating-linear-gradient(45deg,transparent 0 15px,#ffffff14 16px 18px) top/100% 18px no-repeat,radial-gradient(ellipse at top,#455261,#080c13 75%);padding:20px 5px 10px;border-top:3px double silver}
+.ha-roof figure{border-top:2px solid silver;background:radial-gradient(ellipse at top,#ffffff20,transparent 70%)}
+.ha-roof b{display:grid;place-items:center;margin:auto;width:76px;height:86px;clip-path:polygon(0 28%,12% 0,32% 0,40% 10%,60% 10%,68% 0,88% 0,100% 28%,92% 34%,92% 100%,8% 100%,8% 34%);background:linear-gradient(100deg,#a1abb4,#fff,#b2bac2);color:#121824;font:bold 32px Georgia;border-bottom:6px double #151922}
+@media(max-width:680px){.ha-portraits,.ha-roof{grid-template-columns:repeat(2,1fr)}.ha-cups svg{width:36px}.ha-cups strong{font-size:13px}}
