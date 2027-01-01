@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   arcade:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +18,6 @@ jobs:
       - name: Install Chromium test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.52.0
-          npx playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null; then echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
       - name: Actual 390px and 1440px arcade routes
         run: node tests/scope-arcade.browser.cjs
