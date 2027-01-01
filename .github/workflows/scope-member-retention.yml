@@ -1,0 +1,40 @@
+name: Member retention integration
+on:
+  push:
+    branches:
+      - feature/member-retention-next-2026-12-31
+      - main
+    paths:
+      - 'scope-onboarding*'
+      - 'scope-account*'
+      - 'scope-public-auth*'
+      - 'scope-fan-*'
+      - 'scope-recap*'
+      - 'scope-notification*'
+      - 'scope-launch*'
+      - 'admin.html'
+      - 'control.js'
+      - 'personal-home.js'
+      - 'football.html'
+      - 'sports-center.*'
+      - 'rotation-worker.js'
+      - 'tests/scope-onboarding*'
+      - '.github/workflows/scope-member-retention.yml'
+permissions:
+  contents: read
+jobs:
+  account-retention:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/retention-qa --no-audit --no-fund --ignore-scripts @electric-sql/pglite@0.6.4 playwright@1.62.0
+      - run: node --test tests/scope-onboarding.test.cjs tests/offline-worker.test.cjs
+      - run: node /tmp/retention-qa/node_modules/playwright/cli.js install --with-deps chromium
+      - run: NODE_PATH=/tmp/retention-qa/node_modules node tests/scope-onboarding.browser.cjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python tools/test-scope-public-auth.py
+      - run: python tools/test-scope-account.py
+      - run: python tools/test-scope-welcome.py
