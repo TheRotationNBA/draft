@@ -26,7 +26,7 @@ function mount(host,{bridge,read,today}){
   monthlyBody.append(node('h3',sport+' · '+month),p(data.closed===true?'Closed Eastern calendar month.':'In progress — no champion declared yet.'));
   if(data.closed===true){const n=Number(data.championsTotal);monthlyBody.append(p(n>0?(n===1?'Monthly champion: ':'Monthly co-champions: ')+data.items.filter(x=>x.champion===true).map(x=>publicCode(x.code)).join(', ')+(n>data.items.filter(x=>x.champion===true).length?' · More tied champions than the display limit.':''):'No qualified champion this month.'))}
   if(!data.items.length){monthlyBody.append(p('No server-verified entries yet.'));return}
-  monthlyBody.append(table(['Rank','GM','Points','Days','Status'],data.items.map(x=>[x.rank==null?'—':x.rank,publicCode(x.code),x.points,x.days,x.champion===true?'Champion':x.rank==null?'Qualifying · '+x.days+'/5':data.closed?'Qualified':'Provisional'])),p('Up to 100 entries shown; only server-verified Daily GM scores count. Existing browser GM standings remain separate.'));
+  monthlyBody.append(table(['Rank','GM','Points','Days','Status'],data.items.map(x=>[x.rank==null?'—':x.rank,publicCode(x.code),x.points,x.days,data.closed===true&&x.champion===true?'Champion':x.rank==null?'Qualifying · '+x.days+'/5':data.closed?'Qualified':'Provisional'])),p('Up to 100 entries shown; only server-verified Daily GM scores count. Existing browser GM standings remain separate.'));
  }
  function inviteControls(){
   if(!invite)return null;const href=linkFor(invite.invite_code,invite.sport);if(!href)return null;
@@ -41,7 +41,8 @@ function mount(host,{bridge,read,today}){
  }
  function previewCard(){
   if(!preview?.available)return null;const box=card('Invitation to review',p(preview.sport+' · '+preview.start+' through '+preview.end+' Eastern'),p('Accepting lets the other participant see only your pseudonymous code and verified scores on common challenge dates. The link cannot accept for you.'));
-  const accept=button('Accept 7-day challenge',()=>perform('friend_accept',{code:privateCode,revision:preview.revision},r=>{if(r.accepted===true){privateCode='';preview=null;status('Challenge accepted. Both participants are enrolled.')}else{preview=null;status(r.limited?'Too many attempts or active challenges. Try later.':'Invitation changed, expired or already accepted. Check it again.')}},accept));
+  const reviewedCode=preview.code,reviewedRevision=preview.revision;
+  const accept=button('Accept 7-day challenge',()=>{if(!preview||privateCode!==reviewedCode||preview.code!==reviewedCode){status('Invitation changed. Review the current code before accepting.');return}perform('friend_accept',{code:reviewedCode,revision:reviewedRevision},r=>{if(r.accepted===true){privateCode='';preview=null;status('Challenge accepted. Both participants are enrolled.')}else{preview=null;status(r.limited?'Too many attempts or active challenges. Try later.':'Invitation changed, expired or already accepted. Check it again.')}},accept)});
   box.append(accept,button('Ignore invitation',()=>{privateCode='';preview=null;status('Invitation ignored. Nothing was accepted.');renderFriends(lastList)}));return box
  }
  function renderFriends(data){
@@ -49,7 +50,7 @@ function mount(host,{bridge,read,today}){
   if(!account){friendBody.append(p('Sign in with an enabled confirmed account to create or accept a private challenge.'),anchor('Open account','./scope-account.html'));if(privateCode)friendBody.append(p('A private invitation was detected. Reopen the invitation after signing in.'));return}
   const create=button('Create '+sport+' friend challenge',()=>perform('friend_create',{sport},r=>{if(r.created===true&&linkFor(r.invite_code,r.sport)){invite=r;status('Invitation created. Share privately; it does not enroll anyone.')}else status('Invitation limit reached. Withdraw an unused challenge or try later.')},create));
   const input=node('input');input.type='text';input.maxLength=36;input.value=privateCode;input.autocomplete='off';input.spellcheck=false;
-  const check=button('Review invitation',()=>{if(!uuid(privateCode)){status('Enter the private invitation code from your friend.');return}perform('friend_preview',{code:privateCode},r=>{preview=r.available===true?r:null;status(preview?'Review the invitation before accepting.':r.limited?'Too many attempts. Try again later.':'Invitation unavailable, expired or already used.')},check)});
+  const check=button('Review invitation',()=>{if(!uuid(privateCode)){status('Enter the private invitation code from your friend.');return}const reviewedCode=privateCode;perform('friend_preview',{code:reviewedCode},r=>{if(privateCode!==reviewedCode){preview=null;status('Invitation changed. Review the current code before accepting.');return}preview=r.available===true?{...r,code:reviewedCode}:null;status(preview?'Review the invitation before accepting.':r.limited?'Too many attempts. Try again later.':'Invitation unavailable, expired or already used.')},check)});
   const shownPreview=previewCard();input.oninput=()=>{privateCode=input.value.trim().toLowerCase();preview=null;if(shownPreview)shownPreview.hidden=true};
   friendBody.append(create,label('Private invitation code',input),check,inviteControls(),shownPreview);
   const list=card('My private challenges');friendBody.append(list);
