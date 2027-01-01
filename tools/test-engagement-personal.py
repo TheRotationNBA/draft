@@ -32,12 +32,14 @@ try:
    assert personal.get_by_text('Active view: Dallas Cowboys',exact=True).count()==1
    personal.get_by_text('Customize dashboard',exact=True).click()
    personal.locator('[data-ph-control="priority"]').select_option('games')
+   assert personal.locator('details').evaluate('(el)=>el.open')
    assert 'Upcoming games' in personal.locator('.ph-grid .ph-card').first.inner_text()
    personal.locator('[data-ph-control="visible-news"]').uncheck()
    assert personal.get_by_role('heading',name='Relevant reported news').count()==0
    personal.locator('[data-ph-control="compact"]').check()
    assert personal.evaluate("(el)=>el.classList.contains('ph-compact')")
    personal.locator('[data-ph-control="days"]').select_option('3')
+   assert personal.locator('details').evaluate('(el)=>el.open')
    page.reload(wait_until='domcontentloaded')
    personal.locator('[data-ph-control="filter-ALL"]').wait_for(timeout=20000)
    assert personal.evaluate("(el)=>el.classList.contains('ph-compact')")

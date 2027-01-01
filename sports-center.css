@@ -21,3 +21,16 @@
 @media(max-width:600px){.sc-exp-magazines{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-exp-controls .sc-button{white-space:normal}.sc-exp-label{flex-basis:100%}.sc-compare-values b{font-size:.82rem}.sc-exp-card{padding:11px}}
 
 .sc-exp-mini-logo{width:58px;height:58px;object-fit:contain;float:right;margin:0 0 8px 8px}
+
+/* Apply the existing final mobile nav geometry before deferred HQ hydration.
+   The small empty-tab reservation disappears when the real links mount. */
+@media(max-width:760px){
+ .sc-header{gap:10px 14px;align-items:center}
+ .sc-header nav{display:flex;align-items:center;gap:clamp(6px,.7vw,11px);min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;scrollbar-color:#608387 transparent;overscroll-behavior-x:contain;padding:3px 2px 6px}
+ .sc-header nav>:is(a,button){flex:0 0 auto;white-space:nowrap;min-height:40px;align-content:center}
+ .sc-tabs,.sc-sports{gap:7px;max-width:100%;min-width:0}
+ .sc-tabs :is(a,button),.sc-sports :is(a,button){border-radius:8px;min-height:38px;line-height:1.25}
+ .sc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#608387 transparent;overscroll-behavior-x:contain;padding-bottom:6px}
+ .sc-tabs>:is(a,button){flex:0 0 auto;white-space:nowrap;min-height:40px;align-content:center}
+ .sc-nav:has(#sc-tabs:empty){min-height:110px}
+}

@@ -1,0 +1,39 @@
+name: Mobile launch-readiness lab
+on:
+  push:
+    branches: [main, feature/fan-engagement-next-2026-12-31]
+    paths:
+      - tools/mobile-launch-budget.py
+      - docs/mobile-launch-readiness.md
+      - .github/workflows/qa-mobile-launch-readiness.yml
+      - sports.css
+      - sports-center.css
+      - football.html
+      - index.html
+      - sports-center.html
+      - assets/sports-art/**
+      - tools/test-sports-art-bytes.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Browser tooling
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Original artwork integrity
+        run: python tools/test-sports-art-bytes.py
+      - name: Public shell mobile measurement
+        run: python tools/mobile-launch-budget.py --output mobile-launch-baseline.json
+      - name: Preserve synthetic measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-launch-baseline
+          path: mobile-launch-baseline.json
+          if-no-files-found: warn

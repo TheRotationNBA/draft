@@ -25,8 +25,8 @@ function graphic(p){
  canvas.toBlob(blob=>{if(!blob){status('Graphic export failed.');return}const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='full-scope-'+p.slug+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);status('Graphic downloaded. Pair it with the exact article link using Share link.')},'image/png');
 }
 function card(p,extra){const n=E('article','','article');
- n.append(E('small',p.league+' · '+p.date),E('h3',p.title));if(extra)n.append(E('strong',extra,'rank'));
- const row=E('div','','row');row.append(A('Read article ↗',C.articleURL(p.slug),'button primary'),B('Share link',()=>share(p)),B('Download graphic',()=>graphic(p)));n.append(row);return n;
+ const title=E('h3');title.append(A(p.title,C.articleURL(p.slug),'articleTitle'));n.append(E('small',p.league+' · '+p.date),title);if(extra)n.append(E('strong',extra,'rank'));
+ const row=E('div','','row');row.append(A('Read article ↗',C.articleURL(p.slug),'button primary'),B('Share link',()=>share(p)),B('Download graphic',()=>graphic(p)),A('Share preview page ↗','./article-previews/'+p.slug+'.html'));n.append(row);return n;
 }
 function paint(){
  const query=$('search').value.trim().toLowerCase(),league=$('league').value;

@@ -21,6 +21,9 @@ jobs:
       - run: npm install --prefix /tmp/scope-engagement-qa --ignore-scripts --no-audit --no-fund playwright@1.62.0
       - run: node --test tests/scope-share-card.test.cjs
       - run: NODE_PATH=/tmp/scope-engagement-qa/node_modules node tests/scope-share-card.browser.cjs
+      - run: NODE_PATH=/tmp/scope-engagement-qa/node_modules node tests/scope-share-simulator.browser.cjs
+      - run: python tools/test-sports-art-bytes.py
+      - run: python tools/verify-seo.py
       - run: node tools/test-daily-challenges.cjs
       - run: NODE_PATH=/tmp/scope-engagement-qa/node_modules node tests/daily-challenges.browser.cjs
       - run: python tools/test-engagement-personal.py
