@@ -16,3 +16,8 @@
 @media(min-width:681px){.ha-portraits:has(figure:last-child:nth-child(4)){grid-template-columns:repeat(4,1fr);max-width:900px;margin:auto}}
 .ha-roof b.long{font-size:17px}
 .ha-cups strong{min-width:0}
+.ha-portraits img.real{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.ha-archive{grid-template-columns:repeat(2,1fr);max-width:800px;margin:auto}
+.ha-archive figure div{aspect-ratio:3/2;background:#090e13}
+.ha-archive img.real{object-fit:contain;object-position:center}
+.ha-credit p{text-align:left;font-size:14px;overflow-wrap:anywhere}

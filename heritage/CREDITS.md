@@ -1,3 +1,5 @@
+Updated photo edition. Photographs supersede the earlier portraits where available. See photos.js and the on-page credits for original file links, authors and individual licenses. Photographs resized and displayed in frames under the same licenses. The following describes the original illustration assets.
+
 # NBA heritage series
 
 Original AI-generated editorial illustrations created for The Full Scope with OpenAI image generation. No source photographs, recordings or official logo files incorporated. These are interpretive portraits and mascot depictions, not official team artwork. Trophies and rafters are original SVG and CSS illustrations. Team identities and mascots belong to their respective rights holders.
