@@ -21,3 +21,11 @@
 .ha-archive figure div{aspect-ratio:3/2;background:#090e13}
 .ha-archive img.real{object-fit:contain;object-position:center}
 .ha-credit p{text-align:left;font-size:14px;overflow-wrap:anywhere}
+.sas-rafters{max-width:960px;margin:24px auto 0}
+.sas-rafters img{display:block;width:100%;height:auto;border-radius:10px}
+.sas-details,.sas-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sas-details figure div{overflow:hidden;aspect-ratio:1.86;border-radius:10px;position:relative}
+.sas-details figure img{position:absolute;max-width:none;width:220%;left:-16%;top:-77%}
+.sas-details figure+figure img{left:-100%;top:-62%}
+.sas-list{list-style:none;padding:0}
+@media(max-width:680px){.sas-details,.sas-list{grid-template-columns:1fr}}
