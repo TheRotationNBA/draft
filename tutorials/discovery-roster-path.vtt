@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.180
+Choose basketball or football in Roster Link Lab. This is a published roster snapshot, not a live transaction feed.
+
+2
+00:00:07.530 --> 00:00:12.810
+Enter two names using the suggestions. You can also generate a new example pair.
+
+3
+00:00:13.160 --> 00:00:17.345
+Select Find Connection to calculate the shortest path through the source graph.
+
+4
+00:00:17.695 --> 00:00:24.590
+Club nodes mean the players were listed on that club. Position nodes mean similarity, not that they were teammates.
+
+5
+00:00:24.940 --> 00:00:30.355
+Choose the other league and try another pair. Source links help you understand the limited roster data.
+
