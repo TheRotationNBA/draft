@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.375
+Open Score Tile Merge. The board starts with two numbered tiles. Your goal is to create a tile with the value one hundred twenty-eight.
+
+2
+00:00:07.595 --> 00:00:16.400
+Use an available direction button or the arrow keys with the board focused. Matching tiles merge once per move, and a new tile appears after a changed slide.
+
+3
+00:00:16.620 --> 00:00:24.755
+Keep merging equal values to make larger tiles. Review the largest tile, local merge points, and moves as you work toward the target.
+
+4
+00:00:24.975 --> 00:00:34.435
+The game completes when a tile reaches one hundred twenty-eight. This example reached the target in seventy-one legal moves. Restart or select a new practice variation.
+

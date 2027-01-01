@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.530
+Open Bowl Pass. Each side has four bowls and a store. The shared device starts with three tokens per bowl, and Home moves first.
+
+2
+00:00:07.750 --> 00:00:15.355
+Choose a nonempty bowl on your own side. The game places one token in each next bowl or your store, skipping the opposing store.
+
+3
+00:00:15.575 --> 00:00:24.265
+Landing in your own store earns another turn. Ending in an empty bowl on your side opposite occupied tokens captures those tokens into your store.
+
+4
+00:00:24.485 --> 00:00:33.800
+When one side's bowls are empty, the remaining tokens are swept into the appropriate stores. The larger store wins. This local example ends with Away winning.
+

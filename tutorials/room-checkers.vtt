@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.580
+Open Mini Court Checkers with two local players. Home moves toward the top of the six by six board, and Away moves toward the bottom.
+
+2
+00:00:07.800 --> 00:00:17.470
+Choose an outlined piece, then its legal diagonal destination. Captures are mandatory whenever a jump is available. The board shows which pieces can move.
+
+3
+00:00:17.690 --> 00:00:26.690
+Jump an opposing piece to capture it, continuing a legal capture chain when offered. Reach the far row to crown a king; crowning ends that jump chain.
+
+4
+00:00:26.910 --> 00:00:35.660
+A player wins by leaving the opponent without a legal move. The local demo finishes with Home winning. Restart for another match; no scores are shared.
+

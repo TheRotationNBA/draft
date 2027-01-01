@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.015
+Open Peg Jump Drill. The board has a small solvable arrangement of pegs. Your goal is to remove pegs through jumps until only one remains.
+
+2
+00:00:08.235 --> 00:00:17.560
+Choose an outlined peg, then an outlined empty square two spaces away in a straight horizontal or vertical direction. You must jump over another peg.
+
+3
+00:00:17.780 --> 00:00:26.500
+After a valid jump, the moving peg lands in the empty square and the jumped peg is removed. Keep planning jumps based on the pegs still available.
+
+4
+00:00:26.720 --> 00:00:36.160
+When one peg remains, the game confirms completion. This example solves the puzzle in seven legal jumps. Restart or choose a different generated practice arrangement.
+
