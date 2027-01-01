@@ -12,6 +12,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch()
  page=browser.new_page(viewport={'width':390,'height':844});remote=[]
  page.route('https://**/*',lambda route:(remote.append(route.request.url),route.abort()))
+ page.route('**/scope-account-config.js*',lambda r:r.fulfill(content_type='application/javascript',body="window.ScopeAccountConfig=Object.freeze({enabled:false,fanCompetitionEnabled:false,url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'});"))
  page.goto(base+'/scope-account.html',wait_until='domcontentloaded')
  page.get_by_text('Account sign-in is not active yet.',exact=False).wait_for()
  assert not page.locator('#account-login').is_visible()
@@ -38,7 +39,7 @@ with sync_playwright() as p:
  page=browser.new_page(viewport={'width':390,'height':844})
  cloud={'row':None};calls=[]
  headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,OPTIONS'}
- page.route('**/scope-account-config.js*',lambda r:r.fulfill(content_type='application/javascript',body="window.ScopeAccountConfig=Object.freeze({enabled:true,url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'});"))
+ page.route('**/scope-account-config.js*',lambda r:r.fulfill(content_type='application/javascript',body="window.ScopeAccountConfig=Object.freeze({enabled:true,fanCompetitionEnabled:false,url:'https://fixture.supabase.co',publishableKey:'sb_publishable_fixture'});"))
  def fixture(route):
   url,method=route.request.url,route.request.method
   if not url.startswith('https://fixture.supabase.co/'):return route.abort()

@@ -78,8 +78,9 @@ def sample(browser,base,route,args,index):
   if not response or not response.ok:raise RuntimeError('Document unavailable')
   page.locator(ready).wait_for(state='visible',timeout=45000)
   if interaction=='gate':
-   page.get_by_text('Account sign-in is not active yet.',exact=False).wait_for(timeout=15000)
-   if page.locator('#account-login').is_visible() or page.locator('#account-cloud').is_visible():raise RuntimeError('Account gate unexpectedly active; stopped without sign-in')
+   page.get_by_text('Sign in to an approved account.',exact=False).wait_for(timeout=15000)
+   if page.locator('#account-cloud').is_visible():raise RuntimeError('Private account state exposed without sign-in')
+   if not page.locator('#account-login').get_by_text('No public registration',exact=False).is_visible():raise RuntimeError('Invite-only sign-in notice missing')
   out['shell_ready_ms']=round(page.evaluate('performance.now()'))
   # Observation window is fixed and ends before any synthetic interaction (early lab LCP/CLS).
   page.wait_for_timeout(args.settle_ms)
@@ -132,7 +133,7 @@ def main():
   missing=[k for k in BUDGETS if k not in median and not(k=='more_dialog_ms' and route=='account-gate')]
   item={'route':route,'median':median,'budget_misses':misses,'unobserved_metrics':missing,'functional_pass':all(r['status']=='ok' for r in rows)}
   summary.append(item);print('BUDGET '+json.dumps(item,sort_keys=True),flush=True)
- report={'scope':'Synthetic cold public shell only; no field visitor data or INP measurement','browser':'Chromium '+version,'profile':{'viewport':[args.width,844],'cpu_slowdown':args.cpu,'down_kbps':args.down,'up_kbps':args.up,'latency_ms':args.latency,'settle_ms':args.settle_ms,'repeat':args.repeat,'gzip_local_text':True,'external_network':'blocked','service_workers':'blocked','cache':'disabled'},'budgets':BUDGETS,'results':results,'summary':summary,'field_core_web_vitals':'unobserved','real_visitor_engagement':'unobserved','auth_pilot':'blocked pending verified legitimate provider, recovery and separate approved account'}
+ report={'scope':'Synthetic cold public shell only; no field visitor data or INP measurement','browser':'Chromium '+version,'profile':{'viewport':[args.width,844],'cpu_slowdown':args.cpu,'down_kbps':args.down,'up_kbps':args.up,'latency_ms':args.latency,'settle_ms':args.settle_ms,'repeat':args.repeat,'gzip_local_text':True,'external_network':'blocked','service_workers':'blocked','cache':'disabled'},'budgets':BUDGETS,'results':results,'summary':summary,'field_core_web_vitals':'unobserved','real_visitor_engagement':'unobserved','auth_pilot':'invite-only; signed-out shell measured without real account activity'}
  Path(args.output).write_text(json.dumps(report,indent=2)+'\n')
  fail=any(not x['functional_pass'] for x in summary) or args.strict and any(x['budget_misses'] or x['unobserved_metrics'] for x in summary)
  return int(bool(fail))

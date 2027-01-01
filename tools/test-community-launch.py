@@ -56,7 +56,9 @@ with sync_playwright() as pw:
    assert page.locator('#ns-topics input:checked').count()==0
    assert page.evaluate("Object.values(JSON.parse(localStorage.getItem('scopeNotificationPrefsV1')).topics).every(x=>!x)")
   if url=='scope-account.html':
-   assert not page.locator('#account-login').is_visible()
+   page.get_by_role('heading',name='Sign in to your approved account').wait_for()
+   assert page.locator('#account-login').is_visible()
+   assert page.locator('#account-login').get_by_text('No public registration',exact=False).is_visible()
    assert not page.locator('#account-cloud').is_visible()
    assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
  assert not any('/auth/v1/token' in u or '/scope_fan_competition_v1' in u for u in network)
