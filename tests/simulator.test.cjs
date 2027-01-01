@@ -49,8 +49,8 @@ for(const [t,level] of Object.entries(existingCaps)){
 test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(`
 const player=name=>s.roster.find(p=>p.name===name)
 for(const name of eligibility.keys())assert(player(name),name)
-assert.equal([...eligibility.values()].filter(r=>r.b).length,41)
-assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,126)
+assert.equal([...eligibility.values()].filter(r=>r.b).length,40)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,129)
 for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
 assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
 assert.equal(bonus(player('Jayson Tatum')),15)
@@ -93,7 +93,7 @@ assert.equal(credits('BOS').length,0)
 `))
 test('Bonus allocation, cap boundary, waiver, settlement and undo',()=>run(`
 $('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686;$('mode').value='screen'
-assert.equal(bonusContracts.size,41)
+assert.equal(bonusContracts.size,40)
 for(const [name] of bonusContracts){
  const x=s.roster.find(p=>p.name===name)
  assert(bonus(x))
@@ -391,6 +391,8 @@ test('Same-tier swaps require complementary depth, matching control and full tra
 $('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
 const byName=n=>s.roster.find(x=>x.name===n)
 const wing=byName('AJ Dybantsa'),guard=byName('Darryn Peterson')
+// Recreate the pre-Dec 31 depth chart for this specific fit scenario.
+for(const p of s.roster){if(p.name==="Anthony Davis")p.owner="WAS";if(["Draymond Green","Kristaps Porziņģis","Moses Moody"].includes(p.name))p.owner="GSW"}
 const original=JSON.stringify(s)
 assert(peerFit([wing],[guard]).includes('WAS adds guard'))
 assert.equal(refusal([wing],[guard]),'')
