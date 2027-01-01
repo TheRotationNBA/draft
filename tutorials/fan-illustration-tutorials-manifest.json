@@ -1,0 +1,78 @@
+{
+  "sourceCommit": "d4514737a572cc2f7b07a8d2531105c4575e68af",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "illustration-card",
+      "durationSeconds": 34.89,
+      "video": "tutorials/illustration-card.mp4",
+      "captions": "tutorials/illustration-card.vtt",
+      "poster": "tutorials/illustration-card.jpg",
+      "sourceRoute": "fan-illustration-studio.html?tool=card",
+      "bytes": 573645,
+      "cues": 8,
+      "meanDb": -14.6,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter a fictional alias, role, and number. Choose an original geometric avatar instead of a real player photo or likeness.",
+        "Select a palette and change the invented design attributes. These numbers are fictional artistic choices, not actual player statistics or collectible values.",
+        "Review the original artwork and its clear fictional label. Save on this browser, or download the editable SVG vector card for your private creative work."
+      ],
+      "teaser": "Design a fictional character collectible using original geometric artwork, not a real player likeness."
+    },
+    {
+      "id": "illustration-comic",
+      "durationSeconds": 31.04,
+      "video": "tutorials/illustration-comic.mp4",
+      "captions": "tutorials/illustration-comic.vtt",
+      "poster": "tutorials/illustration-comic.jpg",
+      "sourceRoute": "fan-illustration-studio.html?tool=comic",
+      "bytes": 495149,
+      "cues": 7,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose an illustrated setting, original geometric character, and action. Write your own original short dialogue and a title for the comic.",
+        "Add panels and give each one its own scene and action. Move panels earlier or later until the sequence tells your original story.",
+        "Review the multi panel comic in its new order. Save your draft privately or download the complete original SVG strip."
+      ],
+      "teaser": "Compose an original illustrated fan comic with editable panels and invented dialogue."
+    },
+    {
+      "id": "illustration-stickers",
+      "durationSeconds": 33.54,
+      "video": "tutorials/illustration-stickers.mp4",
+      "captions": "tutorials/illustration-stickers.vtt",
+      "poster": "tutorials/illustration-stickers.jpg",
+      "sourceRoute": "fan-illustration-studio.html?tool=stickers",
+      "bytes": 536332,
+      "cues": 8,
+      "meanDb": -14.9,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose an original geometric sticker shape and color palette. Add an optional short original label; no protected team logo or purchased artwork is used.",
+        "Add independent sticker designs, change their colors or shapes, and move them earlier or later. The grid adjusts to fit your working sheet.",
+        "Review the full sticker sheet, including its illustrative dotted cut guides. Download the original SVG artwork. The guides are not machine calibration."
+      ],
+      "teaser": "Create a printable vector sticker sheet from your original shapes and short labels."
+    },
+    {
+      "id": "illustration-animation",
+      "durationSeconds": 38.54,
+      "video": "tutorials/illustration-animation.mp4",
+      "captions": "tutorials/illustration-animation.vtt",
+      "poster": "tutorials/illustration-animation.jpg",
+      "sourceRoute": "fan-illustration-studio.html?tool=animation",
+      "bytes": 647463,
+      "cues": 10,
+      "meanDb": -14.5,
+      "peakDb": -1.5,
+      "steps": [
+        "Select an original geometric shape and palette. Change the horizontal position, vertical position, rotation, and transition duration of your keyframes.",
+        "Press Play to preview the interpolated movement. Scrub the timeline to inspect any moment, pause, or return to the first keyframe. Motion starts only on request.",
+        "Choose looping or one playback. Save the original project, download its actual animated SVG, or export a still frame strip of your keyframes. No audio is generated."
+      ],
+      "teaser": "Animate original geometric artwork using timed keyframes, and export the vector motion."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:05.222
+Animate original geometric artwork using timed keyframes, and export the vector motion.
+
+2
+00:00:06.002 --> 00:00:08.508
+Select an original geometric shape and palette.
+
+3
+00:00:08.628 --> 00:00:15.077
+Change the horizontal position, vertical position, rotation, and transition duration of your keyframes.
+
+4
+00:00:15.857 --> 00:00:18.494
+Press Play to preview the interpolated movement.
+
+5
+00:00:18.614 --> 00:00:23.703
+Scrub the timeline to inspect any moment, pause, or return to the first keyframe.
+
+6
+00:00:23.823 --> 00:00:25.936
+Motion starts only on request.
+
+7
+00:00:26.716 --> 00:00:28.679
+Choose looping or one playback.
+
+8
+00:00:28.799 --> 00:00:32.526
+Save the original project, download its actual animated SVG,
+
+9
+00:00:32.526 --> 00:00:36.253
+or export a still frame strip of your keyframes.
+
+10
+00:00:36.373 --> 00:00:38.044
+No audio is generated.
+
