@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "source": "Exact committed Fan Word Puzzle Studio UI; actual isolated Chromium captures, all five original custom puzzles solved and exported; local Flite slt narration. No copied quotes, lyrics, external music, footage, personal data, or wagering.",
+  "features": {
+    "word-search-maker": {
+      "seconds": 35.6,
+      "bytes": 488007,
+      "caption_end": 34.55,
+      "poster": 110211,
+      "route": "fan-word-puzzle.html?view=search",
+      "steps": [
+        "Design a word search",
+        "Enter the terms and seed",
+        "Generate your grid",
+        "Find a word",
+        "Finish and export"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.61,
+        6.255,
+        7.25,
+        8.495,
+        6.99
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -2.1,
+      "title": "Custom Word Search",
+      "teaser": "Open Word Puzzle Studio and build a private word search using your own original fan terms.",
+      "video": "tutorials/word-search-maker.mp4",
+      "caption": "tutorials/word-search-maker.vtt",
+      "poster_file": "tutorials/word-search-maker.jpg",
+      "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
+      "blobs": {
+        "mp4": "dec0f441e54bf86e4391228417ec78af419cf267",
+        "vtt": "45d5114d3de0f9f77a275261fd20fcdcadbbd1a5",
+        "jpg": "7843388b6102f992e2f05ed3cf303a706a9a10e2"
+      }
+    },
+    "word-crossword-builder": {
+      "seconds": 35.5,
+      "bytes": 432493,
+      "caption_end": 34.405,
+      "poster": 117820,
+      "route": "fan-word-puzzle.html?view=crossword",
+      "steps": [
+        "Create a real crossword",
+        "Enter answer and clue pairs",
+        "Generate a connected grid",
+        "Solve shared cells",
+        "Check and export"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.55,
+        6.71,
+        8.145,
+        7.575,
+        7.475
+      ],
+      "caption_count": 5,
+      "mean_db": -17.6,
+      "peak_db": -2.8,
+      "title": "Custom Crossword Builder",
+      "teaser": "Build a connected puzzle from your own single-word answers and original clues.",
+      "video": "tutorials/word-crossword-builder.mp4",
+      "caption": "tutorials/word-crossword-builder.vtt",
+      "poster_file": "tutorials/word-crossword-builder.jpg",
+      "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
+      "blobs": {
+        "mp4": "114bcdf518dade3a8b3c86a0c80d963e38a4baf2",
+        "vtt": "cd719556c426a5ef95d86a5f18c14e7d8399d618",
+        "jpg": "4538c7dc031d58419ba410afe459162c80d4cd95"
+      }
+    },
+    "word-cryptogram": {
+      "seconds": 39.97,
+      "bytes": 514378,
+      "caption_end": 38.92,
+      "poster": 111565,
+      "route": "fan-word-puzzle.html?view=cryptogram",
+      "steps": [
+        "Make a private cryptogram",
+        "Enter the sentence and seed",
+        "Read the cipher text",
+        "Work out the mappings",
+        "Check and export the cipher"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        9.025,
+        7.08,
+        7.64,
+        7.49,
+        8.735
+      ],
+      "caption_count": 5,
+      "mean_db": -15.1,
+      "peak_db": -0.7,
+      "title": "Custom Cryptogram",
+      "teaser": "Turn your own short original sentence into a substitution puzzle. Do not enter copyrighted quotes, lyrics, or private details.",
+      "video": "tutorials/word-cryptogram.mp4",
+      "caption": "tutorials/word-cryptogram.vtt",
+      "poster_file": "tutorials/word-cryptogram.jpg",
+      "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
+      "blobs": {
+        "mp4": "39fa56eb2d7a56b79f97b2a04855414c0b650ba7",
+        "vtt": "9cc92ee6612ea8e282a461cbb36a00db5c1d9321",
+        "jpg": "2391d168a00d853260e410fcc3cb5b7a2af01916"
+      }
+    },
+    "word-anagram-maker": {
+      "seconds": 39.335,
+      "bytes": 527720,
+      "caption_end": 38.285,
+      "poster": 115212,
+      "route": "fan-word-puzzle.html?view=anagram",
+      "steps": [
+        "Build your scramble challenge",
+        "Enter distinct terms",
+        "Generate the scrambled words",
+        "Solve each anagram",
+        "Check and export the puzzle"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.755,
+        7.865,
+        7.815,
+        8.605,
+        8.295
+      ],
+      "caption_count": 5,
+      "mean_db": -15.4,
+      "peak_db": -0.9,
+      "title": "Custom Anagram Maker",
+      "teaser": "Create an original anagram game with your own target terms, not an invented dictionary.",
+      "video": "tutorials/word-anagram-maker.mp4",
+      "caption": "tutorials/word-anagram-maker.vtt",
+      "poster_file": "tutorials/word-anagram-maker.jpg",
+      "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
+      "blobs": {
+        "mp4": "d956c4be5d253257bb901827da32c7fbff218642",
+        "vtt": "b11e221456e856074b8fceb675cbd3f851a7e69d",
+        "jpg": "383aa8062db081af3531fc922e7ddbf09e5a5d90"
+      }
+    },
+    "word-ladder-maker": {
+      "seconds": 37.325,
+      "bytes": 427186,
+      "caption_end": 36.275,
+      "poster": 109064,
+      "route": "fan-word-puzzle.html?view=ladder",
+      "steps": [
+        "Build a word ladder",
+        "Supply words and endpoints",
+        "Generate a connected ladder",
+        "Enter the route",
+        "Validate and export"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.15,
+        6.375,
+        7.92,
+        8.09,
+        8.79
+      ],
+      "caption_count": 5,
+      "mean_db": -15.1,
+      "peak_db": -0.8,
+      "title": "Custom Word Ladder",
+      "teaser": "Construct your own one-letter-change puzzle using a bounded list of supplied words.",
+      "video": "tutorials/word-ladder-maker.mp4",
+      "caption": "tutorials/word-ladder-maker.vtt",
+      "poster_file": "tutorials/word-ladder-maker.jpg",
+      "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
+      "blobs": {
+        "mp4": "73f956460b2f460cef4c4432df688174e0f0ccff",
+        "vtt": "0e111ae6f6c75380afe0fd20fa8c850afbc2edf0",
+        "jpg": "88e18ccc530e71a4ee4682190164b0e3b3391b70"
+      }
+    }
+  }
+}
