@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.205
+This fictional private league demonstrates the intended scores, standings and injury interface. No live game results are claimed.
+
+2
+00:00:09.255 --> 00:00:15.825
+Standings use the league’s completed matchup records. These example win-loss totals are synthetic fixture data.
+
+3
+00:00:16.875 --> 00:00:24.700
+Open starter score details to see the records underlying the matchup. Actual scoring depends on source coverage and league configuration.
+
+4
+00:00:25.750 --> 00:00:33.045
+Review the injury and waiver area, checking the source timestamp. The fictional injury notice here is only an example.
+
+5
+00:00:34.095 --> 00:00:40.980
+Review supported injury protection rules. Game-day and overnight validation remain; public account activation is inactive.
+

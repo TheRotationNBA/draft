@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../scope-mini-games-core.js');
+test('basketball meter has bouncing motion and centered scoring, five attempt cap',()=>{let g=C.starts().basketball;for(let i=0;i<10;i++)g=C.meterTick(g);assert.equal(g.meter,50);g=C.shot(g);assert.equal(g.score,2);g.meter=0;for(let i=0;i<10;i++)g=C.shot(g);assert.equal(g.attempts,5);assert.equal(g.score,2)});
+test('formation logic unique arrangement, duplicate rejection and verified result',()=>{const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm(a.filter((_,j)=>i!==j)).map(v=>[x,...v]));const solutions=perm(C.formationTokens).filter(v=>C.formationCheck(v).success);assert.deepEqual(solutions,[['Q','T','C','R','W']]);let g=C.starts().formation;for(let i=0;i<5;i++)g=C.formationMove(g,i,'Q');g=C.formationVerify(g);assert.equal(g.success,false);solutions[0].forEach((v,i)=>g=C.formationMove(g,i,v));g=C.formationVerify(g);assert.equal(g.success,true);assert.equal(C.record('formation',g),1)});
+
+test('only basketball and football formation are exposed',()=>assert.deepEqual(C.tools,['basketball','formation']));

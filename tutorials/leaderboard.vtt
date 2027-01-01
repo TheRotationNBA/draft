@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.360
+Choose Leaderboard inside Competition Center. This offline demo has no ranked entries; actual rankings are populated only from server results.
+
+00:00:09.360 --> 00:00:15.920
+Select Daily, Weekly, Monthly or All-time. Each view requests the corresponding ranking period.
+
+00:00:15.920 --> 00:00:22.960
+Choose a competition category to compare like results. The table displays up to fifty entries when present.
+
+00:00:22.960 --> 00:00:31.640
+Search a public code or select Only My Entry. The empty tutorial fixture shows no real results; clear filters or refresh when needed.
+

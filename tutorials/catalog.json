@@ -2318,6 +2318,737 @@
         "Adjust dashboard priorities and display",
         "Reload to verify local preferences"
       ]
+    },
+    {
+      "id": "home-sports-gateways",
+      "seconds": 35.37,
+      "steps": [
+        "Start on the home page. The Full Scope organizes sports coverage, front-office simulations, fan games and original editorial links in one place.",
+        "The shared scoreboard and headline strip sit near the top. Availability depends on reported sources; this isolated walkthrough does not load live feeds.",
+        "The basketball and football gateways lead to the respective simulation experiences. Choose the sport you want to explore.",
+        "Explore the other category destinations and the feature guide. This is a navigation walkthrough, not a separate scored game or membership service."
+      ]
+    },
+    {
+      "id": "meet-nick-torrey",
+      "seconds": 35.79,
+      "steps": [
+        "The About destination introduces Nick Torrey, founder and writer of The Full Scope. It links his editorial coverage to the site experiences.",
+        "Read the published author introduction and the sports interests described directly on the site. This walkthrough makes no outside outreach.",
+        "The creator section describes basketball, football, and movies and television. These cards explain the editorial areas, rather than make new claims.",
+        "The page includes publication links and a LinkedIn link. You choose whether to visit them. Nothing is sent, subscribed or connected in this walkthrough."
+      ]
+    },
+    {
+      "id": "subscribe-to-the-full-scope",
+      "seconds": 36.75,
+      "steps": [
+        "The home page offers an invitation to Nick’s sports publication. The subscription itself is handled externally by Substack.",
+        "The Subscribe free link points to the Full Scope publication subscription page on Substack. No external page or registration is opened here.",
+        "You can find the same external sports subscription link from the Meet Nick page. The original site link is verified, but no subscription is created.",
+        "Browse the magazine editions and published writing first if you prefer. Any decision to subscribe, confirm an email or sign in belongs to you on Substack."
+      ]
+    },
+    {
+      "id": "the-rotation-magazine",
+      "seconds": 35.79,
+      "steps": [
+        "The Rotation destination collects Nick’s sports magazine editions and associated articles. The issues are published through the external Substack service.",
+        "Browse the dated issue cards on the shelf. The guide does not publish or reproduce the contents of the linked magazine editions.",
+        "Each issue card points to its original published Substack edition. Selecting it is your choice; this walkthrough does not open or subscribe to it.",
+        "The destination also links to reader and interactive magazine experiences. Some depend on staff publication or available content; no active vote is claimed."
+      ]
+    },
+    {
+      "id": "latest-articles",
+      "seconds": 36.96,
+      "steps": [
+        "On the magazine and article destination, browse Nick’s published article titles. These are links to his original writing, not copies of complete articles.",
+        "Open the full archive through its actual Substack link when you choose. The external publication controls the article access. We do not open it here.",
+        "For an on-site alternative before visiting Substack, use the editorial hub to search or filter the curated article index.",
+        "Filter the on-site list by NBA or NFL and inspect a story card. The source links go to the publication. Popularity is not inferred from the order."
+      ]
+    },
+    {
+      "id": "end-credit-takes",
+      "seconds": 34.33,
+      "steps": [
+        "End Credit Takes is Nick’s movie and television destination. It organizes his published commentary and links to the site’s cinema features.",
+        "The article carousel lists dated published story titles. Images are omitted in this walkthrough; the actual story links remain available.",
+        "Advance to the next published story using the carousel controls, or use the play and pause control to navigate at your pace.",
+        "The cinema destination also links to original site experiences such as film brackets, ranking and challenges. The external publication remains separate."
+      ]
+    },
+    {
+      "id": "subscribe-to-end-credit-takes",
+      "seconds": 34.62,
+      "steps": [
+        "End Credit Takes has its own external Substack publication and subscription page, separate from Nick’s sports publication.",
+        "The cinema subscription link points to the End Credit Takes Substack page. In this walkthrough no subscription, contact or sign-in occurs.",
+        "Browse the published movie and television article titles on the on-site carousel before deciding to visit the separate publication.",
+        "The creator page also includes the same external End Credit Takes subscription link. Substack handles any email confirmation or account setup you choose."
+      ]
+    },
+    {
+      "id": "my-scope-account",
+      "seconds": 35.04,
+      "steps": [
+        "My Full Scope account sign-in is available only to separately approved accounts. Public registration and password reset are not available in this build.",
+        "The local fan experience is still usable without an account. Onboarding lets you choose teams, players and interests for the device.",
+        "This walkthrough saves an invented nickname locally, not an email address. It does not open an account or call cloud preference services.",
+        "Existing recovery links are separate from the approved account locker. Never enter your private recovery codes in a sign-in form or share them elsewhere."
+      ]
+    },
+    {
+      "id": "public-fan-competition",
+      "seconds": 37.25,
+      "steps": [
+        "The account-ranked competition experience is staged and currently not accepting entries. No verified public ranks or poll votes are being represented here.",
+        "The page links to separate browser practice experiences. These routes do not activate the account-ranked competition or transfer local results to it.",
+        "The local Daily GM Challenge offers fictional model choices for practice. Any local score remains separate from an official account-ranked entry.",
+        "The separate local Fan Lab link offers personal activity rather than account-ranked submission. This walkthrough sends no picks or public competition entries."
+      ]
+    },
+    {
+      "id": "start-here",
+      "seconds": 34.67,
+      "steps": [
+        "Start Here is a welcome guide. Choose a sports or cinema trivia path if you want an activity that is easy to begin.",
+        "Choose the front-office path to discover the NBA or NFL simulator or the fictional Daily GM Lab. The guide itself is not a separate simulation.",
+        "The Game Day path links to sports schedules and statistics. Feed availability is separate from this guide, and no predictions are submitted by visiting it.",
+        "The cinema path links to film matchups, the Film Room and personal achievements. Use the feature guide to explore the other site experiences whenever you like."
+      ]
+    },
+    {
+      "id": "video-playbook",
+      "seconds": 34.08,
+      "steps": [
+        "The Video Playbook lists individual narrated tutorials with English captions. It is a help guide, and nothing plays automatically.",
+        "Search a feature name or category to narrow the tutorial catalog. This example looks for the NBA Draft tutorial.",
+        "Open the chosen tutorial. It includes a video player, captions and a written step list. This example does not start video or audio playback.",
+        "Read the English transcript or download the captions. The Try this feature link leads to the corresponding local tool; you choose when to open it."
+      ]
+    },
+    {
+      "id": "gm-universe",
+      "seconds": 35.07,
+      "steps": [
+        "Open the GM Universe destination",
+        "Choose a front-office activity",
+        "Explore the basketball gateway",
+        "Explore the football gateway",
+        "Open Legacy Mode"
+      ]
+    },
+    {
+      "id": "nba-future-draft-lab",
+      "seconds": 37.95,
+      "steps": [
+        "Open the future draft room",
+        "Choose the draft class",
+        "Start a projected draft",
+        "Inspect transfer and protection ledger",
+        "Make a simulated selection"
+      ]
+    },
+    {
+      "id": "nba-trade-finder-cpu-negotiations",
+      "seconds": 39.315,
+      "steps": [
+        "Open the trade finder",
+        "Set the franchise and priorities",
+        "Find modeled trade offers",
+        "Read the model’s rules",
+        "Explore acquisition targets"
+      ]
+    },
+    {
+      "id": "nfl-prospect-big-board",
+      "seconds": 36.35,
+      "steps": [
+        "Open the NFL Big Board",
+        "Filter by quarterback",
+        "Search a prospect name",
+        "Open a prospect profile",
+        "Review scouting context"
+      ]
+    },
+    {
+      "id": "nfl-rosters-cap",
+      "seconds": 36.415,
+      "steps": [
+        "Open rosters and salaries",
+        "Select a franchise",
+        "Choose the contract year",
+        "Change salary sort",
+        "Search for a player"
+      ]
+    },
+    {
+      "id": "gm-war-room",
+      "seconds": 37,
+      "steps": [
+        "Open the War Room",
+        "Review basketball tools",
+        "Review football tools",
+        "Open the separate Legacy scenario",
+        "Return to the War Room"
+      ]
+    },
+    {
+      "id": "gm-legacy-mode",
+      "seconds": 39.25,
+      "steps": [
+        "Choose a franchise",
+        "Review simulated franchise metrics",
+        "Inspect fictional draft prospects",
+        "Make a simulated draft selection",
+        "Review simulated season history"
+      ]
+    },
+    {
+      "id": "nba-fantasy-leagues",
+      "seconds": 40.37,
+      "steps": [
+        "Open Our GM Basketball",
+        "Preview the league setup",
+        "Review daily matchups and draft rules",
+        "Inspect scoring options",
+        "Try the sample-game scoring preview"
+      ]
+    },
+    {
+      "id": "nfl-fantasy-leagues",
+      "seconds": 39.16,
+      "steps": [
+        "Open Our GM Football",
+        "Preview the league setup",
+        "Inspect weekly matchup rules",
+        "Review scoring presets",
+        "Try the sample-game scoring preview"
+      ]
+    },
+    {
+      "id": "live-shared-fantasy-draft",
+      "seconds": 40.42,
+      "steps": [
+        "Open the fantasy lobby",
+        "Review a mock invite room",
+        "Join with an independent test manager",
+        "Start the fixture snake draft",
+        "Draft one fictional player"
+      ]
+    },
+    {
+      "id": "commissioner-controls-custom-scoring",
+      "seconds": 42.6,
+      "steps": [
+        "Open league setup",
+        "Review roster and schedule rules",
+        "Inspect scoring weights",
+        "Add a sample bonus",
+        "Inspect the local scoring result"
+      ]
+    },
+    {
+      "id": "lineups-matchups",
+      "seconds": 39.25,
+      "steps": [
+        "View the mock matchup",
+        "Find the opponent schedule",
+        "Open the schedule",
+        "Select a different fictional starter",
+        "Review the save-starters control"
+      ]
+    },
+    {
+      "id": "fantasy-trades-waivers",
+      "seconds": 38.1,
+      "steps": [
+        "Open the mock trade center",
+        "Choose send and receive players",
+        "Inspect a proposal control",
+        "Open the fictional waiver wire",
+        "Review the claim control"
+      ]
+    },
+    {
+      "id": "fantasy-scores-standings-injury-management",
+      "seconds": 42.05,
+      "steps": [
+        "View the fictional matchup score",
+        "Inspect mock standings",
+        "Open starter score details",
+        "Review fictional injury information",
+        "Inspect injury safeguards"
+      ]
+    },
+    {
+      "id": "community-hub",
+      "seconds": 33.83,
+      "steps": [
+        "Open the Community hub and find Members and challenges. The hub links to your dashboard, personalized news, profiles, and other fan tools.",
+        "Find Draft with friends for private one versus one and multiplayer draft routes. Real participation depends on the relevant access and active room.",
+        "The Rotation interactive section leads to Nick’s questions, mailbag, fan awards and player spotlights. Availability depends on genuine published material."
+      ]
+    },
+    {
+      "id": "fan-forum-share-results",
+      "seconds": 35.72,
+      "steps": [
+        "Open the NBA community forum. Anyone may read available discussion threads, but publishing and commenting depend on GitHub sign in. This preview is not signed in.",
+        "Review the community rules before participating. Posts and comments are public. Do not share private information or recovery codes.",
+        "The Post draft and Post trade controls are available for supported sign in. Refresh posts or open threads when the feed is available. Nothing is posted in this preview."
+      ]
+    },
+    {
+      "id": "my-dashboard",
+      "seconds": 36.89,
+      "steps": [
+        "My Dashboard displays your public GM code, points, ranked entries and best score when available. This isolated preview has no real profile or ranked data.",
+        "Review saved local game results separately from ranked challenges. Favorites and achievements can also appear; zero values here are preview placeholders, not actual activity.",
+        "The history area shows recent completed ranked results when they exist. This empty sample demonstrates the layout without creating or claiming any live result."
+      ]
+    },
+    {
+      "id": "public-profiles",
+      "seconds": 37.71,
+      "steps": [
+        "Public visibility is off until you opt in. The code shown here is a nonfunctional preview placeholder, not a real GM identity.",
+        "A public profile uses a nickname, never a real name, contact information or private recovery key. Choose favorite teams if desired, and review the explicit visibility option.",
+        "The directory contains only eligible opted in profiles. Save only if you choose to publish your own preferences. In this isolated example, the profile is not saved."
+      ]
+    },
+    {
+      "id": "nicks-hot-takes",
+      "seconds": 34.97,
+      "steps": [
+        "Open Nick’s Hot Takes in the Competition Center. Only genuine staff published predictions belong here, and this isolated tutorial does not invent a take.",
+        "A real published take has a closing time and allows eligible yes or no voting before it closes. Staff record actual outcomes afterward. No vote is made here.",
+        "In this empty preview, no published takes are supplied. Use the real columns and community links when browsing; never infer Nick’s opinion or a result."
+      ]
+    },
+    {
+      "id": "personalized-news",
+      "seconds": 33.44,
+      "steps": [
+        "Personalized Team News lets you select basketball and football favorites. The filter uses available source headlines rather than inventing stories.",
+        "This isolated browser selects two favorite teams and saves local preferences only. The app attempts to refresh matching available headlines.",
+        "The live feed is blocked in this tutorial, so the actual unavailable message appears with official team or league links. No headlines are fabricated."
+      ]
+    },
+    {
+      "id": "referral-competition",
+      "seconds": 37.93,
+      "steps": [
+        "Referral Competition starts with an opted in public profile. The empty isolated preview shows a placeholder code, no actual participants, and no real referrals.",
+        "An eligible profile can copy a referral link or share an invitation. These controls are displayed with a fictional read only fixture; no link is copied or invitation sent.",
+        "Referral standings count actual participating profiles when available, not verified people or paid subscribers. There are no prizes. This example does not claim activity."
+      ]
+    },
+    {
+      "id": "friends-challenges",
+      "seconds": 35.72,
+      "steps": [
+        "Friends and private challenges use opted in nicknames and public GM codes. You can open the public profile page to review your visibility choices.",
+        "A friend request uses a public GM code only. Do not share private access or recovery codes. The example code is a placeholder and no request is sent.",
+        "Accepted friends can use the existing head to head comparison on matching ranked dates. No friends or requests are shown here because this is an isolated empty preview."
+      ]
+    },
+    {
+      "id": "agree-or-disagree",
+      "seconds": 34.14,
+      "steps": [
+        "Agree or Disagree displays genuine interactive article questions when staff publish them. This isolated empty preview does not claim any current question.",
+        "This read only fictional example shows how options and counts would appear. It is not a published article question or a live result.",
+        "Eligible users can choose a published option before its closing time. Nick’s genuine Hot Takes are linked separately. No option is selected or submitted in this preview."
+      ]
+    },
+    {
+      "id": "the-rotation-awards",
+      "seconds": 32.68,
+      "steps": [
+        "The Rotation Awards are fan choice ballots, not official league awards. An empty editorial preview does not imply a live round or winner.",
+        "The fictional practice ballot shows where published category options and vote counts would appear. No award, nomination, vote or winner is claimed.",
+        "When real ballots are published, eligible visitors can review the choices and participate according to the closing rules. No choice is submitted in this walkthrough."
+      ]
+    },
+    {
+      "id": "reader-mailbag",
+      "seconds": 34.21,
+      "steps": [
+        "Reader Mailbag lets you prepare a question for Nick. Staff review submissions privately, and users should never enter private contact or recovery information.",
+        "Write a clear title and details. The public consideration checkbox is optional and off by default. This fictional practice draft is not submitted.",
+        "The submission status area is available only in the appropriate browser. It is empty here because no message was sent and no actual submission was made."
+      ]
+    },
+    {
+      "id": "player-of-the-week",
+      "seconds": 32.71,
+      "steps": [
+        "Player of the Week uses a shortlist published by Nick or staff. This isolated empty preview does not claim a current selection or a winner.",
+        "This clearly fictional example shows the layout for options and counts. The example labels are not real athletes, editorial picks or fan votes.",
+        "On the real page, wait for eligible published content and compare a fan choice with any genuine published selection. Nothing is selected or submitted here."
+      ]
+    },
+    {
+      "id": "competition-center",
+      "seconds": 35.76,
+      "steps": [
+        "Open the competition hub",
+        "Browse rankings and challenges",
+        "Review achievement routes",
+        "Return to the hub"
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "seconds": 31.64,
+      "steps": [
+        "Choose the period",
+        "Choose the category",
+        "Review public-code filters",
+        "Check recorded availability"
+      ]
+    },
+    {
+      "id": "achievements",
+      "seconds": 33.04,
+      "steps": [
+        "Open achievements",
+        "Review badge requirements",
+        "Explore the daily action",
+        "Check status"
+      ]
+    },
+    {
+      "id": "full-scope-championship",
+      "seconds": 32.28,
+      "steps": [
+        "Choose current month",
+        "Inspect prior month",
+        "Select filters",
+        "Refresh the available results"
+      ]
+    },
+    {
+      "id": "weekly-fan-poll",
+      "seconds": 34.72,
+      "steps": [
+        "Inspect a sample question",
+        "Review choices",
+        "Understand one response per week",
+        "Check current availability"
+      ]
+    },
+    {
+      "id": "head-to-head-challenge",
+      "seconds": 32.96,
+      "steps": [
+        "Review public GM code format",
+        "Find comparison controls",
+        "Inspect shared-date availability",
+        "Review private save options"
+      ]
+    },
+    {
+      "id": "full-scope-tournament",
+      "seconds": 31.56,
+      "steps": [
+        "Open the current tournament",
+        "Inspect bracket status",
+        "Browse past tournament view",
+        "Check awaiting status"
+      ]
+    },
+    {
+      "id": "predict-the-season",
+      "seconds": 35.24,
+      "steps": [
+        "Check whether a ballot is posted",
+        "Inspect a clearly fictional example",
+        "Review choice information",
+        "Return to the availability view"
+      ]
+    },
+    {
+      "id": "survivor-challenge",
+      "seconds": 35,
+      "steps": [
+        "Open the awaiting state",
+        "Review a sample round",
+        "Understand the reuse rule",
+        "Return without making a public entry"
+      ]
+    },
+    {
+      "id": "featured-challenge",
+      "seconds": 32.72,
+      "steps": [
+        "Find the daily challenge link",
+        "Inspect the sample staff spotlight",
+        "Review publication status",
+        "Open an available feature"
+      ]
+    },
+    {
+      "id": "gridiron-unfiltered",
+      "seconds": 31.4,
+      "steps": [
+        "Open original football clues",
+        "Use a hint",
+        "Choose an answer",
+        "Review your local result"
+      ]
+    },
+    {
+      "id": "beat-nick-hub",
+      "seconds": 37.64,
+      "steps": [
+        "Open the Beat Nick hub",
+        "Check posted score status",
+        "Choose daily or weekly fantasy format",
+        "Return when verified entries are posted"
+      ]
+    },
+    {
+      "id": "hq-explore",
+      "seconds": 38.792,
+      "steps": [
+        "Open the Sports HQ directory",
+        "Browse the available experiences",
+        "Open an individual feature",
+        "Return to the HQ directory"
+      ]
+    },
+    {
+      "id": "hq-nick-corner",
+      "seconds": 38.625,
+      "steps": [
+        "Open Nick's editorial corner",
+        "Browse the featured articles",
+        "Filter by sport",
+        "Find magazines and reader tools"
+      ]
+    },
+    {
+      "id": "hq-vault",
+      "seconds": 39.5,
+      "steps": [
+        "Open the historical archive",
+        "Search a championship year",
+        "Filter a franchise record book",
+        "Open further source context"
+      ]
+    },
+    {
+      "id": "hq-sync",
+      "seconds": 44.083,
+      "steps": [
+        "Open optional sports preference sync",
+        "Understand the private code",
+        "Preview before changing any device",
+        "Use separate recovery systems carefully"
+      ]
+    },
+    {
+      "id": "hq-media-studio",
+      "seconds": 41.795,
+      "steps": [
+        "Open Nick's media directory",
+        "Explore the public reader links",
+        "Recognize protected staff publishing",
+        "Visit the public article center"
+      ]
+    },
+    {
+      "id": "universe-cloud",
+      "seconds": 40.625,
+      "steps": [
+        "Open the optional Universe backup",
+        "Understand the separate private code",
+        "Review before changing a backup",
+        "Inspect the local summary"
+      ]
+    },
+    {
+      "id": "hq-analysis",
+      "seconds": 39.125,
+      "steps": [
+        "Open the statistical analysis desk",
+        "Review the statistical briefing",
+        "Read labeled AI-assisted commentary",
+        "Open the underlying statistics"
+      ]
+    },
+    {
+      "id": "hq-scope-360",
+      "seconds": 38.208,
+      "steps": [
+        "Open the date-based scoreboard",
+        "Choose the scoreboard date",
+        "Filter the displayed games",
+        "Move to another game date"
+      ]
+    },
+    {
+      "id": "hq-awards",
+      "seconds": 41.208,
+      "steps": [
+        "Open the awards overview",
+        "Review available ballot choices",
+        "Understand intentional voting",
+        "Refresh the displayed results"
+      ]
+    },
+    {
+      "id": "hq-fan-community",
+      "seconds": 45.125,
+      "steps": [
+        "Open the fan community directory",
+        "Choose a visitor experience",
+        "Open the weekly performance tool",
+        "Return to reader resources"
+      ]
+    },
+    {
+      "id": "universe-home",
+      "seconds": 40.875,
+      "steps": [
+        "Open the Universe directory",
+        "Choose an experience",
+        "Open the Legends Vault",
+        "Return to the Universe home"
+      ]
+    },
+    {
+      "id": "studio-home",
+      "seconds": 40.667,
+      "steps": [
+        "Open the Studio overview",
+        "Browse the experience tiles",
+        "Look at the player spotlight",
+        "Change the featured category",
+        "Open a dedicated experience"
+      ]
+    },
+    {
+      "id": "studio-prime",
+      "seconds": 40.68,
+      "steps": [
+        "Choose a game date",
+        "Select a reported matchup",
+        "Inspect period progression",
+        "Review available player details",
+        "Save a personal grade"
+      ]
+    },
+    {
+      "id": "studio-draft",
+      "seconds": 38.265,
+      "steps": [
+        "Enter Draft Headquarters",
+        "Filter rising prospects",
+        "Watch a prospect",
+        "Search within the board",
+        "Inspect franchise context"
+      ]
+    },
+    {
+      "id": "studio-trades",
+      "seconds": 37.265,
+      "steps": [
+        "Open the transaction tracker",
+        "Read each transaction entry",
+        "Filter by franchise",
+        "Search for a transaction",
+        "Use the context links"
+      ]
+    },
+    {
+      "id": "studio-picks",
+      "seconds": 42.31,
+      "steps": [
+        "Open the local tracker",
+        "Find an eligible game",
+        "Save a personal pick",
+        "Verify against a final",
+        "Read the matched result"
+      ]
+    },
+    {
+      "id": "studio-media",
+      "seconds": 41.958,
+      "steps": [
+        "Open the editorial directory",
+        "Browse published stories",
+        "Find the magazine archive",
+        "Discover the reader links",
+        "Visit the article workspace"
+      ]
+    },
+    {
+      "id": "studio-fan",
+      "seconds": 40.083,
+      "steps": [
+        "Open the Fan Universe",
+        "Select a franchise",
+        "Follow a favorite team",
+        "Explore the Hall of Fame",
+        "Find the challenge destinations"
+      ]
+    },
+    {
+      "id": "studio-personal",
+      "seconds": 40.085,
+      "steps": [
+        "Open homepage preferences",
+        "Find your team",
+        "Follow the franchise",
+        "Check the saved preference",
+        "Use your personal shortcuts"
+      ]
+    },
+    {
+      "id": "player-comparison-lab",
+      "seconds": 40.97,
+      "steps": [
+        "Choose two players",
+        "Select distinct players",
+        "Read the metric bars",
+        "Understand unavailable values",
+        "Check career data availability"
+      ]
+    },
+    {
+      "id": "mini-basketball",
+      "seconds": 30.92,
+      "steps": [
+        "Step or start the marker",
+        "Release in the green zone",
+        "Review your points and attempts",
+        "Practice and restart"
+      ]
+    },
+    {
+      "id": "mini-formation",
+      "seconds": 36.6,
+      "steps": [
+        "Choose the marked slots",
+        "Check duplicates and clue feedback",
+        "Correct the positions",
+        "Solve the unique formation"
+      ]
+    },
+    {
+      "id": "cinema-branch",
+      "seconds": 35.68,
+      "steps": [
+        "Edit an original story node, add scene text, and give each non ending node two labeled choices. Link the choices to existing destinations.",
+        "Play from the start and make a choice. This original example follows the sunrise path to one ending. Restart to test a different outcome.",
+        "Take the lantern path to reach the second ending. Check the reachable endings and valid destinations.",
+        "Download the editable story graph to keep the choices and last played path on your device."
+      ]
     }
   ]
 }

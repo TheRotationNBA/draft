@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.930
+The Scope Three Sixty displays a date-based game scoreboard. These clearly labeled sample games are fictional demonstration data, not current or historical results.
+
+2
+00:00:10.150 --> 00:00:18.990
+Use the date selector, Today, Previous day, or Next day to choose which date to view. Refresh scoreboard requests the available source feed.
+
+3
+00:00:19.210 --> 00:00:28.040
+Change Game status to Upcoming, Live, or Final, or choose All games. The followed-teams option narrows results to teams you have followed.
+
+4
+00:00:28.260 --> 00:00:38.170
+Select Next day to see the selected date update. In actual use, the available games depend on reported source data. An unavailable feed does not mean no games.
+

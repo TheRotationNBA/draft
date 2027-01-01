@@ -1,0 +1,2107 @@
+{
+  "version": 1,
+  "description": "Exactly 300 public guide feature entries, each with its own original visual and narrated tutorial. Includes original navigation and account-gated overview entries; not a claim that all are distinct standalone mechanics or that gated systems are active.",
+  "scope": "Basketball, football and movies. No other sport-specific tools. No wagers or cash prizes.",
+  "features": [
+    {
+      "id": "home-sports-gateways",
+      "name": "Home & sports gateways",
+      "group": "Explore",
+      "route": "football.html#home",
+      "tutorial": "home-sports-gateways"
+    },
+    {
+      "id": "news-wire",
+      "name": "News Wire",
+      "group": "Explore",
+      "route": "football.html#home",
+      "tutorial": "news-wire"
+    },
+    {
+      "id": "scoreboard-game-calendar",
+      "name": "Scoreboard & Game Calendar",
+      "group": "Explore",
+      "route": "football.html#home",
+      "tutorial": "scoreboard-game-calendar"
+    },
+    {
+      "id": "box-scores-game-center",
+      "name": "Box Scores & Game Center",
+      "group": "Explore",
+      "route": "stats.html?view=leaders",
+      "tutorial": "box-scores-game-center"
+    },
+    {
+      "id": "nba-nfl-stats-center",
+      "name": "NBA & NFL Stats Center",
+      "group": "Explore",
+      "route": "stats.html",
+      "tutorial": "nba-nfl-standings"
+    },
+    {
+      "id": "daily-player-leaders",
+      "name": "Daily Player Leaders",
+      "group": "Explore",
+      "route": "stats.html?view=leaders",
+      "tutorial": "daily-player-leaders"
+    },
+    {
+      "id": "team-game-logs",
+      "name": "Team Game Logs",
+      "group": "Explore",
+      "route": "stats.html?view=schedule",
+      "tutorial": "team-game-logs"
+    },
+    {
+      "id": "head-to-head-team-comparisons",
+      "name": "Head-to-Head Team Comparisons",
+      "group": "Explore",
+      "route": "stats.html?view=compare",
+      "tutorial": "head-to-head-team-comparisons"
+    },
+    {
+      "id": "nba-draft-order-lottery-projection",
+      "name": "NBA Draft Order & Lottery Projection",
+      "group": "Explore",
+      "route": "standings.html#order",
+      "tutorial": "nba-draft-order-lottery-projection"
+    },
+    {
+      "id": "meet-nick-torrey",
+      "name": "Meet Nick Torrey",
+      "group": "Explore",
+      "route": "football.html?hub=about#home",
+      "tutorial": "meet-nick-torrey"
+    },
+    {
+      "id": "subscribe-to-the-full-scope",
+      "name": "Subscribe to The Full Scope",
+      "group": "Explore",
+      "route": "https://thefullscope.substack.com/subscribe",
+      "tutorial": "subscribe-to-the-full-scope"
+    },
+    {
+      "id": "the-rotation-magazine",
+      "name": "The Rotation Magazine",
+      "group": "Explore",
+      "route": "football.html?hub=magazines#home",
+      "tutorial": "the-rotation-magazine"
+    },
+    {
+      "id": "latest-articles",
+      "name": "Latest Articles",
+      "group": "Explore",
+      "route": "https://thefullscope.substack.com/archive",
+      "tutorial": "latest-articles"
+    },
+    {
+      "id": "end-credit-takes",
+      "name": "End Credit Takes",
+      "group": "Explore",
+      "route": "football.html?hub=cinema#home",
+      "tutorial": "end-credit-takes"
+    },
+    {
+      "id": "subscribe-to-end-credit-takes",
+      "name": "Subscribe to End Credit Takes",
+      "group": "Explore",
+      "route": "https://endcredittakes.substack.com/subscribe",
+      "tutorial": "subscribe-to-end-credit-takes"
+    },
+    {
+      "id": "gm-universe",
+      "name": "GM Universe",
+      "group": "GM Universe",
+      "route": "football.html?hub=gm-universe#home",
+      "tutorial": "gm-universe"
+    },
+    {
+      "id": "nba-mock-draft-simulator",
+      "name": "NBA Mock Draft Simulator",
+      "group": "GM Universe",
+      "route": "?sport=basketball#mock",
+      "tutorial": "nba-draft"
+    },
+    {
+      "id": "nba-lottery-simulator",
+      "name": "NBA Lottery Simulator",
+      "group": "GM Universe",
+      "route": "?sport=basketball#lotto",
+      "tutorial": "nba-lottery"
+    },
+    {
+      "id": "nba-prospect-big-board-profiles",
+      "name": "NBA Prospect Big Board & Profiles",
+      "group": "GM Universe",
+      "route": "?sport=basketball#bigBoard",
+      "tutorial": "nba-big-board"
+    },
+    {
+      "id": "nba-future-draft-lab",
+      "name": "NBA Future Draft Lab",
+      "group": "GM Universe",
+      "route": "?sport=basketball#labYear",
+      "tutorial": "nba-future-draft-lab"
+    },
+    {
+      "id": "nba-trade-machine",
+      "name": "NBA Trade Machine",
+      "group": "GM Universe",
+      "route": "?sport=basketball#desk",
+      "tutorial": "nba-trade"
+    },
+    {
+      "id": "nba-trade-finder-cpu-negotiations",
+      "name": "NBA Trade Finder & CPU Negotiations",
+      "group": "GM Universe",
+      "route": "?sport=basketball#finder",
+      "tutorial": "nba-trade-finder-cpu-negotiations"
+    },
+    {
+      "id": "nba-rosters-contracts-cap",
+      "name": "NBA Rosters, Contracts & Cap",
+      "group": "GM Universe",
+      "route": "?sport=basketball#desk",
+      "tutorial": "nba-rosters-contracts-cap"
+    },
+    {
+      "id": "nfl-draft-simulator",
+      "name": "NFL Draft Simulator",
+      "group": "GM Universe",
+      "route": "football.html#draft",
+      "tutorial": "nfl-draft"
+    },
+    {
+      "id": "nfl-prospect-big-board",
+      "name": "NFL Prospect Big Board",
+      "group": "GM Universe",
+      "route": "football.html#board",
+      "tutorial": "nfl-prospect-big-board"
+    },
+    {
+      "id": "nfl-rosters-cap",
+      "name": "NFL Rosters & Cap",
+      "group": "GM Universe",
+      "route": "football.html#clubs",
+      "tutorial": "nfl-rosters-cap"
+    },
+    {
+      "id": "nfl-trade-machine",
+      "name": "NFL Trade Machine",
+      "group": "GM Universe",
+      "route": "football.html#trade",
+      "tutorial": "nfl-trade"
+    },
+    {
+      "id": "nicks-rebuild",
+      "name": "Nick’s Rebuild",
+      "group": "GM Universe",
+      "route": "football.html?play=rebuild#draft",
+      "tutorial": "nicks-rebuild"
+    },
+    {
+      "id": "gm-war-room",
+      "name": "GM War Room",
+      "group": "GM Universe",
+      "route": "football.html?hub=gm-universe&competition=GM%20War%20Room#home",
+      "tutorial": "gm-war-room"
+    },
+    {
+      "id": "draft-stock-watch",
+      "name": "Draft Stock Watch",
+      "group": "GM Universe",
+      "route": "football.html?hub=gm-universe&competition=Draft%20Stock%20Watch#home",
+      "tutorial": "draft-stock-watch"
+    },
+    {
+      "id": "gm-legacy-mode",
+      "name": "GM Legacy Mode",
+      "group": "GM Universe",
+      "route": "football.html?hub=gm-universe&competition=GM%20Legacy#home",
+      "tutorial": "gm-legacy-mode"
+    },
+    {
+      "id": "franchise-takeover",
+      "name": "Franchise Takeover",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Franchise%20Takeover",
+      "tutorial": "franchise-takeover"
+    },
+    {
+      "id": "historical-redraft",
+      "name": "Historical Redraft",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Historical%20Redraft",
+      "tutorial": "historical-redraft"
+    },
+    {
+      "id": "trade-deadline-frenzy",
+      "name": "Trade Deadline Frenzy",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Trade%20Deadline%20Frenzy",
+      "tutorial": "trade-deadline-frenzy"
+    },
+    {
+      "id": "expansion-draft",
+      "name": "Expansion Draft",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Expansion%20Draft",
+      "tutorial": "expansion-draft"
+    },
+    {
+      "id": "coaching-simulator",
+      "name": "Coaching Simulator",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Coaching%20Simulator",
+      "tutorial": "coaching-simulator"
+    },
+    {
+      "id": "greatest-team-ever",
+      "name": "Greatest Team Ever",
+      "group": "GM Universe",
+      "route": "playbook.html?view=Greatest%20Team%20Ever",
+      "tutorial": "greatest-team-ever"
+    },
+    {
+      "id": "gm-report-card",
+      "name": "GM Report Card",
+      "group": "GM Universe",
+      "route": "playbook.html?view=GM%20Report%20Card",
+      "tutorial": "gm-report-card"
+    },
+    {
+      "id": "our-gm-fantasy-hub",
+      "name": "Our GM Fantasy Hub",
+      "group": "Our GM",
+      "route": "football.html?hub=our-gm#home",
+      "tutorial": "fantasy"
+    },
+    {
+      "id": "nba-fantasy-leagues",
+      "name": "NBA Fantasy Leagues",
+      "group": "Our GM",
+      "route": "?sport=basketball&fantasy=1",
+      "tutorial": "nba-fantasy-leagues"
+    },
+    {
+      "id": "nfl-fantasy-leagues",
+      "name": "NFL Fantasy Leagues",
+      "group": "Our GM",
+      "route": "football.html?fantasy=1#draft",
+      "tutorial": "nfl-fantasy-leagues"
+    },
+    {
+      "id": "live-shared-fantasy-draft",
+      "name": "Live Shared Fantasy Draft",
+      "group": "Our GM",
+      "route": "football.html?fantasy=1#draft",
+      "tutorial": "live-shared-fantasy-draft"
+    },
+    {
+      "id": "commissioner-controls-custom-scoring",
+      "name": "Commissioner Controls & Custom Scoring",
+      "group": "Our GM",
+      "route": "football.html?hub=our-gm#home",
+      "tutorial": "commissioner-controls-custom-scoring"
+    },
+    {
+      "id": "lineups-matchups",
+      "name": "Lineups & Matchups",
+      "group": "Our GM",
+      "route": "football.html?hub=our-gm#home",
+      "tutorial": "lineups-matchups"
+    },
+    {
+      "id": "fantasy-trades-waivers",
+      "name": "Fantasy Trades & Waivers",
+      "group": "Our GM",
+      "route": "football.html?hub=our-gm#home",
+      "tutorial": "fantasy-trades-waivers"
+    },
+    {
+      "id": "fantasy-scores-standings-injury-management",
+      "name": "Fantasy Scores, Standings & Injury Management",
+      "group": "Our GM",
+      "route": "football.html?hub=our-gm#home",
+      "tutorial": "fantasy-scores-standings-injury-management"
+    },
+    {
+      "id": "weekly-fantasy-beat-nick",
+      "name": "Weekly Fantasy Beat Nick",
+      "group": "Our GM",
+      "route": "football.html?hub=competition#home",
+      "tutorial": "beat-nick"
+    },
+    {
+      "id": "competition-center",
+      "name": "Competition Center",
+      "group": "Competition",
+      "route": "football.html?hub=competition#home",
+      "tutorial": "competition-center"
+    },
+    {
+      "id": "daily-challenge",
+      "name": "Daily Challenge",
+      "group": "Competition",
+      "route": "football.html?hub=competition&competition=Daily%20Challenge#home",
+      "tutorial": "daily-challenges"
+    },
+    {
+      "id": "leaderboard",
+      "name": "Leaderboard",
+      "group": "Competition",
+      "route": "football.html?hub=competition&competition=Leaderboard#home",
+      "tutorial": "leaderboard"
+    },
+    {
+      "id": "beat-nick",
+      "name": "Beat Nick",
+      "group": "Competition",
+      "route": "football.html?hub=competition&competition=Beat%20Nick#home",
+      "tutorial": "beat-nick-hub"
+    },
+    {
+      "id": "achievements",
+      "name": "Achievements",
+      "group": "Competition",
+      "route": "football.html?hub=competition&competition=Achievements#home",
+      "tutorial": "achievements"
+    },
+    {
+      "id": "full-scope-championship",
+      "name": "Full Scope Championship",
+      "group": "Competition",
+      "route": "football.html?hub=competition&competition=Championship#home",
+      "tutorial": "full-scope-championship"
+    },
+    {
+      "id": "weekly-fan-poll",
+      "name": "Weekly Fan Poll",
+      "group": "Competition",
+      "route": "football.html?hub=community&competition=Fan%20Poll#home",
+      "tutorial": "weekly-fan-poll"
+    },
+    {
+      "id": "head-to-head-challenge",
+      "name": "Head-to-Head Challenge",
+      "group": "Competition",
+      "route": "football.html?hub=community&competition=Head%20to%20Head#home",
+      "tutorial": "head-to-head-challenge"
+    },
+    {
+      "id": "private-1-v-1-draft-duel",
+      "name": "Private 1-v-1 Draft Duel",
+      "group": "Competition",
+      "route": "draft-duel.html",
+      "tutorial": "private-draft-duel"
+    },
+    {
+      "id": "full-scope-tournament",
+      "name": "Full Scope Tournament",
+      "group": "Competition",
+      "route": "playbook.html?view=Full%20Scope%20Tournament",
+      "tutorial": "full-scope-tournament"
+    },
+    {
+      "id": "predict-the-season",
+      "name": "Predict the Season",
+      "group": "Competition",
+      "route": "playbook.html?view=Predict%20the%20Season",
+      "tutorial": "predict-the-season"
+    },
+    {
+      "id": "start-bench-cut",
+      "name": "Start, Bench, Cut",
+      "group": "Competition",
+      "route": "playbook.html?view=Start%2C%20Bench%2C%20Cut",
+      "tutorial": "start-bench-cut"
+    },
+    {
+      "id": "blind-player-rankings",
+      "name": "Blind Player Rankings",
+      "group": "Competition",
+      "route": "playbook.html?view=Blind%20Player%20Rankings",
+      "tutorial": "blind-player-rankings"
+    },
+    {
+      "id": "15-dream-team",
+      "name": "$15 Dream Team",
+      "group": "Competition",
+      "route": "playbook.html?view=%2415%20Dream%20Team",
+      "tutorial": "15-dream-team"
+    },
+    {
+      "id": "survivor-challenge",
+      "name": "Survivor Challenge",
+      "group": "Competition",
+      "route": "playbook.html?view=Survivor%20Challenge",
+      "tutorial": "survivor-challenge"
+    },
+    {
+      "id": "sports-connections",
+      "name": "Sports Connections",
+      "group": "Competition",
+      "route": "playbook.html?view=Sports%20Connections",
+      "tutorial": "sports-connections"
+    },
+    {
+      "id": "featured-challenge",
+      "name": "Featured Challenge",
+      "group": "Competition",
+      "route": "playbook.html?view=Featured%20Challenge",
+      "tutorial": "featured-challenge"
+    },
+    {
+      "id": "nba-sports-trivia",
+      "name": "NBA Sports Trivia",
+      "group": "Competition",
+      "route": "?sport=basketball&play=trivia",
+      "tutorial": "nba-sports-trivia"
+    },
+    {
+      "id": "nfl-sports-trivia",
+      "name": "NFL Sports Trivia",
+      "group": "Competition",
+      "route": "football.html?play=trivia#draft",
+      "tutorial": "nfl-sports-trivia"
+    },
+    {
+      "id": "courtside-confessions",
+      "name": "Courtside Confessions",
+      "group": "Competition",
+      "route": "football.html?quotes=NBA#home",
+      "tutorial": "courtside-confessions"
+    },
+    {
+      "id": "gridiron-unfiltered",
+      "name": "Gridiron Unfiltered",
+      "group": "Competition",
+      "route": "football.html?quotes=NFL#home",
+      "tutorial": "gridiron-unfiltered"
+    },
+    {
+      "id": "community-hub",
+      "name": "Community Hub",
+      "group": "Community",
+      "route": "football.html?hub=community#home",
+      "tutorial": "community-hub"
+    },
+    {
+      "id": "my-dashboard",
+      "name": "My Dashboard",
+      "group": "Community",
+      "route": "football.html?hub=community&competition=My%20Dashboard#home",
+      "tutorial": "my-dashboard"
+    },
+    {
+      "id": "my-gm-saves-recovery",
+      "name": "My GM Saves & Recovery",
+      "group": "Community",
+      "route": "?sport=basketball#saved",
+      "tutorial": "my-gm-saves-recovery"
+    },
+    {
+      "id": "fan-forum-share-results",
+      "name": "Fan Forum & Share Results",
+      "group": "Community",
+      "route": "?sport=basketball#community",
+      "tutorial": "fan-forum-share-results"
+    },
+    {
+      "id": "public-profiles",
+      "name": "Public Profiles",
+      "group": "Community",
+      "route": "playbook.html?view=Public%20Profiles",
+      "tutorial": "public-profiles"
+    },
+    {
+      "id": "friends-challenges",
+      "name": "Friends & Challenges",
+      "group": "Community",
+      "route": "playbook.html?view=Friends%20%26%20Challenges",
+      "tutorial": "friends-challenges"
+    },
+    {
+      "id": "personalized-news",
+      "name": "Personalized News",
+      "group": "Community",
+      "route": "playbook.html?view=Personalized%20News",
+      "tutorial": "personalized-news"
+    },
+    {
+      "id": "weekly-performance",
+      "name": "Weekly Performance",
+      "group": "Community",
+      "route": "playbook.html?view=Weekly%20Performance",
+      "tutorial": "weekly-performance"
+    },
+    {
+      "id": "shareable-graphics",
+      "name": "Shareable Graphics",
+      "group": "Community",
+      "route": "playbook.html?view=Shareable%20Graphics",
+      "tutorial": "shareable-graphics"
+    },
+    {
+      "id": "referral-competition",
+      "name": "Referral Competition",
+      "group": "Community",
+      "route": "playbook.html?view=Referral%20Competition",
+      "tutorial": "referral-competition"
+    },
+    {
+      "id": "feedback-bug-reports",
+      "name": "Feedback & Bug Reports",
+      "group": "Community",
+      "route": "playbook.html?view=Feedback%20%26%20Bug%20Reports",
+      "tutorial": "feedback-bug-reports"
+    },
+    {
+      "id": "ask-nick",
+      "name": "Ask Nick",
+      "group": "Editorial",
+      "route": "playbook.html?view=Ask%20Nick",
+      "tutorial": "ask-nick"
+    },
+    {
+      "id": "nicks-hot-takes",
+      "name": "Nick’s Hot Takes",
+      "group": "Editorial",
+      "route": "football.html?hub=community&competition=Hot%20Takes#home",
+      "tutorial": "nicks-hot-takes"
+    },
+    {
+      "id": "agree-or-disagree",
+      "name": "Agree or Disagree",
+      "group": "Editorial",
+      "route": "playbook.html?view=Agree%20or%20Disagree",
+      "tutorial": "agree-or-disagree"
+    },
+    {
+      "id": "receipt-check",
+      "name": "Receipt Check",
+      "group": "Editorial",
+      "route": "playbook.html?view=Receipt%20Check",
+      "tutorial": "receipt-check"
+    },
+    {
+      "id": "reader-mailbag",
+      "name": "Reader Mailbag",
+      "group": "Editorial",
+      "route": "playbook.html?view=Reader%20Mailbag",
+      "tutorial": "reader-mailbag"
+    },
+    {
+      "id": "the-rotation-awards",
+      "name": "The Rotation Awards",
+      "group": "Editorial",
+      "route": "playbook.html?view=The%20Rotation%20Awards",
+      "tutorial": "the-rotation-awards"
+    },
+    {
+      "id": "interactive-magazine",
+      "name": "Interactive Magazine",
+      "group": "Editorial",
+      "route": "playbook.html?view=Interactive%20Magazine",
+      "tutorial": "interactive-magazine"
+    },
+    {
+      "id": "player-of-the-week",
+      "name": "Player of the Week",
+      "group": "Editorial",
+      "route": "playbook.html?view=Player%20of%20the%20Week",
+      "tutorial": "player-of-the-week"
+    },
+    {
+      "id": "movie-trivia",
+      "name": "Movie Trivia",
+      "group": "Cinema",
+      "route": "football.html?hub=cinema#home",
+      "tutorial": "movie-trivia"
+    },
+    {
+      "id": "script-flip",
+      "name": "Script Flip",
+      "group": "Cinema",
+      "route": "football.html?movies=1&quotes=Movies#home",
+      "tutorial": "script-flip"
+    },
+    {
+      "id": "guess-the-movie",
+      "name": "Guess the Movie",
+      "group": "Cinema",
+      "route": "playbook.html?view=Guess%20the%20Movie",
+      "tutorial": "guess-the-movie"
+    },
+    {
+      "id": "movie-bracket-battles",
+      "name": "Movie Bracket Battles",
+      "group": "Cinema",
+      "route": "playbook.html?view=Movie%20Bracket%20Battles",
+      "tutorial": "movie-bracket-battles"
+    },
+    {
+      "id": "build-your-dream-cast",
+      "name": "Build Your Dream Cast",
+      "group": "Cinema",
+      "route": "playbook.html?view=Build%20Your%20Dream%20Cast",
+      "tutorial": "dream-cast"
+    },
+    {
+      "id": "movie-rankings",
+      "name": "Movie Rankings",
+      "group": "Cinema",
+      "route": "playbook.html?view=Movie%20Rankings",
+      "tutorial": "movie-rankings"
+    },
+    {
+      "id": "oscar-predictor",
+      "name": "Oscar Predictor",
+      "group": "Cinema",
+      "route": "playbook.html?view=Oscar%20Predictor",
+      "tutorial": "oscar-predictor"
+    },
+    {
+      "id": "cinema-connections",
+      "name": "Cinema Connections",
+      "group": "Cinema",
+      "route": "playbook.html?view=Cinema%20Connections",
+      "tutorial": "cinema-connections"
+    },
+    {
+      "id": "hq-explore",
+      "name": "Explore The Full Scope HQ",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=explore&league=NBA",
+      "tutorial": "hq-explore"
+    },
+    {
+      "id": "hq-teams",
+      "name": "NBA & NFL Team Center",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=teams&league=NBA",
+      "tutorial": "hq-teams"
+    },
+    {
+      "id": "hq-players",
+      "name": "NBA & NFL Player Center",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=players&league=NBA",
+      "tutorial": "hq-players"
+    },
+    {
+      "id": "hq-history",
+      "name": "Franchise History",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=history&league=NBA",
+      "tutorial": "hq-history"
+    },
+    {
+      "id": "hq-my-full-scope",
+      "name": "My Full Scope",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=my&league=NBA",
+      "tutorial": "my-scope"
+    },
+    {
+      "id": "hq-news-moves",
+      "name": "News & Moves",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=news&league=NBA",
+      "tutorial": "hq-news-moves"
+    },
+    {
+      "id": "hq-rankings",
+      "name": "Custom Power Rankings",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=rankings&league=NBA",
+      "tutorial": "hq-rankings"
+    },
+    {
+      "id": "hq-comparison-lab",
+      "name": "Comparison Lab",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=compare&league=NBA",
+      "tutorial": "hq-comparison-lab"
+    },
+    {
+      "id": "hq-game-day",
+      "name": "Game Day",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=gameday&league=NBA",
+      "tutorial": "hq-game-day"
+    },
+    {
+      "id": "hq-prospects",
+      "name": "Prospect Tracker",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=prospects&league=NBA",
+      "tutorial": "hq-prospects"
+    },
+    {
+      "id": "hq-analysis",
+      "name": "Analysis Desk",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=analysis&league=NBA",
+      "tutorial": "hq-analysis"
+    },
+    {
+      "id": "hq-nick-corner",
+      "name": "Nick’s Corner",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=nick&league=NBA",
+      "tutorial": "hq-nick-corner"
+    },
+    {
+      "id": "hq-scope-360",
+      "name": "The Scope 360",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=scope360&league=NBA",
+      "tutorial": "hq-scope-360"
+    },
+    {
+      "id": "hq-war-room",
+      "name": "The War Room",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=warroom&league=NBA",
+      "tutorial": "hq-war-room"
+    },
+    {
+      "id": "hq-vault",
+      "name": "The Vault",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=vault&league=NBA",
+      "tutorial": "hq-vault"
+    },
+    {
+      "id": "hq-awards",
+      "name": "The Full Scope Awards",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=awards&league=NBA",
+      "tutorial": "hq-awards"
+    },
+    {
+      "id": "hq-daily-scope",
+      "name": "The Daily Scope",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=daily&league=NBA",
+      "tutorial": "hq-daily-scope"
+    },
+    {
+      "id": "hq-ask",
+      "name": "Ask The Scope",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=ask&league=NBA",
+      "tutorial": "hq-ask"
+    },
+    {
+      "id": "hq-sync",
+      "name": "My Full Scope Sync",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=sync&league=NBA",
+      "tutorial": "hq-sync"
+    },
+    {
+      "id": "hq-fan-community",
+      "name": "Fan Community",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=community&league=NBA",
+      "tutorial": "hq-fan-community"
+    },
+    {
+      "id": "hq-media-studio",
+      "name": "Nick’s Media Studio",
+      "group": "Full Scope HQ",
+      "route": "sports-center.html?view=media&league=NBA",
+      "tutorial": "hq-media-studio"
+    },
+    {
+      "id": "studio-home",
+      "name": "Full Scope Studio",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=home&league=NBA",
+      "tutorial": "studio-home"
+    },
+    {
+      "id": "studio-prime",
+      "name": "Prime Time Game Center",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=prime&league=NBA",
+      "tutorial": "studio-prime"
+    },
+    {
+      "id": "studio-playoff",
+      "name": "Playoff Machine",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=playoff&league=NBA",
+      "tutorial": "studio-playoff"
+    },
+    {
+      "id": "studio-draft",
+      "name": "Draft Command Center",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=draft&league=NBA",
+      "tutorial": "studio-draft"
+    },
+    {
+      "id": "studio-trades",
+      "name": "Trade Deadline Live",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=trades&league=NBA",
+      "tutorial": "studio-trades"
+    },
+    {
+      "id": "studio-rivalry",
+      "name": "Rivalry Center",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=rivalry&league=NBA",
+      "tutorial": "studio-rivalry"
+    },
+    {
+      "id": "studio-picks",
+      "name": "Prediction Tracker",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=picks&league=NBA",
+      "tutorial": "studio-picks"
+    },
+    {
+      "id": "studio-franchise",
+      "name": "Franchise Lab",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=franchise&league=NBA",
+      "tutorial": "studio-franchise"
+    },
+    {
+      "id": "studio-whatif",
+      "name": "What If? Laboratory",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=whatif&league=NBA",
+      "tutorial": "studio-whatif"
+    },
+    {
+      "id": "studio-media",
+      "name": "Nick’s Sports Network",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=media&league=NBA",
+      "tutorial": "studio-media"
+    },
+    {
+      "id": "studio-fan",
+      "name": "Fan Universe & Hall of Fame",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=fan&league=NBA",
+      "tutorial": "studio-fan"
+    },
+    {
+      "id": "studio-cards",
+      "name": "Share Studio",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=cards&league=NBA",
+      "tutorial": "studio-cards"
+    },
+    {
+      "id": "studio-personal",
+      "name": "My Homepage Preferences",
+      "group": "Full Scope Studio",
+      "route": "sports-studio.html?view=personal&league=NBA",
+      "tutorial": "studio-personal"
+    },
+    {
+      "id": "universe-home",
+      "name": "The Full Scope Universe",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=home",
+      "tutorial": "universe-home"
+    },
+    {
+      "id": "universe-legends",
+      "name": "Legends Vault & Collection",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=vault",
+      "tutorial": "universe-legends"
+    },
+    {
+      "id": "universe-passport",
+      "name": "Daily Passport",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=daily",
+      "tutorial": "universe-passport"
+    },
+    {
+      "id": "universe-ownership",
+      "name": "Expansion Ownership Lab",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=owner",
+      "tutorial": "universe-ownership"
+    },
+    {
+      "id": "universe-editorial",
+      "name": "Nick’s Editorial Archive",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=editorial",
+      "tutorial": "universe-editorial"
+    },
+    {
+      "id": "universe-film-room",
+      "name": "End Credit Takes Film Room",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=cinema",
+      "tutorial": "universe-film-room"
+    },
+    {
+      "id": "universe-cloud",
+      "name": "Universe Cloud Saves",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=sync",
+      "tutorial": "universe-cloud"
+    },
+    {
+      "id": "daily-gm-lab",
+      "name": "Daily GM Challenge",
+      "group": "Fan Labs",
+      "route": "gm-lab.html?view=daily",
+      "tutorial": "daily-gm-lab"
+    },
+    {
+      "id": "historical-what-if-lab",
+      "name": "Historical What If Lab",
+      "group": "Fan Labs",
+      "route": "gm-lab.html?view=whatif",
+      "tutorial": "historical-what-if-lab"
+    },
+    {
+      "id": "player-comparison-lab",
+      "name": "Player Comparison Lab",
+      "group": "Fan Labs",
+      "route": "fan-lab.html?view=compare",
+      "tutorial": "player-comparison-lab"
+    },
+    {
+      "id": "free-fan-predictions",
+      "name": "Fan Predictions",
+      "group": "Fan Labs",
+      "route": "fan-lab.html?view=predict",
+      "tutorial": "free-fan-predictions"
+    },
+    {
+      "id": "movie-matchups",
+      "name": "Movie Matchups",
+      "group": "Fan Labs",
+      "route": "movie-matchups.html",
+      "tutorial": "movie-cast-director-challenge"
+    },
+    {
+      "id": "scope-achievement-passport",
+      "name": "The Full Scope Passport",
+      "group": "Fan Labs",
+      "route": "scope-passport.html",
+      "tutorial": "fan-passport"
+    },
+    {
+      "id": "nicks-picks-debates",
+      "name": "Nick’s Picks & Debates",
+      "group": "Fan Labs",
+      "route": "nick-debates.html",
+      "tutorial": "nicks-picks-debates"
+    },
+    {
+      "id": "my-scope-account",
+      "name": "My Full Scope Account",
+      "group": "Your Full Scope",
+      "route": "scope-account.html",
+      "tutorial": "my-scope-account"
+    },
+    {
+      "id": "public-fan-competition",
+      "name": "Verified Fan Competition",
+      "group": "Your Full Scope",
+      "route": "scope-fan-competition.html",
+      "tutorial": "public-fan-competition"
+    },
+    {
+      "id": "personalized-home",
+      "name": "Personalized Homepage",
+      "group": "Your Full Scope",
+      "route": "football.html#home",
+      "tutorial": "personalized-home"
+    },
+    {
+      "id": "notification-center",
+      "name": "Notification Center",
+      "group": "Your Full Scope",
+      "route": "scope-notifications.html",
+      "tutorial": "notification-center"
+    },
+    {
+      "id": "editorial-hub",
+      "name": "Nick’s Editorial Hub",
+      "group": "Your Full Scope",
+      "route": "scope-editorial-growth.html",
+      "tutorial": "editorial-article-graphics"
+    },
+    {
+      "id": "start-here",
+      "name": "Start Here",
+      "group": "Your Full Scope",
+      "route": "start-here.html",
+      "tutorial": "start-here"
+    },
+    {
+      "id": "scope-weekly-spotlight",
+      "name": "What's New & Weekly Spotlight",
+      "group": "Explore & Spotlight",
+      "route": "scope-weekly-spotlight.html",
+      "tutorial": "scope-weekly-spotlight"
+    },
+    {
+      "id": "video-playbook",
+      "name": "Video Playbook",
+      "group": "Explore & Spotlight",
+      "route": "tutorials.html",
+      "tutorial": "video-playbook"
+    },
+    {
+      "id": "fan-night-scheduler",
+      "name": "Watch Party Scheduler",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#plan",
+      "tutorial": "fan-night-scheduler"
+    },
+    {
+      "id": "fan-night-replay",
+      "name": "Spoiler-Free Replay Queue",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#replay",
+      "tutorial": "fan-night-replay"
+    },
+    {
+      "id": "fan-night-ready",
+      "name": "Viewing Readiness Checklist",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#ready",
+      "tutorial": "fan-night-ready"
+    },
+    {
+      "id": "fan-night-crew",
+      "name": "Crew RSVP & Snack Planner",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#crew",
+      "tutorial": "fan-night-crew"
+    },
+    {
+      "id": "fan-night-draw",
+      "name": "No-Repeat Movie Night Draw",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#draw",
+      "tutorial": "fan-night-draw"
+    },
+    {
+      "id": "fan-night-timer",
+      "name": "Break Timer",
+      "group": "Fan Night",
+      "route": "scope-fan-night.html#timer",
+      "tutorial": "fan-night-timer"
+    },
+    {
+      "id": "arcade-roster-relay",
+      "name": "Roster Relay",
+      "group": "Scope Arcade",
+      "route": "scope-arcade.html?game=roster-relay",
+      "tutorial": "arcade-roster-relay"
+    },
+    {
+      "id": "arcade-memory",
+      "name": "Court & Field Memory",
+      "group": "Scope Arcade",
+      "route": "scope-arcade.html?game=memory",
+      "tutorial": "arcade-memory"
+    },
+    {
+      "id": "arcade-draft-order",
+      "name": "Draft Time Machine",
+      "group": "Scope Arcade",
+      "route": "scope-arcade.html?game=draft-order",
+      "tutorial": "arcade-draft-order"
+    },
+    {
+      "id": "arcade-stat-sprint",
+      "name": "Stat Sprint",
+      "group": "Scope Arcade",
+      "route": "scope-arcade.html?game=stat-sprint",
+      "tutorial": "arcade-stat-sprint"
+    },
+    {
+      "id": "arcade-film-lockbox",
+      "name": "Film Lockbox",
+      "group": "Scope Arcade",
+      "route": "scope-arcade.html?game=film-lockbox",
+      "tutorial": "arcade-film-lockbox"
+    },
+    {
+      "id": "creator-rundown",
+      "name": "Broadcast Rundown",
+      "group": "Fan Creator Studio",
+      "route": "fan-creator-studio.html?view=rundown",
+      "tutorial": "creator-rundown"
+    },
+    {
+      "id": "creator-match-bingo",
+      "name": "Fan Match Bingo",
+      "group": "Fan Creator Studio",
+      "route": "fan-creator-studio.html?view=bingo",
+      "tutorial": "creator-match-bingo"
+    },
+    {
+      "id": "creator-taste-map",
+      "name": "Fan Taste Map",
+      "group": "Fan Creator Studio",
+      "route": "fan-creator-studio.html?view=persona",
+      "tutorial": "creator-taste-map"
+    },
+    {
+      "id": "creator-debate-rehearsal",
+      "name": "Debate Rehearsal Deck",
+      "group": "Fan Creator Studio",
+      "route": "fan-creator-studio.html?view=debate",
+      "tutorial": "creator-debate-rehearsal"
+    },
+    {
+      "id": "coach-play-board",
+      "name": "Play Design Board",
+      "group": "Coach Lab",
+      "route": "scope-coach-lab.html?view=board",
+      "tutorial": "coach-play-board"
+    },
+    {
+      "id": "coach-shot-map",
+      "name": "Basketball Shot Map",
+      "group": "Coach Lab",
+      "route": "scope-coach-lab.html?view=shots",
+      "tutorial": "coach-shot-map"
+    },
+    {
+      "id": "coach-drive-tracker",
+      "name": "Football Drive Tracker",
+      "group": "Coach Lab",
+      "route": "scope-coach-lab.html?view=drive",
+      "tutorial": "coach-drive-tracker"
+    },
+    {
+      "id": "coach-film-notebook",
+      "name": "Film Study Notebook",
+      "group": "Coach Lab",
+      "route": "scope-coach-lab.html?view=film",
+      "tutorial": "coach-film-notebook"
+    },
+    {
+      "id": "daily-take",
+      "name": "The Daily Take",
+      "group": "Scope Arcade",
+      "route": "scope-fan-polls.html",
+      "tutorial": "daily-take"
+    },
+    {
+      "id": "story-pitch",
+      "name": "Original Movie Pitch",
+      "group": "Story Workshop",
+      "route": "story-workshop.html?tool=pitch",
+      "tutorial": "story-pitch"
+    },
+    {
+      "id": "story-trailer",
+      "name": "Timed Trailer Storyboard",
+      "group": "Story Workshop",
+      "route": "story-workshop.html?tool=trailer",
+      "tutorial": "story-trailer"
+    },
+    {
+      "id": "story-character",
+      "name": "Character Arc Workshop",
+      "group": "Story Workshop",
+      "route": "story-workshop.html?tool=character",
+      "tutorial": "story-character"
+    },
+    {
+      "id": "story-scene",
+      "name": "Scene & Episode Planner",
+      "group": "Story Workshop",
+      "route": "story-workshop.html?tool=scene",
+      "tutorial": "story-scene"
+    },
+    {
+      "id": "story-review",
+      "name": "Spoiler-Safe Review Composer",
+      "group": "Story Workshop",
+      "route": "story-workshop.html?tool=review",
+      "tutorial": "story-review"
+    },
+    {
+      "id": "journal-sports-outings",
+      "name": "Sports Outing Diary",
+      "group": "Fan Memory Journal",
+      "route": "scope-fan-journal.html#sports",
+      "tutorial": "journal-sports-outings"
+    },
+    {
+      "id": "journal-film-viewings",
+      "name": "Film Viewing Diary",
+      "group": "Fan Memory Journal",
+      "route": "scope-fan-journal.html#films",
+      "tutorial": "journal-film-viewings"
+    },
+    {
+      "id": "journal-moments",
+      "name": "Favorite Moments Timeline",
+      "group": "Fan Memory Journal",
+      "route": "scope-fan-journal.html#moments",
+      "tutorial": "journal-moments"
+    },
+    {
+      "id": "journal-year-recap",
+      "name": "Personal Year Recap",
+      "group": "Fan Memory Journal",
+      "route": "scope-fan-journal.html#year",
+      "tutorial": "journal-year-recap"
+    },
+    {
+      "id": "journal-memorabilia",
+      "name": "Physical Memorabilia Organizer",
+      "group": "Fan Memory Journal",
+      "route": "scope-fan-journal.html#collection",
+      "tutorial": "journal-memorabilia"
+    },
+    {
+      "id": "literacy-nba-clock",
+      "name": "NBA Shot-Clock Operator",
+      "group": "Sports Literacy Lab",
+      "route": "sports-literacy-lab.html?view=nba-clock",
+      "tutorial": "literacy-nba-clock"
+    },
+    {
+      "id": "literacy-nfl-clock",
+      "name": "NFL Clock Operator",
+      "group": "Sports Literacy Lab",
+      "route": "sports-literacy-lab.html?view=nfl-clock",
+      "tutorial": "literacy-nfl-clock"
+    },
+    {
+      "id": "literacy-nba-box",
+      "name": "NBA Efficiency Worksheet",
+      "group": "Sports Literacy Lab",
+      "route": "sports-literacy-lab.html?view=nba-box",
+      "tutorial": "literacy-nba-box"
+    },
+    {
+      "id": "literacy-nfl-box",
+      "name": "NFL Passing Worksheet",
+      "group": "Sports Literacy Lab",
+      "route": "sports-literacy-lab.html?view=nfl-box",
+      "tutorial": "literacy-nfl-box"
+    },
+    {
+      "id": "literacy-catch",
+      "name": "NFL Catch Criteria Board",
+      "group": "Sports Literacy Lab",
+      "route": "sports-literacy-lab.html?view=catch",
+      "tutorial": "literacy-catch"
+    },
+    {
+      "id": "identity-badge",
+      "name": "Original Team Badge Designer",
+      "group": "Fan Identity Lab",
+      "route": "scope-identity.html?tool=badge",
+      "tutorial": "identity-badge"
+    },
+    {
+      "id": "identity-jersey",
+      "name": "Fictional Jersey Kit Designer",
+      "group": "Fan Identity Lab",
+      "route": "scope-identity.html?tool=jersey",
+      "tutorial": "identity-jersey"
+    },
+    {
+      "id": "identity-sign",
+      "name": "Game-Day Fan Sign Designer",
+      "group": "Fan Identity Lab",
+      "route": "scope-identity.html?tool=sign",
+      "tutorial": "identity-sign"
+    },
+    {
+      "id": "identity-bracket",
+      "name": "Friendly Tournament Bracket Builder",
+      "group": "Fan Identity Lab",
+      "route": "scope-identity.html?tool=bracket",
+      "tutorial": "identity-bracket"
+    },
+    {
+      "id": "film-craft-frame",
+      "name": "Frame Composition Playground",
+      "group": "Film Craft Lab",
+      "route": "film-craft-lab.html?tool=frame",
+      "tutorial": "film-craft-frame"
+    },
+    {
+      "id": "film-craft-light",
+      "name": "Lighting & Mood Lab",
+      "group": "Film Craft Lab",
+      "route": "film-craft-lab.html?tool=light",
+      "tutorial": "film-craft-light"
+    },
+    {
+      "id": "film-craft-continuity",
+      "name": "Continuity Detective",
+      "group": "Film Craft Lab",
+      "route": "film-craft-lab.html?tool=continuity",
+      "tutorial": "film-craft-continuity"
+    },
+    {
+      "id": "film-craft-edit",
+      "name": "Edit Sequencing Workshop",
+      "group": "Film Craft Lab",
+      "route": "film-craft-lab.html?tool=edit",
+      "tutorial": "film-craft-edit"
+    },
+    {
+      "id": "film-craft-production",
+      "name": "Production Planning Lab",
+      "group": "Film Craft Lab",
+      "route": "film-craft-lab.html?tool=production",
+      "tutorial": "film-craft-production"
+    },
+    {
+      "id": "party-quiz",
+      "name": "Create a Custom Quiz Deck",
+      "group": "Party Challenge Maker",
+      "route": "scope-party.html?tool=quiz",
+      "tutorial": "party-quiz"
+    },
+    {
+      "id": "party-pairs",
+      "name": "Matching Pairs Maker",
+      "group": "Party Challenge Maker",
+      "route": "scope-party.html?tool=pairs",
+      "tutorial": "party-pairs"
+    },
+    {
+      "id": "party-tiers",
+      "name": "Custom Tier Board",
+      "group": "Party Challenge Maker",
+      "route": "scope-party.html?tool=tiers",
+      "tutorial": "party-tiers"
+    },
+    {
+      "id": "party-score",
+      "name": "Friendly Scorekeeper",
+      "group": "Party Challenge Maker",
+      "route": "scope-party.html?tool=score",
+      "tutorial": "party-score"
+    },
+    {
+      "id": "party-words",
+      "name": "Forbidden Words Card Maker",
+      "group": "Party Challenge Maker",
+      "route": "scope-party.html?tool=words",
+      "tutorial": "party-words"
+    },
+    {
+      "id": "career-portfolio",
+      "name": "Creator Portfolio",
+      "group": "Media Career Kit",
+      "route": "media-career-kit.html?tool=portfolio",
+      "tutorial": "career-portfolio"
+    },
+    {
+      "id": "career-interview",
+      "name": "Mock Media Interview",
+      "group": "Media Career Kit",
+      "route": "media-career-kit.html?tool=interview",
+      "tutorial": "career-interview"
+    },
+    {
+      "id": "career-pitch",
+      "name": "Editorial Pitch Draft",
+      "group": "Media Career Kit",
+      "route": "media-career-kit.html?tool=pitch",
+      "tutorial": "career-pitch"
+    },
+    {
+      "id": "career-calendar",
+      "name": "Creator Release Calendar",
+      "group": "Media Career Kit",
+      "route": "media-career-kit.html?tool=calendar",
+      "tutorial": "career-calendar"
+    },
+    {
+      "id": "career-media-kit",
+      "name": "Creator Media Kit",
+      "group": "Media Career Kit",
+      "route": "media-career-kit.html?tool=media-kit",
+      "tutorial": "career-media-kit"
+    },
+    {
+      "id": "analytics-lineups",
+      "name": "NBA Lineup Stint Recorder",
+      "group": "Sports Analytics Workshop",
+      "route": "sports-analytics-workshop.html?view=lineups",
+      "tutorial": "analytics-lineups"
+    },
+    {
+      "id": "analytics-drives",
+      "name": "NFL Multi-Drive Efficiency Ledger",
+      "group": "Sports Analytics Workshop",
+      "route": "sports-analytics-workshop.html?view=drives",
+      "tutorial": "analytics-drives"
+    },
+    {
+      "id": "analytics-pace",
+      "name": "NBA Possession Pace Calculator",
+      "group": "Sports Analytics Workshop",
+      "route": "sports-analytics-workshop.html?view=pace",
+      "tutorial": "analytics-pace"
+    },
+    {
+      "id": "analytics-scoring",
+      "name": "Fantasy Scoring Sensitivity Workshop",
+      "group": "Sports Analytics Workshop",
+      "route": "sports-analytics-workshop.html?view=scoring",
+      "tutorial": "analytics-scoring"
+    },
+    {
+      "id": "analytics-chart",
+      "name": "Multi-Series Sports Chart Builder",
+      "group": "Sports Analytics Workshop",
+      "route": "sports-analytics-workshop.html?view=chart",
+      "tutorial": "analytics-chart"
+    },
+    {
+      "id": "research-evidence-ledger",
+      "name": "Claim & Evidence Ledger",
+      "group": "Fan Research Desk",
+      "route": "fan-research-desk.html?view=ledger",
+      "tutorial": "research-evidence-ledger"
+    },
+    {
+      "id": "research-source-compare",
+      "name": "Source Comparison",
+      "group": "Fan Research Desk",
+      "route": "fan-research-desk.html?view=compare",
+      "tutorial": "research-source-compare"
+    },
+    {
+      "id": "research-chronology",
+      "name": "Reporting Chronology",
+      "group": "Fan Research Desk",
+      "route": "fan-research-desk.html?view=chronology",
+      "tutorial": "research-chronology"
+    },
+    {
+      "id": "research-citations",
+      "name": "Reading List & Citation Builder",
+      "group": "Fan Research Desk",
+      "route": "fan-research-desk.html?view=citations",
+      "tutorial": "research-citations"
+    },
+    {
+      "id": "research-interview",
+      "name": "Interview Preparation",
+      "group": "Fan Research Desk",
+      "route": "fan-research-desk.html?view=interview",
+      "tutorial": "research-interview"
+    },
+    {
+      "id": "trip-outing-comparison",
+      "name": "Game Outing Cost Comparison",
+      "group": "Game Day Trip Kit",
+      "route": "scope-game-day-trip.html#outing",
+      "tutorial": "trip-outing-comparison"
+    },
+    {
+      "id": "trip-expense-sharing",
+      "name": "Group Expense Shares & Settlement",
+      "group": "Game Day Trip Kit",
+      "route": "scope-game-day-trip.html#split",
+      "tutorial": "trip-expense-sharing"
+    },
+    {
+      "id": "trip-season-budget",
+      "name": "Season Outing Budget & Commitments",
+      "group": "Game Day Trip Kit",
+      "route": "scope-game-day-trip.html#season",
+      "tutorial": "trip-season-budget"
+    },
+    {
+      "id": "trip-access-checklist",
+      "name": "Venue Access & Arrival Checklist",
+      "group": "Game Day Trip Kit",
+      "route": "scope-game-day-trip.html#access",
+      "tutorial": "trip-access-checklist"
+    },
+    {
+      "id": "trip-transport-worksheet",
+      "name": "Multi-Leg Transport & Pack Worksheet",
+      "group": "Game Day Trip Kit",
+      "route": "scope-game-day-trip.html#route",
+      "tutorial": "trip-transport-worksheet"
+    },
+    {
+      "id": "discovery-market-map",
+      "name": "Market Pinpoint",
+      "group": "Discovery Lab",
+      "route": "scope-discovery.html?view=market-map",
+      "tutorial": "discovery-market-map"
+    },
+    {
+      "id": "discovery-roster-path",
+      "name": "Roster Link Lab",
+      "group": "Discovery Lab",
+      "route": "scope-discovery.html?view=roster-path",
+      "tutorial": "discovery-roster-path"
+    },
+    {
+      "id": "discovery-film-path",
+      "name": "Film Credit Paths",
+      "group": "Discovery Lab",
+      "route": "scope-discovery.html?view=film-path",
+      "tutorial": "discovery-film-path"
+    },
+    {
+      "id": "discovery-distance",
+      "name": "Sports Distance Explorer",
+      "group": "Discovery Lab",
+      "route": "scope-discovery.html?view=distance",
+      "tutorial": "discovery-distance"
+    },
+    {
+      "id": "rule-nba-bonus",
+      "name": "NBA Bonus Tally Simulator",
+      "group": "Rule Decision Lab",
+      "route": "scope-rule-decision.html?view=bonus",
+      "tutorial": "rule-nba-bonus"
+    },
+    {
+      "id": "rule-nba-scoring",
+      "name": "NBA Scoring Decision Desk",
+      "group": "Rule Decision Lab",
+      "route": "scope-rule-decision.html?view=scoring",
+      "tutorial": "rule-nba-scoring"
+    },
+    {
+      "id": "rule-nba-footwork",
+      "name": "NBA Footwork Sequence Lab",
+      "group": "Rule Decision Lab",
+      "route": "scope-rule-decision.html?view=footwork",
+      "tutorial": "rule-nba-footwork"
+    },
+    {
+      "id": "rule-nfl-flags",
+      "name": "NFL Pre-Snap Penalty Enforcement",
+      "group": "Rule Decision Lab",
+      "route": "scope-rule-decision.html?view=flags",
+      "tutorial": "rule-nfl-flags"
+    },
+    {
+      "id": "rule-nfl-goal",
+      "name": "NFL Goal-Line and Dead-Ball Sequencer",
+      "group": "Rule Decision Lab",
+      "route": "scope-rule-decision.html?view=goal",
+      "tutorial": "rule-nfl-goal"
+    },
+    {
+      "id": "festival-program",
+      "name": "Festival Program Planner",
+      "group": "Festival Curator Lab",
+      "route": "festival-curator-lab.html?tool=program",
+      "tutorial": "festival-program"
+    },
+    {
+      "id": "festival-pairing",
+      "name": "Double-Feature Pairing Studio",
+      "group": "Festival Curator Lab",
+      "route": "festival-curator-lab.html?tool=pairing",
+      "tutorial": "festival-pairing"
+    },
+    {
+      "id": "festival-review",
+      "name": "Fictional Submission Review",
+      "group": "Festival Curator Lab",
+      "route": "festival-curator-lab.html?tool=review",
+      "tutorial": "festival-review"
+    },
+    {
+      "id": "festival-audience",
+      "name": "Anonymous Audience Summary",
+      "group": "Festival Curator Lab",
+      "route": "festival-curator-lab.html?tool=audience",
+      "tutorial": "festival-audience"
+    },
+    {
+      "id": "festival-conflicts",
+      "name": "Screening Conflict Planner",
+      "group": "Festival Curator Lab",
+      "route": "festival-curator-lab.html?tool=conflicts",
+      "tutorial": "festival-conflicts"
+    },
+    {
+      "id": "tactics-screen",
+      "name": "Pick-and-Roll Coverage Explorer",
+      "group": "Sports Tactics Practice",
+      "route": "scope-tactics.html?tool=screen",
+      "tutorial": "tactics-screen"
+    },
+    {
+      "id": "tactics-spacing",
+      "name": "Off-Ball Spacing & Passing Lane Lab",
+      "group": "Sports Tactics Practice",
+      "route": "scope-tactics.html?tool=spacing",
+      "tutorial": "tactics-spacing"
+    },
+    {
+      "id": "tactics-zone",
+      "name": "Football Route vs Zone Explorer",
+      "group": "Sports Tactics Practice",
+      "route": "scope-tactics.html?tool=zone",
+      "tutorial": "tactics-zone"
+    },
+    {
+      "id": "tactics-assignment",
+      "name": "Football Man Assignment Board",
+      "group": "Sports Tactics Practice",
+      "route": "scope-tactics.html?tool=assignment",
+      "tutorial": "tactics-assignment"
+    },
+    {
+      "id": "venue-seat-block-sketch",
+      "name": "Seat-Block Sketch",
+      "group": "Venue Operations Lab",
+      "route": "fan-venue-ops.html?view=layout",
+      "tutorial": "venue-seat-block-sketch"
+    },
+    {
+      "id": "venue-checkin-arithmetic",
+      "name": "Check-in Arithmetic Sandbox",
+      "group": "Venue Operations Lab",
+      "route": "fan-venue-ops.html?view=checkin",
+      "tutorial": "venue-checkin-arithmetic"
+    },
+    {
+      "id": "venue-parallel-rooms",
+      "name": "Parallel Room Run-of-Show",
+      "group": "Venue Operations Lab",
+      "route": "fan-venue-ops.html?view=rooms",
+      "tutorial": "venue-parallel-rooms"
+    },
+    {
+      "id": "venue-crew-rotation",
+      "name": "Crew Rotation Planner",
+      "group": "Venue Operations Lab",
+      "route": "fan-venue-ops.html?view=crew",
+      "tutorial": "venue-crew-rotation"
+    },
+    {
+      "id": "venue-equipment-loadin",
+      "name": "Equipment Load-in Checklist",
+      "group": "Venue Operations Lab",
+      "route": "fan-venue-ops.html?view=equipment",
+      "tutorial": "venue-equipment-loadin"
+    },
+    {
+      "id": "rec-fixtures",
+      "name": "Rec League Fixtures & Standings",
+      "group": "Rec League Organizer",
+      "route": "scope-rec-league.html?tool=fixtures",
+      "tutorial": "rec-fixtures"
+    },
+    {
+      "id": "rec-rotation",
+      "name": "Equal-Time Rotation Planner",
+      "group": "Rec League Organizer",
+      "route": "scope-rec-league.html?tool=rotation",
+      "tutorial": "rec-rotation"
+    },
+    {
+      "id": "rec-attendance",
+      "name": "Private Availability & Attendance Board",
+      "group": "Rec League Organizer",
+      "route": "scope-rec-league.html?tool=attendance",
+      "tutorial": "rec-attendance"
+    },
+    {
+      "id": "rec-practice",
+      "name": "Practice Session Planner",
+      "group": "Rec League Organizer",
+      "route": "scope-rec-league.html?tool=practice",
+      "tutorial": "rec-practice"
+    },
+    {
+      "id": "utility-prompter",
+      "name": "Private Teleprompter",
+      "group": "Production Utility Studio",
+      "route": "production-utility-studio.html?tool=prompter",
+      "tutorial": "utility-prompter"
+    },
+    {
+      "id": "utility-readtime",
+      "name": "Read-Time Planner",
+      "group": "Production Utility Studio",
+      "route": "production-utility-studio.html?tool=readtime",
+      "tutorial": "utility-readtime"
+    },
+    {
+      "id": "utility-captions",
+      "name": "WebVTT Caption Editor",
+      "group": "Production Utility Studio",
+      "route": "production-utility-studio.html?tool=captions",
+      "tutorial": "utility-captions"
+    },
+    {
+      "id": "utility-chapters",
+      "name": "Chapter Marker Editor",
+      "group": "Production Utility Studio",
+      "route": "production-utility-studio.html?tool=chapters",
+      "tutorial": "utility-chapters"
+    },
+    {
+      "id": "utility-thumbnail",
+      "name": "Thumbnail Title-Safe Tester",
+      "group": "Production Utility Studio",
+      "route": "production-utility-studio.html?tool=thumbnail",
+      "tutorial": "utility-thumbnail"
+    },
+    {
+      "id": "word-search-maker",
+      "name": "Word Search Maker",
+      "group": "Word Puzzle Studio",
+      "route": "fan-word-puzzle.html?view=search",
+      "tutorial": "word-search-maker"
+    },
+    {
+      "id": "word-crossword-builder",
+      "name": "Crossword Builder",
+      "group": "Word Puzzle Studio",
+      "route": "fan-word-puzzle.html?view=crossword",
+      "tutorial": "word-crossword-builder"
+    },
+    {
+      "id": "word-cryptogram",
+      "name": "Cryptogram Maker",
+      "group": "Word Puzzle Studio",
+      "route": "fan-word-puzzle.html?view=cryptogram",
+      "tutorial": "word-cryptogram"
+    },
+    {
+      "id": "word-anagram-maker",
+      "name": "Anagram Maker",
+      "group": "Word Puzzle Studio",
+      "route": "fan-word-puzzle.html?view=anagram",
+      "tutorial": "word-anagram-maker"
+    },
+    {
+      "id": "word-ladder-maker",
+      "name": "Word Ladder Maker",
+      "group": "Word Puzzle Studio",
+      "route": "fan-word-puzzle.html?view=ladder",
+      "tutorial": "word-ladder-maker"
+    },
+    {
+      "id": "tv-episode-tracker",
+      "name": "TV Episode Tracker",
+      "group": "TV Series Companion",
+      "route": "scope-tv-companion.html#episodes",
+      "tutorial": "tv-episode-tracker"
+    },
+    {
+      "id": "tv-spoiler-notes",
+      "name": "Spoiler-Safe Episode Notes",
+      "group": "TV Series Companion",
+      "route": "scope-tv-companion.html#spoilers",
+      "tutorial": "tv-spoiler-notes"
+    },
+    {
+      "id": "tv-catchup-plan",
+      "name": "Episode Catch-Up Planner",
+      "group": "TV Series Companion",
+      "route": "scope-tv-companion.html#catchup",
+      "tutorial": "tv-catchup-plan"
+    },
+    {
+      "id": "tv-character-map",
+      "name": "Original Character Relationship Map",
+      "group": "TV Series Companion",
+      "route": "scope-tv-companion.html#relationships",
+      "tutorial": "tv-character-map"
+    },
+    {
+      "id": "five-arcade-tile-slide",
+      "name": "Court Tile Slide",
+      "group": "Five-Minute Arcade",
+      "route": "five-minute-arcade.html?game=tiles",
+      "tutorial": "five-minute-tiles"
+    },
+    {
+      "id": "five-arcade-codebreaker",
+      "name": "Shape Codebreaker",
+      "group": "Five-Minute Arcade",
+      "route": "five-minute-arcade.html?game=code",
+      "tutorial": "five-minute-code"
+    },
+    {
+      "id": "five-arcade-nonogram",
+      "name": "Icon Nonogram",
+      "group": "Five-Minute Arcade",
+      "route": "five-minute-arcade.html?game=nonogram",
+      "tutorial": "five-minute-nonogram"
+    },
+    {
+      "id": "five-arcade-pattern-recall",
+      "name": "Pattern Recall",
+      "group": "Five-Minute Arcade",
+      "route": "five-minute-arcade.html?game=sequence",
+      "tutorial": "five-minute-sequence"
+    },
+    {
+      "id": "five-arcade-field-maze",
+      "name": "Field Maze",
+      "group": "Five-Minute Arcade",
+      "route": "five-minute-arcade.html?game=maze",
+      "tutorial": "five-minute-maze"
+    },
+    {
+      "id": "logic-equipment",
+      "name": "Arena Equipment Push",
+      "group": "Sports Logic Arcade",
+      "route": "sports-logic-arcade.html?view=equipment",
+      "tutorial": "logic-equipment"
+    },
+    {
+      "id": "logic-circuit",
+      "name": "Circuit Reset",
+      "group": "Sports Logic Arcade",
+      "route": "sports-logic-arcade.html?view=circuit",
+      "tutorial": "logic-circuit"
+    },
+    {
+      "id": "logic-routes",
+      "name": "Fan Route Links",
+      "group": "Sports Logic Arcade",
+      "route": "sports-logic-arcade.html?view=routes",
+      "tutorial": "logic-routes"
+    },
+    {
+      "id": "logic-scoregrid",
+      "name": "Scoreboard Sum Grid",
+      "group": "Sports Logic Arcade",
+      "route": "sports-logic-arcade.html?view=scoregrid",
+      "tutorial": "logic-scoregrid"
+    },
+    {
+      "id": "scorebook-basketball",
+      "name": "Basketball Manual Scorebook",
+      "group": "Sports Scorebook Studio",
+      "route": "scope-scorebook.html?tool=basketball",
+      "tutorial": "scorebook-basketball"
+    },
+    {
+      "id": "scorebook-football",
+      "name": "Football Manual Stat Recorder",
+      "group": "Sports Scorebook Studio",
+      "route": "scope-scorebook.html?tool=football",
+      "tutorial": "scorebook-football"
+    },
+    {
+      "id": "scorebook-scouting",
+      "name": "Evidence-Based Scouting Rubric",
+      "group": "Sports Scorebook Studio",
+      "route": "scope-scorebook.html?tool=scouting",
+      "tutorial": "scorebook-scouting"
+    },
+    {
+      "id": "scorebook-recap",
+      "name": "Scorebook-Based Recap Builder",
+      "group": "Sports Scorebook Studio",
+      "route": "scope-scorebook.html?tool=recap",
+      "tutorial": "scorebook-recap"
+    },
+    {
+      "id": "scorebook-calls",
+      "name": "Fictional Call Review Log",
+      "group": "Sports Scorebook Studio",
+      "route": "scope-scorebook.html?tool=calls",
+      "tutorial": "scorebook-calls"
+    },
+    {
+      "id": "physics-ball-arc",
+      "name": "Gentle Sports-Ball Arc",
+      "group": "Sports Physics & Geometry Lab",
+      "route": "sports-physics-lab.html?view=arc",
+      "tutorial": "physics-ball-arc"
+    },
+    {
+      "id": "physics-wall-reflection",
+      "name": "Ideal Wall Reflection",
+      "group": "Sports Physics & Geometry Lab",
+      "route": "sports-physics-lab.html?view=reflection",
+      "tutorial": "physics-wall-reflection"
+    },
+    {
+      "id": "physics-spin-visualizer",
+      "name": "Ball Spin Angle Visualizer",
+      "group": "Sports Physics & Geometry Lab",
+      "route": "sports-physics-lab.html?view=spin",
+      "tutorial": "physics-spin-visualizer"
+    },
+    {
+      "id": "physics-court-geometry",
+      "name": "Abstract Court Geometry",
+      "group": "Sports Physics & Geometry Lab",
+      "route": "sports-physics-lab.html?view=court",
+      "tutorial": "physics-court-geometry"
+    },
+    {
+      "id": "physics-visual-response",
+      "name": "Personal Visual Response Timer",
+      "group": "Sports Physics & Geometry Lab",
+      "route": "sports-physics-lab.html?view=reaction",
+      "tutorial": "physics-visual-response"
+    },
+    {
+      "id": "illustration-card",
+      "name": "Fictional Collectible Card Designer",
+      "group": "Fan Illustration Studio",
+      "route": "fan-illustration-studio.html?tool=card",
+      "tutorial": "illustration-card"
+    },
+    {
+      "id": "illustration-comic",
+      "name": "Original Fan Comic Strip",
+      "group": "Fan Illustration Studio",
+      "route": "fan-illustration-studio.html?tool=comic",
+      "tutorial": "illustration-comic"
+    },
+    {
+      "id": "illustration-stickers",
+      "name": "Original Sticker Sheet Maker",
+      "group": "Fan Illustration Studio",
+      "route": "fan-illustration-studio.html?tool=stickers",
+      "tutorial": "illustration-stickers"
+    },
+    {
+      "id": "illustration-animation",
+      "name": "Vector Keyframe Animation",
+      "group": "Fan Illustration Studio",
+      "route": "fan-illustration-studio.html?tool=animation",
+      "tutorial": "illustration-animation"
+    },
+    {
+      "id": "collection-shelf-grid",
+      "name": "Collection Shelf Grid Planner",
+      "group": "Fan Collection Lab",
+      "route": "scope-collection-lab.html#shelf",
+      "tutorial": "collection-shelf-grid"
+    },
+    {
+      "id": "collection-wishlist-priorities",
+      "name": "Collecting Wishlist Prioritizer",
+      "group": "Fan Collection Lab",
+      "route": "scope-collection-lab.html#wishlist",
+      "tutorial": "collection-wishlist-priorities"
+    },
+    {
+      "id": "collection-condition-log",
+      "name": "Collection Condition Observation Log",
+      "group": "Fan Collection Lab",
+      "route": "scope-collection-lab.html#condition",
+      "tutorial": "collection-condition-log"
+    },
+    {
+      "id": "collection-provenance-record",
+      "name": "Collection Provenance Research Record",
+      "group": "Fan Collection Lab",
+      "route": "scope-collection-lab.html#provenance",
+      "tutorial": "collection-provenance-record"
+    },
+    {
+      "id": "detective-axis",
+      "name": "Axis Distortion Detective",
+      "group": "Sports Data Detective",
+      "route": "sports-data-detective.html?view=axis",
+      "tutorial": "detective-axis"
+    },
+    {
+      "id": "detective-denominator",
+      "name": "Denominator Detective",
+      "group": "Sports Data Detective",
+      "route": "sports-data-detective.html?view=denominator",
+      "tutorial": "detective-denominator"
+    },
+    {
+      "id": "detective-missing",
+      "name": "Missing Data Evidence Lab",
+      "group": "Sports Data Detective",
+      "route": "sports-data-detective.html?view=missing",
+      "tutorial": "detective-missing"
+    },
+    {
+      "id": "detective-simpson",
+      "name": "Simpson’s Reversal Lab",
+      "group": "Sports Data Detective",
+      "route": "sports-data-detective.html?view=simpson",
+      "tutorial": "detective-simpson"
+    },
+    {
+      "id": "detective-schedule",
+      "name": "Schedule Strength Sandbox",
+      "group": "Sports Data Detective",
+      "route": "sports-data-detective.html?view=schedule",
+      "tutorial": "detective-schedule"
+    },
+    {
+      "id": "access-contrast",
+      "name": "Text Contrast Calculator",
+      "group": "Creator Accessibility Lab",
+      "route": "scope-access-lab.html?tool=contrast",
+      "tutorial": "access-contrast"
+    },
+    {
+      "id": "access-chart",
+      "name": "Chart Palette Preview",
+      "group": "Creator Accessibility Lab",
+      "route": "scope-access-lab.html?tool=chart",
+      "tutorial": "access-chart"
+    },
+    {
+      "id": "access-alt",
+      "name": "Alt Text Draft Comparison",
+      "group": "Creator Accessibility Lab",
+      "route": "scope-access-lab.html?tool=alt",
+      "tutorial": "access-alt"
+    },
+    {
+      "id": "access-focus",
+      "name": "Keyboard Focus Order Designer",
+      "group": "Creator Accessibility Lab",
+      "route": "scope-access-lab.html?tool=focus",
+      "tutorial": "access-focus"
+    },
+    {
+      "id": "mini-basketball",
+      "name": "Basketball Release",
+      "group": "Sports Mini-Game Studio",
+      "route": "scope-mini-games.html?game=basketball",
+      "tutorial": "mini-basketball"
+    },
+    {
+      "id": "mini-formation",
+      "name": "Football Formation Logic Puzzle",
+      "group": "Sports Mini-Game Studio",
+      "route": "scope-mini-games.html?game=formation",
+      "tutorial": "mini-formation"
+    },
+    {
+      "id": "cinema-branch",
+      "name": "Branching Movie Story Builder",
+      "group": "Cinema",
+      "route": "cinema-interactive-workshop.html?tool=branch",
+      "tutorial": "cinema-branch"
+    }
+  ]
+}

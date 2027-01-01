@@ -137,6 +137,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
  competition.querySelector('.scHeading')?.remove();const oldGrid=competition.querySelector('.scLaunches');oldGrid.replaceChildren(...remaining);oldGrid.classList.add('scopeHubLinks');games.append(competition);
  const duel=el('a','Private 1-v-1 Draft Duel');duel.href='./draft-duel.html';group(games,'Fan arena',duel,...playLinks(featureGroups.competition));
  const statDoor=el('a','NBA & NFL Stats Center');statDoor.href='./stats.html';group(games,'League analytics',statDoor);
+ const releaseGame=el('a','Basketball Release');releaseGame.href='./scope-mini-games.html?game=basketball';const formationGame=el('a','Football Formation Logic Puzzle');formationGame.href='./scope-mini-games.html?game=formation';group(games,'Basketball & football games',releaseGame,formationGame);
  shelf(games,trivia);if(quotes)games.append(quotes);
  const corner=home.querySelector('#nickCorner'),weekly=corner?.children[1];
  if(weekly)games.append(put(el('div','','fsCorner'),weekly));
@@ -226,7 +227,7 @@ if(home&&arena&&competition&&nr&&fantasy&&!home.querySelector('#scopeHubs')){
 
 }
 const movies=home?.querySelector('#movieStrip');if(movies){
- const s=el('div','','scopePlaybookMovie');s.append(...playLinks(featureGroups.cinema));movies.append(s);
+ const s=el('div','','scopePlaybookMovie');s.append(...playLinks(featureGroups.cinema));const story=el('a','Branching Movie Story Builder');story.href='./cinema-interactive-workshop.html?tool=branch';s.append(story);movies.append(s);
 }
 const n=home?.querySelector('.scopeTop nav')||home?.querySelector('.scopeTop [role=navigation]')||home?.querySelector('.scopeTop');if(n){let a=link('Playbook','Franchise Takeover');a.classList.add('scopePlaybookNav');n.append(a)}
 const studio=document.querySelector('#scopeCompetitionStudio')||document.querySelector('.fsStudio .scopeQuotes');if(studio){let p=el('div','','scopePlaybookMovie');p.append(link('Open Full Scope Playbook','Franchise Takeover'));studio.after(p)}else{let t=document.querySelector('#sportSwitch');if(t)t.append(link('Playbook','Franchise Takeover'))}
