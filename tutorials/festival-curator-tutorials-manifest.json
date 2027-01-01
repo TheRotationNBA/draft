@@ -1,0 +1,97 @@
+{
+  "sourceCommit": "2c8dc08efbfaa7a69e7cee77426ba1ba02156c3a",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "festival-program",
+      "durationSeconds": 34.17,
+      "video": "tutorials/festival-program.mp4",
+      "captions": "tutorials/festival-program.vtt",
+      "poster": "tutorials/festival-program.jpg",
+      "sourceRoute": "festival-curator-lab.html?tool=program",
+      "bytes": 575401,
+      "cues": 9,
+      "meanDb": -13.7,
+      "peakDb": -1.4,
+      "steps": [
+        "Start by entering the program start time, available minutes, and intermissions. Use your own film titles and runtime values, not automatically supplied movie data.",
+        "Add two fictional film entries. Their runtimes and the intermission combine to one hundred sixty five minutes. Notice the over window warning and midnight rollover.",
+        "Move a film earlier or later. Revise the planned window until the schedule fits, then review the end time and download your private plan."
+      ],
+      "teaser": "Plan a single screen festival from the film durations and intermissions you enter."
+    },
+    {
+      "id": "festival-pairing",
+      "durationSeconds": 34.79,
+      "video": "tutorials/festival-pairing.mp4",
+      "captions": "tutorials/festival-pairing.vtt",
+      "poster": "tutorials/festival-pairing.jpg",
+      "sourceRoute": "festival-curator-lab.html?tool=pairing",
+      "bytes": 668886,
+      "cues": 8,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose the available time, intermission, desired theme and tone relationship. These are your own preferences, not movie ratings or a random draw.",
+        "Add distinct film titles with their runtimes and your personal theme and tone classifications. This demonstration uses made up film titles.",
+        "Review all fitting pairs, the count excluded by runtime, and explained preference matches. Ties use shorter time and then title. Download the pairing result."
+      ],
+      "teaser": "Find a double feature that fits your time window and personal theme preferences."
+    },
+    {
+      "id": "festival-review",
+      "durationSeconds": 44.76,
+      "video": "tutorials/festival-review.mp4",
+      "captions": "tutorials/festival-review.vtt",
+      "poster": "tutorials/festival-review.jpg",
+      "sourceRoute": "festival-curator-lab.html?tool=review",
+      "bytes": 874230,
+      "cues": 11,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "steps": [
+        "Configure fictional submission runtime capacity and weights for story, craft, and originality. Weights are normalized by their total. No real submissions or awards are involved.",
+        "Enter fictional titles and manual scores from one to five for each category. Review the weighted mean, add your own notes, and choose the shortlist yourself.",
+        "Select items manually and check the combined runtime. This sample exceeds the fictional capacity; remove an item to rebalance. Save or download the review worksheet.",
+        "The revised shortlist fits. Download the private worksheet with the manual scores and selections."
+      ],
+      "teaser": "Build a fictional submission review worksheet with manual scores and a runtime limit."
+    },
+    {
+      "id": "festival-audience",
+      "durationSeconds": 38.44,
+      "video": "tutorials/festival-audience.mp4",
+      "captions": "tutorials/festival-audience.vtt",
+      "poster": "tutorials/festival-audience.jpg",
+      "sourceRoute": "festival-curator-lab.html?tool=audience",
+      "bytes": 758285,
+      "cues": 9,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "steps": [
+        "Add only anonymous, manually entered responses. Include overall experience, clarity, whether they would recommend, and one improvement topic. There is no name field or public poll.",
+        "Add another fictional practice response, then check the sample count and rating distribution. Every result comes only from the rows you provide.",
+        "Review the mean, recommendation count and improvement topics. This fictional three response sample does not represent a wider audience. Download or print the private summary."
+      ],
+      "teaser": "Practice summarizing anonymous festival feedback with honest, manual sample counts."
+    },
+    {
+      "id": "festival-conflicts",
+      "durationSeconds": 36.71,
+      "video": "tutorials/festival-conflicts.mp4",
+      "captions": "tutorials/festival-conflicts.vtt",
+      "poster": "tutorials/festival-conflicts.jpg",
+      "sourceRoute": "festival-curator-lab.html?tool=conflicts",
+      "bytes": 628342,
+      "cues": 8,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter a screening label, room, start time, duration, manual seating capacity and expected attendance. A shared group label is optional and needs no personal details.",
+        "Review the detected room overlap, shared group clash and estimated seating overcapacity. These are manual plan checks, not real attendance or bookings.",
+        "Edit the conflicting session time and expected attendance. Confirm that the entered plan now has no detected conflicts, then download it. Nothing is booked."
+      ],
+      "teaser": "Plan a fictional multi room festival, then identify overlaps and seating capacity issues."
+    }
+  ]
+}
