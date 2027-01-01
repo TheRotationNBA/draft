@@ -1,0 +1,21 @@
+/* Scoped staff launch metrics cards; existing Media Studio layout remains unchanged. */
+#content .launch-top,#content .launch-panel{padding:20px;margin:14px 0;border:1px solid #426579;border-radius:14px;background:#102837;color:#f3f8fc;min-width:0}
+#content .launch-top h1{margin:5px 0 8px;color:#8af2dc}
+#content .launch-panel h2{font-size:clamp(20px,2.4vw,27px);margin:0 0 7px;color:#b9f7e9}
+#content .launch-note,#content .launch-metric p{color:#bbcedd;font-size:14px;line-height:1.52;margin:5px 0 12px}
+#content .launch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0 0}
+#content .launch-metric{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#18394a;border:1px solid #4c7384;border-radius:11px;padding:14px;min-width:0;margin:0}
+#content .launch-metric h3{font-size:15px;line-height:1.35;margin:0;color:#f4f8fb}
+#content .launch-number{font-size:clamp(22px,3vw,33px);line-height:1.15;color:#ffda92;overflow-wrap:anywhere}
+#content .launch-metric p{margin:0}
+#content .launch-actions{display:flex;flex-wrap:wrap;gap:8px}
+#content .launch-actions button{min-height:44px}
+#content .launch-table-wrap{overflow-x:auto;max-width:100%;margin:12px 0;overscroll-behavior-x:contain}
+#content .launch-table{width:100%;border-collapse:collapse;text-align:left;min-width:310px;font-variant-numeric:tabular-nums}
+#content .launch-table caption{text-align:left;color:#c5d9e7;font-size:13px;margin-bottom:9px}
+#content .launch-table :is(th,td){padding:9px;border-bottom:1px solid #416376;vertical-align:top;overflow-wrap:anywhere}
+#content .launch-table thead th{color:#98f5df;background:#17394b}
+#content .launch-table tbody th{font-weight:650;color:#f1f6fa}
+#content .launch-table td{text-align:right}
+#content .launch-table-wrap:focus-visible{outline:3px solid #ffda92;outline-offset:2px}
+@media(max-width:700px){#content .launch-top,#content .launch-panel{padding:12px}#content .launch-grid{gap:8px}#content .launch-metric{padding:11px}#content .launch-table :is(th,td){padding:8px 6px}#content .launch-table{font-size:13px}#content .launch-actions button{width:100%}}
