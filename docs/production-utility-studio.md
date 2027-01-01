@@ -1,0 +1,13 @@
+# Production Utility Studio
+
+Five practical, independently functioning local media production utilities. No recording, uploaded audio or imagery, automatic transcription, external media access or publication. The user enters original content or content they have rights to use. Settings and drafts are saved only on explicit action. 
+
+| Feature / route | Tutorial hook | Actual demonstration |
+| --- | --- | --- |
+| Teleprompter — `production-utility-studio.html?tool=prompter` | Rehearse your script with control over scrolling. | Enter an original script, adjust type size and speed; press Start and observe actual scroll; pause, return to top, or use Space/Escape within focused display, then save/download text. Reduced-motion never triggers autoplay. |
+| Script Reading-Time Planner — `production-utility-studio.html?tool=readtime` | Estimate the length of your own recording. | Enter a short original ten-word script; set a reading pace of 60 words/min and five additional pause seconds; compare the 15-second estimate against two different targets and export the timing plan. No speech is generated. |
+| WebVTT Caption Cue Editor — `production-utility-studio.html?tool=captions` | Produce a real subtitle track from your manually entered timing. | Enter original caption text and exact millisecond start/end timestamps; create two overlapping cues and inspect the export block; correct the boundary and download a valid native-browser-parsed WebVTT file. |
+| Chapter Marker Editor — `production-utility-studio.html?tool=chapters` | Organize your own recording into navigable chapter moments. | Enter out-of-order timestamps and original titles; check the chronological output and duplicate-timestamp guard; remove the duplicate and export a generic timestamped text list. |
+| Thumbnail Title-Safe Tester — `production-utility-studio.html?tool=thumbnail` | Test readable original typography for different aspect ratios. | Enter an original headline/subtitle and select vertical, square or widescreen; move/resize the text to observe the sample safe-margin warning and reposition; download the original vector artwork without guides. The margin is not a platform-specific requirement. |
+
+Distinct from Broadcast Rundown's planned show segments; Story Workshop's trailer shot descriptions; Film Craft framing of a geometric scene versus actual headline typography/layout and export; and share-graphic templates. Real Chromium tests at 1440, 390, and 320 widths verify actual teleprompter motion/pause/keyboard, deterministic estimate, native browser WebVTT parser, sorted chapter markers/deduplication, XML-parsed original SVG and bounds, separate private saves, downloads, touch targets and no external calls.
