@@ -19,6 +19,7 @@ try:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
         for width in (320,390,1440):
             page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600,service_workers='block')
+            page.emulate_media(reduced_motion='reduce')
             page.route('https://**',lambda r:r.abort())
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
@@ -52,6 +53,48 @@ try:
             assert params=={'view':['player'],'league':['NBA'],'team':['SAS'],'name':['Stephon Castle'],'id':['4845367']}
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('home overflow',width)
             assert card.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),('card overflow',width)
+            expect(card.get_by_role('button',name='Play Spurs spotlight')).to_be_visible()
+            expect(card.get_by_role('button',name='Show Stephon Castle')).to_have_attribute('aria-pressed','true')
+            for name,player_id,filename,credit,license in [
+                ('Victor Wembanyama','5104157','victor-wembanyama-2025.jpg','Daiei Onoguchi / Wikimedia Commons','CC BY 4.0'),
+                ('Dylan Harper','5037871','dylan-harper-2026.jpg','Petsbikes / Wikimedia Commons','CC BY-SA 4.0'),
+            ]:
+                card.get_by_role('button',name='Next Spurs spotlight player').click()
+                expect(card.get_by_role('heading',name=name,exact=True)).to_be_visible()
+                expect(card.get_by_role('button',name='Show '+name)).to_have_attribute('aria-pressed','true')
+                page.wait_for_function("(src)=>{const i=document.querySelector('#castleSpotlight img');return i.complete&&i.naturalWidth>400&&i.src.endsWith(src)}",arg=filename)
+                expect(card.locator('figcaption')).to_contain_text(credit)
+                expect(card.locator('figcaption')).to_contain_text(license)
+                other_route=card.locator('.fsCastlePrimary').get_attribute('href')
+                assert parse_qs(urlparse(other_route).query)=={'view':['player'],'league':['NBA'],'team':['SAS'],'name':[name],'id':[player_id]}
+                if width==390:
+                    profile=browser.new_page(viewport={'width':390,'height':900},service_workers='block')
+                    profile.route('https://**',lambda r:r.abort())
+                    profile.goto(urljoin(base,other_route),wait_until='domcontentloaded')
+                    expect(profile.get_by_role('heading',name=name,exact=True)).to_be_visible(timeout=18000)
+                    profile.close()
+            # Swipe/controls cycle rather than replacing the original spotlight.
+            card.get_by_role('button',name='Next Spurs spotlight player').click()
+            expect(card.get_by_role('heading',name='Stephon Castle',exact=True)).to_be_visible()
+            card.get_by_role('button',name='Previous Spurs spotlight player').click()
+            expect(card.get_by_role('heading',name='Dylan Harper',exact=True)).to_be_visible()
+            card.get_by_role('button',name='Show Stephon Castle').click()
+            expect(card.get_by_role('heading',name='Stephon Castle',exact=True)).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),('carousel overflow',width)
+            assert card.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),('carousel overflow',width)
+            if width==390:
+                # A horizontal touch gesture advances the spotlight; vertical touch stays available for page scrolling.
+                figure=card.locator('figure')
+                figure.dispatch_event('pointerdown',{'pointerType':'touch','pointerId':7,'clientX':190,'clientY':120,'bubbles':True})
+                figure.dispatch_event('pointerup',{'pointerType':'touch','pointerId':7,'clientX':95,'clientY':125,'bubbles':True})
+                expect(card.get_by_role('heading',name='Victor Wembanyama',exact=True)).to_be_visible()
+                card.get_by_role('button',name='Show Stephon Castle').click()
+                # Reduced motion defaults to paused; explicit play restarts carousel when visible.
+                expect(card.get_by_role('button',name='Play Spurs spotlight')).to_be_visible()
+                card.get_by_role('button',name='Play Spurs spotlight').click()
+                expect(card.get_by_role('button',name='Pause Spurs spotlight')).to_be_visible()
+                card.get_by_role('button',name='Pause Spurs spotlight').click()
+                expect(card.get_by_role('button',name='Play Spurs spotlight')).to_be_visible()
             # Confirm the link actually opens the current player profile from
             # the site's snapshot even with every external network route blocked.
             if width==390:
@@ -59,6 +102,17 @@ try:
                 expect(page.get_by_role('heading',name='Stephon Castle',exact=True)).to_be_visible(timeout=18000)
             assert not errors,errors
             page.close()
+        # An unobstructed, visible spotlight automatically rotates in normal motion mode.
+        auto=browser.new_page(viewport={'width':1440,'height':900},service_workers='block')
+        auto.emulate_media(reduced_motion='no-preference')
+        auto.route('https://**',lambda r:r.abort())
+        auto.goto(base+'football.html#home',wait_until='domcontentloaded')
+        card=auto.locator('#castleSpotlight')
+        card.scroll_into_view_if_needed()
+        auto.mouse.move(1,1)
+        expect(card.get_by_role('heading',name='Victor Wembanyama',exact=True)).to_be_visible(timeout=18000)
+        expect(card.get_by_role('heading',name='Dylan Harper',exact=True)).to_be_visible(timeout=18000)
+        auto.close()
         browser.close()
 finally:server.shutdown()
-print('PASS actual licensed Castle photo, visible credits and profile route, scoreboard/coverage order and 320/390/1440 sizing')
+print('PASS all three licensed Spurs photos, carousel controls, reduced-motion pause, profile routes and 320/390/1440 sizing')

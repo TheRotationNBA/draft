@@ -60,3 +60,18 @@
    behind existing masthead content, never interactive or part of its layout. */
 #home > .rd-brand-masthead .fsCastleMastheadWash{position:absolute!important;inset:0 0 0 auto!important;width:clamp(120px,13vw,176px);height:100%;max-width:45%;z-index:-1;display:block;pointer-events:none;background-image:url('./assets/stephon-castle-2026.png');background-repeat:no-repeat;background-position:center 22%;background-size:100% auto;opacity:.36;filter:brightness(1.12) saturate(.74);mask-image:linear-gradient(90deg,transparent 0%,#0005 20%,#000d 53%,black 76%);mix-blend-mode:normal}
 @media(max-width:520px){#home > .rd-brand-masthead .fsCastleMastheadWash{width:138px;max-width:44%;opacity:.35;background-position:center 15%;mask-image:linear-gradient(90deg,transparent 0%,#0005 20%,#000d 53%,black 76%)}}
+
+/* Spurs spotlight carousel: always keep editorial photos and controls readable. */
+#home .fsCastleSpotlight{touch-action:pan-y}
+#home .fsSpursControls{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border-top:1px solid #527482;padding-top:12px}
+#home .fsSpursChoices{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+#home .fsSpursControls button{min-height:42px;min-width:42px;max-width:100%;font-weight:850;padding:7px 10px}
+#home .fsSpursChoice[aria-pressed="true"]{background:#83efda;color:#08212a;border-color:#83efda}
+#home .fsSpursArrow{font-size:25px;line-height:1}
+#home .fsSpursCount{font-size:12px;font-weight:800;color:#c5e1e3;white-space:nowrap}
+#home .fsSpursAllCredits{grid-column:1/-1;color:#d2e2ea;font-size:11px;line-height:1.45}
+#home .fsSpursAllCredits summary{cursor:pointer;width:fit-content;color:#a9ffed}
+#home .fsSpursAllCredits p{margin:5px 0;overflow-wrap:anywhere}
+#home .fsSpursAllCredits a{color:#a9ffed;text-decoration:underline}
+#home .fsSpursAnnouncer{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:520px){#home .fsSpursControls{gap:6px}#home .fsSpursChoices{order:-1;width:100%;gap:4px}#home .fsSpursControls button{font-size:12px;padding:7px 8px}#home .fsSpursArrow{font-size:22px!important}#home .fsCastlePhoto{height:auto;max-height:300px}#home .fsSpursAllCredits{font-size:10px}}

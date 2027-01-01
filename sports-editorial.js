@@ -46,15 +46,42 @@ for(const [key,label,title,desc,href] of [
 panel.append(coverage);
 const quick=put(E('nav','','fsMediaQuick'),a('Game day',url('gameday')),a('Franchise history',url('history')),a('My Full Scope',url('my')),a('Subscribe','https://thefullscope.substack.com/subscribe','fsMediaSubscribe',true));
 quick.setAttribute('aria-label','More Full Scope HQ shortcuts');panel.append(quick);
-/* Permanent fan spotlight: real, licensed game photo, no invented player ranking. */
-const castle=E('section','','fsCastleSpotlight');castle.id='castleSpotlight';castle.setAttribute('aria-labelledby','castleTitle');
-const castlePhoto=photo('./assets/stephon-castle-2026.png','Stephon Castle wearing his white San Antonio Spurs number 5 jersey during the 2026 Western Conference Finals','fsCastlePhoto');castlePhoto.width=464;castlePhoto.height=619;
-const castleSource='https://commons.wikimedia.org/wiki/File:Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg',castleLicense='https://creativecommons.org/licenses/by-sa/4.0/';
-const castleCredit=put(E('figcaption','','fsCastleCredit'),E('span','Photo: '),a('Petsbikes / Wikimedia Commons',castleSource,'',true),E('span',' · cropped by Wcamp9 · PNG conversion · '),a('CC BY-SA 4.0',castleLicense,'',true));
-const castleFigure=put(E('figure','','fsCastleFigure'),castlePhoto,castleCredit);
-const castleTitle=E('h3','Stephon Castle');castleTitle.id='castleTitle';
-const castleCopy=put(E('div','','fsCastleCopy'),E('small','SPURS SPOTLIGHT · NBA','fsCastleLabel'),castleTitle,E('p','San Antonio Spurs · Guard · #5','fsCastleMeta'),E('p','The 2025 NBA Rookie of the Year. Follow Castle’s game and explore his player profile, season and career numbers, and the San Antonio roster.','fsCastleDesc'),put(E('div','','fsCastleActions'),a('View Castle’s player profile ↗',url('player','NBA',{team:'SAS',name:'Stephon Castle',id:'4845367'}),'fsCastlePrimary'),a('San Antonio Spurs ↗',url('team','NBA',{team:'SAS'}),'fsCastleSecondary')));
-castle.append(castleFigure,castleCopy);panel.append(castle);
+/* Three-player Spurs editorial spotlight. Local licensed photos only. */
+const spursPlayers=[
+ {name:'Stephon Castle',short:'Castle',number:'5',position:'Guard',id:'4845367',image:'./assets/stephon-castle-2026.png',width:464,height:619,alt:'Stephon Castle wearing his white San Antonio Spurs number 5 jersey during the 2026 Western Conference Finals',description:'The 2025 NBA Rookie of the Year. Follow Castle’s game and explore his player profile, season and career numbers, and the San Antonio roster.',source:'https://commons.wikimedia.org/wiki/File:Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg',author:'Petsbikes / Wikimedia Commons',change:' · cropped by Wcamp9 · PNG conversion · ',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+ {name:'Victor Wembanyama',short:'Wemby',number:'1',position:'Forward-Center',id:'5104157',image:'./assets/victor-wembanyama-2025.jpg',width:745,height:987,alt:'Victor Wembanyama wearing San Antonio Spurs number 1 at the 2025 NBA Cup',description:'The 2026 NBA Defensive Player of the Year. Explore Wembanyama’s player profile, season and career numbers, and San Antonio’s roster.',source:'https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2025_NBA_Cup_(cropped_2).jpg',author:'Daiei Onoguchi / Wikimedia Commons',change:' · crops by Wcamp9 and GYSZ · JPEG re-encoding · ',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/'},
+ {name:'Dylan Harper',short:'Harper',number:'2',position:'Guard',id:'5037871',image:'./assets/dylan-harper-2026.jpg',width:520,height:693,alt:'Dylan Harper wearing San Antonio Spurs number 2 during the 2026 Western Conference Finals',description:'Selected second overall in 2025 and named to the 2026 All-Rookie First Team. Explore Harper’s player profile, season and career numbers, and San Antonio’s roster.',source:'https://commons.wikimedia.org/wiki/File:Dylan_Harper_in_2026_(cropped).jpg',author:'Petsbikes / Wikimedia Commons',change:' · cropped by Wcamp9 · JPEG re-encoding · ',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'}
+];
+const castle=E('section','','fsCastleSpotlight');castle.id='castleSpotlight';castle.setAttribute('aria-label','Spurs spotlight');
+const spursMotion=matchMedia('(prefers-reduced-motion: reduce)');let spursIndex=0,spursPaused=spursMotion.matches,spursHold=0,spursSwipe=null;
+const castleFigure=E('figure','','fsCastleFigure'),castleCopy=E('div','','fsCastleCopy');
+const spursControls=E('div','','fsSpursControls'),spursChoices=E('div','','fsSpursChoices');spursChoices.setAttribute('aria-label','Choose Spurs spotlight player');
+const spursCount=E('span','','fsSpursCount'),spursNotice=E('span','','fsSpursAnnouncer');spursNotice.setAttribute('aria-live','polite');spursNotice.setAttribute('aria-atomic','true');
+const spursPrev=b('‹',()=>moveSpurs(-1,true),'fsMediaButton fsSpursArrow');spursPrev.setAttribute('aria-label','Previous Spurs spotlight player');
+const spursNext=b('›',()=>moveSpurs(1,true),'fsMediaButton fsSpursArrow');spursNext.setAttribute('aria-label','Next Spurs spotlight player');
+const spursPlay=b('',()=>{spursPaused=!spursPaused;spursHold=Date.now()+3000;syncSpursPause()},'fsMediaButton fsSpursPause');
+function syncSpursPause(){spursPlay.textContent=spursPaused?'Play':'Pause';spursPlay.setAttribute('aria-label',spursPaused?'Play Spurs spotlight':'Pause Spurs spotlight');spursPlay.setAttribute('aria-pressed',String(spursPaused))}
+const spursButtons=spursPlayers.map((p,i)=>{const t=b(p.short+' #'+p.number,()=>showSpurs(i,true),'fsMediaButton fsSpursChoice');t.setAttribute('aria-label','Show '+p.name);return t});
+spursChoices.append(...spursButtons);spursControls.append(spursPrev,spursChoices,spursCount,spursNext,spursPlay,spursNotice);
+const spursCredits=E('details','','fsSpursAllCredits');spursCredits.append(E('summary','Spotlight photo credits'));
+for(const p of spursPlayers)spursCredits.append(put(E('p'),E('strong',p.name+' — '),a(p.author,p.source,'',true),E('span',p.change),a(p.license,p.licenseUrl,'',true)));
+function drawSpurs(announce=false){
+ const p=spursPlayers[spursIndex],pic=photo(p.image,p.alt,'fsCastlePhoto');pic.width=p.width;pic.height=p.height;
+ castleFigure.replaceChildren(pic,put(E('figcaption','','fsCastleCredit'),E('span','Photo: '),a(p.author,p.source,'',true),E('span',p.change),a(p.license,p.licenseUrl,'',true)));
+ const title=E('h3',p.name);title.id='castleTitle';
+ castleCopy.replaceChildren(E('small','SPURS SPOTLIGHT · NBA','fsCastleLabel'),title,E('p','San Antonio Spurs · '+p.position+' · #'+p.number,'fsCastleMeta'),E('p',p.description,'fsCastleDesc'),put(E('div','','fsCastleActions'),a('View '+(p.short==='Wemby'?'Wembanyama':p.short)+'’s player profile ↗',url('player','NBA',{team:'SAS',name:p.name,id:p.id}),'fsCastlePrimary'),a('San Antonio Spurs ↗',url('team','NBA',{team:'SAS'}),'fsCastleSecondary')));
+ spursButtons.forEach((t,i)=>{t.setAttribute('aria-pressed',String(i===spursIndex))});spursCount.textContent=(spursIndex+1)+' / '+spursPlayers.length;
+ if(announce)spursNotice.textContent=p.name+', '+(spursIndex+1)+' of '+spursPlayers.length;
+}
+function showSpurs(i,manual=false){if(manual)spursHold=Date.now()+12000;spursIndex=(i+spursPlayers.length)%spursPlayers.length;drawSpurs(manual)}
+function moveSpurs(step,manual=false){showSpurs(spursIndex+step,manual)}
+syncSpursPause();castle.append(castleFigure,castleCopy,spursControls,spursCredits);panel.append(castle);drawSpurs();
+spursMotion.addEventListener?.('change',e=>{if(e.matches){spursPaused=true;syncSpursPause()}});
+castle.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('a,button,summary'))spursSwipe={x:e.clientX,y:e.clientY,id:e.pointerId};spursHold=Date.now()+12000},{passive:true});
+castle.addEventListener('pointerup',e=>{if(!spursSwipe)return;const s=spursSwipe;spursSwipe=null;if(e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.35)moveSpurs(dx<0?1:-1,true)},{passive:true});
+castle.addEventListener('pointercancel',()=>{spursSwipe=null},{passive:true});
+castle.addEventListener('focusin',()=>{spursHold=Date.now()+12000});
+setInterval(()=>{if(!spursPaused&&!document.hidden&&castle.isConnected&&Date.now()>=spursHold&&onScreen(castle)&&!scrollInteraction(castle)&&!spursCredits.open&&!document.querySelector('dialog[open]'))moveSpurs(1)},8000);
 const castleMasthead=home.querySelector(':scope > .rd-brand-masthead');
 if(castleMasthead){const wash=E('span','','fsCastleMastheadWash');wash.setAttribute('aria-hidden','true');castleMasthead.append(wash)}
 
