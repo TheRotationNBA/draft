@@ -1,0 +1,57 @@
+name: Fan tool tutorial render
+on:
+  push:
+    branches: ['chatty/fan-tool-tutorials-20270101']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Prepare exact isolated UI source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/chatty/fan-night-20270101 refs/heads/chatty/fan-memory-journal-20270101
+          mkdir -p /tmp/fan-tutorial-site
+          for f in scope-fan-night.html scope-fan-night.css scope-fan-night-core.js scope-fan-night.js; do
+            git show "c5bd96a6f1b93f19ed4e329e713c23519a911bf6:$f" > "/tmp/fan-tutorial-site/$f"
+          done
+          for f in scope-fan-journal.html scope-fan-journal.css scope-fan-journal-core.js scope-fan-journal.js; do
+            git show "ec29e85b39b613310c58bdc62116b6b9670d2d7a:$f" > "/tmp/fan-tutorial-site/$f"
+          done
+          cp full-scope.svg /tmp/fan-tutorial-site/
+      - name: Render and validate all eleven original narrated tutorials
+        run: python tools/render-fan-tool-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fan-tool-tutorials-verified
+          path: |
+            tutorials/fan-night-*.mp4
+            tutorials/fan-night-*.vtt
+            tutorials/fan-night-*.jpg
+            tutorials/journal-*.mp4
+            tutorials/journal-*.vtt
+            tutorials/journal-*.jpg
+            tutorials/fan-tools-manifest.json
+      - name: Commit only verified tutorial assets to this isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/chatty/fan-tool-tutorials-20270101"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/fan-night-*.mp4 tutorials/fan-night-*.vtt tutorials/fan-night-*.jpg tutorials/journal-*.mp4 tutorials/journal-*.vtt tutorials/journal-*.jpg tutorials/fan-tools-manifest.json
+          git diff --cached --stat
+          git commit -m "Generate eleven verified Fan Night and Journal narrated tutorials"
+          git push origin HEAD:refs/heads/chatty/fan-tool-tutorials-20270101
