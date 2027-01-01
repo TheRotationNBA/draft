@@ -1,0 +1,11 @@
+# Sports Physics & Geometry Lab
+
+Five distinct educational interactions. No external data, athlete performance claims, medical claims, gambling, account sync, collection, or official sport measurements. Original geometry diagrams. The calculations are simple idealized mathematics for harmless sports-ball exploration. Page session only, reset by reload.
+
+- **Gentle Sports-Ball Arc** `sports-physics-lab.html?view=arc`: enter bounded gentle sports-ball toss speed (3–8 m/s), angle (20–70°), starting height (1–2.2 m), calculate idealized times and heights and step through 41 sampled ball positions. Gravity fixed at 9.81 m/s². No targets, aiming, optimization, equipment or real-world athlete predictions; air resistance, bounce and spin omitted.
+- **Ideal Wall Reflection Geometry** `?view=reflection`: choose a vertical/horizontal wall and angle relative to wall normal, observe mirrored vectors of an imaginary unit-speed ball. Normal component reverses, tangential preserved; incident/reflected angles equal. No surface, material or actual rebound prediction.
+- **Ball Rotation Visualizer** `?view=spin`: set initial angle, direction, illustrative angular rate and time; rotate original circular ball seam, show signed degrees/radians, turns and modulo-360 seam angle. No real ball flight/aerodynamic performance claim.
+- **Abstract Court Geometry** `?view=court`: enter or click points on original abstract equal-scale 20 × 10 metre rectangle. Calculate dx/dy, Euclidean distance and mathematical bearing, including undefined angle for coincident points. Not official sport dimensions, tactical tracking or geographic travel distance.
+- **Personal Visual Response Timer** `?view=reaction`: start a trial, wait for random 1.2–3.5 second visual cue, activate the same accessible button. Early activations and hidden pages cancel without recording; no public ranks. Measure with monotonic browser clock, include up to 10 personal session samples, median/range. Device/input/display/browser latency included; not athletic/medical assessment. Tab/tool navigation cancels active timer and preserves completed samples during page session.
+
+Tests `node --test tests/sports-physics.test.cjs`; browser `node tests/sports-physics.browser.cjs` (Playwright Chromium; optional CHROMIUM_MODULE path for Chromium runtime).
