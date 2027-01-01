@@ -1,0 +1,29 @@
+name: Mobile launch-readiness lab
+on:
+  push:
+    branches: [qa/mobile-launch-readiness-20261231]
+    paths:
+      - tools/mobile-launch-budget.py
+      - docs/mobile-launch-readiness.md
+      - .github/workflows/qa-mobile-launch-readiness.yml
+permissions:
+  contents: read
+jobs:
+  mobile-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Browser tooling
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Public shell mobile measurement
+        run: python tools/mobile-launch-budget.py --output mobile-launch-baseline.json
+      - name: Preserve synthetic measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-launch-baseline
+          path: mobile-launch-baseline.json
+          if-no-files-found: warn
