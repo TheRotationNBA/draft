@@ -1,0 +1,41 @@
+name: Render audited visitor tutorials
+on:
+  push:
+    branches: [chatty/visitor-audit-tutorials-20270101]
+    paths:
+      - 'qa/render-visitor-audit-tutorials.py'
+      - '.github/workflows/render-visitor-audit-tutorials.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python qa/render-visitor-audit-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visitor-tutorial-assets
+          path: |
+            tutorials/daily-gm-lab.*
+            tutorials/historical-what-if-lab.*
+            tutorials/universe-passport.*
+            tutorials/universe-ownership.*
+            tutorials/universe-editorial.*
+            tutorials/nicks-picks-debates.*
+            tutorials/notification-center.*
+            tutorials/editorial-article-graphics.*
+            tutorials/visitor-audit-tutorial-manifest.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/{daily-gm-lab,historical-what-if-lab,universe-passport,universe-ownership,universe-editorial,nicks-picks-debates,notification-center,editorial-article-graphics}.{mp4,vtt,jpg} tutorials/visitor-audit-tutorial-manifest.json
+          git commit -m "Add eight verified original visitor tutorials"
+          git push origin HEAD:refs/heads/chatty/visitor-audit-tutorials-20270101
