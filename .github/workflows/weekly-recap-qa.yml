@@ -1,7 +1,7 @@
 name: Weekly recap isolated QA
 on:
   push:
-    branches: ['chatty/weekly-recap-20270101']
+    branches: ['chatty/weekly-recap-backend-20270101']
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/scope-weekly-recap.test.cjs
+      - run: npm install --no-save --no-package-lock @electric-sql/pglite@0.6.4
+      - run: node --test tests/scope-weekly-recap-sql.test.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
