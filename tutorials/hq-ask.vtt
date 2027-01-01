@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.325
+Ask The Scope is a deterministic question lookup, not a live AI chat. It uses published statistical snapshots and supports the teams and categories listed.
+
+2
+00:00:09.675 --> 00:00:18.170
+Type Spurs record and choose Look up stats. The answer lists the team's published record and league rank. Check the snapshot date beside the result.
+
+3
+00:00:18.520 --> 00:00:29.195
+Try a supported category such as basketball rebounds per game leader. The answer lists available players in the reported snapshot, with a link to further statistics.
+
+4
+00:00:29.545 --> 00:00:39.105
+When a question is outside the supported categories, the lookup says so and suggests the Stats Center. It doesn't invent a response or send a question to an AI.
+

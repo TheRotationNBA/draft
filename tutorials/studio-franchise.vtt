@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.940
+Open Franchise Lab and choose an existing team. The dynasty simulator starts from a dated published league snapshot and generates entirely fictional seasons.
+
+2
+00:00:09.290 --> 00:00:18.710
+Select how many seasons to simulate, choose a whole-number scenario seed, and set the strategy for each year. Identical inputs reproduce the same model result.
+
+3
+00:00:19.060 --> 00:00:29.855
+Press Run dynasty simulation. Review modeled wins, seasonal records, postseason finishes, and league champions. This is a team-level entertainment model, not a prediction.
+
+4
+00:00:30.205 --> 00:00:40.660
+Choose a simulated season to inspect its postseason bracket and standings. Export simulation downloads your fictional scenario as a local JSON file for your own use.
+
