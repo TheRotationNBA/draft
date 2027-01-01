@@ -78,3 +78,69 @@ function homeCinema(){
 }
 homeCinema();window.addEventListener('load',homeCinema,{once:true});window.addEventListener('hashchange',()=>setTimeout(homeCinema,100));
 })();
+
+/* Shared public page polish. No data writes, scoring changes, logins, or external media requests.
+   Highlights use direct, verified publisher links and local licensed stills; video plays on the publisher. */
+;(()=>{
+'use strict';
+const root=document.documentElement;if(root.dataset.scopePolish==='1')return;root.dataset.scopePolish='1';
+const E=(tag,text='',cls='')=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const key=location.pathname.split('/').pop()||'index.html';
+const clips={
+ NBA:[
+  {title:'Spurs vs. Hornets',detail:'San Antonio Spurs · Dec 31, 2026',source:'https://www.nba.com/spurs/videos/team-highlights-vs-charlotte-hornets-12-31-26',image:'./assets/stephon-castle-2026.png',mark:'SAS'},
+  {title:'Castle, Harper & Johnson',detail:'NBA · 2026 West Finals',source:'https://www.nba.com/watch/video/castle-harper-and-johhson-come-up-clutch-for-spurs-in-the-4th-quarter',image:'./assets/dylan-harper-2026.jpg',mark:'SAS'},
+  {title:'Spurs vs. Kings',detail:'Wembanyama & team · Nov 6, 2026',source:'https://www.nba.com/game/sas-vs-sac-0022600033?watch=',image:'./assets/victor-wembanyama-2025.jpg',mark:'SAS'}
+ ],
+ NFL:[
+  {title:'Dallas Cowboys vs. Jaguars',detail:'Dallas · Week 16 · NFL',source:'https://www.nfl.com/videos/game-highlights-jaguars-vs-cowboys-week-16',mark:'DAL'},
+  {title:'New England Patriots vs. Jets',detail:'New England · Week 16 · NFL',source:'https://www.nfl.com/videos/game-highlights-patriots-vs-jets-week-16',mark:'NE'}
+ ]
+};
+const more={
+ NBA:[['More Spurs highlights','https://www.nba.com/spurs/videos/']],
+ NFL:[['More Cowboys highlights','https://www.dallascowboys.com/video/game-highlights'],['More Patriots highlights','https://www.patriots.com/video/']]
+};
+const link=(title,url,cls='')=>{const a=E('a',title,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+let rendered='',panel;
+function context(){
+ const p=new URLSearchParams(location.search),league=p.get('league')?.toUpperCase(),view=p.get('view')||'teams';
+ if(key==='index.html'||key==='standings.html')return {league:'NBA',anchor:key==='index.html'?document.querySelector('nav[aria-label="Simulator"]')||document.querySelector('#ribbon'):document.querySelector('main > nav')};
+ if(key==='football.html'){
+  if(location.hash==='#home'||p.has('hub')||p.has('movies')||p.has('quotes')||p.has('gm')||p.has('fantasy')||p.has('play'))return null;
+  const app=document.getElementById('app');if(!app||app.hidden)return null;
+  return {league:'NFL',anchor:app.querySelector(':scope > nav#tabs')||app.querySelector(':scope > header')};
+ }
+ if(key==='sports-center.html'&&['teams','team','players','player','gameday','history','news','rankings','analysis','compare','prospects'].includes(view))return {league:league==='NFL'?'NFL':'NBA',anchor:document.querySelector('.sc-nav')};
+ if(key==='stats.html')return {league:league==='NFL'?'NFL':'NBA',anchor:document.querySelector('.st-views')};
+ if(key==='sports-studio.html'&&(league==='NBA'||league==='NFL'))return {league,anchor:document.querySelector('.ss-nav')};
+ return null
+}
+function make(league){
+ const section=E('section','','scope-sport-highlights');section.id='scope-sport-highlights';section.dataset.league=league;section.setAttribute('aria-label',league==='NBA'?'Spurs video highlights':'Cowboys and Patriots video highlights');
+ const heading=E('div','','scope-sport-highlight-head');const left=E('div');left.append(E('span',league+' · OFFICIAL VIDEO','scope-sport-highlight-kicker'),E('h2',league==='NBA'?'Spurs highlights':'Cowboys & Patriots highlights'));const sources=E('div','','scope-sport-highlight-sources');
+ for(const [title,url] of more[league])sources.append(link(title+' ↗',url));
+ heading.append(left,sources);section.append(heading);
+ const rail=E('div','','scope-sport-highlight-rail');rail.tabIndex=0;rail.setAttribute('role','region');rail.setAttribute('aria-label','Swipe or scroll through official highlight videos');
+ for(const item of clips[league]){
+  const a=link('',item.source,'scope-sport-highlight-card');a.setAttribute('aria-label','Watch '+item.title+' on the official publisher');
+  const thumb=E('span','','scope-sport-highlight-thumb');
+  if(item.image){const img=E('img');img.src=item.image;img.alt='';img.width=56;img.height=64;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.hidden=true);thumb.append(img)}
+  else thumb.append(E('b',item.mark,'scope-sport-highlight-mark'));
+  const play=E('span','▶','scope-sport-highlight-play');play.setAttribute('aria-hidden','true');thumb.append(play);
+  const copy=E('span','','scope-sport-highlight-copy');copy.append(E('strong',item.title),E('small',item.detail));
+  a.append(thumb,copy,E('span','↗','scope-sport-highlight-arrow'));rail.append(a)
+ }
+ section.append(rail,E('p','Watch on the official publisher · no copied video or autoplay.','scope-sport-highlight-note'));
+ return section
+}
+function sync(){
+ const c=context();
+ if(!c?.anchor){if(panel){panel.remove();panel=null;rendered=''}return}
+ if(panel?.isConnected&&rendered===c.league)return;
+ if(panel)panel.remove();rendered=c.league;panel=make(c.league);c.anchor.after(panel)
+}
+sync();
+window.addEventListener('load',sync,{once:true});window.addEventListener('hashchange',()=>setTimeout(sync,0));window.addEventListener('popstate',()=>setTimeout(sync,0));
+if(key==='stats.html')document.addEventListener('click',e=>{if(e.target.closest('button[data-league]'))setTimeout(sync,0)});
+})();
