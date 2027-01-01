@@ -19,6 +19,10 @@ do $$ declare p jsonb; n int;
 begin
  select v into p from public.account_fixture;
  if not public.scope_account_payload_valid(p) then raise exception 'Fixture rejected';end if;
+ if not public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Game & feature","title":"Daily Challenges","detail":"Daily progress","href":"./daily-challenges.html"}]'::jsonb)) then raise exception 'Daily hub favorite rejected';end if;
+ if not public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Game & feature","title":"NBA daily","detail":"Daily trivia","href":"./football.html?quotes=NBA&daily=1#home"}]'::jsonb)) then raise exception 'Daily trivia favorite rejected';end if;
+ if public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Game & feature","title":"Invalid","detail":"Wrong route","href":"./daily-challenges.html?daily=1"}]'::jsonb)) then raise exception 'Wrong daily route accepted';end if;
+ if public.scope_account_payload_valid(jsonb_set(p,'{favorites}','[{"kind":"Game & feature","title":"Invalid","detail":"Wrong daily","href":"./football.html?quotes=NBA&daily=1&daily=2#home"}]'::jsonb)) then raise exception 'Duplicate daily parameter accepted';end if;
  if public.scope_account_payload_valid(p||'{"secret":"unsafe"}'::jsonb) then raise exception 'Unknown key accepted';end if;
  if public.scope_account_payload_valid(jsonb_set(p,'{profile}',to_jsonb('UN-abcdefghijklmnopqrstuvwxyz1234567890ABC'::text))) then raise exception 'Secret accepted';end if;
  if public.scope_account_payload_valid(jsonb_set(p,'{dashboard,prefs,sport}','null'::jsonb)) then raise exception 'Null sport accepted';end if;

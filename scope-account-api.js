@@ -40,6 +40,6 @@ function fanPayload(op,p){
  if(op==='vote')return keys(p,['poll_id','choice'])&&uuid(p.poll_id)&&Number.isInteger(p.choice)&&p.choice>=0&&p.choice<=7;
  return false
 }
-async function callFanCompetition(op,payload={}){if(!fanPayload(op,payload))throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
+async function callFanCompetition(op,payload={}){if(config?.fanCompetitionEnabled!==true)throw Error('Account-ranked competitions are not active yet.');if(!fanPayload(op,payload))throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
 return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition})
 });
