@@ -35,6 +35,7 @@ test('only allowlisted public same-origin GETs and harmless queries reach cachin
  assert.equal(policy(base+'daily-challenges.html').kind,'document');
  assert.equal(policy(base+'daily-challenges.js?v=1').kind,'asset');
  assert.equal(policy(base+'daily-challenges.css?v=1').kind,'asset');
+ assert.equal(policy(base+'scope-share-card.js?v=1').kind,'asset');
  assert.equal(policy(base+'football.html?quotes=NBA&daily=1').kind,'document');
  assert.equal(policy(base+'football.html?quotes=NBA&daily=private'),null);
  assert.equal(policy(base+'daily-challenges.html?daily=1'),null);

@@ -94,6 +94,7 @@ function finished(b,rs,day){b.replaceChildren(block('Daily challenge complete',d
  const cards=grid();for(const [m,v] of Object.entries(rs.breakdown||{}))cards.append(fact(captions[m]||m,v+' / 100'));b.append(cards);
  if(rs.detail){const section=block('Answer review');for(const a of rs.detail){const x=block(captions[a.mode],a.prompt);x.append(el('p','Correct answer: '+a.correct+' · Your choice: '+a.selected+' · '+a.score+' pts'));if(/^https:\/\//.test(a.source)){const l=link('Context / game reference ↗',a.source);l.target='_blank';l.rel='noopener noreferrer';x.append(l)}section.append(x)}b.append(section)}
  b.append(row(button('Daily standings',()=>{rankPeriod='Daily';open('Leaderboard')},'primary'),button('Monthly championship',()=>open('Championship')),button('Share score',()=>share('I scored '+rs.score+'/600 in the Full Scope Daily Challenge! https://therotationnba.github.io/draft/?competition=Daily%20Challenge'))))
+ if(window.ScopeShareCard)b.append(button('Share result graphic',()=>ScopeShareCard.open('ranked-daily',{date:day,score:String(rs.score)+' / 600',rows:[...Object.entries(rs.breakdown||{}).map(([label,value])=>({label,value:String(value)+' / 100'})),...(rs.nick==null?[]:[{label:'Nick',value:String(rs.nick)+' / 600'}])]}),'primary'));
 }
 function share(text){if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Copied challenge link.')).catch(()=>prompt('Copy this link:',text));else prompt('Copy this link:',text)}
 let answerMap={};
