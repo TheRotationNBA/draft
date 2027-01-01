@@ -36,6 +36,13 @@ const league=s=>['NBA','NFL'].includes(s),keys=(v,a)=>Object.keys(v).length===a.
 function fanPayload(op,p){
  if(!p||typeof p!=='object'||Array.isArray(p))return false;
  if(op==='my_entries')return keys(p,[]);
+ if(op==='friends_list')return keys(p,[]);
+ if(op==='friend_create')return keys(p,['sport'])&&league(p.sport);
+ const inviteUuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x);
+ const revision=x=>Number.isSafeInteger(x)&&x>=1&&x<=8;
+ if(op==='friend_preview')return keys(p,['code'])&&inviteUuid(p.code);
+ if(op==='friend_accept')return keys(p,['code','revision'])&&inviteUuid(p.code)&&revision(p.revision);
+ if(op==='friend_rotate'||op==='friend_withdraw')return keys(p,['challenge_id','revision'])&&inviteUuid(p.challenge_id)&&revision(p.revision);
  if(op==='submit_gm')return keys(p,['date','sport','ids'])&&typeof p.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&league(p.sport)&&Array.isArray(p.ids)&&p.ids.length===3&&p.ids.every((id,i)=>typeof id==='string'&&/^[0-2]-[0-2]$/.test(id)&&id[0]===String(i));
  if(op==='pick')return keys(p,['sport','event_id','team_id'])&&league(p.sport)&&typeof p.event_id==='string'&&/^\d{1,16}$/.test(p.event_id)&&typeof p.team_id==='string'&&/^\d{1,12}$/.test(p.team_id);
  if(op==='vote')return keys(p,['poll_id','choice'])&&uuid(p.poll_id)&&Number.isInteger(p.choice)&&p.choice>=0&&p.choice<=7;

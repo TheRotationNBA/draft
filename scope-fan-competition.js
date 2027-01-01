@@ -2,16 +2,17 @@
 'use strict';
 const root=document.querySelector('#fan-main'),C=window.ScopeGMLab,config=window.ScopeAccountConfig,bridge=window.ScopeAccount;
 const el=(tag,s='',cls='')=>{const e=document.createElement(tag);e.textContent=s;if(cls)e.className=cls;return e},add=(e,...xs)=>{e.append(...xs);return e},p=s=>el('p',s),box=(t,...xs)=>add(el('section','','fc-card'),el('h2',t),...xs),btn=(t,f)=>{const x=el('button',t);x.type='button';x.onclick=f;return x},link=(t,h)=>{const a=el('a',t);a.href=h;return a},field=(t,x)=>{x.setAttribute('aria-label',t);return add(el('label',t),x)};
-const nav=add(el('nav'),link('Home','./football.html#home'),link('Account','./scope-account.html'),link('Practice GM Lab','./gm-lab.html?view=daily'),link('Fan Lab (local)','./fan-lab.html?view=predict'),link('Existing ranked competition','./?competition=Leaderboard'));
-root.append(nav,el('h1','Full Scope Fan Competition'),p('Free, no money, stakes or prizes. Ranked entries use invited accounts and server-verified results. Practice and past browser scores stay separate.'));
+const nav=add(el('nav'),link('Home','./football.html#home'),link('Account','./scope-account.html'),link('Practice GM Lab','./gm-lab.html?view=daily'),link('Fan Lab (local)','./fan-lab.html?view=predict'),link('Original browser GM standings','./?competition=Leaderboard'));
+root.append(nav,el('h1','Full Scope Fan Competition'),p('Free, no money, stakes or prizes. Ranked entries use invited accounts and server-verified results. Practice and original browser-GM competition scores stay separate.'));
 if(config?.enabled!==true||config?.fanCompetitionEnabled!==true||!bridge||typeof bridge.callFanCompetition!=='function'||!C||!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url||'')||!/^sb_publishable_[\w-]+$/.test(config.publishableKey||'')){
  root.append(box('Account-ranked competitions not active',p('These competitions are staged but are not accepting entries. No rankings or poll votes have been fabricated. Continue using the existing ranked competition and local practice tools.')));return;
 }
 let sport=new URLSearchParams(location.search).get('sport')==='NFL'?'NFL':'NBA',date=C.day(),account=null,mine=null,rev=0,busy=false;
-const dateControl=el('input'),sportControl=el('select'),status=el('p','','fc-status'),content=el('div');status.setAttribute('role','status');
+const dateControl=el('input'),sportControl=el('select'),status=el('p','','fc-status'),content=el('div'),communityHost=el('div');status.setAttribute('role','status');
 dateControl.type='date';dateControl.value=date;for(const s of ['NBA','NFL']){const o=el('option',s);o.value=s;sportControl.append(o)}sportControl.value=sport;
 sportControl.onchange=()=>{sport=sportControl.value;refresh()};dateControl.onchange=()=>{date=dateControl.value;refresh()};
-root.append(add(el('div','','fc-controls'),field('League',sportControl),field('Leaderboard and games date',dateControl),btn('Refresh',refresh)),status,content);
+root.append(add(el('div','','fc-controls'),field('League',sportControl),field('Leaderboard and games date',dateControl),btn('Refresh',refresh)),status,content,communityHost);
+const community=window.ScopeFanCommunity?.mount(communityHost,{bridge,read,today:()=>C.day()});
 const code=x=>typeof x==='string'&&/^[0-9a-f-]{36}$/i.test(x)?'GM '+x.replace(/-/g,'').slice(0,12):'Unavailable';
 function message(s){status.textContent=s}
 async function read(op,payload){const res=await fetch(config.url+'/rest/v1/rpc/scope_fan_read_v1',{method:'POST',headers:{apikey:config.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({op,p:payload}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Fan service not available');const data=await res.json();if(!Array.isArray(data?.items)||typeof data.asOf!=='string'||!Number.isFinite(Date.parse(data.asOf)))throw Error('Invalid fan response');return data}
@@ -57,6 +58,7 @@ async function refresh(){
  const id=++rev,s=sport,d=date;if(!Number.isFinite(C.ordinal(d))){message('Select a valid date.');return}message('Checking account and published data…');content.replaceChildren();
  let newAccount=null,newMine=null;try{newAccount=await bridge.getSession();newMine=newAccount?await bridge.callFanCompetition('my_entries',{}):null}catch{newAccount=null;newMine=null}
  if(id!==rev)return;account=newAccount;mine=newMine;
+ const communityTask=community?community.refresh(s,newAccount):Promise.resolve();
  const settled=await Promise.allSettled([read('gm_ranks',{sport:s,date:d}),read('games',{sport:s,date:d}),read('prediction_ranks',{sport:s,date:week(d)}),read('polls',{})]);
  if(id!==rev)return;
  const [r,g,l,v]=settled.map(x=>x.status==='fulfilled'?x.value:null);
@@ -64,6 +66,7 @@ async function refresh(){
  if(!r){account=null;mine=null}
  content.replaceChildren(gm(s,d,r),predictions(s,d,g,l),polls(v));
  message(settled.every(x=>x.status==='fulfilled')?'Published data checked.': 'Some published data are unavailable; no results have been assumed.');
+ await communityTask;
 }
 refresh();
 })();
