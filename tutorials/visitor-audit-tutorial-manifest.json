@@ -1,0 +1,230 @@
+{
+  "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+  "tutorials": [
+    {
+      "id": "daily-gm-lab",
+      "title": "Daily GM Challenge",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "gm-lab.html?view=daily&sport=NBA",
+      "help": "Make three fictional front-office choices and compare a local budget score.",
+      "teaser": "Make three fictional front-office choices and compare a local budget score.",
+      "steps": [
+        "Open the dated GM challenge. Read the budget and the weights for winning now versus building for the future.",
+        "Choose one draft, trade and rebuild option. The visible costs and utility values guide your own fictional decision.",
+        "Check the budget. This example is legal, and the tool shows the remaining fictional credits before you lock the choices.",
+        "Lock the decisions to see your scored utility against the best legal combination. This is a local practice result, never a verified ranking."
+      ],
+      "durationSeconds": 30.0,
+      "video": "tutorials/daily-gm-lab.mp4",
+      "captions": "tutorials/daily-gm-lab.vtt",
+      "poster": "tutorials/daily-gm-lab.jpg",
+      "bytes": 293774,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.13,
+        3.15,
+        3.0,
+        2.78
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "historical-what-if-lab",
+      "title": "Historical What If Lab",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "gm-lab.html?view=whatif&sport=NBA",
+      "help": "Compare documented historical draft and trade decisions with immediate hypothetical alternatives.",
+      "teaser": "Compare documented historical draft and trade decisions with immediate hypothetical alternatives.",
+      "steps": [
+        "Start with the documented draft or trade decision. The primary source link lets you verify the original record.",
+        "Select a hypothetical choice. The lab changes the immediate rights or draft capital, not the outcomes of future games.",
+        "Switch back to the recorded decision to compare what actually happened. Notice which immediate rights or tradeoffs differ.",
+        "Try another original historical scenario. This tool is a transparent counterfactual exercise, not a forecast or claim about alternate careers."
+      ],
+      "durationSeconds": 30.96,
+      "video": "tutorials/historical-what-if-lab.mp4",
+      "captions": "tutorials/historical-what-if-lab.vtt",
+      "poster": "tutorials/historical-what-if-lab.jpg",
+      "bytes": 338591,
+      "meanAudioDb": -16.6,
+      "representativeFrameMeanDifferences": [
+        3.48,
+        3.56,
+        3.42,
+        3.37
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "universe-passport",
+      "title": "Daily Passport",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "scope-universe.html?view=daily&league=NBA",
+      "help": "Complete three original history questions and unlock your daily collection card.",
+      "teaser": "Complete three original history questions and unlock your daily collection card.",
+      "steps": [
+        "The Daily Passport gives three historical questions for each league on the Eastern calendar date. Your first answers count.",
+        "Choose an answer, then use the explanation to learn from the archive. Correct answers and progress are visible immediately.",
+        "Answer the next question. Your score, streak and completed answers stay on this device, separately from public competition.",
+        "Finish all three questions to earn one card for this league\u2019s daily collection. The finished answers stay locked for today."
+      ],
+      "durationSeconds": 31.46,
+      "video": "tutorials/universe-passport.mp4",
+      "captions": "tutorials/universe-passport.vtt",
+      "poster": "tutorials/universe-passport.jpg",
+      "bytes": 297617,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        3.19,
+        2.75,
+        2.81,
+        2.9
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "universe-ownership",
+      "title": "Expansion Ownership Lab",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "scope-universe.html?view=owner&league=NBA",
+      "help": "Build a fictional franchise, draft prospects and allocate season investment credits.",
+      "teaser": "Build a fictional franchise, draft prospects and allocate season investment credits.",
+      "steps": [
+        "Choose your own fictional franchise name and home city. This simulation uses modeled credits and fictional results, not actual team finances.",
+        "Explore fictional draft prospects and scouting costs. Draft a prospect within the separate budget to begin your development pipeline.",
+        "Assign a total of one hundred fictional investment credits across roster talent, coaching, scouting and fan experience.",
+        "Simulate the season and review the resulting fictional record, fan support and draft development. Your choices are saved on this device."
+      ],
+      "durationSeconds": 34.08,
+      "video": "tutorials/universe-ownership.mp4",
+      "captions": "tutorials/universe-ownership.vtt",
+      "poster": "tutorials/universe-ownership.jpg",
+      "bytes": 333050,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.26,
+        3.17,
+        3.09,
+        3.0
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "universe-editorial",
+      "title": "Nick\u2019s Editorial Archive",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "scope-universe.html?view=editorial",
+      "help": "Find published articles, filter and keep a private saved reading list.",
+      "teaser": "Find published articles, filter and keep a private saved reading list.",
+      "steps": [
+        "Search the curated archive of Nick\u2019s published sports articles. The displayed order is not a claim about popularity.",
+        "Filter the list to NBA articles. Search a title keyword if you already have a particular story in mind.",
+        "Save a published article into your private reading list. The saved status does not sign you up or send information to the publisher.",
+        "Toggle Saved articles to see only the story you saved. The Read article link opens the original publication when you decide to visit."
+      ],
+      "durationSeconds": 30.46,
+      "video": "tutorials/universe-editorial.mp4",
+      "captions": "tutorials/universe-editorial.vtt",
+      "poster": "tutorials/universe-editorial.jpg",
+      "bytes": 282422,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.11,
+        2.48,
+        2.54,
+        2.63
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "nicks-picks-debates",
+      "title": "Nick\u2019s Picks & Debates",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "nick-debates.html",
+      "help": "Read published articles and record your private response without any public vote.",
+      "teaser": "Read published articles and record your private response without any public vote.",
+      "steps": [
+        "The debates page links to Nick\u2019s actual published articles. Choose a league and read the linked original story before forming an opinion.",
+        "Choose your personal response on an article. In this example we select the still deciding option rather than assume a position.",
+        "The saved count confirms one personal choice on this browser. It is not a public poll, and no community votes are invented.",
+        "You can clear an individual response or all your responses. Nothing was posted publicly and no account is needed for local choices."
+      ],
+      "durationSeconds": 32.46,
+      "video": "tutorials/nicks-picks-debates.mp4",
+      "captions": "tutorials/nicks-picks-debates.vtt",
+      "poster": "tutorials/nicks-picks-debates.jpg",
+      "bytes": 323560,
+      "meanAudioDb": -15.8,
+      "representativeFrameMeanDifferences": [
+        3.26,
+        2.92,
+        2.94,
+        3.35
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "notification-center",
+      "title": "Notification Center",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "scope-notifications.html",
+      "help": "Opt into foreground alerts, set quiet hours and revoke your topics anytime.",
+      "teaser": "Opt into foreground alerts, set quiet hours and revoke your topics anytime.",
+      "steps": [
+        "All alert topics start off. Choose only the alerts you want to check while the notification center is open.",
+        "Choose injuries in this example, then enable local quiet hours. Quiet hours mute announcements while the inbox can still retain selected alerts.",
+        "Save settings and inspect the inbox. This isolated example has no live feed, so no alert is invented. There is no background push or email.",
+        "Turn off all topics and clear the inbox with one control. Your preferences remain device local and you can opt back in when you wish."
+      ],
+      "durationSeconds": 33.38,
+      "video": "tutorials/notification-center.mp4",
+      "captions": "tutorials/notification-center.vtt",
+      "poster": "tutorials/notification-center.jpg",
+      "bytes": 326197,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.38,
+        3.47,
+        3.41,
+        3.44
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "editorial-article-graphics",
+      "title": "Editorial Article Graphics",
+      "group": "Public Visitor Tools",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "scope-editorial-growth.html",
+      "help": "Generate original share artwork from a real published article without automatically posting it.",
+      "teaser": "Generate original share artwork from a real published article without automatically posting it.",
+      "steps": [
+        "The editorial hub lists published NBA and NFL stories. Search or filter to find an original article you want to share.",
+        "Select an article and use Download graphic to generate original Full Scope promotional artwork for that exact published article.",
+        "The download is a square original image with the article title, credit and source address. It stays on your device until you choose to share it.",
+        "Choose a different article and download its distinct artwork. The link and graphic are available, but this tool does not publish anything itself."
+      ],
+      "durationSeconds": 32.88,
+      "video": "tutorials/editorial-article-graphics.mp4",
+      "captions": "tutorials/editorial-article-graphics.vtt",
+      "poster": "tutorials/editorial-article-graphics.jpg",
+      "bytes": 338115,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        3.17,
+        3.4,
+        3.41,
+        3.15
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual isolated browser UI with concrete example choices and local outcomes, external requests blocked; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No real sign-in, email, public vote, wagers or external messages."
+}
