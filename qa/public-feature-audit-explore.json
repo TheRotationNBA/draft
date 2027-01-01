@@ -1,0 +1,446 @@
+{
+  "base": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+  "scope": "Six named catalog groups only; 54 baseline labels. Source-supported unique candidates, not proof of live upstream service. Do not count duplicates across other groups twice; pending excluded from conservative candidate count. No external write, real account or provider operation attempted. Existing mock tutorials not proof of live service.",
+  "counts": {
+    "navigation": 7,
+    "unique": 26,
+    "external": 3,
+    "pending": 13,
+    "duplicate": 3,
+    "gated": 2
+  },
+  "rows": [
+    {
+      "id": "home-sports-gateways",
+      "group": "Explore",
+      "route": "football.html#home",
+      "status": "navigation",
+      "evidence": "football.html landing routes only; scoreboard separately counted",
+      "video": ""
+    },
+    {
+      "id": "news-wire",
+      "group": "Explore",
+      "route": "football.html#home",
+      "status": "unique",
+      "evidence": "sports-desk.js refreshNews/newsRows/allNews/desk ticker and pause; dated upstream content; no freshness guarantee",
+      "video": "news-wire"
+    },
+    {
+      "id": "scoreboard-game-calendar",
+      "group": "Explore",
+      "route": "football.html#home",
+      "status": "unique",
+      "evidence": "sports-desk.js loadDay/onDay/jump/pan and score pause; actual date navigation; external feeds may fail",
+      "video": "scoreboard-game-calendar"
+    },
+    {
+      "id": "box-scores-game-center",
+      "group": "Explore",
+      "route": "stats.html?view=leaders",
+      "status": "unique",
+      "evidence": "stats-center.js dailyLeaders / sports-box.js game summary; use score-card detail links, not leader list itself",
+      "video": "box-scores-game-center"
+    },
+    {
+      "id": "nba-nfl-stats-center",
+      "group": "Explore",
+      "route": "stats.html",
+      "status": "unique",
+      "evidence": "stats-center.js mainStandings/parseStandings search league standings; count standings once, not all hub views",
+      "video": "nba-nfl-standings"
+    },
+    {
+      "id": "daily-player-leaders",
+      "group": "Explore",
+      "route": "stats.html?view=leaders",
+      "status": "unique",
+      "evidence": "stats-center.js dailyLeaders/athleteStats date, stat metric, available leader table",
+      "video": "daily-player-leaders"
+    },
+    {
+      "id": "team-game-logs",
+      "group": "Explore",
+      "route": "stats.html?view=schedule",
+      "status": "unique",
+      "evidence": "stats-center.js teamSchedule / parseGames team-specific completed and upcoming log",
+      "video": "team-game-logs"
+    },
+    {
+      "id": "head-to-head-team-comparisons",
+      "group": "Explore",
+      "route": "stats.html?view=compare",
+      "status": "unique",
+      "evidence": "stats-center.js compareTeams distinct two-team comparison",
+      "video": "head-to-head-team-comparisons"
+    },
+    {
+      "id": "nba-draft-order-lottery-projection",
+      "group": "Explore",
+      "route": "standings.html#order",
+      "status": "unique",
+      "evidence": "standings.html projected order/pick rights vs lottery random simulation; current snapshot not verified",
+      "video": "nba-draft-order-lottery-projection"
+    },
+    {
+      "id": "meet-nick-torrey",
+      "group": "Explore",
+      "route": "football.html?hub=about#home",
+      "status": "navigation",
+      "evidence": "About bio and external links, not distinct tool",
+      "video": ""
+    },
+    {
+      "id": "subscribe-to-the-full-scope",
+      "group": "Explore",
+      "route": "https://thefullscope.substack.com/subscribe",
+      "status": "external",
+      "evidence": "Substack subscription",
+      "video": ""
+    },
+    {
+      "id": "the-rotation-magazine",
+      "group": "Explore",
+      "route": "football.html?hub=magazines#home",
+      "status": "navigation",
+      "evidence": "Issue links to Substack; interactive magazine separately evaluated",
+      "video": ""
+    },
+    {
+      "id": "latest-articles",
+      "group": "Explore",
+      "route": "https://thefullscope.substack.com/archive",
+      "status": "external",
+      "evidence": "External archive only",
+      "video": ""
+    },
+    {
+      "id": "end-credit-takes",
+      "group": "Explore",
+      "route": "football.html?hub=cinema#home",
+      "status": "navigation",
+      "evidence": "Cinema hub links; no independent workflow",
+      "video": ""
+    },
+    {
+      "id": "subscribe-to-end-credit-takes",
+      "group": "Explore",
+      "route": "https://endcredittakes.substack.com/subscribe",
+      "status": "external",
+      "evidence": "Substack subscription",
+      "video": ""
+    },
+    {
+      "id": "community-hub",
+      "group": "Community",
+      "route": "football.html?hub=community#home",
+      "status": "navigation",
+      "evidence": "Community directory links only",
+      "video": ""
+    },
+    {
+      "id": "my-dashboard",
+      "group": "Community",
+      "route": "football.html?hub=community&competition=My%20Dashboard#home",
+      "status": "pending",
+      "evidence": "scope-competition.js renderers['My Dashboard'] requires profile API; overlaps My Scope; genuine ranking view not independently verified",
+      "video": ""
+    },
+    {
+      "id": "my-gm-saves-recovery",
+      "group": "Community",
+      "route": "?sport=basketball#saved",
+      "status": "unique",
+      "evidence": "index.html local save panel; save/import is separate GM simulation workflow; cloud recovery not certified",
+      "video": "my-gm-saves-recovery"
+    },
+    {
+      "id": "fan-forum-share-results",
+      "group": "Community",
+      "route": "?sport=basketball#community",
+      "status": "pending",
+      "evidence": "index.html #community remote discussion and moderation; no live writes or verified visitor roundtrip, share overlaps graphics",
+      "video": ""
+    },
+    {
+      "id": "public-profiles",
+      "group": "Community",
+      "route": "playbook.html?view=Public%20Profiles",
+      "status": "pending",
+      "evidence": "playbook.js Public Profiles getRemote+directory and visibility opt-in browser identity; actual public publishing/not tested",
+      "video": ""
+    },
+    {
+      "id": "friends-challenges",
+      "group": "Community",
+      "route": "playbook.html?view=Friends%20%26%20Challenges",
+      "status": "pending",
+      "evidence": "playbook.js Friends & Challenges remote directory and request acceptance; actual two-user verification missing",
+      "video": ""
+    },
+    {
+      "id": "personalized-news",
+      "group": "Community",
+      "route": "playbook.html?view=Personalized%20News",
+      "status": "duplicate",
+      "evidence": "playbook.js Personalized News favorite teams and ESPN headlines; overlaps personalized-home/news filters; count once",
+      "video": "personalized-home"
+    },
+    {
+      "id": "weekly-performance",
+      "group": "Community",
+      "route": "playbook.html?view=Weekly%20Performance",
+      "status": "unique",
+      "evidence": "playbook.js Weekly Performance/reportText/weeklyGMReminder local private preview + TXT/ICS without email; ranked remote optional",
+      "video": "weekly-performance"
+    },
+    {
+      "id": "shareable-graphics",
+      "group": "Community",
+      "route": "playbook.html?view=Shareable%20Graphics",
+      "status": "unique",
+      "evidence": "playbook.js Shareable Graphics drawGraphic/local result PNG and privacy defaults; separately count only competition result export, not editor graphics",
+      "video": "shareable-graphics"
+    },
+    {
+      "id": "referral-competition",
+      "group": "Community",
+      "route": "playbook.html?view=Referral%20Competition",
+      "status": "pending",
+      "evidence": "playbook.js Referral Competition remote profile/ref attribution; actual new-browser and valid referral unverified",
+      "video": ""
+    },
+    {
+      "id": "feedback-bug-reports",
+      "group": "Community",
+      "route": "playbook.html?view=Feedback%20%26%20Bug%20Reports",
+      "status": "unique",
+      "evidence": "playbook.js scope-feedback-center mount private local report builder; only mock/no live submission; count draft builder not claim submission verified",
+      "video": "feedback-bug-reports"
+    },
+    {
+      "id": "ask-nick",
+      "group": "Editorial",
+      "route": "playbook.html?view=Ask%20Nick",
+      "status": "pending",
+      "evidence": "playbook.js inboxView Ask Nick; mock browser tested, real inbox receipt unverified; overlaps Reader Mailbag but not count both",
+      "video": "ask-nick (mock asset exists)"
+    },
+    {
+      "id": "nicks-hot-takes",
+      "group": "Editorial",
+      "route": "football.html?hub=community&competition=Hot%20Takes#home",
+      "status": "pending",
+      "evidence": "scope-competition.js drawTakes genuine staff posts; no published/vote receipt verified; overlaps editorial polling",
+      "video": ""
+    },
+    {
+      "id": "agree-or-disagree",
+      "group": "Editorial",
+      "route": "playbook.html?view=Agree%20or%20Disagree",
+      "status": "pending",
+      "evidence": "playbook.js editorial/cardsView depends published remote ballots; public vote result not verified",
+      "video": ""
+    },
+    {
+      "id": "receipt-check",
+      "group": "Editorial",
+      "route": "playbook.html?view=Receipt%20Check",
+      "status": "pending",
+      "evidence": "playbook.js editorial/cardsView resolved Predictions; mock video verified but no genuine resolved record verified",
+      "video": "receipt-check (mock asset exists)"
+    },
+    {
+      "id": "reader-mailbag",
+      "group": "Editorial",
+      "route": "playbook.html?view=Reader%20Mailbag",
+      "status": "duplicate",
+      "evidence": "playbook.js inboxView identical Ask Nick submission/history with different kind; do not count twice",
+      "video": "ask-nick"
+    },
+    {
+      "id": "the-rotation-awards",
+      "group": "Editorial",
+      "route": "playbook.html?view=The%20Rotation%20Awards",
+      "status": "pending",
+      "evidence": "playbook.js editorial/cardsView requires staff-published Awards ballot; no current verified",
+      "video": ""
+    },
+    {
+      "id": "interactive-magazine",
+      "group": "Editorial",
+      "route": "playbook.html?view=Interactive%20Magazine",
+      "status": "pending",
+      "evidence": "playbook.js editorial/cardsView published interactive questions; mock video verified, genuine published item not certified",
+      "video": "interactive-magazine (mock asset exists)"
+    },
+    {
+      "id": "player-of-the-week",
+      "group": "Editorial",
+      "route": "playbook.html?view=Player%20of%20the%20Week",
+      "status": "pending",
+      "evidence": "playbook.js editorial/cardsView staff content and voting needed; no genuine item verified",
+      "video": ""
+    },
+    {
+      "id": "universe-home",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=home",
+      "status": "navigation",
+      "evidence": "scope-universe.js home links to subfeatures",
+      "video": ""
+    },
+    {
+      "id": "universe-legends",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=vault",
+      "status": "unique",
+      "evidence": "scope-universe.js vault era filter/collection card and lineup; distinguish digital collection from hq-vault/history and greatest team; count collection once",
+      "video": "universe-legends"
+    },
+    {
+      "id": "universe-passport",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=daily",
+      "status": "unique",
+      "evidence": "scope-universe.js daily three actual date-keyed historical questions, correct response lock/reward; distinct from achievements passport",
+      "video": "universe-passport"
+    },
+    {
+      "id": "universe-ownership",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=owner",
+      "status": "unique",
+      "evidence": "scope-universe.js owner fictional franchise investment and multi-season simulation; not same actual roster protected draft; distinct budget allocation",
+      "video": "universe-ownership"
+    },
+    {
+      "id": "universe-editorial",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=editorial",
+      "status": "unique",
+      "evidence": "scope-universe.js editorial saved local reading list and search; count archive once across HQ/Editorial Hub",
+      "video": "universe-editorial"
+    },
+    {
+      "id": "universe-film-room",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=cinema",
+      "status": "unique",
+      "evidence": "scope-universe.js cinema fictional film studio budget/run and release calendar; previously actual UI tutorial tested; count one baseline feature, watchlist overlaps Fan Night",
+      "video": "universe-film-room"
+    },
+    {
+      "id": "universe-cloud",
+      "group": "Full Scope Universe",
+      "route": "scope-universe.html?view=sync",
+      "status": "pending",
+      "evidence": "scope-universe.js sync / scope-universe-sync.js encrypted separate UN code; real remote save/restore/delete unverified, no actual account test",
+      "video": ""
+    },
+    {
+      "id": "daily-gm-lab",
+      "group": "Fan Labs",
+      "route": "gm-lab.html?view=daily",
+      "status": "unique",
+      "evidence": "gm-lab.js dated local puzzle choose three within credits, evaluated core; separate from trivia/remote rankings",
+      "video": "daily-gm-lab"
+    },
+    {
+      "id": "historical-what-if-lab",
+      "group": "Fan Labs",
+      "route": "gm-lab.html?view=whatif",
+      "status": "unique",
+      "evidence": "gm-lab.js historical counterfactual rights/capital, not projected future outcomes; distinct historical decision from redraft",
+      "video": "historical-what-if-lab"
+    },
+    {
+      "id": "player-comparison-lab",
+      "group": "Fan Labs",
+      "route": "fan-lab.html?view=compare",
+      "status": "duplicate",
+      "evidence": "fan-lab.js sourced comparison overlaps hq-comparison-lab; count whichever actual canonical workflow audited",
+      "video": "hq-comparison-lab"
+    },
+    {
+      "id": "free-fan-predictions",
+      "group": "Fan Labs",
+      "route": "fan-lab.html?view=predict",
+      "status": "unique",
+      "evidence": "fan-lab.js local predictions & conditional verified results; distinct from account-ranked competition; count once across fan/studio picks",
+      "video": "free-fan-predictions"
+    },
+    {
+      "id": "movie-matchups",
+      "group": "Fan Labs",
+      "route": "movie-matchups.html",
+      "status": "unique",
+      "evidence": "movie-passport.js five-question cast/director trivia distinct from duplicate brackets/rankings; count only this independent mode",
+      "video": "movie-cast-director-challenge"
+    },
+    {
+      "id": "scope-achievement-passport",
+      "group": "Fan Labs",
+      "route": "scope-passport.html",
+      "status": "unique",
+      "evidence": "movie-passport.js passport actual-device activity stamps and share result card; distinct from daily historical quiz; no global rankings",
+      "video": "fan-passport"
+    },
+    {
+      "id": "nicks-picks-debates",
+      "group": "Fan Labs",
+      "route": "nick-debates.html",
+      "status": "unique",
+      "evidence": "nick-debates.js article-specific local choice and reset, no public results; separate from generalized Daily Take",
+      "video": "nicks-picks-debates"
+    },
+    {
+      "id": "my-scope-account",
+      "group": "Your Full Scope",
+      "route": "scope-account.html",
+      "status": "gated",
+      "evidence": "scope-account-config.js publicSignupEnabled:false; invited-only auth, local nickname/preferences overlap My HQ; not count staged account",
+      "video": ""
+    },
+    {
+      "id": "public-fan-competition",
+      "group": "Your Full Scope",
+      "route": "scope-fan-competition.html",
+      "status": "gated",
+      "evidence": "scope-account-config.js fanCompetitionEnabled:false; scope-fan-competition.js returns 'Account-ranked competitions not active'",
+      "video": ""
+    },
+    {
+      "id": "personalized-home",
+      "group": "Your Full Scope",
+      "route": "football.html#home",
+      "status": "unique",
+      "evidence": "personal-home.js follow specific teams, filtered news/upcoming scores, unfinished challenge/recent shortcuts; canonical personalized home (HQ preferences configurator separate only if distinct)",
+      "video": "personalized-home"
+    },
+    {
+      "id": "notification-center",
+      "group": "Your Full Scope",
+      "route": "scope-notifications.html",
+      "status": "unique",
+      "evidence": "scope-notifications.js opt-in topics/quiet hours/foreground inbox, identity revocation; no push/email, source-dependent only",
+      "video": "notification-center"
+    },
+    {
+      "id": "editorial-hub",
+      "group": "Your Full Scope",
+      "route": "scope-editorial-growth.html",
+      "status": "unique",
+      "evidence": "scope-editorial-growth.js graphic(p) actual article promo PNG, real article URLs; archive overlaps universe-editorial; count only original article-artwork workflow, popularity not certified",
+      "video": "editorial-article-graphics"
+    },
+    {
+      "id": "start-here",
+      "group": "Your Full Scope",
+      "route": "start-here.html",
+      "status": "navigation",
+      "evidence": "start-here.html site guide/links; not a distinct independent tool",
+      "video": ""
+    }
+  ]
+}
