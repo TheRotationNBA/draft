@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.360
+Open Football Route Maze. You begin in the bottom-left grid cell. Reach the goal in the upper-right without moving through a wall.
+
+00:00:07.360 --> 00:00:13.720
+Use the Up, Left, Right and Down buttons to move one space at a time. A wall blocks that move.
+
+00:00:13.720 --> 00:00:20.920
+Follow the clear cells around the obstacles. Look ahead to avoid dead ends; you have up to eighteen valid moves.
+
+00:00:20.920 --> 00:00:29.760
+Reach the goal to finish the route. Fewer valid moves improve your local puzzle best. This is an abstract grid, not an actual football play.
+

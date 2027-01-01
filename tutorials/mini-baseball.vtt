@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.440
+Open Baseball Advance or Hold. Each scenario shows runner distance, speed and a throw arrival time, all in abstract game units.
+
+00:00:08.440 --> 00:00:15.720
+Divide distance by speed to find runner time. If the runner arrives strictly before the throw, choose Advance.
+
+00:00:15.720 --> 00:00:22.640
+When the runner would arrive later, choose Hold. The game also treats an exact tie as a reason to hold.
+
+00:00:22.640 --> 00:00:32.480
+The next scenario displays the previous result and your correct-call count. Five examples teach this simplified comparison, not real base-running advice.
+

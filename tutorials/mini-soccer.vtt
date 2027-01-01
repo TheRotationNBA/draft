@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.160
+Open Soccer Gate Pass. Each round shows three narrow targets across the field. Choose a starting lane and the straight-line slope.
+
+00:00:08.160 --> 00:00:15.240
+In this first example, start in lane three and choose slope minus one, aiming the pass through the three descending gates.
+
+00:00:15.240 --> 00:00:23.400
+Press Pass through Gates. The original geometry checks each intersection and awards one hit for every gate reached within the tolerance.
+
+00:00:23.400 --> 00:00:31.960
+Preview the next round and adjust your slope to match the new arrangement. Three rounds are available, with your best saved locally.
+

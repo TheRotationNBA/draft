@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.760
+Open Bowling Pin Puzzle. Ten pins appear in their original triangular arrangement. Choose the starting lane and hook direction.
+
+00:00:07.760 --> 00:00:14.640
+This example uses lane three and a straight path. The game checks which pins fall within its simplified path width.
+
+00:00:14.640 --> 00:00:22.160
+Press Roll Ball. Each fallen pin is marked and counted once. You still have a second roll to aim toward the remaining pins.
+
+00:00:22.160 --> 00:00:29.520
+Change the hook direction and roll again. Your local best counts unique pins knocked down in two abstract rolls.
+
