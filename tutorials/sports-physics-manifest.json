@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "source": "Exact committed Sports Physics Lab UI; actual isolated Chromium captures; local Flite slt narration. Idealized harmless sports-ball education; demonstration browser timing includes capture delay, no athlete/medical performance data. No music, protected footage, personal data or wagering.",
+  "features": {
+    "physics-ball-arc": {
+      "seconds": 42.25,
+      "bytes": 521499,
+      "caption_end": 41.18,
+      "poster": 113061,
+      "route": "sports-physics-lab.html?view=arc",
+      "steps": [
+        "Explore a gentle ball toss",
+        "Set the sample inputs",
+        "Calculate the illustrative arc",
+        "Inspect the moving ball",
+        "Read the modeled quantities"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        9.525,
+        7.3,
+        7.44,
+        7.805,
+        10.16
+      ],
+      "video_seconds": 42.25,
+      "audio_seconds": 42.23,
+      "caption_count": 5,
+      "mean_db": -16.7,
+      "peak_db": -2.5,
+      "title": "Gentle Sports-Ball Arc",
+      "teaser": "See an idealized basketball moving above level ground. This is a simple educational illustration, not an athlete or equipment assessment.",
+      "video": "tutorials/physics-ball-arc.mp4",
+      "caption": "tutorials/physics-ball-arc.vtt",
+      "poster_file": "tutorials/physics-ball-arc.jpg",
+      "source_view_commit": "6473bd5663acea4de10babf88bbcde0f674bc54a",
+      "blobs": {
+        "mp4": "6c51ab434797a9a37e4605c2dafa74c9f0a4a24b",
+        "vtt": "94bab57332faa796023f7994f1f1995f77dbac6b",
+        "jpg": "4ab013f67b839faa931a4dc4097155b431b47a67"
+      }
+    },
+    "physics-wall-reflection": {
+      "seconds": 39.35,
+      "bytes": 493575,
+      "caption_end": 38.285,
+      "poster": 117035,
+      "route": "sports-physics-lab.html?view=reflection",
+      "steps": [
+        "Explore a mirrored ball path",
+        "Choose wall and angle",
+        "Read the two vectors",
+        "Change the angle",
+        "Switch the wall"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.845,
+        6.03,
+        8.795,
+        7.505,
+        10.16
+      ],
+      "video_seconds": 39.35,
+      "audio_seconds": 39.335,
+      "caption_count": 5,
+      "mean_db": -16.2,
+      "peak_db": -2.5,
+      "title": "Ideal Wall Reflection",
+      "teaser": "Use an imaginary smooth wall to understand the geometric reflection of an illustrative sports ball.",
+      "video": "tutorials/physics-wall-reflection.mp4",
+      "caption": "tutorials/physics-wall-reflection.vtt",
+      "poster_file": "tutorials/physics-wall-reflection.jpg",
+      "source_view_commit": "6473bd5663acea4de10babf88bbcde0f674bc54a",
+      "blobs": {
+        "mp4": "249a58ba02d110a2a5c569f742faa9a6108312d4",
+        "vtt": "49f846583219a825cdbedf1b05d38d591821e1c2",
+        "jpg": "fec2b9764977d5779fa244c0290ce2e10b286cb9"
+      }
+    },
+    "physics-spin-visualizer": {
+      "seconds": 34.95,
+      "bytes": 435068,
+      "caption_end": 33.88,
+      "poster": 114380,
+      "route": "sports-physics-lab.html?view=spin",
+      "steps": [
+        "Follow an illustrated ball seam",
+        "Set angle, rate and time",
+        "Observe the initial seam",
+        "Advance the time slider",
+        "Reverse the direction"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.005,
+        6.87,
+        4.955,
+        5.475,
+        9.625
+      ],
+      "video_seconds": 34.95,
+      "audio_seconds": 34.93,
+      "caption_count": 5,
+      "mean_db": -16.8,
+      "peak_db": -1.7,
+      "title": "Ball Rotation Visualizer",
+      "teaser": "Explore pure rotation with an original drawn ball and a marked seam. This does not model real airborne sports performance.",
+      "video": "tutorials/physics-spin-visualizer.mp4",
+      "caption": "tutorials/physics-spin-visualizer.vtt",
+      "poster_file": "tutorials/physics-spin-visualizer.jpg",
+      "source_view_commit": "6473bd5663acea4de10babf88bbcde0f674bc54a",
+      "blobs": {
+        "mp4": "439b7d66301ab3d9e5875de08d99fbf105f9038d",
+        "vtt": "80d7322a3097f5fab51752b0ba25d1f05fb73988",
+        "jpg": "79c25202380dc7d7e0e95c8d4549e2f423d10d00"
+      }
+    },
+    "physics-court-geometry": {
+      "seconds": 39.65,
+      "bytes": 531130,
+      "caption_end": 38.58,
+      "poster": 118568,
+      "route": "sports-physics-lab.html?view=court",
+      "steps": [
+        "Measure the space between points",
+        "Choose two coordinate positions",
+        "Draw the measurement",
+        "Read the result",
+        "Move a point directly"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.5,
+        8.03,
+        7.54,
+        7.515,
+        8.045
+      ],
+      "video_seconds": 39.65,
+      "audio_seconds": 39.63,
+      "caption_count": 5,
+      "mean_db": -17.2,
+      "peak_db": -3.2,
+      "title": "Abstract Court Geometry",
+      "teaser": "Use the original abstract twenty by ten metre rectangle. It is a geometry worksheet, not an official court or field.",
+      "video": "tutorials/physics-court-geometry.mp4",
+      "caption": "tutorials/physics-court-geometry.vtt",
+      "poster_file": "tutorials/physics-court-geometry.jpg",
+      "source_view_commit": "6473bd5663acea4de10babf88bbcde0f674bc54a",
+      "blobs": {
+        "mp4": "c84f10801d4722ea02fa7acf63e9984b10d8278d",
+        "vtt": "eecccf1ae9c0ec82fd3c7b6996e996ad5052a892",
+        "jpg": "45ea09b837b4557974a85308796d2ea66cebbab5"
+      }
+    },
+    "physics-visual-response": {
+      "seconds": 44.62,
+      "bytes": 555815,
+      "caption_end": 43.57,
+      "poster": 118889,
+      "route": "sports-physics-lab.html?view=reaction",
+      "steps": [
+        "Try a private visual timing activity",
+        "Understand device latency",
+        "Start and wait",
+        "Activate at the cue",
+        "Review local samples"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        7.51,
+        9.2,
+        7.96,
+        9.28,
+        10.67
+      ],
+      "video_seconds": 44.6,
+      "audio_seconds": 44.62,
+      "caption_count": 5,
+      "mean_db": -17,
+      "peak_db": -3.5,
+      "title": "Personal Visual Response Timer",
+      "teaser": "Practice activating a browser button after a visible cue, on your own device. There is no score ranking.",
+      "video": "tutorials/physics-visual-response.mp4",
+      "caption": "tutorials/physics-visual-response.vtt",
+      "poster_file": "tutorials/physics-visual-response.jpg",
+      "source_view_commit": "6473bd5663acea4de10babf88bbcde0f674bc54a",
+      "blobs": {
+        "mp4": "7b4978ef5380785185ffa733898ab9660c2e0065",
+        "vtt": "8c62ace77457fa29df2796afb524b5593e908460",
+        "jpg": "d15ddbc9210db5dda30c3c4b90f1fa521918964f"
+      }
+    }
+  }
+}

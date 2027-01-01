@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.795
+Use an imaginary smooth wall to understand the geometric reflection of an illustrative sports ball.
+
+2
+00:00:06.845 --> 00:00:11.825
+Select a vertical or horizontal wall, then adjust the angle measured from the wall normal.
+
+3
+00:00:12.875 --> 00:00:20.620
+Orange indicates the incoming direction and teal indicates the reflected direction. In this ideal model their angles from the normal match.
+
+4
+00:00:21.670 --> 00:00:28.125
+Move the slider and observe how the reflected direction changes while the tangential component remains unchanged.
+
+5
+00:00:29.175 --> 00:00:38.285
+Change the wall orientation to see a different coordinate component reverse. This is unit-vector geometry, not a real bounce or equipment prediction.
+
