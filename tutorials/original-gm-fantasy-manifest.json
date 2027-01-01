@@ -1,0 +1,646 @@
+{
+  "gm-universe": {
+    "seconds": 35.07,
+    "video_seconds": 35.05,
+    "audio_seconds": 35.07,
+    "av_gap": 0.02,
+    "peak_db": -2.7,
+    "mean_db": -16.9,
+    "teaser": "Find the front-office tools",
+    "bytes": 575809,
+    "caption_end": 34.02,
+    "poster": 139845,
+    "route": "football.html?hub=gm-universe#home",
+    "steps": [
+      "Open the GM Universe destination",
+      "Choose a front-office activity",
+      "Explore the basketball gateway",
+      "Explore the football gateway",
+      "Open Legacy Mode"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      6.04,
+      7.655,
+      5.8,
+      7.385,
+      8.19
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/gm-universe.mp4",
+        "sha": "d5c38cde720bcdbded5912281880c9506dea779c"
+      },
+      "jpg": {
+        "path": "tutorials/gm-universe.jpg",
+        "sha": "ecd83ab06fe109e5e31406a14f6feff691cb279f"
+      },
+      "vtt": {
+        "path": "tutorials/gm-universe.vtt",
+        "sha": "01d7d5fc7ec8f31b21cb88fd6696cd646199b8bc"
+      }
+    }
+  },
+  "nba-future-draft-lab": {
+    "seconds": 37.95,
+    "video_seconds": 37.95,
+    "audio_seconds": 37.93,
+    "av_gap": 0.02,
+    "peak_db": -2.6,
+    "mean_db": -17.3,
+    "teaser": "Simulate a separate future class",
+    "bytes": 556405,
+    "caption_end": 36.88,
+    "poster": 129179,
+    "route": "?sport=basketball#labYear",
+    "steps": [
+      "Open the future draft room",
+      "Choose the draft class",
+      "Start a projected draft",
+      "Inspect transfer and protection ledger",
+      "Make a simulated selection"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      6.71,
+      8,
+      6.625,
+      8.185,
+      8.41
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nba-future-draft-lab.mp4",
+        "sha": "a0d613562a74a78bb0edb98a3e37e6689b41eed1"
+      },
+      "jpg": {
+        "path": "tutorials/nba-future-draft-lab.jpg",
+        "sha": "cfa4ed3b9e19326125e005bf3b9509cf74c0485e"
+      },
+      "vtt": {
+        "path": "tutorials/nba-future-draft-lab.vtt",
+        "sha": "8b4df0955a05fe3a94fd4515e67b5fb4ba499d3c"
+      }
+    }
+  },
+  "nba-trade-finder-cpu-negotiations": {
+    "seconds": 39.315,
+    "video_seconds": 39.3,
+    "audio_seconds": 39.315,
+    "av_gap": 0.015,
+    "peak_db": -3.2,
+    "mean_db": -16.7,
+    "teaser": "Explore modeled trade offers",
+    "bytes": 679747,
+    "caption_end": 38.265,
+    "poster": 121517,
+    "route": "?sport=basketball#finder",
+    "steps": [
+      "Open the trade finder",
+      "Set the franchise and priorities",
+      "Find modeled trade offers",
+      "Read the model’s rules",
+      "Explore acquisition targets"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      7.225,
+      6.285,
+      9.465,
+      8.065,
+      8.275
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nba-trade-finder-cpu-negotiations.mp4",
+        "sha": "6fe6f7ceb749ad148036b949c6e0f7b3ed9a33f4"
+      },
+      "jpg": {
+        "path": "tutorials/nba-trade-finder-cpu-negotiations.jpg",
+        "sha": "eab296eab09069c8e7e638382c6e1985d50e1aa4"
+      },
+      "vtt": {
+        "path": "tutorials/nba-trade-finder-cpu-negotiations.vtt",
+        "sha": "40be1b622289a8a474f4ddc482d1e4c6f036727d"
+      }
+    }
+  },
+  "nfl-prospect-big-board": {
+    "seconds": 36.35,
+    "video_seconds": 36.35,
+    "audio_seconds": 36.325,
+    "av_gap": 0.025,
+    "peak_db": -3.7,
+    "mean_db": -17.4,
+    "teaser": "Filter a projected draft board",
+    "bytes": 537307,
+    "caption_end": 35.275,
+    "poster": 107836,
+    "route": "football.html#board",
+    "steps": [
+      "Open the NFL Big Board",
+      "Filter by quarterback",
+      "Search a prospect name",
+      "Open a prospect profile",
+      "Review scouting context"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.45,
+      5.57,
+      6.42,
+      6.53,
+      9.355
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nfl-prospect-big-board.mp4",
+        "sha": "a29446292850d20edf7e5d37c0e480466b85e4b3"
+      },
+      "jpg": {
+        "path": "tutorials/nfl-prospect-big-board.jpg",
+        "sha": "caf94e4c3ee7018a1ca6fbed1339ced84657ec90"
+      },
+      "vtt": {
+        "path": "tutorials/nfl-prospect-big-board.vtt",
+        "sha": "2dc50644a922b13264c8690133d0ac093e92400f"
+      }
+    }
+  },
+  "nfl-rosters-cap": {
+    "seconds": 36.415,
+    "video_seconds": 36.4,
+    "audio_seconds": 36.415,
+    "av_gap": 0.015,
+    "peak_db": -2.8,
+    "mean_db": -17.6,
+    "teaser": "Explore a dated salary snapshot",
+    "bytes": 506541,
+    "caption_end": 35.365,
+    "poster": 127632,
+    "route": "football.html#clubs",
+    "steps": [
+      "Open rosters and salaries",
+      "Select a franchise",
+      "Choose the contract year",
+      "Change salary sort",
+      "Search for a player"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.475,
+      8.07,
+      5.705,
+      7.3,
+      6.865
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nfl-rosters-cap.mp4",
+        "sha": "be8af52a259958e0628232ffd211a9764d2faee2"
+      },
+      "jpg": {
+        "path": "tutorials/nfl-rosters-cap.jpg",
+        "sha": "a82ba18b35aee0fc5963ca9f0e0ceccb5adb0ba7"
+      },
+      "vtt": {
+        "path": "tutorials/nfl-rosters-cap.vtt",
+        "sha": "5090e1293c6f4c24743fea7cce926e9db00699d0"
+      }
+    }
+  },
+  "gm-war-room": {
+    "seconds": 37,
+    "video_seconds": 37,
+    "audio_seconds": 36.975,
+    "av_gap": 0.025,
+    "peak_db": -2.1,
+    "mean_db": -16.9,
+    "teaser": "Navigate front-office tools",
+    "bytes": 513609,
+    "caption_end": 35.925,
+    "poster": 119897,
+    "route": "football.html?hub=gm-universe&competition=GM%20War%20Room#home",
+    "steps": [
+      "Open the War Room",
+      "Review basketball tools",
+      "Review football tools",
+      "Open the separate Legacy scenario",
+      "Return to the War Room"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.22,
+      6.025,
+      7.695,
+      7.665,
+      7.37
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/gm-war-room.mp4",
+        "sha": "3108d9e4038974ae9b7601711f2d8149b68fecd2"
+      },
+      "jpg": {
+        "path": "tutorials/gm-war-room.jpg",
+        "sha": "05f72933e57122f0b17d1c75fb998d0e16684794"
+      },
+      "vtt": {
+        "path": "tutorials/gm-war-room.vtt",
+        "sha": "96c7a69d53fce6ed9aa15543d10421acf695666d"
+      }
+    }
+  },
+  "gm-legacy-mode": {
+    "seconds": 39.25,
+    "video_seconds": 39.25,
+    "audio_seconds": 39.23,
+    "av_gap": 0.02,
+    "peak_db": -1.6,
+    "mean_db": -16.8,
+    "teaser": "Build a fictional decade-long franchise",
+    "bytes": 677397,
+    "caption_end": 38.18,
+    "poster": 110496,
+    "route": "football.html?hub=gm-universe&competition=GM%20Legacy#home",
+    "steps": [
+      "Choose a franchise",
+      "Review simulated franchise metrics",
+      "Inspect fictional draft prospects",
+      "Make a simulated draft selection",
+      "Review simulated season history"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      6.35,
+      9.13,
+      7.9,
+      7.055,
+      8.795
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Local/dated snapshot simulator or feature navigation. No actual league/roster action.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/gm-legacy-mode.mp4",
+        "sha": "076a9ac97cfcf50778b192497ac084f18b18ab8c"
+      },
+      "jpg": {
+        "path": "tutorials/gm-legacy-mode.jpg",
+        "sha": "233243da892f8a0db6f25fe0e7768ebde78327a7"
+      },
+      "vtt": {
+        "path": "tutorials/gm-legacy-mode.vtt",
+        "sha": "64e95d56c42780fc8b397a9636cab528d3bbf932"
+      }
+    }
+  },
+  "nba-fantasy-leagues": {
+    "seconds": 40.37,
+    "video_seconds": 40.35,
+    "audio_seconds": 40.37,
+    "av_gap": 0.02,
+    "peak_db": -3.1,
+    "mean_db": -16.8,
+    "teaser": "Preview basketball league configuration",
+    "bytes": 649254,
+    "caption_end": 39.32,
+    "poster": 106181,
+    "route": "?sport=basketball&fantasy=1",
+    "steps": [
+      "Open Our GM Basketball",
+      "Preview the league setup",
+      "Review daily matchups and draft rules",
+      "Inspect scoring options",
+      "Try the sample-game scoring preview"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      9.175,
+      7.965,
+      6.765,
+      7.3,
+      9.165
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nba-fantasy-leagues.mp4",
+        "sha": "4655e60df4b070b73a935c5380e36ce3d43dc2de"
+      },
+      "jpg": {
+        "path": "tutorials/nba-fantasy-leagues.jpg",
+        "sha": "7c219dee4cba0bb0cb2c2d4ff90f4e1e5538ef71"
+      },
+      "vtt": {
+        "path": "tutorials/nba-fantasy-leagues.vtt",
+        "sha": "82f99821460219f5a5b7139a3d9dffabe572cded"
+      }
+    }
+  },
+  "nfl-fantasy-leagues": {
+    "seconds": 39.16,
+    "video_seconds": 39.15,
+    "audio_seconds": 39.16,
+    "av_gap": 0.01,
+    "peak_db": -1.7,
+    "mean_db": -16.6,
+    "teaser": "Preview football league configuration",
+    "bytes": 651494,
+    "caption_end": 38.11,
+    "poster": 110435,
+    "route": "football.html?fantasy=1#draft",
+    "steps": [
+      "Open Our GM Football",
+      "Preview the league setup",
+      "Inspect weekly matchup rules",
+      "Review scoring presets",
+      "Try the sample-game scoring preview"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.67,
+      8.025,
+      7.01,
+      6.725,
+      8.73
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/nfl-fantasy-leagues.mp4",
+        "sha": "a0d8fac6edc801613804206a168620afa137485a"
+      },
+      "jpg": {
+        "path": "tutorials/nfl-fantasy-leagues.jpg",
+        "sha": "cdc4752bf3e44059e5b945290b158e73446fcda4"
+      },
+      "vtt": {
+        "path": "tutorials/nfl-fantasy-leagues.vtt",
+        "sha": "e6c1825d7aaf38351f60bbd9f0a437ffe928276e"
+      }
+    }
+  },
+  "live-shared-fantasy-draft": {
+    "seconds": 40.42,
+    "video_seconds": 40.4,
+    "audio_seconds": 40.42,
+    "av_gap": 0.02,
+    "peak_db": -2.4,
+    "mean_db": -16.8,
+    "teaser": "See a synthetic independent-manager draft",
+    "bytes": 598767,
+    "caption_end": 39.37,
+    "poster": 112013,
+    "route": "football.html?fantasy=1#draft",
+    "steps": [
+      "Open the fantasy lobby",
+      "Review a mock invite room",
+      "Join with an independent test manager",
+      "Start the fixture snake draft",
+      "Draft one fictional player"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.265,
+      7.3,
+      8.005,
+      7.265,
+      9.585
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/live-shared-fantasy-draft.mp4",
+        "sha": "8eb3c378b333d50ff1fb40d2357e0bf91175aa35"
+      },
+      "jpg": {
+        "path": "tutorials/live-shared-fantasy-draft.jpg",
+        "sha": "de229e5c3443e1a91c43de804f270fd97e372df8"
+      },
+      "vtt": {
+        "path": "tutorials/live-shared-fantasy-draft.vtt",
+        "sha": "c92d70caaf79cbca7594d25049764725b59a6ff8"
+      }
+    }
+  },
+  "commissioner-controls-custom-scoring": {
+    "seconds": 42.6,
+    "video_seconds": 42.6,
+    "audio_seconds": 42.585,
+    "av_gap": 0.015,
+    "peak_db": -1.7,
+    "mean_db": -17,
+    "teaser": "Preview rules and custom scoring",
+    "bytes": 676447,
+    "caption_end": 41.535,
+    "poster": 121508,
+    "route": "football.html?hub=our-gm#home",
+    "steps": [
+      "Open league setup",
+      "Review roster and schedule rules",
+      "Inspect scoring weights",
+      "Add a sample bonus",
+      "Inspect the local scoring result"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.495,
+      8.405,
+      8.345,
+      8.355,
+      8.985
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/commissioner-controls-custom-scoring.mp4",
+        "sha": "1826f6ba606c4ed8d02ab6fdb01c3aeef9c042f1"
+      },
+      "jpg": {
+        "path": "tutorials/commissioner-controls-custom-scoring.jpg",
+        "sha": "c093d24662147afd7e5e6037f594ea693ff9e1e7"
+      },
+      "vtt": {
+        "path": "tutorials/commissioner-controls-custom-scoring.vtt",
+        "sha": "d435d0cbbb388fffb715030642dddff02a3c747e"
+      }
+    }
+  },
+  "lineups-matchups": {
+    "seconds": 39.25,
+    "video_seconds": 39.25,
+    "audio_seconds": 39.235,
+    "av_gap": 0.015,
+    "peak_db": -1.6,
+    "mean_db": -17,
+    "teaser": "Inspect a fictional lineup and matchup",
+    "bytes": 573382,
+    "caption_end": 38.185,
+    "poster": 111008,
+    "route": "football.html?hub=our-gm#home",
+    "steps": [
+      "View the mock matchup",
+      "Find the opponent schedule",
+      "Open the schedule",
+      "Select a different fictional starter",
+      "Review the save-starters control"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.46,
+      5.95,
+      8.8,
+      7.865,
+      8.16
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/lineups-matchups.mp4",
+        "sha": "e46ec76d389ab147d3ced4506c7857bb6f4c2454"
+      },
+      "jpg": {
+        "path": "tutorials/lineups-matchups.jpg",
+        "sha": "199fad66de5c6a1bb126db95703c7ff29787edd5"
+      },
+      "vtt": {
+        "path": "tutorials/lineups-matchups.vtt",
+        "sha": "04f3f6366f6da1a283dce777ab6562b4f7652317"
+      }
+    }
+  },
+  "fantasy-trades-waivers": {
+    "seconds": 38.1,
+    "video_seconds": 38.1,
+    "audio_seconds": 38.08,
+    "av_gap": 0.02,
+    "peak_db": -1.7,
+    "mean_db": -16.7,
+    "teaser": "Review mock trade and waiver controls",
+    "bytes": 569918,
+    "caption_end": 37.03,
+    "poster": 113914,
+    "route": "football.html?hub=our-gm#home",
+    "steps": [
+      "Open the mock trade center",
+      "Choose send and receive players",
+      "Inspect a proposal control",
+      "Open the fictional waiver wire",
+      "Review the claim control"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      8.02,
+      7.6,
+      6.985,
+      7.55,
+      7.925
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/fantasy-trades-waivers.mp4",
+        "sha": "d81e03929297af45670227ad690cbfbd9156e05a"
+      },
+      "jpg": {
+        "path": "tutorials/fantasy-trades-waivers.jpg",
+        "sha": "4b6e2220a8ff7eb1aecdf24d89f5582f28e8d71f"
+      },
+      "vtt": {
+        "path": "tutorials/fantasy-trades-waivers.vtt",
+        "sha": "3d25c9bd1ff6a368fca54a764e1bae97a404b961"
+      }
+    }
+  },
+  "fantasy-scores-standings-injury-management": {
+    "seconds": 42.05,
+    "video_seconds": 42.05,
+    "audio_seconds": 42.03,
+    "av_gap": 0.02,
+    "peak_db": -1.5,
+    "mean_db": -16.7,
+    "teaser": "Review mock results and injury notices",
+    "bytes": 678245,
+    "caption_end": 40.98,
+    "poster": 112900,
+    "route": "football.html?hub=our-gm#home",
+    "steps": [
+      "View the fictional matchup score",
+      "Inspect mock standings",
+      "Open starter score details",
+      "Review fictional injury information",
+      "Inspect injury safeguards"
+    ],
+    "voice": "Flite slt",
+    "scene_seconds": [
+      9.255,
+      7.62,
+      8.875,
+      8.345,
+      7.935
+    ],
+    "caption_cues": 5,
+    "source": "Exact b09f5681aea5c1285389c1f1b8b66ed711dbf8f0 isolated actual Chromium screen captures",
+    "availability": "Private manager/commissioner access required for live shared use; public account activation inactive. Local RPC or unsaved UI fixture only.",
+    "verified": "H264/AAC 1280x720; full decode, nonclipping audio, final decoded frame, aligned timed English WebVTT; no real account data; no real outreach.",
+    "assets": {
+      "mp4": {
+        "path": "tutorials/fantasy-scores-standings-injury-management.mp4",
+        "sha": "d20e68f2eba3d299d729293bf5ee7b1bb9896644"
+      },
+      "jpg": {
+        "path": "tutorials/fantasy-scores-standings-injury-management.jpg",
+        "sha": "e591f240c06ef9febb801970569f4c844378fe57"
+      },
+      "vtt": {
+        "path": "tutorials/fantasy-scores-standings-injury-management.vtt",
+        "sha": "7b0c31aeed532a79ac9fba7a43b737280f58a690"
+      }
+    }
+  }
+}
