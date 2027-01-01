@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.333
+The team comparison view compares two sets of reported standings values. This isolated feed uses only invented example teams.
+
+00:00:08.333 --> 00:00:16.083
+Read the side-by-side wins and losses, with labeled bars. These values reflect a sample record, never a predicted winner.
+
+00:00:16.083 --> 00:00:24.083
+Choose another example team to recalculate the visible comparisons. The bars are scaled from the displayed values, not a forecast.
+
+00:00:24.083 --> 00:00:32.709
+Inspect the points-for, points-against and differential values when reported. The source may omit measures; the tool does not invent them.

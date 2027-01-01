@@ -1,0 +1,230 @@
+{
+  "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+  "tutorials": [
+    {
+      "id": "news-wire",
+      "title": "News Wire",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "football.html#home",
+      "help": "Advance the ticker and filter reported headline links by league and publisher.",
+      "teaser": "Advance the ticker and filter reported headline links by league and publisher.",
+      "steps": [
+        "The news wire rotates links from available sources. This isolated example uses clearly labeled fictional sample headlines, never live news.",
+        "Advance to another headline, or use the play and pause control to manage the ticker at your own pace.",
+        "Open All news to browse the available headline list. Each item shows its league, publisher and posted time.",
+        "Filter by league and publisher. The sample narrows to one NBA headline. In real use, the link opens the original source."
+      ],
+      "durationSeconds": 30.67,
+      "video": "tutorials/news-wire.mp4",
+      "captions": "tutorials/news-wire.vtt",
+      "poster": "tutorials/news-wire.jpg",
+      "bytes": 290488,
+      "meanAudioDb": -15.8,
+      "representativeFrameMeanDifferences": [
+        3.81,
+        3.77,
+        2.28,
+        2.07
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "scoreboard-game-calendar",
+      "title": "Scoreboard & Game Calendar",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "football.html#home",
+      "help": "Navigate past and future game dates, open full score lists and filter by sport.",
+      "teaser": "Navigate past and future game dates, open full score lists and filter by sport.",
+      "steps": [
+        "The scoreboard is organized by Eastern dates. This tutorial uses fictional matchups and scores to demonstrate controls, not today\u2019s actual schedule.",
+        "Go back a day and open All games. The fictional previous-day matchup is final, with its sample score and box-score link.",
+        "Move forward to a future date. Upcoming matchups display start times rather than invented final scores. All data here are instructional samples.",
+        "Return to today and select NFL, NBA or all sports. In normal use, availability follows the reported source feed."
+      ],
+      "durationSeconds": 35.21,
+      "video": "tutorials/scoreboard-game-calendar.mp4",
+      "captions": "tutorials/scoreboard-game-calendar.vtt",
+      "poster": "tutorials/scoreboard-game-calendar.jpg",
+      "bytes": 319846,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        3.86,
+        2.21,
+        2.23,
+        3.62
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "box-scores-game-center",
+      "title": "Box Scores & Game Center",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "stats.html?view=leaders&league=NBA",
+      "help": "Open a game\u2019s reported quarter, team and individual statistics.",
+      "teaser": "Open a game\u2019s reported quarter, team and individual statistics.",
+      "steps": [
+        "Open a box score from a game result or the daily leader list. This instructional feed uses invented players and totals, not actual game records.",
+        "The example opens the quarter scores and team totals. The display marks a missing figure with a dash rather than assume zero.",
+        "Select the first team\u2019s players to view their supplied stat columns. In real games, available data may differ by sport and reporting source.",
+        "Switch to the other team to compare individual figures, and use Refresh to check reporting again. This example does not represent a real game."
+      ],
+      "durationSeconds": 33.75,
+      "video": "tutorials/box-scores-game-center.mp4",
+      "captions": "tutorials/box-scores-game-center.vtt",
+      "poster": "tutorials/box-scores-game-center.jpg",
+      "bytes": 298886,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.08,
+        2.58,
+        2.67,
+        2.55
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "nba-nfl-standings",
+      "title": "NBA & NFL Standings",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "stats.html?view=standings&league=NBA",
+      "help": "Search the standings table for teams and switch leagues.",
+      "teaser": "Search the standings table for teams and switch leagues.",
+      "steps": [
+        "The Stats Center shows league standings. This isolated example contains invented franchise labels and records, not current NBA or NFL results.",
+        "Search for a team by name or abbreviation. Here the table narrows to one example team and its sample record.",
+        "Clear the search to review the full sample group. The table shows reported standings columns for the selected league.",
+        "Select NFL to see its relevant columns, including points for and against. The real site reports sourced statistics when available."
+      ],
+      "durationSeconds": 31.38,
+      "video": "tutorials/nba-nfl-standings.mp4",
+      "captions": "tutorials/nba-nfl-standings.vtt",
+      "poster": "tutorials/nba-nfl-standings.jpg",
+      "bytes": 290404,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        2.94,
+        2.92,
+        2.76,
+        2.87
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "daily-player-leaders",
+      "title": "Daily Player Leaders",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "stats.html?view=leaders&league=NBA",
+      "help": "Choose a game date and stat category and view available reported leader results.",
+      "teaser": "Choose a game date and stat category and view available reported leader results.",
+      "steps": [
+        "Select Daily Leaders and a game date. This isolated illustrative feed has invented athlete names and values, not actual current statistics.",
+        "The points table ranks the available sample values. The date and source coverage distinguish the games that actually loaded.",
+        "Switch to rebounds. The sample leader changes because the available fictional players now rank by rebounds rather than points.",
+        "Select Today. This sample has only scheduled games, so there are no daily player leaders to report. Missing values never become invented statistics."
+      ],
+      "durationSeconds": 33.71,
+      "video": "tutorials/daily-player-leaders.mp4",
+      "captions": "tutorials/daily-player-leaders.vtt",
+      "poster": "tutorials/daily-player-leaders.jpg",
+      "bytes": 325993,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        3.27,
+        3.05,
+        3.06,
+        3.3
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "team-game-logs",
+      "title": "Team Game Logs",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "stats.html?view=schedule&league=NBA",
+      "help": "Switch teams and review completed and upcoming reported games.",
+      "teaser": "Switch teams and review completed and upcoming reported games.",
+      "steps": [
+        "Choose Team Game Log to see completed results and upcoming games for an individual team. All examples shown here are fictional.",
+        "A completed sample matchup shows the result from this example team\u2019s perspective. A box-score link is available for reported games.",
+        "Choose the other example team. The same final game now shows the opposite result, based on the selected team\u2019s own score.",
+        "Review the upcoming and live section separately from completed results. Scheduled matchups never receive an invented final score."
+      ],
+      "durationSeconds": 31.46,
+      "video": "tutorials/team-game-logs.mp4",
+      "captions": "tutorials/team-game-logs.vtt",
+      "poster": "tutorials/team-game-logs.jpg",
+      "bytes": 289665,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        2.86,
+        2.77,
+        2.76,
+        2.74
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "head-to-head-team-comparisons",
+      "title": "Head-to-Head Team Comparisons",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "stats.html?view=compare&league=NBA",
+      "help": "Choose two teams and compare reported standings, records and scoring measures.",
+      "teaser": "Choose two teams and compare reported standings, records and scoring measures.",
+      "steps": [
+        "The team comparison view compares two sets of reported standings values. This isolated feed uses only invented example teams.",
+        "Read the side-by-side wins and losses, with labeled bars. These values reflect a sample record, never a predicted winner.",
+        "Choose another example team to recalculate the visible comparisons. The bars are scaled from the displayed values, not a forecast.",
+        "Inspect the points-for, points-against and differential values when reported. The source may omit measures; the tool does not invent them."
+      ],
+      "durationSeconds": 32.71,
+      "video": "tutorials/head-to-head-team-comparisons.mp4",
+      "captions": "tutorials/head-to-head-team-comparisons.vtt",
+      "poster": "tutorials/head-to-head-team-comparisons.jpg",
+      "bytes": 295532,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        3.17,
+        2.94,
+        3.12,
+        3.12
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "nba-draft-order-lottery-projection",
+      "title": "NBA Draft Order & Lottery Projection",
+      "group": "Sports Desk & Stats",
+      "sourceCommit": "5d85c329bd3ee85ca6a0b6a69b1a0046534025f0",
+      "sourceRoute": "standings.html#order",
+      "help": "Review the dated draft-order snapshot, team ownership estimates and underlying standings.",
+      "teaser": "Review the dated draft-order snapshot, team ownership estimates and underlying standings.",
+      "steps": [
+        "This page displays a published NBA order snapshot from the exact archived tutorial source. Check its dated label; it is not a live refresh.",
+        "Choose a team to highlight its listed pick ownership and incoming or outgoing selections. Projected rights are estimates until officially confirmed.",
+        "Switch to the original standings view to review the dated conference records underlying the projection. This is not a new lottery draw.",
+        "Return to the published draft order and inspect the second round. Run your own lottery separately if you want a different simulation."
+      ],
+      "durationSeconds": 34.42,
+      "video": "tutorials/nba-draft-order-lottery-projection.mp4",
+      "captions": "tutorials/nba-draft-order-lottery-projection.vtt",
+      "poster": "tutorials/nba-draft-order-lottery-projection.jpg",
+      "bytes": 329578,
+      "meanAudioDb": -15.7,
+      "representativeFrameMeanDifferences": [
+        3.64,
+        3.35,
+        3.16,
+        2.83
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual exact-source browser UI with clearly marked fictional sample feeds, archived draft snapshot, external calls intercepted or blocked; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No actual games, publishers, live data, wagering, or external messages represented by synthetic fixtures."
+}
