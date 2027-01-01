@@ -5,7 +5,7 @@
   if(!['scope_arena','scope_news'].includes(op))throw Error('Unsupported feed')
   const r=await fetch(base+op,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(params),signal:AbortSignal.timeout(16000)})
   if(!r.ok)throw Error('Feed unavailable')
-  return r.json()
+  const result=await r.json();return op==='scope_news'&&Array.isArray(result)?result.filter(x=>x&&!/\b(?:bet(?:s|ting|tors?|table)?|sportsbooks?|parlays?|moneylines?|wagers?|wagering|bookmakers?|over\/under|point spreads?|sportsline|casino|gambling|prop picks|player props|betting odds)\b/i.test(String(x.title||''))):result
  }
  // A narrow integration for the existing fantasy manager's private dashboard.
  window.rotationDeskFantasy=async secret=>{

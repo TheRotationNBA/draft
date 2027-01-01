@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{PGlite}=require(process.env.FAN_PGLITE||'@electric-sql/pglite'),C=require('../scope-fan-polls-core.js');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const setup=`create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+grant usage on schema auth to anon,authenticated,service_role;grant execute on all functions in schema auth to anon,authenticated,service_role;
+create table public.scope_account_access(user_id uuid primary key references auth.users(id) on delete cascade,enabled boolean not null default true);`;
+(async()=>{const db=new PGlite();let checks=0;const ok=(v,t)=>{assert(v,t);checks++},bad=async(f,t)=>{await assert.rejects(f,t);checks++};
+ try{await db.exec(setup);await db.exec(read('tools/fan-competition-schema.sql'));await db.exec(read('tools/fan-daily-polls-schema.sql'));await db.exec('BEGIN');
+ const a='11111111-1111-4111-8111-111111111111',b='22222222-2222-4222-8222-222222222222',c='33333333-3333-4333-8333-333333333333',d='44444444-4444-4444-8444-444444444444';
+ for(const u of [a,b,c,d])await db.query('insert into auth.users values($1)',[u]);await db.query('insert into public.scope_account_access values($1,true),($2,true),($3,false),($4,true)',[a,b,c,d]);
+ async function run(role,u,query,params=[],claims={is_anonymous:false}){await db.exec('savepoint attempt');try{await db.exec('set local role '+role);await db.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[u||'',JSON.stringify(claims)]);const r=await db.query(query,params);await db.exec('reset role;release savepoint attempt');return r}catch(e){await db.exec('rollback to savepoint attempt;release savepoint attempt');throw e}}
+ const pub=p=>run('anon',null,'select public.scope_daily_fan_poll_read_v1($1::jsonb) z',[JSON.stringify(p)]).then(r=>r.rows[0].z),act=(u,op,p,claims)=>run('authenticated',u,'select public.scope_daily_fan_poll_account_v1($1,$2::jsonb) z',[op,JSON.stringify(p)],claims).then(r=>r.rows[0].z);
+ const today=(await db.query("select to_char((clock_timestamp() at time zone 'America/New_York')::date,'YYYY-MM-DD') d")).rows[0].d;
+ const rows=(await db.query("select to_char(d,'YYYY-MM-DD') d,c,to_jsonb(scope_fan_private.daily_poll_question(d::date,c)) q from generate_series('2027-01-01'::date,'2028-01-01'::date,'1 day') d cross join (values('NBA'),('NFL'),('MOVIES')) cats(c)")).rows;
+ for(const {d,c,q} of rows){const local=C.poll(d,c);ok(q.poll_id===local.id&&q.question===local.question&&q.context===local.context&&JSON.stringify(q.choices)===JSON.stringify(local.choices),'exact server/frontend catalog parity')}
+ ok(Number((await db.query('select count(*) n from scope_fan_private.daily_poll_catalog')).rows[0].n)===90,'catalog count');
+ const query={date:today,category:'NBA'},q=C.poll(today,'NBA'),payload={...query,poll_id:q.id,choice:1};
+ let result=await pub(query);ok(C.aggregate(result,q)?.total===0&&result.counts.every(x=>x===0),'zero actual votes no fake');
+ await bad(()=>pub({date:C.shift(today,1),category:'NBA'}),'future');await bad(()=>pub({date:C.shift(today,-15),category:'NBA'}),'archive bounds');
+ await bad(()=>run('anon',null,'select public.scope_daily_fan_poll_account_v1($1,$2::jsonb)',['vote',JSON.stringify(payload)]),'anon write forbidden');await bad(()=>act(c,'vote',payload),'disabled account');await bad(()=>act(a,'vote',payload,{is_anonymous:true}),'anonymous JWT');await bad(()=>act(a,'vote',payload,{}),'missing claim');
+ await bad(()=>run('authenticated',a,'select * from scope_fan_private.daily_poll_votes'),'private raw votes denied');await bad(()=>run('authenticated',a,'select scope_fan_private.daily_poll_results(current_date,\'NBA\')'),'private helper denied');await bad(()=>run('service_role',null,'select public.scope_daily_fan_poll_account_v1(\'mine\',\'{}\')'),'service role not participant');
+ await bad(()=>act(a,'vote',{...payload,choice:4}),'invalid option');await bad(()=>act(a,'vote',{...payload,poll_id:'nba-30-v1'}),'wrong poll');await bad(()=>act(a,'vote',{...payload,user_id:b}),'forged identity');await bad(()=>act(a,'vote',{...payload,score:100}),'forged score');await bad(()=>act(a,'vote',{...payload,date:C.shift(today,-1)}),'past vote');
+ const first=await act(a,'vote',payload);ok(first.saved&&first.choice===1&&C.aggregate(first.results,q)?.total===1,'actual first vote and instant result');
+ const duplicate=await act(a,'vote',{...payload,choice:2});ok(!duplicate.saved&&duplicate.choice===1&&duplicate.results.total===1,'immutable one/day/category');
+ const second=await act(b,'vote',{...payload,choice:2});ok(second.saved&&second.results.total===2&&JSON.stringify(second.results.counts)==='[0,1,1,0]','two actual distinct verified accounts');
+ const third=await act(d,'vote',payload);ok(third.saved&&third.results.total===3&&JSON.stringify(third.results.percentages)==='[0,66.7,33.3,0]','server percentages');
+ ok((await act(a,'mine',query)).choice===1&&(await act(b,'mine',query)).choice===2,'own choice private');ok((await pub(query)).counts[1]===2,'public aggregate actual');ok(!JSON.stringify(await pub(query)).includes(a)&&!JSON.stringify(await pub(query)).includes(b),'no account IDs');
+ let movie=C.poll(today,'MOVIES');ok((await act(a,'vote',{date:today,category:'MOVIES',poll_id:movie.id,choice:3})).saved,'separate movie category');
+ let nfl=C.poll(today,'NFL');ok((await act(a,'mine',{date:today,category:'NFL'})).choice===null,'no fake own vote');ok((await pub({date:today,category:'NFL'})).total===0,'no fake NFL aggregate');
+ await db.exec('ROLLBACK');ok(Number((await db.query('select count(*) n from scope_fan_private.daily_poll_votes')).rows[0].n)===0,'synthetic rows rolled back');
+ await db.exec(read('tools/fan-daily-polls-rollback.sql'));await db.exec('BEGIN');await bad(()=>pub(query),'daily feature rollback removes only new endpoint');const original=await run('anon',null,'select public.scope_fan_read_v1($1,$2::jsonb) z',['gm_ranks',JSON.stringify({sport:'NBA',date:today})]);ok(Array.isArray(original.rows[0].z.items),'original competition preserved');await db.exec('ROLLBACK');
+ console.log('Daily fan polls disposable PostgreSQL tests passed: '+checks+' exact catalog, zero-count, role, cutoff, duplicate, separate category, percent and rollback checks; no production.');
+ }finally{await db.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

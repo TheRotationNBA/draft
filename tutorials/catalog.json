@@ -80,6 +80,192 @@
         "Select interests, review your choices and save on your device.",
         "Return home for personalized shortcuts; cloud saving stays separate."
       ]
+    },
+    {
+      "id": "story-pitch",
+      "seconds": 27.79,
+      "steps": [
+        "Start with an original working title, a protagonist, and a goal. Describe the action your character needs to take.",
+        "Add an obstacle, what could be lost, and a distinctive hook. The preview updates as you write.",
+        "Review your generated logline and pitch sheet. Save privately on this device, or copy and download the text to revise later."
+      ]
+    },
+    {
+      "id": "story-trailer",
+      "seconds": 30.1,
+      "steps": [
+        "Give the trailer a title. Enter a duration in seconds, an original visual description, and optional sound or on screen text notes.",
+        "Use Move earlier or Move later to reorder tiles. Add or remove shots to plan your sequence. Timing is recalculated automatically.",
+        "Review the total duration and each time range. Copy or download your storyboard as a working document. No media is generated."
+      ]
+    },
+    {
+      "id": "story-character",
+      "seconds": 28.33,
+      "steps": [
+        "Name your original character and give them a role. Separate their external goal from the internal change they need.",
+        "Describe the starting belief, a strength, and a contradiction. Add an event that will force a meaningful choice.",
+        "Write the decisive action and ending belief. Check how the three act outline contrasts the beginning with the ending, then save or export."
+      ]
+    },
+    {
+      "id": "story-scene",
+      "seconds": 29.38,
+      "steps": [
+        "Choose a project format. Enter a beat label, location, action, conflict, and the transition to the next scene.",
+        "Add story beats and reorder them as the structure develops. Each beat keeps its own purpose, conflict, and transition.",
+        "Review your numbered scene or episode plan. Download a text outline for your next writing session, or save the draft privately on this device."
+      ]
+    },
+    {
+      "id": "story-review",
+      "seconds": 33.76,
+      "steps": [
+        "Use your own original words. Write a spoiler safe take, observations about the performances and craft, and who might enjoy the film.",
+        "Keep private spoiler notes in their separate field. Rate the five categories from one to five. The displayed average is your personal rubric.",
+        "Review the generated draft for accidental spoilers before sharing. Private spoiler notes are always excluded from the copied or downloaded document."
+      ]
+    },
+    {
+      "id": "daily-take",
+      "seconds": 29.4,
+      "steps": [
+        "Choose the NBA, NFL or movie poll.",
+        "Tap your choice to record today's take.",
+        "Switch categories and view your own daily record. Verified community totals stay separate."
+      ]
+    },
+    {
+      "id": "beat-nick",
+      "seconds": 28.65,
+      "steps": [
+        "Expand Beat Nick in the Our GM lobby.",
+        "Choose five eligible players for the selected week.",
+        "Prepare and save your lineup when the challenge is open."
+      ]
+    },
+    {
+      "id": "private-draft-duel",
+      "seconds": 29.85,
+      "steps": [
+        "Choose the sport and create a private room.",
+        "Invite a friend using the room invitation.",
+        "Draft a player into a roster slot and review the resulting rosters."
+      ]
+    },
+    {
+      "id": "fan-passport",
+      "seconds": 29.22,
+      "steps": [
+        "Open your Passport and pick a listed achievement.",
+        "Try Movie Matchups and finish your choices.",
+        "Return to see the earned local stamp and optional share card."
+      ]
+    },
+    {
+      "id": "arcade-roster-relay",
+      "seconds": 35.145,
+      "steps": [
+        "Choose the game.",
+        "Read the player card.",
+        "Select both answers.",
+        "Lock and learn.",
+        "Review your score."
+      ]
+    },
+    {
+      "id": "arcade-memory",
+      "seconds": 36.19,
+      "steps": [
+        "Choose your league.",
+        "Reveal two cards.",
+        "Remember a mismatch.",
+        "Complete four pairs.",
+        "Check your turns."
+      ]
+    },
+    {
+      "id": "arcade-draft-order",
+      "seconds": 37.185,
+      "steps": [
+        "Open the draft challenge.",
+        "Read the draft year.",
+        "Reorder the players.",
+        "Check the real order.",
+        "Explore the result."
+      ]
+    },
+    {
+      "id": "arcade-stat-sprint",
+      "seconds": 36.45,
+      "steps": [
+        "Choose Stat Sprint.",
+        "Read the metric.",
+        "See both values.",
+        "Play five matchups.",
+        "Review the score."
+      ]
+    },
+    {
+      "id": "arcade-film-lockbox",
+      "seconds": 38.895,
+      "steps": [
+        "Open Film Lockbox.",
+        "Read the four rules.",
+        "Choose your titles.",
+        "Unlock the choices.",
+        "Review the solution."
+      ]
+    },
+    {
+      "id": "nba-lottery",
+      "seconds": 37.17,
+      "steps": [
+        "Set reveal speed.",
+        "Draw a hypothetical order.",
+        "Review recent draws.",
+        "Start the simulated draft."
+      ]
+    },
+    {
+      "id": "nba-big-board",
+      "seconds": 41.34,
+      "steps": [
+        "Explore the five-board average.",
+        "Filter by position.",
+        "Find a prospect.",
+        "Open the scouting profile."
+      ]
+    },
+    {
+      "id": "historical-redraft",
+      "seconds": 39.38,
+      "steps": [
+        "Choose a draft class.",
+        "Start and browse the player pool.",
+        "Sort by modeled career score.",
+        "Finish four user picks."
+      ]
+    },
+    {
+      "id": "expansion-draft",
+      "seconds": 39.34,
+      "steps": [
+        "Create a fictional franchise.",
+        "Scout an existing team.",
+        "Make the first available claim.",
+        "Review the protected list and budget."
+      ]
+    },
+    {
+      "id": "greatest-team-ever",
+      "seconds": 42.26,
+      "steps": [
+        "Start an all-time lineup.",
+        "Choose from the legend pool.",
+        "Randomize without losing selected players.",
+        "Compare your completed lineup."
+      ]
     }
   ]
 }

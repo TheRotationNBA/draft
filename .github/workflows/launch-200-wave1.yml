@@ -1,0 +1,41 @@
+name: New fan experiences release checks
+on:
+  push:
+    paths:
+      - 'scope-next-play*'
+      - 'scope-coach-lab*'
+      - 'scope-fan-night*'
+      - 'scope-fan-polls*'
+      - 'scope-arcade*'
+      - 'scope-weekly-spotlight*'
+      - 'fan-creator-*'
+      - 'story-workshop*'
+      - 'feature-catalog.js'
+      - 'football.html'
+      - 'sports-center-core.js'
+      - 'tests/scope-coach-lab*'
+      - 'tests/scope-next-play-browser.py'
+      - '.github/workflows/launch-200-wave1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  new-fan-experiences:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/scope-coach-lab.test.cjs tests/scope-fan-night.test.cjs tests/fan-creator-studio.test.cjs tests/scope-fan-polls.test.cjs
+      - run: node tools/test-scope-arcade.cjs
+      - run: pip install 'playwright==1.52.0'
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/scope-coach-lab-browser.py
+      - run: python tests/scope-next-play-browser.py
+      - run: python tests/scope-weekly-spotlight-browser.py
+      - run: python tests/story-workshop-browser.py

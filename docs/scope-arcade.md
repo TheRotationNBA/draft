@@ -1,0 +1,15 @@
+# Scope Arcade sources, originality and game rules
+
+Five independent quick-play games, with separate play loops rather than duplicate feature counts.
+
+- **Roster Relay**: two independently scored decisions for a named player, from the existing Playbook published roster snapshot. No claim that roster affiliations are currently active. Exact position string is intentionally the snapshot label.
+- **Court & Field Memory**: eight concealed player/club cards and four matches, measured by turns, without a timer. Each club and player is unique within a round. 
+- **Draft Time Machine**: five actual top-25 draft selections from a single historical draft, reordered earliest to latest. Source and data links are provided from the existing Playbook historical dataset; no outcome is simulated.
+- **Stat Sprint**: five two-person comparisons within a labeled ESPN regular-season metric, using rounded values from the site's published dated snapshot. Tied rounded values and incomplete identities are excluded.
+- **Film Lockbox**: four titles assigned once each across overlapping factual constraints; a generated puzzle is used only if exhaustive assignment search finds exactly one solution and at least one ambiguous clue. No dialogue or scene text from the movie question bank is used.
+
+Existing authorized factual data: `playbook-data.json` roster affiliations and positions, `playbook-core.js` historical draft selection records (see existing historical-redraft documentation), `sports-season-snapshot.json` ESPN source-labelled facts, and existing Playbook movie titles/release years/genre labels/credited cast member/reference URL. Each module retains the snapshot's provenance; the original 750 trivia entries and all other game engines are unmodified. These are entertainment challenges, not official league judgments.
+
+Design research (general daily-game usability, not copied game implementations or visuals): [NBA Play help-center overview](https://support.watch.nba.com/hc/en-us/articles/20058275982103-NBA-Play?hidenav=true) (daily hub) and [Sports Reference Immaculate Grid Rules](https://faq.sports-reference.com/portal/en/kb/articles/rules-for-immaculate-grid) (clear factual constraints). The Arcade has different rules and visual design; there is no downloaded game content or third-party puzzle bank.
+
+The daily puzzle uses an Eastern calendar date and deterministic seed. Published snapshot refreshes may change eligible records. Local first daily scores lock, separate practice records remain editable only by playing new rounds, and current streak is based on saved daily completion days for each game/league. Last 1,000 completed attempts retained. Scores are self-reported, no server rank, competition account, wagering, registration, or entry fee. Copyable result omits all identifiers.

@@ -7,6 +7,7 @@ function place(){frame=0;const file=location.pathname.split('/').pop()||'index.h
  else if(file==='playbook.html'&&feature)target=document.querySelector('header.top nav');
  else if(file==='sports-center.html'&&feature)target=document.querySelector('#sc-content .sc-hero .sc-actions');
  else if(file==='scope-account.html')target=document.querySelector('.acct-header nav');
+ else if(['scope-arcade.html','scope-fan-polls.html','story-workshop.html','draft-duel.html','scope-passport.html'].includes(file)&&feature)target=document.querySelector('header nav')||document.querySelector('header')||document.querySelector('main');
  else if(file==='features.html')target=document.querySelector('header nav');
  const general=file==='features.html'||(file==='football.html'&&!feature);
  if((!feature&&!general)||!target){link?.remove();return}

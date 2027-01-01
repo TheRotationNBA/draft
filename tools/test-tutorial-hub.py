@@ -16,13 +16,16 @@ with sync_playwright() as p:
   page=ctx.new_page();page.set_default_timeout(20000)
   page.route('https://**/*',lambda r:r.fulfill(json={'events':[]} if 'scoreboard' in r.request.url else {},headers={'access-control-allow-origin':'*'}))
   page.goto(base+'/tutorials.html?view=nba-draft',wait_until='domcontentloaded')
-  expect(page.locator('#tutorial-list .t-card')).to_have_count(8)
+  expect(page.locator('#tutorial-list .t-card')).to_have_count(12)
   expect(page.locator('#selected-title')).to_have_text('NBA Draft Machine')
   assert page.locator('video').count()==1 and page.locator('video').evaluate('(v)=>v.controls&&!v.autoplay&&v.paused')
   assert page.locator('track').get_attribute('kind')=='captions'
   assert page.locator('#try-feature').get_attribute('href')=='./?sport=basketball#mock'
   expect(page.locator('#selected-teaser')).to_contain_text('franchise')
   page.locator('#close-tutorial').click();assert page.locator('video').count()==0
+  page.locator('#tutorial-next').click();expect(page.locator('#tutorial-list .t-card')).to_have_count(12)
+  page.locator('#tutorial-search').fill('Timed Trailer Storyboard');expect(page.locator('#tutorial-list .t-card')).to_have_count(1)
+  page.locator('#tutorial-search').fill('')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   for route,id in routes:
    page.goto(base+route,wait_until='domcontentloaded')

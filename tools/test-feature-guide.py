@@ -21,9 +21,10 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(149)
+    expect(page.locator('.featureList .featureCard')).to_have_count(186)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==151 and len(set(x['id'] for x in rows))==151
+    assert len(rows)==188 and len(set(x['id'] for x in rows))==188
+    assert {'scope-weekly-spotlight','video-playbook','fan-night-scheduler','fan-night-replay','fan-night-ready','fan-night-crew','fan-night-draw','fan-night-timer','arcade-roster-relay','arcade-memory','arcade-draft-order','arcade-stat-sprint','arcade-film-lockbox','creator-rundown','creator-match-bingo','creator-taste-map','creator-debate-rehearsal','coach-play-board','coach-shot-map','coach-drive-tracker','coach-film-notebook','daily-take','story-pitch','story-trailer','story-character','story-scene','story-review','journal-sports-outings','journal-film-viewings','journal-moments','journal-year-recap','journal-memorabilia','literacy-nba-clock','literacy-nfl-clock','literacy-nba-box','literacy-nfl-box','literacy-catch'}.issubset({x['id'] for x in rows})
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
     assert all(x['group']!='Staff only' for x in page.evaluate("[...document.querySelectorAll('.featureList .meta')].map(x=>({group:x.innerText}))"))
     hq=page.evaluate("window.FullScopeFeatures.filter(f=>f.group==='Full Scope HQ').map(({id,name,route,image,url})=>({id,name,route,image,url}))")

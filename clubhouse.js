@@ -28,7 +28,7 @@ document.head.append(tickerStyle)
 async function readWire(){
  if(!cached||Date.now()>until){
  until=Date.now()+600000
- cached=requestData('scope_news',{}).then(a=>a.filter(x=>/^https:\/\/news\.google\.com\/rss\/articles\//.test(x.link)&&x.title&&Date.now()-Date.parse(x.posted)<172800000)).catch(()=>{until=Date.now()+30000;return []})
+ cached=requestData('scope_news',{}).then(a=>a.filter(x=>/^https:\/\/news\.google\.com\/rss\/articles\//.test(x.link)&&x.title&&!/\b(?:bet(?:s|ting|tors?|table)?|sportsbooks?|parlays?|moneylines?|wagers?|wagering|bookmakers?|over\/under|point spreads?|sportsline|casino|gambling|prop picks|player props|betting odds)\b/i.test(String(x.title||''))&&Date.now()-Date.parse(x.posted)<172800000)).catch(()=>{until=Date.now()+30000;return []})
  }
  return cached
 }

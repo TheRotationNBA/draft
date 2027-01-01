@@ -24,7 +24,7 @@ const date=(v,options)=>Number.isFinite(Date.parse(v))?new Date(v).toLocaleStrin
 const recent=g=>Date.now()-Date.parse(g.checked)<300000
 const hot=g=>g.phase==='in'&&recent(g)
 const gameStatus=g=>g.phase==='pre'?(/postpon|cancel|suspend|delay/i.test(g.detail||'')?String(g.detail):date(g.tip,{hour:'numeric',minute:'2-digit'})+' ET'):g.phase==='in'&&!hot(g)?'Delayed · last reported':String(g.detail|| (g.phase==='post'?'Final':'In progress'))
-const safeNews=x=>x&&['nba','nfl'].includes(x.league)&&typeof x.title==='string'&&x.title.trim()&&typeof x.link==='string'&&/^https:\/\/news\.google\.com\/rss\/articles\//.test(x.link)&&Date.now()-Date.parse(x.posted)<172800000&&Date.parse(x.posted)<=Date.now()+600000
+const safeNews=x=>x&&['nba','nfl'].includes(x.league)&&typeof x.title==='string'&&x.title.trim()&&!/\b(?:bet(?:s|ting|tors?|table)?|sportsbooks?|parlays?|moneylines?|wagers?|wagering|bookmakers?|over\/under|point spreads?|sportsline|casino|gambling|prop picks|player props|betting odds)\b/i.test(String(x.title||''))&&typeof x.link==='string'&&/^https:\/\/news\.google\.com\/rss\/articles\//.test(x.link)&&Date.now()-Date.parse(x.posted)<172800000&&Date.parse(x.posted)<=Date.now()+600000
 const desks=[]
 let games,news,newsFailed=false,scoreFailed=false,scoreLoading=false,newsLoading=false
 // ESPN scoreboards are requested one calendar day at a time (Eastern time).
