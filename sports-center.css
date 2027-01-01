@@ -34,3 +34,6 @@
  .sc-tabs>:is(a,button){flex:0 0 auto;white-space:nowrap;min-height:40px;align-content:center}
  .sc-nav:has(#sc-tabs:empty){min-height:110px}
 }
+
+/* Editable local greeting, aligned with the existing HQ hero. */
+.sc-welcome-form{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:670px}.sc-welcome-form[hidden]{display:none!important}.sc-welcome-form label{flex:0 0 100%;font-weight:750;color:var(--ink)}.sc-welcome-form input{min-width:0;max-width:100%;flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);background:#142c39}.sc-welcome-status{flex:0 0 100%;margin:0;color:var(--ink)}.sc-welcome-status:empty{display:none}.sc-hero h1{overflow-wrap:anywhere}

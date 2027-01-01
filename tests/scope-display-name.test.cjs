@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),D=require('../scope-display-name.js');
+const storage=()=>{let m=new Map;return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),m}};
+test('uses the existing optional local profile key',()=>{let s=storage();assert.equal(D.read(s),'');assert.equal(D.write(s,' John '),'John');assert.equal(D.read(s),'John');assert.deepEqual([...s.m.keys()],[D.KEY]);D.write(s,'');assert.equal(D.read(s),'')});
+test('international names accepted; email, HTML and secrets refused',()=>{for(const input of ['John','María-José','O’Connor','山田 太郎','Fan 23'])assert.equal(D.normalize(input),input);for(const input of ['john@example.test','<img src=x>','x\n y','a'.repeat(61),'a'.repeat(48),'HQ-'+'A'.repeat(35)])assert.equal(D.normalize(input),null)});
+test('stored untrusted data fails closed',()=>{let s=storage();for(const raw of ['"{not a name}"','{"email":"x@y.test"}','"secret@example.test"','invalid JSON']){s.setItem(D.KEY,raw);assert.equal(D.read(s),'')}assert.equal(D.read({getItem(){throw Error('no storage')}}),'');assert.throws(()=>D.write(s,'x@y.test'))});

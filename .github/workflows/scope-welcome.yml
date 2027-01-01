@@ -1,0 +1,29 @@
+name: Personalized welcome checks
+on:
+  push:
+    branches:
+      - feature/personalized-welcome-2026-12-31
+      - main
+    paths:
+      - 'scope-display-name.js'
+      - 'sports-center.*'
+      - 'scope-account.*'
+      - 'rotation-worker.js'
+      - 'tests/scope-display-name.test.cjs'
+      - 'tools/test-scope-welcome.py'
+      - '.github/workflows/scope-welcome.yml'
+permissions:
+  contents: read
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/scope-display-name.test.cjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test-scope-welcome.py
+      - run: python tools/test-scope-account.py
