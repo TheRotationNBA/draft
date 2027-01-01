@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "3bf06c987580838c6627370819c37f79237e5650",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "utility-prompter",
+      "durationSeconds": 33.96,
+      "video": "tutorials/utility-prompter.mp4",
+      "captions": "tutorials/utility-prompter.vtt",
+      "poster": "tutorials/utility-prompter.jpg",
+      "sourceRoute": "production-utility-studio.html?tool=prompter",
+      "bytes": 663514,
+      "cues": 10,
+      "meanDb": -14.6,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter an original script, then choose the text size and a scrolling speed that works for you. Scrolling never starts automatically.",
+        "Press Start scrolling to move through your practice script. You can pause whenever you need, or manually scroll the display. No microphone or recording is used.",
+        "With the reading display focused, Space toggles scrolling and Escape pauses. Return to the top to rehearse again. Save or download your private text."
+      ],
+      "teaser": "Practice reading an original script with a manually controlled teleprompter."
+    },
+    {
+      "id": "utility-readtime",
+      "durationSeconds": 34.02,
+      "video": "tutorials/utility-readtime.mp4",
+      "captions": "tutorials/utility-readtime.vtt",
+      "poster": "tutorials/utility-readtime.jpg",
+      "sourceRoute": "production-utility-studio.html?tool=readtime",
+      "bytes": 574861,
+      "cues": 8,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "steps": [
+        "Paste your own original script and set the reading pace in words per minute. The tool counts words and estimates each paragraph, without generating speech.",
+        "Add any additional pause seconds and a target duration. Eleven words at sixty words per minute, plus five seconds of pauses, estimates sixteen seconds.",
+        "Adjust the target or pace and observe the difference. This is a planning estimate, not measured delivery time. Download the plan for your next rehearsal."
+      ],
+      "teaser": "Use a transparent speaking time estimate to plan the length of your recording."
+    },
+    {
+      "id": "utility-captions",
+      "durationSeconds": 37.46,
+      "video": "tutorials/utility-captions.mp4",
+      "captions": "tutorials/utility-captions.vtt",
+      "poster": "tutorials/utility-captions.jpg",
+      "sourceRoute": "production-utility-studio.html?tool=captions",
+      "bytes": 610561,
+      "cues": 9,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter exact cue start and end timestamps in hours, minutes, seconds, and milliseconds, then add original caption text. No automatic transcription or audio upload is involved.",
+        "Add another cue. The editor sorts entries and flags overlapping timing in this single track workflow. The download stays blocked until you resolve the overlap.",
+        "Edit the ending timestamp to remove the overlap and check that both cues validate. Save or download an actual Web V T T subtitle file."
+      ],
+      "teaser": "Write original caption cues and fix timing conflicts before exporting a real subtitle track."
+    },
+    {
+      "id": "utility-chapters",
+      "durationSeconds": 36.26,
+      "video": "tutorials/utility-chapters.mp4",
+      "captions": "tutorials/utility-chapters.vtt",
+      "poster": "tutorials/utility-chapters.jpg",
+      "sourceRoute": "production-utility-studio.html?tool=chapters",
+      "bytes": 596190,
+      "cues": 9,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter an original chapter title and timestamp using hours, minutes and seconds. Mark meaningful moments in your own recording without uploading it.",
+        "Add out of order chapters. The editor sorts chronologically and blocks export if multiple markers share the same timestamp. Fix the duplicate before continuing.",
+        "Review the sorted timestamps and titles. Save the private list or download a generic chapter text file. It is not automatically posted to any platform."
+      ],
+      "teaser": "Create a chronological chapter list from your own recording without uploading any audio."
+    },
+    {
+      "id": "utility-thumbnail",
+      "durationSeconds": 36.62,
+      "video": "tutorials/utility-thumbnail.mp4",
+      "captions": "tutorials/utility-thumbnail.vtt",
+      "poster": "tutorials/utility-thumbnail.jpg",
+      "sourceRoute": "production-utility-studio.html?tool=thumbnail",
+      "bytes": 598831,
+      "cues": 8,
+      "meanDb": -14.9,
+      "peakDb": -1.5,
+      "steps": [
+        "Enter your own original headline and optional subtitle. Choose widescreen, square or vertical, then adjust text alignment, typography, position and colors.",
+        "Move the title toward the edge. The gold sample safe margin flags approximate title bounds that cross it. This guide is illustrative, not an official platform rule.",
+        "Reposition and resize the typography until the preview fits. Choose an original vector palette, then save or download the SVG artwork without editing guides."
+      ],
+      "teaser": "Test a headline across different aspect ratios with an illustrative safe margin."
+    }
+  ]
+}
