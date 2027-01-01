@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.590
+Arithmetic Cage Challenge uses digits one through four, once per row and column. Each connected cage has a target and an operation.
+
+2
+00:00:07.940 --> 00:00:14.850
+Select an editable tile and enter a number. The cage label tells you which other tiles share that arithmetic constraint.
+
+3
+00:00:15.200 --> 00:00:23.040
+The cage list shows the exact cells and the operation: addition, multiplication, difference, quotient, or a single exact digit.
+
+4
+00:00:23.390 --> 00:00:29.230
+Fill every cell so each arithmetic cage reaches its target and no row or column repeats a number.
+
+5
+00:00:29.580 --> 00:00:37.620
+Select Check Solution. The unique solution satisfies both the line rules and the cage operations. Your completion remains local.
+

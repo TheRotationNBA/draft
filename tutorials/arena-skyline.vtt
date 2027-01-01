@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.980
+Skyline Sightlines uses four building heights, one through four. Edge numbers tell you how many buildings are visible from each direction.
+
+2
+00:00:08.330 --> 00:00:14.545
+Choose an editable square, then choose its height. Every height occurs exactly once in each row and column.
+
+3
+00:00:14.895 --> 00:00:22.100
+A taller building hides shorter buildings behind it. Read each row from the left and right, and each column from above and below.
+
+4
+00:00:22.450 --> 00:00:29.260
+Fill the remaining blanks and compare all four edge sets. A high building near an edge can reduce that side's visible count.
+
+5
+00:00:29.610 --> 00:00:37.060
+Select Check Solution. The solver checks unique heights and all edge visibility counts. Your local daily completion is saved.
+

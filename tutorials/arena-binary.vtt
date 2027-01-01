@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Binary Balance Board contains zeros and ones. Each row and column must have exactly three zeros and three ones.
+
+2
+00:00:07.310 --> 00:00:13.490
+Select an editable tile, then choose zero or one. Locked tiles provide the clues for the rest of the board.
+
+3
+00:00:13.840 --> 00:00:21.235
+Never place three identical values next to each other in a row or column. This rule often identifies a forced value.
+
+4
+00:00:21.585 --> 00:00:28.015
+Complete the board with balanced rows and columns. No two rows may match, and no two columns may match.
+
+5
+00:00:28.365 --> 00:00:35.875
+Press Check Solution. The unique balanced board must satisfy all three rule types; your daily record stays on your device.
+

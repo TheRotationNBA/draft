@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.325
+Court Sudoku uses digits one through four. Each row, column and outlined two-by-two zone must contain every digit once.
+
+2
+00:00:07.675 --> 00:00:12.915
+Tap a blank tile, then choose a number. Keep the given tiles fixed as you work.
+
+3
+00:00:13.265 --> 00:00:19.915
+Compare the row, the column, and the zone before you place a digit. Every generated board has exactly one solution.
+
+4
+00:00:20.265 --> 00:00:27.220
+Fill each blank without repeating a digit within any required line or zone. Undo a placement if it creates a conflict.
+
+5
+00:00:27.570 --> 00:00:34.500
+Press Check Solution. The completed daily board records your result locally. Start a new practice board whenever you want.
+

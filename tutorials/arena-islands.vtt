@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.060
+Field Island Boundaries has numbered land clues. Each number describes the total area of that separate island, including its numbered square.
+
+2
+00:00:08.410 --> 00:00:15.785
+Select a blank square and choose land or water. Green land and blue water are also labeled so color is not the only cue.
+
+3
+00:00:16.135 --> 00:00:23.665
+Land from different numbered islands cannot touch orthogonally. Extend an island only until its exact numbered area is reached.
+
+4
+00:00:24.015 --> 00:00:29.905
+Complete the partition so water is one connected area, with no two-by-two square made entirely of water.
+
+5
+00:00:30.255 --> 00:00:39.150
+Select Check Solution. Every island size, separate clue, and connected water condition must match. The daily puzzle records only local progress.
+

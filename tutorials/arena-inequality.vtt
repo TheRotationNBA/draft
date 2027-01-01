@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.240
+Inequality Court uses digits one through four once per row and column. Horizontal greater-than and less-than signs compare neighboring tiles.
+
+2
+00:00:08.590 --> 00:00:14.920
+Choose a blank tile and try a number that respects the local relationships. Given tiles stay fixed.
+
+3
+00:00:15.270 --> 00:00:23.350
+Vertical arrows point toward the larger number. Some neighboring pairs have no relationship clue, so use row and column logic too.
+
+4
+00:00:23.700 --> 00:00:30.320
+Fill every editable tile while satisfying all displayed comparisons. No arithmetic total or court zone is needed.
+
+5
+00:00:30.670 --> 00:00:38.705
+Select Check Solution. The unique answer respects every comparison and the distinct row and column digits. Practice at your own pace.
+

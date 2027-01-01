@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.040
+Stadium Bridges gives each labeled entrance a required number of bridges. Dashed horizontal and vertical lines show the allowed connections.
+
+2
+00:00:08.390 --> 00:00:15.465
+Use the matching entrance-pair button to cycle from zero bridges to one, then two. It returns to zero on the next tap.
+
+3
+00:00:15.815 --> 00:00:23.710
+Review the current count beside each required count. A green entrance has the correct number of bridges, but the whole network must still connect.
+
+4
+00:00:24.060 --> 00:00:31.535
+Complete the network without crossing bridges or skipping intervening entrances. Single and double bridges both count toward the targets.
+
+5
+00:00:31.885 --> 00:00:40.020
+Press Check Solution. The verified result requires every degree and one connected graph, with no crossings. Play another board any time.
+

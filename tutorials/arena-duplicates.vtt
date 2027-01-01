@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.175
+Duplicate Tile Patrol starts with repeated values in rows and columns. Your task is to remove conflicts by marking exactly the stated number of tiles.
+
+2
+00:00:09.525 --> 00:00:16.280
+Tap a tile that originally repeats in its row or column. Non-repeating tiles do not need to be marked in this board.
+
+3
+00:00:16.630 --> 00:00:23.030
+Marked tiles cannot touch horizontally or vertically. A marked tile may touch another only diagonally.
+
+4
+00:00:23.380 --> 00:00:29.610
+All remaining tiles must connect orthogonally, and their rows and columns cannot retain repeated numbers.
+
+5
+00:00:29.960 --> 00:00:38.070
+Press Check Solution to verify the exact marking count, connectivity and remaining unique values. The puzzle has one verified solution.
+
