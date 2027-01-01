@@ -1,0 +1,41 @@
+name: Render sports desk tutorials
+on:
+  push:
+    branches: [chatty/sports-desk-tutorials-20270101]
+    paths:
+      - 'qa/render-sports-desk-tutorials.py'
+      - '.github/workflows/render-sports-desk-tutorials.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python qa/render-sports-desk-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sports-desk-tutorial-assets
+          path: |
+            tutorials/news-wire.*
+            tutorials/scoreboard-game-calendar.*
+            tutorials/box-scores-game-center.*
+            tutorials/nba-nfl-standings.*
+            tutorials/daily-player-leaders.*
+            tutorials/team-game-logs.*
+            tutorials/head-to-head-team-comparisons.*
+            tutorials/nba-draft-order-lottery-projection.*
+            tutorials/sports-desk-tutorial-manifest.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/{news-wire,scoreboard-game-calendar,box-scores-game-center,nba-nfl-standings,daily-player-leaders,team-game-logs,head-to-head-team-comparisons,nba-draft-order-lottery-projection}.{mp4,vtt,jpg} tutorials/sports-desk-tutorial-manifest.json
+          git commit -m "Add eight verified sports desk instructional videos"
+          git push origin HEAD:refs/heads/chatty/sports-desk-tutorials-20270101
