@@ -1,0 +1,37 @@
+name: Public discoverability checks
+on:
+  push:
+    paths:
+      - '*.html'
+      - 'article-previews/**'
+      - 'assets/share/**'
+      - 'nick-articles.js'
+      - 'scope-editorial-growth.js'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tools/seo-pages.json'
+      - 'tools/build-seo-metadata.py'
+      - 'tools/verify-seo.py'
+      - 'tools/test-seo-previews.py'
+      - '.github/workflows/seo-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  discoverability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify-seo.py
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test-seo-previews.py
