@@ -746,6 +746,18 @@ function draftPicture(kind){
   title=(future?lab.year:2027)+' mock draft'
   rows=picks.map(p=>String(p.n).padStart(2,'0')+'   '+p.owner+'    '+p.player)
  }
+ if(window.ScopeShareCard){
+  if(trade){
+   const publicNames=new Set(originalCsv.split('\n').map(line=>line.split(',')[1]?.trim()).filter(Boolean))
+   const safeRows=rows.map(line=>{const m=line.match(/^([A-Z]{3}) → ([A-Z]{3}) · (.+)$/);if(!m||!T.includes(m[1])||!T.includes(m[2]))return null;const asset=m[3].split(' · rookie extension estimate ')[0],isPick=/^(?:Frozen · )?20\d{2} (?:#\d{1,3} · [A-Z]{3}(?: · Top 16 protected)?|[A-Z]{3} [12]|[12] [A-Z]{3})$/.test(asset);
+    return {label:m[1]+' → '+m[2],value:isPick||publicNames.has(asset)?asset:'Custom asset omitted'} }).filter(Boolean)
+   if(!safeRows.length)return alert('No complete public trade asset routes to export.')
+   return ScopeShareCard.open('nba-trade',{rows:safeRows,applied:!routes.size,sandbox:routes.size?$('mode').value==='sandbox':String(s.history.at(-1)||'').startsWith('Sandbox')})
+  }
+  const known=future?new Set(classes[lab.year]||[]):rankIndex
+  const safeRows=picks.map((p,i)=>({label:'#'+(Number.isInteger(p.n)?p.n:i+1)+' · '+(T.includes(p.owner)?p.owner:'Team'),value:known.has(p.player)?p.player:'Custom prospect omitted'}))
+  return ScopeShareCard.open('nba-draft',{year:future?lab.year:2027,rows:safeRows})
+ }
  const canvas=$('shareCanvas'),ctx=canvas.getContext('2d')
  canvas.width=1080
  ctx.font='bold 38px Arial'
@@ -2218,4 +2230,4 @@ teamArt();roundChoice($('length').value||60);start(false);recoveryReady=true;rec
   }catch{rows.textContent='Could not load votes. You can still use the forum link.'}
  }
 })()
-</script><script src="./sports-box.js?v=desk1"></script><script src="./nick-articles.js?v=1"></script><script src="./clubhouse.js?release=gmdraftrequest1"></script><script src="./competition-core.js?release=competition265"></script><script src="./scope-competition.js?release=rivalries1"></script><script src="./playbook-mount.js?release=duels1"></script><script src="./sports-desk.js?v=experience1"></script><link rel="stylesheet" href="./feature-visuals.css?v=cinema2"><script defer src="./feature-catalog.js?v=community1"></script><script defer src="./feature-visuals.js?v=universe1"></script><link rel="stylesheet" href="./legend-cards.css?v=large3"><script defer src="./legend-cards.js?v=2"></script><script defer src="./offline-support.js?v=1"></script><link rel="stylesheet" href="./simulator-mode.css?v=1"><script defer src="./simulator-mode.js?v=1"></script><link rel="stylesheet" href="./scope-navigation-next.css?v=polish1"><script defer src="./scope-navigation-core.js?v=community1"></script><script defer src="./scope-navigation-next.js?v=polish1"></script></html>
+</script><script src="./sports-box.js?v=desk1"></script><script src="./nick-articles.js?v=1"></script><script src="./clubhouse.js?release=gmdraftrequest1"></script><script src="./competition-core.js?release=competition265"></script><script src="./scope-share-card.js?v=1"></script><script src="./scope-competition.js?release=sharecards1"></script><script src="./playbook-mount.js?release=duels1"></script><script src="./sports-desk.js?v=experience1"></script><link rel="stylesheet" href="./feature-visuals.css?v=cinema2"><script defer src="./feature-catalog.js?v=community1"></script><script defer src="./feature-visuals.js?v=universe1"></script><link rel="stylesheet" href="./legend-cards.css?v=large3"><script defer src="./legend-cards.js?v=2"></script><script defer src="./offline-support.js?v=1"></script><link rel="stylesheet" href="./simulator-mode.css?v=1"><script defer src="./simulator-mode.js?v=1"></script><link rel="stylesheet" href="./scope-navigation-next.css?v=polish1"><script defer src="./scope-navigation-core.js?v=community1"></script><script defer src="./scope-navigation-next.js?v=polish1"></script></html>
