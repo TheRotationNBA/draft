@@ -1,0 +1,39 @@
+name: Private feedback center isolated QA
+on:
+  push:
+    branches: [qa/feedback-center-20270101]
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: fixture
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: fixture
+      PGDATABASE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report validation and privacy tests
+        run: node --test tests/scope-feedback-center.test.cjs
+      - name: Existing inbox role isolation, hardening and rollback
+        run: |
+          psql -v ON_ERROR_STOP=1 -f qa/feedback-inbox-fixture.sql
+          psql -v ON_ERROR_STOP=1 -f qa/feedback-inbox-rollback.sql
+          psql -v ON_ERROR_STOP=1 -f qa/feedback-inbox-hardening.sql
+          psql -v ON_ERROR_STOP=1 -f qa/feedback-inbox-test.sql
+          psql -v ON_ERROR_STOP=1 -f qa/feedback-inbox-rollback.sql
+      - name: Actual Playbook feedback route fixture
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tools/test-scope-feedback-center.py
