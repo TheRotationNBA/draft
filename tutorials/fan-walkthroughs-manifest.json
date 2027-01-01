@@ -1,0 +1,59 @@
+{
+  "fantasy": {
+    "title": "Our GM Fantasy",
+    "durationSeconds": 45.805,
+    "sizeBytes": 648371,
+    "source": "fadfd92ccb524c8dba41c39bf40027debcc057cd",
+    "steps": [
+      "STEP 1  \u2022  CREATE OR JOIN",
+      "STEP 2  \u2022  SET LEAGUE RULES",
+      "STEP 3  \u2022  CUSTOM SCORING",
+      "STEP 4  \u2022  JOIN WITH AN INVITE"
+    ],
+    "audio": "Original synthetic voice, no music",
+    "captions": "fantasy.vtt"
+  },
+  "daily-challenges": {
+    "title": "Daily Challenges",
+    "durationSeconds": 49.133,
+    "sizeBytes": 795284,
+    "source": "fadfd92ccb524c8dba41c39bf40027debcc057cd",
+    "steps": [
+      "STEP 1  \u2022  CHOOSE TRIVIA",
+      "STEP 2  \u2022  PLAY TODAY\u2019S QUESTION",
+      "STEP 3  \u2022  TRY THE GM PUZZLE",
+      "STEP 4  \u2022  GAME PREDICTIONS"
+    ],
+    "audio": "Original synthetic voice, no music",
+    "captions": "daily-challenges.vtt"
+  },
+  "dream-cast": {
+    "title": "Build Your Dream Cast",
+    "durationSeconds": 47.733,
+    "sizeBytes": 728347,
+    "source": "fadfd92ccb524c8dba41c39bf40027debcc057cd",
+    "steps": [
+      "STEP 1  \u2022  CHOOSE THE GENRE",
+      "STEP 2  \u2022  SEARCH PERFORMERS",
+      "STEP 3  \u2022  CHOOSE THE LEAD",
+      "STEP 4  \u2022  BUILD THE ENSEMBLE"
+    ],
+    "audio": "Original synthetic voice, no music",
+    "captions": "dream-cast.vtt"
+  },
+  "my-scope": {
+    "title": "My Full Scope",
+    "durationSeconds": 55.55,
+    "sizeBytes": 831973,
+    "source": "48eae958fc175fc46840c8a0c1b217914ee42a9b",
+    "steps": [
+      "STEP 1  \u2022  OPEN FAN SETUP",
+      "STEP 2  \u2022  FAVORITE TEAMS",
+      "STEP 3  \u2022  FAVORITE PLAYERS",
+      "STEP 4  \u2022  YOUR INTERESTS",
+      "STEP 5  \u2022  REVIEW AND SAVE"
+    ],
+    "audio": "Original synthetic voice, no music",
+    "captions": "my-scope.vtt"
+  }
+}

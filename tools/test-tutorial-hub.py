@@ -1,0 +1,36 @@
+"""Actual hub and route-specific entry smoke. Offline fixture blocks all external requests."""
+import functools,http.server,threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}'
+routes=[('/index.html?sport=basketball#mock','nba-draft'),('/index.html?sport=basketball#desk','nba-trade'),('/football.html#draft','nfl-draft'),('/football.html#trade','nfl-trade'),('/football.html?hub=our-gm#home','fantasy'),('/daily-challenges.html','daily-challenges'),('/playbook.html?view=Build%20Your%20Dream%20Cast','dream-cast'),('/sports-center.html?view=my','my-scope'),('/scope-account.html','my-scope'),('/features.html','')]
+with sync_playwright() as p:
+ browser=p.chromium.launch()
+ for width in [390,1440]:
+  ctx=browser.new_context(viewport={'width':width,'height':844},service_workers='block')
+  page=ctx.new_page();page.set_default_timeout(20000)
+  page.route('https://**/*',lambda r:r.fulfill(json={'events':[]} if 'scoreboard' in r.request.url else {},headers={'access-control-allow-origin':'*'}))
+  page.goto(base+'/tutorials.html?view=nba-draft',wait_until='domcontentloaded')
+  expect(page.locator('#tutorial-list .t-card')).to_have_count(8)
+  expect(page.locator('#selected-title')).to_have_text('NBA Draft Machine')
+  assert page.locator('video').count()==1 and page.locator('video').evaluate('(v)=>v.controls&&!v.autoplay&&v.paused')
+  assert page.locator('track').get_attribute('kind')=='captions'
+  assert page.locator('#try-feature').get_attribute('href')=='./?sport=basketball#mock'
+  expect(page.locator('#selected-teaser')).to_contain_text('franchise')
+  page.locator('#close-tutorial').click();assert page.locator('video').count()==0
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  for route,id in routes:
+   page.goto(base+route,wait_until='domcontentloaded')
+   entry=page.locator('#scope-tutorial-entry');expect(entry).to_be_visible()
+   href=entry.get_attribute('href')
+   assert href=='./tutorials.html'+('?view='+id if id else ''),(route,href)
+   assert page.locator('#scope-tutorial-entry').count()==1
+  ctx.close()
+ browser.close()
+server.shutdown()
+print('PASS actual feature links and video tutorial hub at 390/1440')
