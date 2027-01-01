@@ -1,0 +1,118 @@
+{
+  "sourceCommit": "60608d5a207254957aba998aa7776d0cfe68019a",
+  "tutorials": [
+    {
+      "id": "collection-shelf-grid",
+      "title": "Interactive Shelf Grid Planner",
+      "group": "Fan Collection Lab",
+      "sourceCommit": "60608d5a207254957aba998aa7776d0cfe68019a",
+      "sourceRoute": "scope-collection-lab.html#shelf",
+      "help": "Arrange measured rectangles, reject overlaps and export a two-dimensional display plan.",
+      "teaser": "Arrange measured rectangles, reject overlaps and export a two-dimensional display plan.",
+      "steps": [
+        "Set the shelf width, height and a consistent unit. This is only a two-dimensional rectangle, not an actual shelf safety or capacity check.",
+        "Add an item using its measured width, height and left and top positions. The grid shows its planned rectangle at the entered scale.",
+        "The second example overlaps the first. The planner rejects the overlapping placement instead of changing your existing layout.",
+        "Move the example to a valid position. Review the occupied area and download the worksheet. The grid cannot verify depth, support or load."
+      ],
+      "durationSeconds": 32.92,
+      "video": "tutorials/collection-shelf-grid.mp4",
+      "captions": "tutorials/collection-shelf-grid.vtt",
+      "poster": "tutorials/collection-shelf-grid.jpg",
+      "bytes": 274275,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.85,
+        2.52,
+        2.55,
+        2.6
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "collection-wishlist-priorities",
+      "title": "Personal Wishlist Prioritizer",
+      "group": "Fan Collection Lab",
+      "sourceCommit": "60608d5a207254957aba998aa7776d0cfe68019a",
+      "sourceRoute": "scope-collection-lab.html#wishlist",
+      "help": "Rank your own wishlist transparently by meaning, collection fit and display readiness.",
+      "teaser": "Rank your own wishlist transparently by meaning, collection fit and display readiness.",
+      "steps": [
+        "Use a personal item label, then rate meaning, collection fit and display readiness from zero to five. No market prices are involved.",
+        "This example rates meaning five, fit four, and readiness two. The visible fixed weights are five, three and two respectively.",
+        "The example totals forty-one out of fifty personal alignment points. It represents only your entries, not item value or purchase advice.",
+        "Add another item to compare personal alignment. Edit any criterion and download the worksheet when ready. Nothing is bought or posted."
+      ],
+      "durationSeconds": 33.46,
+      "video": "tutorials/collection-wishlist-priorities.mp4",
+      "captions": "tutorials/collection-wishlist-priorities.vtt",
+      "poster": "tutorials/collection-wishlist-priorities.jpg",
+      "bytes": 279198,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        2.29,
+        2.41,
+        2.77,
+        2.9
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "collection-condition-log",
+      "title": "Private Condition Documentation",
+      "group": "Fan Collection Lab",
+      "sourceCommit": "60608d5a207254957aba998aa7776d0cfe68019a",
+      "sourceRoute": "scope-collection-lab.html#condition",
+      "help": "Record structured personal observations and compare two dated sessions, without grades or valuations.",
+      "teaser": "Record structured personal observations and compare two dated sessions, without grades or valuations.",
+      "steps": [
+        "Use one item label and the date you personally observed it. Five observation areas help structure your own notes, without calculating a grade.",
+        "Choose an observation label for each area and save a dated record. The example uses fictional observations, not an appraisal.",
+        "Create a second entry using precisely the same item label. Keep your actual original observations and avoid guessing a grade or cause.",
+        "Compare both entries to see one of five observation labels differ. The tool does not diagnose damage, assign a grade or assess value."
+      ],
+      "durationSeconds": 34.75,
+      "video": "tutorials/collection-condition-log.mp4",
+      "captions": "tutorials/collection-condition-log.vtt",
+      "poster": "tutorials/collection-condition-log.jpg",
+      "bytes": 311957,
+      "meanAudioDb": -15.7,
+      "representativeFrameMeanDifferences": [
+        2.6,
+        2.77,
+        3.15,
+        3.02
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "collection-provenance-record",
+      "title": "Personal Provenance Evidence Organizer",
+      "group": "Fan Collection Lab",
+      "sourceCommit": "60608d5a207254957aba998aa7776d0cfe68019a",
+      "sourceRoute": "scope-collection-lab.html#provenance",
+      "help": "Record source summaries, compare differing wording and organize your own dated custody events.",
+      "teaser": "Record source summaries, compare differing wording and organize your own dated custody events.",
+      "steps": [
+        "Use your own item label, source date, source type and claim topic. Enter a short original claim summary, rather than supplying an authentication.",
+        "Save the source and its personal review status. This fictional source is unreviewed, which is distinct from verified evidence.",
+        "A second fictional summary with the same item and topic uses different wording. It is flagged for review, not a finding of fraud or authenticity.",
+        "Record your own custody events and review them in date order. Download a personal worksheet, not a certificate. Nothing is sent to others."
+      ],
+      "durationSeconds": 35.17,
+      "video": "tutorials/collection-provenance-record.mp4",
+      "captions": "tutorials/collection-provenance-record.vtt",
+      "poster": "tutorials/collection-provenance-record.jpg",
+      "bytes": 304380,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        2.39,
+        2.71,
+        2.85,
+        3.19
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual isolated browser UI with concrete synthetic input, local geometry, personal scoring, observation comparisons and source chronology, no outbound requests; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No purchases, valuations, appraisals, authenticity claims, wagers or external messages."
+}
