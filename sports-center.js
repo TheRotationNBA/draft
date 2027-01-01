@@ -66,7 +66,36 @@ async function teamPerformance(t,body,playersBody,rosterPromise,depthBody){if(!Q
 const roster=await rosterPromise;let result=await Q.teamPlayers(t.league,teamId,roster.players);if(depthBody&&result)X.depthChart(t,depthBody,roster.players,result.players);if(!result){playersBody.replaceChildren(empty('Season player-stat feed unavailable. Roster profiles and the official team statistics page remain available.'),A('ESPN team player statistics ↗',source(t.league,t.abbr).replace('/team/','/team/stats/'),'sc-button',true));return}
 let groups=Q.playerGroups[t.league],active=0,sort=groups[0][1][0],filters=E('div','','sc-filters'),tableBody=E('div'),buttons=groups.map(([name],i)=>B(name,()=>{active=i;sort=groups[i][1][0];paint()}));filters.append(...buttons);playersBody.replaceChildren(E('p',checkedLabel(result)+' · Player figures reported for this franchise. Missing or unlisted categories are not assumed to be zero. Select a stat column to sort.','sc-note'),filters,tableBody);function paint(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));let cols=groups[active][1],sorter=E('select','','sc-stat-select');sorter.setAttribute('aria-label','Sort team players by');for(let k of cols)sorter.add(new Option(Q.categoryLabel(t.league,k),k));sorter.value=sort;sorter.onchange=()=>{sort=sorter.value;paint()};let rows=result.players.filter(p=>cols.some(k=>Number.isFinite(p.values[k]))).sort((a,b)=>(b.values[sort]??-Infinity)-(a.values[sort]??-Infinity)||a.name.localeCompare(b.name));let makeName=p=>{let local=roster.players.find(x=>String(x.id)===p.id||S.norm(x.name)===S.norm(p.name));let link=local?A(p.name,purl({...local,id:p.id})):A(p.name,'https://www.espn.com/'+t.league.toLowerCase()+'/player/stats/_/id/'+p.id,'',true);return add(E('div','','sc-stat-athlete'),image(p.photo,'','sc-stat-headshot'),add(E('div'),link,E('small',p.position||'')))};tableBody.replaceChildren(add(E('div','','sc-stat-tools'),E('label','Sort by'),sorter),rows.length?statsTable(['Player',...cols.map(k=>Q.categoryLabel(t.league,k,true))],rows.map(p=>[makeName(p),...cols.map(k=>Q.valFormat(p.values[k]))]),'Team player season statistics'):empty('No figures reported for this category.'))}paint()}
 async function playerCareer(p,body){if(!Q||!S.validId(p.id)){body.replaceChildren(empty('Career statistics require a verified ESPN player identifier.'));return}let result=await Q.career(p.league,p.id);if(!body.isConnected)return;if(!result){body.replaceChildren(empty('Career and season statistics are temporarily unavailable.'),A('ESPN player statistics ↗','https://www.espn.com/'+p.league.toLowerCase()+'/player/stats/_/id/'+p.id,'sc-button',true));return}let filters=E('div','','sc-filters'),tableBody=E('div'),active=0,buttons=result.categories.map((c,i)=>B(c.label,()=>{active=i;paint()}));filters.append(...buttons);body.replaceChildren(E('p','ESPN regular-season history · Retrieved '+formatDate(result.checked)+' · Select a category. Career row reflects ESPN career totals or averages, as labeled.','sc-note'),filters,tableBody);function paint(){let c=result.categories[active];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));let rows=c.rows.slice().reverse().map(r=>[r.season,r.team.replaceAll('-',' '),...r.stats]);if(c.career.length)rows.push(['Career','All teams',...c.career]);tableBody.replaceChildren(Y.careerTrend(c),statsTable(['Season','Team',...c.cols.map(x=>x.label)],rows,'Career '+c.label));}paint()}
-async function teamPage(d){let t=d.rows.find(x=>x.abbr===team);if(!t){hero('Team not found',l,'Choose a team from the directory.',null,[A('Browse teams',url('teams'),'sc-button')]);return}document.title=t.name+' | The Full Scope';hero(t.name,t.league+' · Franchise center',t.group+' · Published record '+t.record+(t.date?' · '+formatDate(t.date):''),teamImage(t,'sc-hero-logo'),[favTeam(t),A('Team source ↗',source(l,t.abbr),'sc-button',true),A('Compare team',url('compare',l,{team:t.abbr}),'sc-button'),A(l+' GM',l==='NBA'?'./?sport=basketball':'./football.html#draft','sc-button')],t.color);
+// A team page owns one clip. Roster updates never restart it.
+let greetingAttempted=false;
+function teamGreeting(t){
+ const key=t.league+':'+t.abbr;
+ const clip=key==='NBA:SAS'?'spurs':key==='NFL:DAL'?'cowboys':null;
+ if(!clip||view!=='team'||greetingAttempted)return null;
+ greetingAttempted=true;
+ const audio=new Audio('./'+clip+'-greeting.mp3');
+ const label=clip==='spurs'?'Spurs':'Cowboys';
+ const button=B('',()=>{if(active)stop();else play()});
+ button.dataset.greeting=clip;
+ let active=false,attempt=0;
+ function show(action){button.textContent=action+' '+label+' greeting'}
+ function stop(){
+  attempt++;active=false;audio.pause();audio.currentTime=0;show('Replay');
+ }
+ function play(){
+  const id=++attempt;
+  active=true;show('Stop');
+  audio.play().catch(()=>{
+   if(id!==attempt)return;
+   active=false;show('Tap to play');
+  });
+ }
+ audio.addEventListener('ended',()=>{active=false;show('Replay')});
+ window.addEventListener('pagehide',stop);
+ play();
+ return button;
+}
+async function teamPage(d){let t=d.rows.find(x=>x.abbr===team);if(!t){hero('Team not found',l,'Choose a team from the directory.',null,[A('Browse teams',url('teams'),'sc-button')]);return}document.title=t.name+' | The Full Scope';hero(t.name,t.league+' · Franchise center',t.group+' · Published record '+t.record+(t.date?' · '+formatDate(t.date):''),teamImage(t,'sc-hero-logo'),[favTeam(t),teamGreeting(t),A('Team source ↗',source(l,t.abbr),'sc-button',true),A('Compare team',url('compare',l,{team:t.abbr}),'sc-button'),A(l+' GM',l==='NBA'?'./?sport=basketball':'./football.html#draft','sc-button')],t.color);
 metrics([['Record',t.record],['Win percentage',t.pct==null?'—':(100*t.pct).toFixed(1)+'%'],...(l==='NBA'?[['Conference rank',t.rank??'—'],['Last 10',t.last||'—'],['Streak',t.streak||'—']]:[['Point differential',t.pointDiff??'—'],['Cap space snapshot',S.money(t.space)]])]);
 let jumps=E('nav','','sc-team-jumps');jumps.setAttribute('aria-label','Team page sections');for(const [label,id] of [['Schedule & scores','sc-schedule'],['Team stats & ranks','sc-team-stats'],['Player stats','sc-player-stats'],['Roster','sc-roster'],['Depth chart','sc-depth'],['Franchise history','sc-history'],['Team news','sc-team-news']])jumps.append(A(label,'#'+id));root.append(jumps);
 let schedule=section('Schedule & box scores','Past results and upcoming games.'),scheduleBody=E('div');schedule.id='sc-schedule';schedule.append(scheduleBody);scheduleBody.append(empty('Checking the schedule feed…'));
