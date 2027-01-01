@@ -1,0 +1,317 @@
+{
+  "sourceCommits": {
+    "Fan Night": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+    "Fan Memory Journal": "ec29e85b39b613310c58bdc62116b6b9670d2d7a"
+  },
+  "tutorials": [
+    {
+      "id": "fan-night-scheduler",
+      "title": "Watch Party Scheduler",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#plan",
+      "help": "Turn your own date, time zone and venue into a real calendar invitation draft.",
+      "teaser": "Turn your own date, time zone and venue into a real calendar invitation draft.",
+      "steps": [
+        "Start with your own watch party title, date, and viewing place. This is a private plan, not an official event schedule.",
+        "Enter the start time, time zone, and duration. When clocks repeat, select the earlier or later occurrence.",
+        "Create local plan to review the time and venue. Check the actual event and legal viewing access before sharing.",
+        "Download the calendar file and import it yourself. You can also prepare invitation text. Nothing is sent automatically."
+      ],
+      "durationSeconds": 29.75,
+      "video": "tutorials/fan-night-scheduler.mp4",
+      "captions": "tutorials/fan-night-scheduler.vtt",
+      "poster": "tutorials/fan-night-scheduler.jpg",
+      "bytes": 280958,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.82,
+        2.95,
+        2.86,
+        2.87
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "fan-night-replay",
+      "title": "Spoiler-Free Replay Queue",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#replay",
+      "help": "Protect replay labels, reveal only when ready, and mark games watched.",
+      "teaser": "Protect replay labels, reveal only when ready, and mark games watched.",
+      "steps": [
+        "The spoiler free queue is for games you want to watch later. No scores or live headlines are loaded.",
+        "Enter your own replay label, choose the sport, and optionally add a personal watch date.",
+        "Your replay is now protected. The queue hides the title until you explicitly choose to reveal it.",
+        "Reveal a title when ready, move items in the queue, or mark a replay watched. Hide titles again whenever needed."
+      ],
+      "durationSeconds": 27.0,
+      "video": "tutorials/fan-night-replay.mp4",
+      "captions": "tutorials/fan-night-replay.vtt",
+      "poster": "tutorials/fan-night-replay.jpg",
+      "bytes": 257428,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.75,
+        2.88,
+        3.12,
+        3.13
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "fan-night-ready",
+      "title": "Viewing Readiness Checklist",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#ready",
+      "help": "Check your legal viewing access and setup before missing a minute.",
+      "teaser": "Check your legal viewing access and setup before missing a minute.",
+      "steps": [
+        "Use the readiness checklist before your game or film night. It helps you confirm viewing setup without guessing availability.",
+        "Check the legal viewing provider and start time. Tick each item only after you have actually confirmed it.",
+        "Your progress is stored on this device. In this example, three of the six readiness checks are complete.",
+        "The NBA and NFL viewing links open official information. These sites may reveal results, and access still depends on your region."
+      ],
+      "durationSeconds": 29.71,
+      "video": "tutorials/fan-night-ready.mp4",
+      "captions": "tutorials/fan-night-ready.vtt",
+      "poster": "tutorials/fan-night-ready.jpg",
+      "bytes": 288850,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        2.97,
+        3.06,
+        2.96,
+        2.94
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "fan-night-crew",
+      "title": "Crew RSVP & Snack Planner",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#crew",
+      "help": "Turn anonymous RSVP counts into portions, drinks and a copy-ready draft.",
+      "teaser": "Turn anonymous RSVP counts into portions, drinks and a copy-ready draft.",
+      "steps": [
+        "Enter anonymous counts rather than guest names. Here there are eight invited, five confirmed, and two maybes.",
+        "Decide whether to include maybes. Set portions, drinks, and your estimated budget per guest using your own numbers.",
+        "This example plans for seven people, fourteen snack portions, fourteen drinks, and a fifty six dollar budget.",
+        "Review and download a copy ready RSVP draft. You decide who receives it. No invitations, orders, or messages are sent."
+      ],
+      "durationSeconds": 31.58,
+      "video": "tutorials/fan-night-crew.mp4",
+      "captions": "tutorials/fan-night-crew.vtt",
+      "poster": "tutorials/fan-night-crew.jpg",
+      "bytes": 286351,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        2.73,
+        2.67,
+        2.85,
+        2.87
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "fan-night-draw",
+      "title": "No-Repeat Movie Night Draw",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#draw",
+      "help": "Let your own shortlist choose the next movie without repeating a title.",
+      "teaser": "Let your own shortlist choose the next movie without repeating a title.",
+      "steps": [
+        "Enter two to forty different movie titles, one per line. Use your own shortlist and verify viewing availability separately.",
+        "Draw a title at random. The chosen film is added to this round\u2019s history so it cannot immediately repeat.",
+        "Draw again to select from the remaining titles. The history shows which films have already been chosen in this round.",
+        "When the shortlist is exhausted, start a new round with reset history. Your selections remain local to this browser."
+      ],
+      "durationSeconds": 29.21,
+      "video": "tutorials/fan-night-draw.mp4",
+      "captions": "tutorials/fan-night-draw.vtt",
+      "poster": "tutorials/fan-night-draw.jpg",
+      "bytes": 259545,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        2.99,
+        2.64,
+        2.77,
+        2.63
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "fan-night-timer",
+      "title": "Break Timer",
+      "group": "Fan Night",
+      "sourceCommit": "c5bd96a6f1b93f19ed4e329e713c23519a911bf6",
+      "sourceRoute": "scope-fan-night.html#timer",
+      "help": "Run an elapsed-time intermission countdown, pause it, and resume.",
+      "teaser": "Run an elapsed-time intermission countdown, pause it, and resume.",
+      "steps": [
+        "Use the break timer for halftime, intermission, or a quick snack run. Choose a preset or your own duration.",
+        "This example uses one minute. Reset applies the selected duration, so you can begin with the exact break you want.",
+        "Start the timer and watch the elapsed countdown. The remaining time follows the clock instead of guessed tick counts.",
+        "Pause to hold your remaining time, then start again to resume. The timer stays in this page and sends no alerts."
+      ],
+      "durationSeconds": 28.42,
+      "video": "tutorials/fan-night-timer.mp4",
+      "captions": "tutorials/fan-night-timer.vtt",
+      "poster": "tutorials/fan-night-timer.jpg",
+      "bytes": 264206,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        2.68,
+        2.75,
+        2.77,
+        2.79
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "journal-sports-outings",
+      "title": "Sports Outing Diary",
+      "group": "Fan Memory Journal",
+      "sourceCommit": "ec29e85b39b613310c58bdc62116b6b9670d2d7a",
+      "sourceRoute": "scope-fan-journal.html#sports",
+      "help": "Save the games you experienced as private, editable fan memories.",
+      "teaser": "Save the games you experienced as private, editable fan memories.",
+      "steps": [
+        "The sports diary records games and outings you actually experienced. Enter your own title and real past date.",
+        "Choose the sport and how you experienced it. Add a result note, a personal memory, and optional tags.",
+        "Save the entry to your browser. Your score note is your own recollection, not a verified official result.",
+        "Edit or delete any saved entry. Mark the memories you want in your favorite moments timeline, without publishing anything."
+      ],
+      "durationSeconds": 28.54,
+      "video": "tutorials/journal-sports-outings.mp4",
+      "captions": "tutorials/journal-sports-outings.vtt",
+      "poster": "tutorials/journal-sports-outings.jpg",
+      "bytes": 267206,
+      "meanAudioDb": -16.1,
+      "representativeFrameMeanDifferences": [
+        2.78,
+        2.53,
+        2.85,
+        2.91
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "journal-film-viewings",
+      "title": "Film Viewing Diary",
+      "group": "Fan Memory Journal",
+      "sourceCommit": "ec29e85b39b613310c58bdc62116b6b9670d2d7a",
+      "sourceRoute": "scope-fan-journal.html#films",
+      "help": "Log individual film viewings and rewatches with separate personal ratings.",
+      "teaser": "Log individual film viewings and rewatches with separate personal ratings.",
+      "steps": [
+        "The film diary records each viewing, rather than simply marking a movie watched. Start with a title and watched date.",
+        "Choose how you watched and add an optional personal rating. These ratings belong to individual viewings, not public rankings.",
+        "Save your first viewing with its own date and notes. The diary stays private and is saved on this device.",
+        "A later rewatch can have a different date, rating, and notes. Both viewings remain separate in your chronological diary."
+      ],
+      "durationSeconds": 28.29,
+      "video": "tutorials/journal-film-viewings.mp4",
+      "captions": "tutorials/journal-film-viewings.vtt",
+      "poster": "tutorials/journal-film-viewings.jpg",
+      "bytes": 259012,
+      "meanAudioDb": -15.8,
+      "representativeFrameMeanDifferences": [
+        2.69,
+        2.67,
+        2.9,
+        2.9
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "journal-moments",
+      "title": "Favorite Moments Timeline",
+      "group": "Fan Memory Journal",
+      "sourceCommit": "ec29e85b39b613310c58bdc62116b6b9670d2d7a",
+      "sourceRoute": "scope-fan-journal.html#moments",
+      "help": "Combine and filter favorite sports and film memories, then export your selection.",
+      "teaser": "Combine and filter favorite sports and film memories, then export your selection.",
+      "steps": [
+        "Favorite sports and film entries appear together in one private timeline. This example combines memories saved from both diaries.",
+        "Choose a year, tag, or search phrase to narrow the timeline. Here the family tag keeps two matching memories.",
+        "Download your filtered timeline. Private notes are excluded unless you explicitly include them, and locations are never included.",
+        "Remove a favorite from this timeline without deleting the original sports or film diary entry. Your memories remain under your control."
+      ],
+      "durationSeconds": 32.92,
+      "video": "tutorials/journal-moments.mp4",
+      "captions": "tutorials/journal-moments.vtt",
+      "poster": "tutorials/journal-moments.jpg",
+      "bytes": 296343,
+      "meanAudioDb": -15.6,
+      "representativeFrameMeanDifferences": [
+        2.94,
+        2.91,
+        3.05,
+        2.99
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "journal-year-recap",
+      "title": "Personal Year Recap",
+      "group": "Fan Memory Journal",
+      "sourceCommit": "ec29e85b39b613310c58bdc62116b6b9670d2d7a",
+      "sourceRoute": "scope-fan-journal.html#year",
+      "help": "See authentic totals calculated from your own saved journal entries.",
+      "teaser": "See authentic totals calculated from your own saved journal entries.",
+      "steps": [
+        "The personal year recap uses only the diary and collection entries you saved. It does not invent attendance or official scores.",
+        "This example has one sports entry, two film viewings, and a three out of five average from two rated viewings.",
+        "Break down your actual logged sports and viewing formats by month. Physical items count only if their acquisition date is recorded.",
+        "Download your personal year recap as text. The figures reflect your local journal entries, and nothing is published automatically."
+      ],
+      "durationSeconds": 30.71,
+      "video": "tutorials/journal-year-recap.mp4",
+      "captions": "tutorials/journal-year-recap.vtt",
+      "poster": "tutorials/journal-year-recap.jpg",
+      "bytes": 270474,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        2.65,
+        2.48,
+        2.26,
+        2.71
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "journal-memorabilia",
+      "title": "Physical Memorabilia Organizer",
+      "group": "Fan Memory Journal",
+      "sourceCommit": "ec29e85b39b613310c58bdc62116b6b9670d2d7a",
+      "sourceRoute": "scope-fan-journal.html#collection",
+      "help": "Organize real keepsakes and export a private, filtered inventory.",
+      "teaser": "Organize real keepsakes and export a private, filtered inventory.",
+      "steps": [
+        "Track keepsakes you actually own. This organizer is for physical memorabilia, not virtual cards or market price estimates.",
+        "Choose the category, quantity, and your own condition assessment. Add an acquisition date and private storage location if useful.",
+        "Save the item and view your actual inventory totals. Search or filter by category, and edit details as your collection changes.",
+        "Download the filtered inventory as a spreadsheet file. Private location and notes are omitted unless you deliberately include them."
+      ],
+      "durationSeconds": 33.5,
+      "video": "tutorials/journal-memorabilia.mp4",
+      "captions": "tutorials/journal-memorabilia.vtt",
+      "poster": "tutorials/journal-memorabilia.jpg",
+      "bytes": 309835,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.82,
+        3.02,
+        3.11,
+        2.92
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual browser local UI captures; completed actions asserted; original Flite slt speech; H264 AAC decoded, 720p, four monotonic VTT cues and four representative decoded frames checked per tutorial; no external requests or messages."
+}

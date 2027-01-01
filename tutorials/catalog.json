@@ -266,6 +266,215 @@
         "Randomize without losing selected players.",
         "Compare your completed lineup."
       ]
+    },
+    {
+      "id": "creator-rundown",
+      "seconds": 28.03,
+      "steps": [
+        "Plan a show",
+        "Set the title and budget",
+        "Edit each segment",
+        "Rehearse against the clock",
+        "Take your plan with you"
+      ]
+    },
+    {
+      "id": "creator-match-bingo",
+      "seconds": 29.1,
+      "steps": [
+        "Notice the game differently",
+        "Pick a theme",
+        "Mark what you actually see",
+        "Build a line of observations",
+        "Save your board"
+      ]
+    },
+    {
+      "id": "creator-taste-map",
+      "seconds": 32.935,
+      "steps": [
+        "Discover your fan style",
+        "Answer honestly",
+        "Watch your map grow",
+        "Read the finished result",
+        "Save your taste map"
+      ]
+    },
+    {
+      "id": "creator-debate-rehearsal",
+      "seconds": 27.81,
+      "steps": [
+        "Practice a better debate",
+        "Pick the topic",
+        "Write both sides",
+        "Rehearse your response",
+        "Check your work"
+      ]
+    },
+    {
+      "id": "literacy-nba-clock",
+      "seconds": 31.545,
+      "steps": [
+        "Operate the NBA clock",
+        "Read the scoreboard",
+        "Make your clock decision",
+        "Check the rule",
+        "Consult official references"
+      ]
+    },
+    {
+      "id": "literacy-nfl-clock",
+      "seconds": 32.16,
+      "steps": [
+        "Manage the football clock",
+        "Read a fictional situation",
+        "Fill all four decisions",
+        "Compare your decisions",
+        "Study the rule reference"
+      ]
+    },
+    {
+      "id": "literacy-nba-box",
+      "seconds": 32.59,
+      "steps": [
+        "Read shooting beyond points",
+        "Customize two shooters",
+        "Try the arithmetic",
+        "Check your estimates",
+        "Compare the computed table"
+      ]
+    },
+    {
+      "id": "literacy-nfl-box",
+      "seconds": 34.435,
+      "steps": [
+        "Read passing statistics",
+        "Edit fictional passer lines",
+        "Estimate the numbers",
+        "Check your estimates",
+        "Read the full comparison"
+      ]
+    },
+    {
+      "id": "literacy-catch",
+      "seconds": 34.375,
+      "steps": [
+        "Look for catch evidence",
+        "Read the exact scenario",
+        "Identify each criterion",
+        "Evaluate the evidence",
+        "Check the official rules"
+      ]
+    },
+    {
+      "id": "fan-night-scheduler",
+      "seconds": 29.75,
+      "steps": [
+        "Start with your own watch party title, date, and viewing place. This is a private plan, not an official event schedule.",
+        "Enter the start time, time zone, and duration. When clocks repeat, select the earlier or later occurrence.",
+        "Create local plan to review the time and venue. Check the actual event and legal viewing access before sharing.",
+        "Download the calendar file and import it yourself. You can also prepare invitation text. Nothing is sent automatically."
+      ]
+    },
+    {
+      "id": "fan-night-replay",
+      "seconds": 27,
+      "steps": [
+        "The spoiler free queue is for games you want to watch later. No scores or live headlines are loaded.",
+        "Enter your own replay label, choose the sport, and optionally add a personal watch date.",
+        "Your replay is now protected. The queue hides the title until you explicitly choose to reveal it.",
+        "Reveal a title when ready, move items in the queue, or mark a replay watched. Hide titles again whenever needed."
+      ]
+    },
+    {
+      "id": "fan-night-ready",
+      "seconds": 29.71,
+      "steps": [
+        "Use the readiness checklist before your game or film night. It helps you confirm viewing setup without guessing availability.",
+        "Check the legal viewing provider and start time. Tick each item only after you have actually confirmed it.",
+        "Your progress is stored on this device. In this example, three of the six readiness checks are complete.",
+        "The NBA and NFL viewing links open official information. These sites may reveal results, and access still depends on your region."
+      ]
+    },
+    {
+      "id": "fan-night-crew",
+      "seconds": 31.58,
+      "steps": [
+        "Enter anonymous counts rather than guest names. Here there are eight invited, five confirmed, and two maybes.",
+        "Decide whether to include maybes. Set portions, drinks, and your estimated budget per guest using your own numbers.",
+        "This example plans for seven people, fourteen snack portions, fourteen drinks, and a fifty six dollar budget.",
+        "Review and download a copy ready RSVP draft. You decide who receives it. No invitations, orders, or messages are sent."
+      ]
+    },
+    {
+      "id": "fan-night-draw",
+      "seconds": 29.21,
+      "steps": [
+        "Enter two to forty different movie titles, one per line. Use your own shortlist and verify viewing availability separately.",
+        "Draw a title at random. The chosen film is added to this round’s history so it cannot immediately repeat.",
+        "Draw again to select from the remaining titles. The history shows which films have already been chosen in this round.",
+        "When the shortlist is exhausted, start a new round with reset history. Your selections remain local to this browser."
+      ]
+    },
+    {
+      "id": "fan-night-timer",
+      "seconds": 28.42,
+      "steps": [
+        "Use the break timer for halftime, intermission, or a quick snack run. Choose a preset or your own duration.",
+        "This example uses one minute. Reset applies the selected duration, so you can begin with the exact break you want.",
+        "Start the timer and watch the elapsed countdown. The remaining time follows the clock instead of guessed tick counts.",
+        "Pause to hold your remaining time, then start again to resume. The timer stays in this page and sends no alerts."
+      ]
+    },
+    {
+      "id": "journal-sports-outings",
+      "seconds": 28.54,
+      "steps": [
+        "The sports diary records games and outings you actually experienced. Enter your own title and real past date.",
+        "Choose the sport and how you experienced it. Add a result note, a personal memory, and optional tags.",
+        "Save the entry to your browser. Your score note is your own recollection, not a verified official result.",
+        "Edit or delete any saved entry. Mark the memories you want in your favorite moments timeline, without publishing anything."
+      ]
+    },
+    {
+      "id": "journal-film-viewings",
+      "seconds": 28.29,
+      "steps": [
+        "The film diary records each viewing, rather than simply marking a movie watched. Start with a title and watched date.",
+        "Choose how you watched and add an optional personal rating. These ratings belong to individual viewings, not public rankings.",
+        "Save your first viewing with its own date and notes. The diary stays private and is saved on this device.",
+        "A later rewatch can have a different date, rating, and notes. Both viewings remain separate in your chronological diary."
+      ]
+    },
+    {
+      "id": "journal-moments",
+      "seconds": 32.92,
+      "steps": [
+        "Favorite sports and film entries appear together in one private timeline. This example combines memories saved from both diaries.",
+        "Choose a year, tag, or search phrase to narrow the timeline. Here the family tag keeps two matching memories.",
+        "Download your filtered timeline. Private notes are excluded unless you explicitly include them, and locations are never included.",
+        "Remove a favorite from this timeline without deleting the original sports or film diary entry. Your memories remain under your control."
+      ]
+    },
+    {
+      "id": "journal-year-recap",
+      "seconds": 30.71,
+      "steps": [
+        "The personal year recap uses only the diary and collection entries you saved. It does not invent attendance or official scores.",
+        "This example has one sports entry, two film viewings, and a three out of five average from two rated viewings.",
+        "Break down your actual logged sports and viewing formats by month. Physical items count only if their acquisition date is recorded.",
+        "Download your personal year recap as text. The figures reflect your local journal entries, and nothing is published automatically."
+      ]
+    },
+    {
+      "id": "journal-memorabilia",
+      "seconds": 33.5,
+      "steps": [
+        "Track keepsakes you actually own. This organizer is for physical memorabilia, not virtual cards or market price estimates.",
+        "Choose the category, quantity, and your own condition assessment. Add an acquisition date and private storage location if useful.",
+        "Save the item and view your actual inventory totals. Search or filter by category, and edit details as your collection changes.",
+        "Download the filtered inventory as a spreadsheet file. Private location and notes are omitted unless you deliberately include them."
+      ]
     }
   ]
 }

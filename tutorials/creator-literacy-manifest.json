@@ -1,0 +1,330 @@
+{
+  "format": 1,
+  "source": "Exact tested committed UI; actual Chromium captures; local Flite slt voice; no external recording, music, or user data.",
+  "features": {
+    "creator-rundown": {
+      "seconds": 28.03,
+      "bytes": 362456,
+      "caption_end": 26.98,
+      "poster": 97452,
+      "route": "fan-creator-studio.html?view=rundown",
+      "steps": [
+        "Plan a show",
+        "Set the title and budget",
+        "Edit each segment",
+        "Rehearse against the clock",
+        "Take your plan with you"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        4.875,
+        4.585,
+        5.42,
+        6.77,
+        6.38
+      ],
+      "caption_count": 5,
+      "mean_db": -15,
+      "peak_db": -1.4,
+      "title": "Broadcast Rundown",
+      "teaser": "Turn your next fan podcast or video into a timed show plan.",
+      "video": "tutorials/creator-rundown.mp4",
+      "caption": "tutorials/creator-rundown.vtt",
+      "poster_file": "tutorials/creator-rundown.jpg",
+      "source_view_commit": "c482d55d6f7b6a4c8111015518dcd5d95d9b8293",
+      "blobs": {
+        "mp4": "3a3d3a5783b0f34637134c31f209fe6f0736002d",
+        "vtt": "07e29590c3b8f07ec062289d5bb25f71d33cd93a",
+        "jpg": "327946f8dbd283c3efe006343d0d9a8d1840f9c9"
+      }
+    },
+    "creator-match-bingo": {
+      "seconds": 29.1,
+      "bytes": 388960,
+      "caption_end": 28.04,
+      "poster": 104439,
+      "route": "fan-creator-studio.html?view=bingo",
+      "steps": [
+        "Notice the game differently",
+        "Pick a theme",
+        "Mark what you actually see",
+        "Build a line of observations",
+        "Save your board"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        4.77,
+        7.005,
+        4.845,
+        6.735,
+        5.735
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -2.1,
+      "title": "Fan Match Bingo",
+      "teaser": "Make your own observation checklist for a game or movie night.",
+      "video": "tutorials/creator-match-bingo.mp4",
+      "caption": "tutorials/creator-match-bingo.vtt",
+      "poster_file": "tutorials/creator-match-bingo.jpg",
+      "source_view_commit": "c482d55d6f7b6a4c8111015518dcd5d95d9b8293",
+      "blobs": {
+        "mp4": "96bedb80a943d7d18afe0e9189347f61a70931d5",
+        "vtt": "69184ddf71ac2719cfcf4a79c922d62b26a1efcb",
+        "jpg": "24c0ed0492fc9833e22ac08e00d20a02369fe669"
+      }
+    },
+    "creator-taste-map": {
+      "seconds": 32.935,
+      "bytes": 393000,
+      "caption_end": 31.885,
+      "poster": 97756,
+      "route": "fan-creator-studio.html?view=persona",
+      "steps": [
+        "Discover your fan style",
+        "Answer honestly",
+        "Watch your map grow",
+        "Read the finished result",
+        "Save your taste map"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        7.065,
+        5.705,
+        6.02,
+        7.18,
+        6.965
+      ],
+      "caption_count": 5,
+      "mean_db": -15.6,
+      "peak_db": -1.5,
+      "title": "Fan Taste Map",
+      "teaser": "Explore whether you most enjoy strategy, analysis, storytelling, or competition.",
+      "video": "tutorials/creator-taste-map.mp4",
+      "caption": "tutorials/creator-taste-map.vtt",
+      "poster_file": "tutorials/creator-taste-map.jpg",
+      "source_view_commit": "c482d55d6f7b6a4c8111015518dcd5d95d9b8293",
+      "blobs": {
+        "mp4": "639e91a1d8904efc415ac91b4019f9cbca89e564",
+        "vtt": "a54515787dfc98a74b8034bebda8e5b790e29f03",
+        "jpg": "9c095b172c27f16ae8f8fb37d04155ad9b3ddcd3"
+      }
+    },
+    "creator-debate-rehearsal": {
+      "seconds": 27.81,
+      "bytes": 328323,
+      "caption_end": 26.76,
+      "poster": 102231,
+      "route": "fan-creator-studio.html?view=debate",
+      "steps": [
+        "Practice a better debate",
+        "Pick the topic",
+        "Write both sides",
+        "Rehearse your response",
+        "Check your work"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.465,
+        3.93,
+        5.23,
+        6.82,
+        6.365
+      ],
+      "caption_count": 5,
+      "mean_db": -15.6,
+      "peak_db": -2.4,
+      "title": "Debate Rehearsal",
+      "teaser": "Build a fair argument on a sports or cinema topic, without a judged score.",
+      "video": "tutorials/creator-debate-rehearsal.mp4",
+      "caption": "tutorials/creator-debate-rehearsal.vtt",
+      "poster_file": "tutorials/creator-debate-rehearsal.jpg",
+      "source_view_commit": "c482d55d6f7b6a4c8111015518dcd5d95d9b8293",
+      "blobs": {
+        "mp4": "a6925f838c6aa6c0624323bae8a9f6efd5122036",
+        "vtt": "951994e1e78e846c1eacb168e57d2871dfcaeb7e",
+        "jpg": "f6e7e115c267d62c0f530faf25ea58712ecb2f04"
+      }
+    },
+    "literacy-nba-clock": {
+      "seconds": 31.545,
+      "bytes": 432772,
+      "caption_end": 30.495,
+      "poster": 124956,
+      "route": "sports-literacy-lab.html?view=nba-clock",
+      "steps": [
+        "Operate the NBA clock",
+        "Read the scoreboard",
+        "Make your clock decision",
+        "Check the rule",
+        "Consult official references"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.605,
+        6.49,
+        6.86,
+        6.065,
+        6.525
+      ],
+      "caption_count": 5,
+      "mean_db": -15.7,
+      "peak_db": -0.5,
+      "title": "NBA Clock Operator",
+      "teaser": "Learn the game clock and shot clock through original illustrative situations.",
+      "video": "tutorials/literacy-nba-clock.mp4",
+      "caption": "tutorials/literacy-nba-clock.vtt",
+      "poster_file": "tutorials/literacy-nba-clock.jpg",
+      "source_view_commit": "b980f9add2fb30a04f46ffb2156628fd174bb8c2",
+      "blobs": {
+        "mp4": "9db12b37f6a5a7bcbdd9dc25822d9edb6817c513",
+        "vtt": "67a2d88c796ebed9ed4a9a886197a370f61def13",
+        "jpg": "14e77fad1a6fc2deb4d4a787960494de59517c6d"
+      }
+    },
+    "literacy-nfl-clock": {
+      "seconds": 32.16,
+      "bytes": 445267,
+      "caption_end": 31.11,
+      "poster": 119942,
+      "route": "sports-literacy-lab.html?view=nfl-clock",
+      "steps": [
+        "Manage the football clock",
+        "Read a fictional situation",
+        "Fill all four decisions",
+        "Compare your decisions",
+        "Study the rule reference"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.25,
+        5.925,
+        7,
+        5.905,
+        7.08
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -1.7,
+      "title": "NFL Clock Manager",
+      "teaser": "Learn game-clock restarts, play-clock intervals, and the timeout inventory.",
+      "video": "tutorials/literacy-nfl-clock.mp4",
+      "caption": "tutorials/literacy-nfl-clock.vtt",
+      "poster_file": "tutorials/literacy-nfl-clock.jpg",
+      "source_view_commit": "b980f9add2fb30a04f46ffb2156628fd174bb8c2",
+      "blobs": {
+        "mp4": "36d94004a78956c66960d99e4fd45b8f61c03c5f",
+        "vtt": "4c3aded75cd9c5a524e5b2e4067e2a1430c545f2",
+        "jpg": "aa8422b63dc2f2f59588727508fcd8e48b0309cb"
+      }
+    },
+    "literacy-nba-box": {
+      "seconds": 32.59,
+      "bytes": 451003,
+      "caption_end": 31.54,
+      "poster": 126158,
+      "route": "sports-literacy-lab.html?view=nba-box",
+      "steps": [
+        "Read shooting beyond points",
+        "Customize two shooters",
+        "Try the arithmetic",
+        "Check your estimates",
+        "Compare the computed table"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.3,
+        5.87,
+        5.615,
+        6.08,
+        8.725
+      ],
+      "caption_count": 5,
+      "mean_db": -15.6,
+      "peak_db": -1.8,
+      "title": "NBA Shooting Efficiency",
+      "teaser": "Explore how different shot types change the meaning of a fictional basketball box score.",
+      "video": "tutorials/literacy-nba-box.mp4",
+      "caption": "tutorials/literacy-nba-box.vtt",
+      "poster_file": "tutorials/literacy-nba-box.jpg",
+      "source_view_commit": "b980f9add2fb30a04f46ffb2156628fd174bb8c2",
+      "blobs": {
+        "mp4": "aba878999d66ce795d5e22938920f0ccec2a6f84",
+        "vtt": "023464553c6e552ec7040c9b90e66c7042920c05",
+        "jpg": "2fda37fa16dbcb670aed32f9c595f4ed0816becd"
+      }
+    },
+    "literacy-nfl-box": {
+      "seconds": 34.435,
+      "bytes": 492619,
+      "caption_end": 33.385,
+      "poster": 121706,
+      "route": "sports-literacy-lab.html?view=nfl-box",
+      "steps": [
+        "Read passing statistics",
+        "Edit fictional passer lines",
+        "Estimate the numbers",
+        "Check your estimates",
+        "Read the full comparison"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        6.205,
+        7.395,
+        6.91,
+        5.025,
+        8.9
+      ],
+      "caption_count": 5,
+      "mean_db": -15.4,
+      "peak_db": -1.8,
+      "title": "NFL Box Score Reader",
+      "teaser": "Learn what completion rate, passing efficiency and team context actually measure.",
+      "video": "tutorials/literacy-nfl-box.mp4",
+      "caption": "tutorials/literacy-nfl-box.vtt",
+      "poster_file": "tutorials/literacy-nfl-box.jpg",
+      "source_view_commit": "b980f9add2fb30a04f46ffb2156628fd174bb8c2",
+      "blobs": {
+        "mp4": "9c12507703df7ab9c41cdb56b779fd47728bbe42",
+        "vtt": "8fca99747496c93b7ed07252d3d17dc8ddbad449",
+        "jpg": "c0b82ec56dec639c67012fa35c7dcfe1d384b461"
+      }
+    },
+    "literacy-catch": {
+      "seconds": 34.375,
+      "bytes": 513624,
+      "caption_end": 33.325,
+      "poster": 124111,
+      "route": "sports-literacy-lab.html?view=catch",
+      "steps": [
+        "Look for catch evidence",
+        "Read the exact scenario",
+        "Identify each criterion",
+        "Evaluate the evidence",
+        "Check the official rules"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        5.14,
+        7.215,
+        6.58,
+        7.54,
+        7.9
+      ],
+      "caption_count": 5,
+      "mean_db": -15.6,
+      "peak_db": -1.9,
+      "title": "NFL Catch Criteria",
+      "teaser": "Practice reading original football catch scenarios through the stated evidence.",
+      "video": "tutorials/literacy-catch.mp4",
+      "caption": "tutorials/literacy-catch.vtt",
+      "poster_file": "tutorials/literacy-catch.jpg",
+      "source_view_commit": "b980f9add2fb30a04f46ffb2156628fd174bb8c2",
+      "blobs": {
+        "mp4": "41a29e005e2098e61f29499d10f7a2e8a275e418",
+        "vtt": "47fc6844efc0df02d2a8f2bf8950878ce45a3a8b",
+        "jpg": "cfdfa732bd5e236f62eb817575a3bc2166a595be"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Use the break timer for halftime, intermission, or a quick snack run. Choose a preset or your own duration.
+
+00:00:07.000 --> 00:00:14.458
+This example uses one minute. Reset applies the selected duration, so you can begin with the exact break you want.
+
+00:00:14.458 --> 00:00:21.417
+Start the timer and watch the elapsed countdown. The remaining time follows the clock instead of guessed tick counts.
+
+00:00:21.417 --> 00:00:28.418
+Pause to hold your remaining time, then start again to resume. The timer stays in this page and sends no alerts.

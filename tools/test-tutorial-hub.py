@@ -8,7 +8,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
-routes=[('/index.html?sport=basketball#mock','nba-draft'),('/index.html?sport=basketball#desk','nba-trade'),('/football.html#draft','nfl-draft'),('/football.html#trade','nfl-trade'),('/football.html?hub=our-gm#home','fantasy'),('/daily-challenges.html','daily-challenges'),('/playbook.html?view=Build%20Your%20Dream%20Cast','dream-cast'),('/sports-center.html?view=my','my-scope'),('/scope-account.html','my-scope'),('/features.html','')]
+routes=[('/index.html?sport=basketball#mock','nba-draft'),('/index.html?sport=basketball#desk','nba-trade'),('/football.html#draft','nfl-draft'),('/football.html#trade','nfl-trade'),('/football.html?hub=our-gm#home','fantasy'),('/daily-challenges.html','daily-challenges'),('/playbook.html?view=Build%20Your%20Dream%20Cast','dream-cast'),('/sports-center.html?view=my','my-scope'),('/scope-account.html','my-scope'),('/features.html',''),('/scope-fan-night.html#plan','fan-night-scheduler'),('/scope-fan-journal.html#films','journal-film-viewings'),('/fan-creator-studio.html?view=debate','creator-debate-rehearsal'),('/sports-literacy-lab.html?view=nfl-clock','literacy-nfl-clock')]
 with sync_playwright() as p:
  browser=p.chromium.launch()
  for width in [390,1440]:

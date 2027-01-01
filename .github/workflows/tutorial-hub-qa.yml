@@ -1,7 +1,7 @@
 name: Narrated tutorial video checks
 on:
   push:
-    branches: [feature/tutorial-hub-20261231, main]
+    branches: ['feature/tutorial-hub-20261231', 'feature/launch-200-*', main]
     paths:
       - 'tutorials/**'
       - 'tutorials.html'
