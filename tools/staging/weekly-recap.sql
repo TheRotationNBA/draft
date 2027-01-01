@@ -34,6 +34,7 @@ create table scope_recap_private.unsubscribe (
  owner_id uuid not null references scope_recap_private.subscription(owner_id) on delete cascade,
  subscription_revision integer not null check(subscription_revision>0),
  created_at timestamptz not null default now(),
+ expires_at timestamptz not null default (now()+interval '365 days'),
  consumed_at timestamptz
 );
 create table scope_recap_private.daily_cap (
@@ -49,6 +50,8 @@ alter table scope_recap_private.unsubscribe force row level security;
 alter table scope_recap_private.daily_cap enable row level security;
 alter table scope_recap_private.daily_cap force row level security;
 revoke all on all tables in schema scope_recap_private from public, anon, authenticated;
+grant usage on schema scope_recap_private to service_role;
+grant select,insert,update,delete on all tables in schema scope_recap_private to service_role;
 -- No public/anon/authenticated grants or policies. A tightly scoped, server-only
 -- bridge validates Auth JWT, existing approved-account row, confirmed address,
 -- revision and ownership before service-role access. Never expose this schema.
