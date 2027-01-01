@@ -22,7 +22,8 @@ with sync_playwright() as p:
  assert page.locator('#home .fsFeatured').count()==1
  assert page.locator('#home .scope-next-feature-game').count()==1
  assert page.locator('#home .fsCoverage').bounding_box()['y']<page.locator('#home .scope-next-cinema').bounding_box()['y']
- assert page.locator('#home .fsCoverage').bounding_box()['y']<760
+ assert page.locator('#home .fsBroadcastDock').is_visible()
+ assert page.locator('#home .fsBroadcastDock').bounding_box()['y']<page.locator('#home .fsCoverage').bounding_box()['y']
  assert page.locator('#home .rotationDesk').count()>=1
  page.locator('.scope-next-tools').get_by_role('button',name='Search',exact=True).click()
  box=page.locator('.scope-next-dialog');box.get_by_role('button',name='Player',exact=True).click()

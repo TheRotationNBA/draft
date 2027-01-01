@@ -46,13 +46,15 @@ try:
             assert hero.evaluate("e=>e.parentElement.classList.contains('fsBroadcastGrid')")
             assert hero.locator('.fsFeaturedPhoto').get_attribute('src').endswith('/kyrie-irving.webp')
             assert dock.locator('a').count()==4
-            assert dock.locator('a').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=100&&e.getBoundingClientRect().height>=44)")
+            assert dock.locator('a').evaluate_all("els=>els.every(e=>{let r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect(),s=getComputedStyle(e);return r.width>=100&&r.height>=44&&r.left>=p.left-1&&r.right<=p.right+1&&s.visibility==='visible'&&s.opacity==='1'})")
+            assert dock.locator('a').evaluate_all("els=>new Set(els.map(e=>Math.round(e.getBoundingClientRect().x)+','+Math.round(e.getBoundingClientRect().y))).size===4")
             assert highlights.locator('.fsHighlightCard').count()==5
             assert highlights.locator('.fsHighlightCard').evaluate_all("els=>els.map(e=>e.dataset.league).join(',')==='NBA,NBA,NBA,NFL,NFL'")
             assert highlights.get_by_role('link',name='Watch Dallas Cowboys vs. Jaguars — official source').get_attribute('href')=='https://www.nfl.com/videos/game-highlights-jaguars-vs-cowboys-week-16'
             assert highlights.locator('.fsHighlightCard').evaluate_all("els=>els.every(e=>(e.hostname==='www.nba.com'||e.hostname==='www.nfl.com')&&e.target==='_blank'&&e.rel.includes('noopener'))")
             assert highlights.locator('iframe,video,audio').count()==0
             assert card.locator('.fsSpursChoices img').count()==3
+            page.wait_for_function("[...document.querySelectorAll('.fsSpursThumb')].every(i=>i.complete&&i.naturalWidth>0)")
             hb=hero.bounding_box();cb=card.bounding_box()
             if width>=1051:
                 assert abs(hb['y']-cb['y'])<3 and hb['x']+hb['width']<=cb['x']+1,(width,hb,cb)

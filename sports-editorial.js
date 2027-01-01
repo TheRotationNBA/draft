@@ -61,7 +61,7 @@ const spursPrev=b('‹',()=>moveSpurs(-1,true),'fsMediaButton fsSpursArrow');spu
 const spursNext=b('›',()=>moveSpurs(1,true),'fsMediaButton fsSpursArrow');spursNext.setAttribute('aria-label','Next Spurs spotlight player');
 const spursPlay=b('',()=>{spursPaused=!spursPaused;spursHold=Date.now()+3000;syncSpursPause()},'fsMediaButton fsSpursPause');
 function syncSpursPause(){spursPlay.textContent=spursPaused?'Play':'Pause';spursPlay.setAttribute('aria-label',spursPaused?'Play Spurs spotlight':'Pause Spurs spotlight');spursPlay.setAttribute('aria-pressed',String(spursPaused))}
-const spursButtons=spursPlayers.map((p,i)=>{const t=b(p.short+' #'+p.number,()=>showSpurs(i,true),'fsMediaButton fsSpursChoice');t.setAttribute('aria-label','Show '+p.name);t.prepend(photo(p.image,'','fsSpursThumb'));return t});
+const spursButtons=spursPlayers.map((p,i)=>{const t=b(p.short+' #'+p.number,()=>showSpurs(i,true),'fsMediaButton fsSpursChoice');t.setAttribute('aria-label','Show '+p.name);const thumb=photo(p.image,'','fsSpursThumb');thumb.loading='eager';thumb.width=29;thumb.height=34;t.prepend(thumb);return t});
 spursChoices.append(...spursButtons);spursControls.append(spursPrev,spursChoices,spursCount,spursNext,spursPlay,spursNotice);
 const spursCredits=E('details','','fsSpursAllCredits');spursCredits.append(E('summary','Spotlight photo credits'));
 for(const p of spursPlayers)spursCredits.append(put(E('p'),E('strong',p.name+' — '),a(p.author,p.source,'',true),E('span',p.change),a(p.license,p.licenseUrl,'',true)));
@@ -136,7 +136,7 @@ topics.replaceChildren();let counts=categoryRules.map(([name,re])=>[name,base.fi
 news.append(newsHead,newsFilters,list,topics);
 /* Cinematic front page: keep the existing timers, data, cards and controls; reorganize their presentation only. */
 panel.classList.add('fsCinematic');cols.classList.add('fsBroadcastGrid');
-const dock=E('nav','','fsBroadcastDock');dock.setAttribute('aria-label','Quick access to sports and games');
+const dock=E('div','','fsBroadcastDock');dock.setAttribute('role','navigation');dock.setAttribute('aria-label','Quick access to sports and games');
 for(const [theme,label,sub,href,icon] of [
  ['nba','Basketball','NBA news, teams & GM','./?sport=basketball','◎'],
  ['nfl','Football','NFL news, teams & GM','./football.html#draft','F'],
