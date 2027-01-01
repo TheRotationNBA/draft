@@ -1,0 +1,118 @@
+{
+  "sourceCommit": "ff5afc3f9edb16061da9f62ed199ff4e648053e8",
+  "tutorials": [
+    {
+      "id": "tv-episode-tracker",
+      "title": "Multi-Season Episode Tracker",
+      "group": "TV Series Companion",
+      "sourceCommit": "ff5afc3f9edb16061da9f62ed199ff4e648053e8",
+      "sourceRoute": "scope-tv-companion.html#episodes",
+      "help": "Track your own series seasons, watched episodes and next unwatched episode.",
+      "teaser": "Track your own series seasons, watched episodes and next unwatched episode.",
+      "steps": [
+        "Enter a series title to build your own private viewing tracker. This example uses an invented title, not a catalog listing.",
+        "Enter the season number and episode count yourself. The example starts with four episodes, and no official show data is assumed.",
+        "Select each watched episode. The second episode can stay unwatched even if you have already watched the third.",
+        "Review the watched total and next unwatched episode. Download your local episode progress at any time."
+      ],
+      "durationSeconds": 29.21,
+      "video": "tutorials/tv-episode-tracker.mp4",
+      "captions": "tutorials/tv-episode-tracker.vtt",
+      "poster": "tutorials/tv-episode-tracker.jpg",
+      "bytes": 255368,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.64,
+        2.81,
+        2.66,
+        2.69
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tv-spoiler-notes",
+      "title": "Spoiler-Safe Episode Notes",
+      "group": "TV Series Companion",
+      "sourceCommit": "ff5afc3f9edb16061da9f62ed199ff4e648053e8",
+      "sourceRoute": "scope-tv-companion.html#spoilers",
+      "help": "Keep personal episode notes concealed and reveal them only when you are ready.",
+      "teaser": "Keep personal episode notes concealed and reveal them only when you are ready.",
+      "steps": [
+        "Select an episode from your own tracker. Each note is tied to that season and episode, and concealed by default.",
+        "Write a personal observation and save it. The sample note is now concealed; its text is not displayed in the note list.",
+        "Reveal an unwatched episode note only after confirming it may contain spoilers. Hide it again whenever you wish.",
+        "Filter to watched episodes if you want. Download the note index without any spoiler text. This is private screen protection, not encrypted storage."
+      ],
+      "durationSeconds": 31.38,
+      "video": "tutorials/tv-spoiler-notes.mp4",
+      "captions": "tutorials/tv-spoiler-notes.vtt",
+      "poster": "tutorials/tv-spoiler-notes.jpg",
+      "bytes": 299640,
+      "meanAudioDb": -16.0,
+      "representativeFrameMeanDifferences": [
+        2.97,
+        2.86,
+        2.75,
+        2.95
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tv-catchup-plan",
+      "title": "Catch-Up Schedule Calculator",
+      "group": "TV Series Companion",
+      "sourceCommit": "ff5afc3f9edb16061da9f62ed199ff4e648053e8",
+      "sourceRoute": "scope-tv-companion.html#catchup",
+      "help": "Use your own episode estimates and viewing time to calculate whole-episode daily plans.",
+      "teaser": "Use your own episode estimates and viewing time to calculate whole-episode daily plans.",
+      "steps": [
+        "The calculator uses the episodes you entered and marked unwatched. This example has four remaining episodes.",
+        "Enter a first date, estimated runtime and minutes you can watch each day. The example allows two forty-five minute episodes per day.",
+        "The four episodes fit into two days, including the leap day shown here. Episodes are kept whole and no appointment is created.",
+        "If the daily time cannot fit one episode, the calculator asks for a different limit. Export a valid worksheet before changing your estimates."
+      ],
+      "durationSeconds": 32.17,
+      "video": "tutorials/tv-catchup-plan.mp4",
+      "captions": "tutorials/tv-catchup-plan.vtt",
+      "poster": "tutorials/tv-catchup-plan.jpg",
+      "bytes": 287878,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.68,
+        2.91,
+        2.76,
+        2.9
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "tv-character-map",
+      "title": "Original Character Relationship Board",
+      "group": "TV Series Companion",
+      "sourceCommit": "ff5afc3f9edb16061da9f62ed199ff4e648053e8",
+      "sourceRoute": "scope-tv-companion.html#relationships",
+      "help": "Create editable character connections from your own original labels and notes.",
+      "teaser": "Create editable character connections from your own original labels and notes.",
+      "steps": [
+        "Use your own original fictional labels and descriptions. The relationship board supplies no copyrighted show plot, dialogue or pictures.",
+        "Create characters with short original descriptions. This local board has two invented characters ready to connect.",
+        "Choose two characters and add a relationship label. Open their connections to inspect the linked character and your own description.",
+        "Revise a relationship as your own story notes evolve. Download the original character worksheet. Nothing is sent to other viewers."
+      ],
+      "durationSeconds": 33.13,
+      "video": "tutorials/tv-character-map.mp4",
+      "captions": "tutorials/tv-character-map.vtt",
+      "poster": "tutorials/tv-character-map.jpg",
+      "bytes": 300323,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        2.94,
+        2.89,
+        2.73,
+        2.72
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual isolated browser UI with concrete synthetic input, manual episode records, original notes and local outcomes, no outbound requests; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No copied show plots/dialogue or external requests."
+}

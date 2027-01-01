@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.042
+Select an episode from your own tracker. Each note is tied to that season and episode, and concealed by default.
+
+00:00:07.042 --> 00:00:14.542
+Write a personal observation and save it. The sample note is now concealed; its text is not displayed in the note list.
+
+00:00:14.542 --> 00:00:21.250
+Reveal an unwatched episode note only after confirming it may contain spoilers. Hide it again whenever you wish.
+
+00:00:21.250 --> 00:00:31.376
+Filter to watched episodes if you want. Download the note index without any spoiler text. This is private screen protection, not encrypted storage.
