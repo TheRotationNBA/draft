@@ -1,0 +1,1006 @@
+{
+  "version": 1,
+  "description": "Conservative launch inventory. One defined visitor workflow and one dedicated video/preview per counted item. Excludes duplicate modes and staff tools. Legacy movie flows depend on anonymous readonly public service.",
+  "features": [
+    {
+      "id": "nba-mock-draft-simulator",
+      "video": "nba-draft",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nba-lottery-simulator",
+      "video": "nba-lottery",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nba-prospect-big-board-profiles",
+      "video": "nba-big-board",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nba-trade-machine",
+      "video": "nba-trade",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nba-rosters-contracts-cap",
+      "video": "nba-rosters-contracts-cap",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nfl-draft-simulator",
+      "video": "nfl-draft",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nfl-trade-machine",
+      "video": "nfl-trade",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nicks-rebuild",
+      "video": "nicks-rebuild",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "draft-stock-watch",
+      "video": "draft-stock-watch",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "franchise-takeover",
+      "video": "franchise-takeover",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "historical-redraft",
+      "video": "historical-redraft",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "trade-deadline-frenzy",
+      "video": "trade-deadline-frenzy",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "expansion-draft",
+      "video": "expansion-draft",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "coaching-simulator",
+      "video": "coaching-simulator",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "greatest-team-ever",
+      "video": "greatest-team-ever",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "blind-player-rankings",
+      "video": "blind-player-rankings",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "sports-connections",
+      "video": "sports-connections",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nba-sports-trivia",
+      "video": "nba-sports-trivia",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "courtside-confessions",
+      "video": "courtside-confessions",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "movie-bracket-battles",
+      "video": "movie-bracket-battles",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "build-your-dream-cast",
+      "video": "dream-cast",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "movie-rankings",
+      "video": "movie-rankings",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "my-gm-saves-recovery",
+      "video": "my-gm-saves-recovery",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "weekly-performance",
+      "video": "weekly-performance",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "shareable-graphics",
+      "video": "shareable-graphics",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "feedback-bug-reports",
+      "video": "feedback-bug-reports",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "universe-legends",
+      "video": "universe-legends",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "universe-passport",
+      "video": "universe-passport",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "universe-ownership",
+      "video": "universe-ownership",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "universe-editorial",
+      "video": "universe-editorial",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "universe-film-room",
+      "video": "universe-film-room",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "daily-gm-lab",
+      "video": "daily-gm-lab",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "historical-what-if-lab",
+      "video": "historical-what-if-lab",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "free-fan-predictions",
+      "video": "free-fan-predictions",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "scope-achievement-passport",
+      "video": "fan-passport",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "nicks-picks-debates",
+      "video": "nicks-picks-debates",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "personalized-home",
+      "video": "personalized-home",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "notification-center",
+      "video": "notification-center",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "editorial-hub",
+      "video": "editorial-article-graphics",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-teams",
+      "video": "hq-teams",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-players",
+      "video": "hq-players",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-history",
+      "video": "hq-history",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-comparison-lab",
+      "video": "hq-comparison-lab",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-game-day",
+      "video": "hq-game-day",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-prospects",
+      "video": "hq-prospects",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-rankings",
+      "video": "hq-rankings",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-news-moves",
+      "video": "hq-news-moves",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-war-room",
+      "video": "hq-war-room",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-daily-scope",
+      "video": "hq-daily-scope",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "hq-ask",
+      "video": "hq-ask",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "studio-playoff",
+      "video": "studio-playoff",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "studio-rivalry",
+      "video": "studio-rivalry",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "studio-whatif",
+      "video": "studio-whatif",
+      "origin": "Existing audited"
+    },
+    {
+      "id": "scope-weekly-spotlight",
+      "video": "scope-weekly-spotlight",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-scheduler",
+      "video": "fan-night-scheduler",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-replay",
+      "video": "fan-night-replay",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-ready",
+      "video": "fan-night-ready",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-crew",
+      "video": "fan-night-crew",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-draw",
+      "video": "fan-night-draw",
+      "origin": "New"
+    },
+    {
+      "id": "fan-night-timer",
+      "video": "fan-night-timer",
+      "origin": "New"
+    },
+    {
+      "id": "arcade-roster-relay",
+      "video": "arcade-roster-relay",
+      "origin": "New"
+    },
+    {
+      "id": "arcade-memory",
+      "video": "arcade-memory",
+      "origin": "New"
+    },
+    {
+      "id": "arcade-draft-order",
+      "video": "arcade-draft-order",
+      "origin": "New"
+    },
+    {
+      "id": "arcade-stat-sprint",
+      "video": "arcade-stat-sprint",
+      "origin": "New"
+    },
+    {
+      "id": "arcade-film-lockbox",
+      "video": "arcade-film-lockbox",
+      "origin": "New"
+    },
+    {
+      "id": "creator-rundown",
+      "video": "creator-rundown",
+      "origin": "New"
+    },
+    {
+      "id": "creator-match-bingo",
+      "video": "creator-match-bingo",
+      "origin": "New"
+    },
+    {
+      "id": "creator-taste-map",
+      "video": "creator-taste-map",
+      "origin": "New"
+    },
+    {
+      "id": "creator-debate-rehearsal",
+      "video": "creator-debate-rehearsal",
+      "origin": "New"
+    },
+    {
+      "id": "coach-play-board",
+      "video": "coach-play-board",
+      "origin": "New"
+    },
+    {
+      "id": "coach-shot-map",
+      "video": "coach-shot-map",
+      "origin": "New"
+    },
+    {
+      "id": "coach-drive-tracker",
+      "video": "coach-drive-tracker",
+      "origin": "New"
+    },
+    {
+      "id": "coach-film-notebook",
+      "video": "coach-film-notebook",
+      "origin": "New"
+    },
+    {
+      "id": "daily-take",
+      "video": "daily-take",
+      "origin": "New"
+    },
+    {
+      "id": "story-pitch",
+      "video": "story-pitch",
+      "origin": "New"
+    },
+    {
+      "id": "story-trailer",
+      "video": "story-trailer",
+      "origin": "New"
+    },
+    {
+      "id": "story-character",
+      "video": "story-character",
+      "origin": "New"
+    },
+    {
+      "id": "story-scene",
+      "video": "story-scene",
+      "origin": "New"
+    },
+    {
+      "id": "story-review",
+      "video": "story-review",
+      "origin": "New"
+    },
+    {
+      "id": "journal-sports-outings",
+      "video": "journal-sports-outings",
+      "origin": "New"
+    },
+    {
+      "id": "journal-film-viewings",
+      "video": "journal-film-viewings",
+      "origin": "New"
+    },
+    {
+      "id": "journal-moments",
+      "video": "journal-moments",
+      "origin": "New"
+    },
+    {
+      "id": "journal-year-recap",
+      "video": "journal-year-recap",
+      "origin": "New"
+    },
+    {
+      "id": "journal-memorabilia",
+      "video": "journal-memorabilia",
+      "origin": "New"
+    },
+    {
+      "id": "literacy-nba-clock",
+      "video": "literacy-nba-clock",
+      "origin": "New"
+    },
+    {
+      "id": "literacy-nfl-clock",
+      "video": "literacy-nfl-clock",
+      "origin": "New"
+    },
+    {
+      "id": "literacy-nba-box",
+      "video": "literacy-nba-box",
+      "origin": "New"
+    },
+    {
+      "id": "literacy-nfl-box",
+      "video": "literacy-nfl-box",
+      "origin": "New"
+    },
+    {
+      "id": "literacy-catch",
+      "video": "literacy-catch",
+      "origin": "New"
+    },
+    {
+      "id": "identity-badge",
+      "video": "identity-badge",
+      "origin": "New"
+    },
+    {
+      "id": "identity-jersey",
+      "video": "identity-jersey",
+      "origin": "New"
+    },
+    {
+      "id": "identity-sign",
+      "video": "identity-sign",
+      "origin": "New"
+    },
+    {
+      "id": "identity-bracket",
+      "video": "identity-bracket",
+      "origin": "New"
+    },
+    {
+      "id": "film-craft-frame",
+      "video": "film-craft-frame",
+      "origin": "New"
+    },
+    {
+      "id": "film-craft-light",
+      "video": "film-craft-light",
+      "origin": "New"
+    },
+    {
+      "id": "film-craft-continuity",
+      "video": "film-craft-continuity",
+      "origin": "New"
+    },
+    {
+      "id": "film-craft-edit",
+      "video": "film-craft-edit",
+      "origin": "New"
+    },
+    {
+      "id": "film-craft-production",
+      "video": "film-craft-production",
+      "origin": "New"
+    },
+    {
+      "id": "party-quiz",
+      "video": "party-quiz",
+      "origin": "New"
+    },
+    {
+      "id": "party-pairs",
+      "video": "party-pairs",
+      "origin": "New"
+    },
+    {
+      "id": "party-tiers",
+      "video": "party-tiers",
+      "origin": "New"
+    },
+    {
+      "id": "party-score",
+      "video": "party-score",
+      "origin": "New"
+    },
+    {
+      "id": "party-words",
+      "video": "party-words",
+      "origin": "New"
+    },
+    {
+      "id": "career-portfolio",
+      "video": "career-portfolio",
+      "origin": "New"
+    },
+    {
+      "id": "career-interview",
+      "video": "career-interview",
+      "origin": "New"
+    },
+    {
+      "id": "career-pitch",
+      "video": "career-pitch",
+      "origin": "New"
+    },
+    {
+      "id": "career-calendar",
+      "video": "career-calendar",
+      "origin": "New"
+    },
+    {
+      "id": "career-media-kit",
+      "video": "career-media-kit",
+      "origin": "New"
+    },
+    {
+      "id": "analytics-lineups",
+      "video": "analytics-lineups",
+      "origin": "New"
+    },
+    {
+      "id": "analytics-drives",
+      "video": "analytics-drives",
+      "origin": "New"
+    },
+    {
+      "id": "analytics-pace",
+      "video": "analytics-pace",
+      "origin": "New"
+    },
+    {
+      "id": "analytics-scoring",
+      "video": "analytics-scoring",
+      "origin": "New"
+    },
+    {
+      "id": "analytics-chart",
+      "video": "analytics-chart",
+      "origin": "New"
+    },
+    {
+      "id": "research-evidence-ledger",
+      "video": "research-evidence-ledger",
+      "origin": "New"
+    },
+    {
+      "id": "research-source-compare",
+      "video": "research-source-compare",
+      "origin": "New"
+    },
+    {
+      "id": "research-chronology",
+      "video": "research-chronology",
+      "origin": "New"
+    },
+    {
+      "id": "research-citations",
+      "video": "research-citations",
+      "origin": "New"
+    },
+    {
+      "id": "research-interview",
+      "video": "research-interview",
+      "origin": "New"
+    },
+    {
+      "id": "trip-outing-comparison",
+      "video": "trip-outing-comparison",
+      "origin": "New"
+    },
+    {
+      "id": "trip-expense-sharing",
+      "video": "trip-expense-sharing",
+      "origin": "New"
+    },
+    {
+      "id": "trip-season-budget",
+      "video": "trip-season-budget",
+      "origin": "New"
+    },
+    {
+      "id": "trip-access-checklist",
+      "video": "trip-access-checklist",
+      "origin": "New"
+    },
+    {
+      "id": "trip-transport-worksheet",
+      "video": "trip-transport-worksheet",
+      "origin": "New"
+    },
+    {
+      "id": "discovery-market-map",
+      "video": "discovery-market-map",
+      "origin": "New"
+    },
+    {
+      "id": "discovery-roster-path",
+      "video": "discovery-roster-path",
+      "origin": "New"
+    },
+    {
+      "id": "discovery-film-path",
+      "video": "discovery-film-path",
+      "origin": "New"
+    },
+    {
+      "id": "discovery-distance",
+      "video": "discovery-distance",
+      "origin": "New"
+    },
+    {
+      "id": "rule-nba-bonus",
+      "video": "rule-nba-bonus",
+      "origin": "New"
+    },
+    {
+      "id": "rule-nba-scoring",
+      "video": "rule-nba-scoring",
+      "origin": "New"
+    },
+    {
+      "id": "rule-nba-footwork",
+      "video": "rule-nba-footwork",
+      "origin": "New"
+    },
+    {
+      "id": "rule-nfl-flags",
+      "video": "rule-nfl-flags",
+      "origin": "New"
+    },
+    {
+      "id": "rule-nfl-goal",
+      "video": "rule-nfl-goal",
+      "origin": "New"
+    },
+    {
+      "id": "festival-program",
+      "video": "festival-program",
+      "origin": "New"
+    },
+    {
+      "id": "festival-pairing",
+      "video": "festival-pairing",
+      "origin": "New"
+    },
+    {
+      "id": "festival-review",
+      "video": "festival-review",
+      "origin": "New"
+    },
+    {
+      "id": "festival-audience",
+      "video": "festival-audience",
+      "origin": "New"
+    },
+    {
+      "id": "festival-conflicts",
+      "video": "festival-conflicts",
+      "origin": "New"
+    },
+    {
+      "id": "tactics-screen",
+      "video": "tactics-screen",
+      "origin": "New"
+    },
+    {
+      "id": "tactics-spacing",
+      "video": "tactics-spacing",
+      "origin": "New"
+    },
+    {
+      "id": "tactics-zone",
+      "video": "tactics-zone",
+      "origin": "New"
+    },
+    {
+      "id": "tactics-assignment",
+      "video": "tactics-assignment",
+      "origin": "New"
+    },
+    {
+      "id": "venue-seat-block-sketch",
+      "video": "venue-seat-block-sketch",
+      "origin": "New"
+    },
+    {
+      "id": "venue-checkin-arithmetic",
+      "video": "venue-checkin-arithmetic",
+      "origin": "New"
+    },
+    {
+      "id": "venue-parallel-rooms",
+      "video": "venue-parallel-rooms",
+      "origin": "New"
+    },
+    {
+      "id": "venue-crew-rotation",
+      "video": "venue-crew-rotation",
+      "origin": "New"
+    },
+    {
+      "id": "venue-equipment-loadin",
+      "video": "venue-equipment-loadin",
+      "origin": "New"
+    },
+    {
+      "id": "rec-fixtures",
+      "video": "rec-fixtures",
+      "origin": "New"
+    },
+    {
+      "id": "rec-rotation",
+      "video": "rec-rotation",
+      "origin": "New"
+    },
+    {
+      "id": "rec-attendance",
+      "video": "rec-attendance",
+      "origin": "New"
+    },
+    {
+      "id": "rec-practice",
+      "video": "rec-practice",
+      "origin": "New"
+    },
+    {
+      "id": "utility-prompter",
+      "video": "utility-prompter",
+      "origin": "New"
+    },
+    {
+      "id": "utility-readtime",
+      "video": "utility-readtime",
+      "origin": "New"
+    },
+    {
+      "id": "utility-captions",
+      "video": "utility-captions",
+      "origin": "New"
+    },
+    {
+      "id": "utility-chapters",
+      "video": "utility-chapters",
+      "origin": "New"
+    },
+    {
+      "id": "utility-thumbnail",
+      "video": "utility-thumbnail",
+      "origin": "New"
+    },
+    {
+      "id": "word-search-maker",
+      "video": "word-search-maker",
+      "origin": "New"
+    },
+    {
+      "id": "word-crossword-builder",
+      "video": "word-crossword-builder",
+      "origin": "New"
+    },
+    {
+      "id": "word-cryptogram",
+      "video": "word-cryptogram",
+      "origin": "New"
+    },
+    {
+      "id": "word-anagram-maker",
+      "video": "word-anagram-maker",
+      "origin": "New"
+    },
+    {
+      "id": "word-ladder-maker",
+      "video": "word-ladder-maker",
+      "origin": "New"
+    },
+    {
+      "id": "tv-episode-tracker",
+      "video": "tv-episode-tracker",
+      "origin": "New"
+    },
+    {
+      "id": "tv-spoiler-notes",
+      "video": "tv-spoiler-notes",
+      "origin": "New"
+    },
+    {
+      "id": "tv-catchup-plan",
+      "video": "tv-catchup-plan",
+      "origin": "New"
+    },
+    {
+      "id": "tv-character-map",
+      "video": "tv-character-map",
+      "origin": "New"
+    },
+    {
+      "id": "five-arcade-tile-slide",
+      "video": "five-minute-tiles",
+      "origin": "New"
+    },
+    {
+      "id": "five-arcade-codebreaker",
+      "video": "five-minute-code",
+      "origin": "New"
+    },
+    {
+      "id": "five-arcade-nonogram",
+      "video": "five-minute-nonogram",
+      "origin": "New"
+    },
+    {
+      "id": "five-arcade-pattern-recall",
+      "video": "five-minute-sequence",
+      "origin": "New"
+    },
+    {
+      "id": "five-arcade-field-maze",
+      "video": "five-minute-maze",
+      "origin": "New"
+    },
+    {
+      "id": "logic-equipment",
+      "video": "logic-equipment",
+      "origin": "New"
+    },
+    {
+      "id": "logic-circuit",
+      "video": "logic-circuit",
+      "origin": "New"
+    },
+    {
+      "id": "logic-routes",
+      "video": "logic-routes",
+      "origin": "New"
+    },
+    {
+      "id": "logic-scoregrid",
+      "video": "logic-scoregrid",
+      "origin": "New"
+    },
+    {
+      "id": "scorebook-basketball",
+      "video": "scorebook-basketball",
+      "origin": "New"
+    },
+    {
+      "id": "scorebook-football",
+      "video": "scorebook-football",
+      "origin": "New"
+    },
+    {
+      "id": "scorebook-scouting",
+      "video": "scorebook-scouting",
+      "origin": "New"
+    },
+    {
+      "id": "scorebook-recap",
+      "video": "scorebook-recap",
+      "origin": "New"
+    },
+    {
+      "id": "scorebook-calls",
+      "video": "scorebook-calls",
+      "origin": "New"
+    },
+    {
+      "id": "physics-ball-arc",
+      "video": "physics-ball-arc",
+      "origin": "New"
+    },
+    {
+      "id": "physics-wall-reflection",
+      "video": "physics-wall-reflection",
+      "origin": "New"
+    },
+    {
+      "id": "physics-spin-visualizer",
+      "video": "physics-spin-visualizer",
+      "origin": "New"
+    },
+    {
+      "id": "physics-court-geometry",
+      "video": "physics-court-geometry",
+      "origin": "New"
+    },
+    {
+      "id": "physics-visual-response",
+      "video": "physics-visual-response",
+      "origin": "New"
+    },
+    {
+      "id": "illustration-card",
+      "video": "illustration-card",
+      "origin": "New"
+    },
+    {
+      "id": "illustration-comic",
+      "video": "illustration-comic",
+      "origin": "New"
+    },
+    {
+      "id": "illustration-stickers",
+      "video": "illustration-stickers",
+      "origin": "New"
+    },
+    {
+      "id": "illustration-animation",
+      "video": "illustration-animation",
+      "origin": "New"
+    },
+    {
+      "id": "collection-shelf-grid",
+      "video": "collection-shelf-grid",
+      "origin": "New"
+    },
+    {
+      "id": "collection-wishlist-priorities",
+      "video": "collection-wishlist-priorities",
+      "origin": "New"
+    },
+    {
+      "id": "collection-condition-log",
+      "video": "collection-condition-log",
+      "origin": "New"
+    },
+    {
+      "id": "collection-provenance-record",
+      "video": "collection-provenance-record",
+      "origin": "New"
+    },
+    {
+      "id": "detective-axis",
+      "video": "detective-axis",
+      "origin": "New"
+    },
+    {
+      "id": "detective-denominator",
+      "video": "detective-denominator",
+      "origin": "New"
+    },
+    {
+      "id": "detective-missing",
+      "video": "detective-missing",
+      "origin": "New"
+    },
+    {
+      "id": "detective-simpson",
+      "video": "detective-simpson",
+      "origin": "New"
+    },
+    {
+      "id": "detective-schedule",
+      "video": "detective-schedule",
+      "origin": "New"
+    },
+    {
+      "id": "access-contrast",
+      "video": "access-contrast",
+      "origin": "New"
+    },
+    {
+      "id": "access-chart",
+      "video": "access-chart",
+      "origin": "New"
+    },
+    {
+      "id": "access-alt",
+      "video": "access-alt",
+      "origin": "New"
+    },
+    {
+      "id": "access-focus",
+      "video": "access-focus",
+      "origin": "New"
+    }
+  ]
+}

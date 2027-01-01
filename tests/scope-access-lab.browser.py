@@ -8,7 +8,7 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(root)))
 threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/tmp/chromium'),args=['--no-sandbox'])
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
  for w in [390,1440]:
   p=b.new_page(viewport={'width':w,'height':850},accept_downloads=True);errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.route('https://**/*',lambda r:r.abort());p.goto(base+'/scope-access-lab.html?tool=contrast')
   p.get_by_label('Foreground color').fill('#777777');p.get_by_label('Background color').fill('#ffffff');assert p.get_by_text('Contrast 4.478:1').is_visible();assert p.get_by_text('AA normal 4.5:1: below threshold',exact=False).is_visible()

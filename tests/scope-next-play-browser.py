@@ -30,7 +30,8 @@ with sync_playwright() as p:
    page.goto(base+route,wait_until='domcontentloaded');page.wait_for_timeout(170);assert page.locator('body').inner_text().strip();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),f'{width} {route} overflow'
   page.goto(base+'features.html',wait_until='domcontentloaded')
   page.locator('.featureList .featureCard').first.wait_for(state='visible')
-  assert page.locator('.featureList .featureCard').count()>=297
+  assert page.locator('.featureList .featureCard').count()==12
+  assert '297 guide entries' in page.locator('.featureStatus').all_text_contents()[-1]
   page.goto(base+'football.html?hub=magazines#home',wait_until='domcontentloaded');assert page.locator('#scope-next-launch-link').count()==0
   page.close();print(f'{width}px visitor hub/landing/routes/no betting fixtures PASS')
  b.close()

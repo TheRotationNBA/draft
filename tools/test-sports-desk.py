@@ -6,7 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 def check(browser, root, width):
-    now=datetime.now(timezone.utc)
+    now=datetime.now(timezone.utc).replace(hour=17,minute=0,second=0,microsecond=0)
     stamp=now.isoformat()
     today=now.astimezone(ZoneInfo('America/New_York')).date()
     older=(today-timedelta(days=30)).isoformat()
@@ -21,8 +21,9 @@ def check(browser, root, width):
     all_data=games+[historical,previous]
     news=[dict(league='nba',publisher='NBA.com',topic='site:nba.com',title='Denver roster update',link='https://news.google.com/rss/articles/test1',posted=stamp),dict(league='nfl',publisher='NFL.com',topic='site:nfl.com',title='Football injury report',link='https://news.google.com/rss/articles/test2',posted=stamp),dict(league='nba',publisher='ESPN',topic='site:espn.com',title='Basketball preview',link='https://news.google.com/rss/articles/test3',posted=stamp)]
     page=browser.new_page(viewport={'width':width,'height':900},has_touch=width<600)
-    # Freeze Date only so the fixture's Eastern day cannot change mid-test; timers still run.
-    page.clock.set_fixed_time(now)
+    # Anchor browser wall time to the fixture's midday, but preserve elapsed time and real animation timers.
+    # This makes the New York calendar check deterministic even across midnight.
+    page.add_init_script('''(start => { const NativeDate=Date, offset=start-NativeDate.now(); class FixtureDate extends NativeDate { constructor(...args){super(...(args.length?args:[NativeDate.now()+offset]))} static now(){return NativeDate.now()+offset} } window.Date=FixtureDate; })(%s);''' % int(now.timestamp()*1000))
     page.set_default_timeout(12000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
