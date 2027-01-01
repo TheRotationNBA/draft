@@ -1,0 +1,23 @@
+name: Scope Arcade isolated browser verification
+on:
+  push:
+    branches: [feature/scope-arcade-five]
+permissions:
+  contents: read
+jobs:
+  arcade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Data and deterministic puzzles
+        run: node tools/test-scope-arcade.cjs
+      - name: Install Chromium test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Actual 390px and 1440px arcade routes
+        run: node tests/scope-arcade.browser.cjs
