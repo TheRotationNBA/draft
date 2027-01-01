@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "source": "Exact committed Rule Decision Lab UI; actual isolated Chromium capture and validated decisions; Flite slt original local narration; simplified fictional educational cases only. No real game footage, music, account, wagering or outside contact.",
+  "features": {
+    "rule-nba-bonus": {
+      "seconds": 39.545,
+      "bytes": 463176,
+      "caption_end": 38.495,
+      "poster": 114185,
+      "route": "scope-rule-decision.html?view=bonus",
+      "steps": [
+        "Model the team foul tally",
+        "Set a starting game state",
+        "Check the first late foul",
+        "Read the updated tally",
+        "Apply the next foul"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.43,
+        7.305,
+        7.51,
+        6.725,
+        9.575
+      ],
+      "caption_count": 5,
+      "mean_db": -14.8,
+      "peak_db": -0.9,
+      "title": "NBA Bonus Tally",
+      "teaser": "Use Rule Decision Lab to practice ordinary fouls and the NBA penalty situation. This is a simplified fictional example.",
+      "video": "tutorials/rule-nba-bonus.mp4",
+      "caption": "tutorials/rule-nba-bonus.vtt",
+      "poster_file": "tutorials/rule-nba-bonus.jpg",
+      "source_view_commit": "6748335a80f10ed26bafbf410cc5ee8ad424764a",
+      "blobs": {
+        "mp4": "b35538a0baf66dd35bfa062a9b0885b3ff61a465",
+        "vtt": "c647a5bf25c87fb90c14f3665e9d1176c96a317e",
+        "jpg": "289be57cbb5cdc8fa8a2fae3f0f5c8eb2641edee"
+      }
+    },
+    "rule-nba-scoring": {
+      "seconds": 40.28,
+      "bytes": 548688,
+      "caption_end": 39.23,
+      "poster": 123378,
+      "route": "scope-rule-decision.html?view=scoring",
+      "steps": [
+        "Decide points and restart",
+        "Check takeoff and landing",
+        "Review the shot result",
+        "Consider called interference",
+        "Review a free throw case"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.355,
+        6.92,
+        7.72,
+        8.74,
+        8.545
+      ],
+      "caption_count": 5,
+      "mean_db": -15,
+      "peak_db": -1,
+      "title": "NBA Scoring Decision Desk",
+      "teaser": "Practice legal scoring credits from clearly defined, fictional NBA situations, not actual replay calls.",
+      "video": "tutorials/rule-nba-scoring.mp4",
+      "caption": "tutorials/rule-nba-scoring.vtt",
+      "poster_file": "tutorials/rule-nba-scoring.jpg",
+      "source_view_commit": "6748335a80f10ed26bafbf410cc5ee8ad424764a",
+      "blobs": {
+        "mp4": "e8255313418167d7e2029cdad0b490158c3c84c4",
+        "vtt": "7d5860ea9f6e9930aae3321b20cd223e793b529a",
+        "jpg": "9755e0438c4498d219024cbc162246a94a4a4682"
+      }
+    },
+    "rule-nba-footwork": {
+      "seconds": 37.385,
+      "bytes": 437819,
+      "caption_end": 36.335,
+      "poster": 118811,
+      "route": "scope-rule-decision.html?view=footwork",
+      "steps": [
+        "Follow the foot sequence",
+        "Identify the established pivot",
+        "Step through the events",
+        "Choose the ruling and event",
+        "Review the decision"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.57,
+        6.655,
+        5.645,
+        7.15,
+        9.365
+      ],
+      "caption_count": 5,
+      "mean_db": -15.5,
+      "peak_db": -2.4,
+      "title": "NBA Footwork Sequence Lab",
+      "teaser": "Work through original schematic footwork illustrations. The gather and pivot facts are supplied, not inferred from real footage.",
+      "video": "tutorials/rule-nba-footwork.mp4",
+      "caption": "tutorials/rule-nba-footwork.vtt",
+      "poster_file": "tutorials/rule-nba-footwork.jpg",
+      "source_view_commit": "6748335a80f10ed26bafbf410cc5ee8ad424764a",
+      "blobs": {
+        "mp4": "7f0e997138bbca4cedb0a50c9a0656bfeea2f881",
+        "vtt": "6496223983c315ca6c4cfbc70caec4d5af78f2bd",
+        "jpg": "7a17a94a0c557ad2510389ce244c633e3659fc77"
+      }
+    },
+    "rule-nfl-flags": {
+      "seconds": 42.315,
+      "bytes": 558791,
+      "caption_end": 41.265,
+      "poster": 125031,
+      "route": "scope-rule-decision.html?view=flags",
+      "steps": [
+        "Model an accepted pre-snap foul",
+        "Enter the prior situation",
+        "Read the original field spot",
+        "Choose the enforcement results",
+        "Explain half-distance enforcement"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.275,
+        9.345,
+        8.355,
+        6.765,
+        9.575
+      ],
+      "caption_count": 5,
+      "mean_db": -15.2,
+      "peak_db": -0.6,
+      "title": "NFL Pre-Snap Penalty Enforcement",
+      "teaser": "Use this worksheet only for the stated simple false start, encroachment, and neutral zone infraction cases.",
+      "video": "tutorials/rule-nfl-flags.mp4",
+      "caption": "tutorials/rule-nfl-flags.vtt",
+      "poster_file": "tutorials/rule-nfl-flags.jpg",
+      "source_view_commit": "6748335a80f10ed26bafbf410cc5ee8ad424764a",
+      "blobs": {
+        "mp4": "f29b5f11cacc1d344351f13801be3fea6bf9aa0a",
+        "vtt": "3ad1460bc822c37dcc5e425d99dde5d09bdbac68",
+        "jpg": "624450c539c819578ec08022930bd23587750a8d"
+      }
+    },
+    "rule-nfl-goal": {
+      "seconds": 38.36,
+      "bytes": 442636,
+      "caption_end": 37.31,
+      "poster": 120781,
+      "route": "scope-rule-decision.html?view=goal",
+      "steps": [
+        "Find the dead-ball moment",
+        "Start with an inbounds runner",
+        "Step to the contacted knee",
+        "Watch the later reach",
+        "Check the ruling"
+      ],
+      "voice": "Flite slt",
+      "scene_seconds": [
+        8.765,
+        6.74,
+        8.105,
+        5.475,
+        9.275
+      ],
+      "caption_count": 5,
+      "mean_db": -14.9,
+      "peak_db": -0.6,
+      "title": "NFL Goal-Line Timing",
+      "teaser": "Study original controlled, inbounds runner situations near the goal line. No catches or ambiguous replay decisions are modeled.",
+      "video": "tutorials/rule-nfl-goal.mp4",
+      "caption": "tutorials/rule-nfl-goal.vtt",
+      "poster_file": "tutorials/rule-nfl-goal.jpg",
+      "source_view_commit": "6748335a80f10ed26bafbf410cc5ee8ad424764a",
+      "blobs": {
+        "mp4": "3dbf109782983ca92da0cd8ad644651f025f1ba8",
+        "vtt": "632ae27637996cc34e5c5f9a7549bfbe2a8c2f34",
+        "jpg": "a8a837f717aa20c81c97fb32cbd6d3fb9dd23b4a"
+      }
+    }
+  }
+}
