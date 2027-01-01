@@ -1,0 +1,24 @@
+name: Secure email setup checks
+on:
+  push:
+    branches:
+      - main
+      - feature/secure-email-pilot-2026-12-31
+    paths:
+      - 'scope-account-setup*'
+      - 'tests/scope-account-setup*'
+      - '.github/workflows/secure-email-setup.yml'
+permissions:
+  contents: read
+jobs:
+  email-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/scope-account-setup.test.cjs
+      - run: npm install --prefix /tmp/account-setup-qa --no-audit --no-fund --ignore-scripts playwright@1.62.0
+      - run: node /tmp/account-setup-qa/node_modules/playwright/cli.js install --with-deps chromium
+      - run: NODE_PATH=/tmp/account-setup-qa/node_modules node tests/scope-account-setup.browser.cjs
