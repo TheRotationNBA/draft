@@ -36,7 +36,9 @@
         "mp4": "dec0f441e54bf86e4391228417ec78af419cf267",
         "vtt": "45d5114d3de0f9f77a275261fd20fcdcadbbd1a5",
         "jpg": "7843388b6102f992e2f05ed3cf303a706a9a10e2"
-      }
+      },
+      "video_seconds": 35.6,
+      "audio_seconds": 35.6
     },
     "word-crossword-builder": {
       "seconds": 35.5,
@@ -72,11 +74,13 @@
         "mp4": "114bcdf518dade3a8b3c86a0c80d963e38a4baf2",
         "vtt": "cd719556c426a5ef95d86a5f18c14e7d8399d618",
         "jpg": "4538c7dc031d58419ba410afe459162c80d4cd95"
-      }
+      },
+      "video_seconds": 35.5,
+      "audio_seconds": 35.455
     },
     "word-cryptogram": {
       "seconds": 39.97,
-      "bytes": 514378,
+      "bytes": 519507,
       "caption_end": 38.92,
       "poster": 111565,
       "route": "fan-word-puzzle.html?view=cryptogram",
@@ -105,14 +109,16 @@
       "poster_file": "tutorials/word-cryptogram.jpg",
       "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
       "blobs": {
-        "mp4": "39fa56eb2d7a56b79f97b2a04855414c0b650ba7",
+        "mp4": "d227f3a7189b27063bf91175597d5c0188c2b18e",
         "vtt": "9cc92ee6612ea8e282a461cbb36a00db5c1d9321",
         "jpg": "2391d168a00d853260e410fcc3cb5b7a2af01916"
-      }
+      },
+      "video_seconds": 39.95,
+      "audio_seconds": 39.97
     },
     "word-anagram-maker": {
-      "seconds": 39.335,
-      "bytes": 527720,
+      "seconds": 39.35,
+      "bytes": 534085,
       "caption_end": 38.285,
       "poster": 115212,
       "route": "fan-word-puzzle.html?view=anagram",
@@ -141,14 +147,16 @@
       "poster_file": "tutorials/word-anagram-maker.jpg",
       "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
       "blobs": {
-        "mp4": "d956c4be5d253257bb901827da32c7fbff218642",
+        "mp4": "7eaf5e1c1c8ddfbfb7f7b15061983f80be0640bc",
         "vtt": "b11e221456e856074b8fceb675cbd3f851a7e69d",
         "jpg": "383aa8062db081af3531fc922e7ddbf09e5a5d90"
-      }
+      },
+      "video_seconds": 39.35,
+      "audio_seconds": 39.335
     },
     "word-ladder-maker": {
-      "seconds": 37.325,
-      "bytes": 427186,
+      "seconds": 37.35,
+      "bytes": 430553,
       "caption_end": 36.275,
       "poster": 109064,
       "route": "fan-word-puzzle.html?view=ladder",
@@ -177,9 +185,40 @@
       "poster_file": "tutorials/word-ladder-maker.jpg",
       "source_view_commit": "e8d4fb1752410e55a409e1b6ca7b06524b082324",
       "blobs": {
-        "mp4": "73f956460b2f460cef4c4432df688174e0f0ccff",
+        "mp4": "d95d6291df67e3eedbc4449f3068368bc7a0efa1",
         "vtt": "0e111ae6f6c75380afe0fd20fa8c850afbc2edf0",
         "jpg": "88e18ccc530e71a4ee4682190164b0e3b3391b70"
+      },
+      "video_seconds": 37.35,
+      "audio_seconds": 37.325
+    }
+  },
+  "sync_verification": {
+    "description": "Corrected three H264 stream lengths while preserving all AAC narration, VTT timing and JPG posters. All five decoded again and final frame inspected.",
+    "changes": {
+      "word-cryptogram": {
+        "old_sha": "39fa56eb2d7a56b79f97b2a04855414c0b650ba7",
+        "new_sha": "d227f3a7189b27063bf91175597d5c0188c2b18e",
+        "before_gap": 1.27,
+        "after_gap": 0.02,
+        "bytes": 519507,
+        "seconds": 39.97
+      },
+      "word-anagram-maker": {
+        "old_sha": "d956c4be5d253257bb901827da32c7fbff218642",
+        "new_sha": "7eaf5e1c1c8ddfbfb7f7b15061983f80be0640bc",
+        "before_gap": 0.435,
+        "after_gap": 0.015,
+        "bytes": 534085,
+        "seconds": 39.35
+      },
+      "word-ladder-maker": {
+        "old_sha": "73f956460b2f460cef4c4432df688174e0f0ccff",
+        "new_sha": "d95d6291df67e3eedbc4449f3068368bc7a0efa1",
+        "before_gap": 0.925,
+        "after_gap": 0.025,
+        "bytes": 430553,
+        "seconds": 37.35
       }
     }
   }
