@@ -1,0 +1,11 @@
+const t=require('node:test'),a=require('node:assert/strict'),C=require('../sports-data-science-core.js');
+t('sample reproducible bounded trials and spread',()=>{let s=C.sample([1,2,3,4,5],2,200,2027);a.deepEqual(s,C.sample([1,2,3,4,5],2,200,2027));a.equal(s.population,3);a.ok(s.sd>C.sample([1,2,3,4,5],20,200,2027).sd);a.throws(()=>C.sample([1,2],2,401,1))});
+t('histogram count conservation and identical values',()=>{a.equal(C.histogram([1,2,3,4,5],3).reduce((s,x)=>s+x.n,0),5);a.equal(C.histogram([2,2],4).reduce((s,x)=>s+x.n,0),2)});
+t('Pearson association and constant values',()=>{a.equal(C.correlation([1,2,3],[2,4,6]),1);a.equal(C.correlation([1,2,3],[6,4,2]),-1);a.equal(C.correlation([1,1,1],[1,2,3]),null);a.throws(()=>C.correlation([1,2,3],[1,2]))});
+t('weighted representation',()=>{let r=C.bias([10,14],[4,8],.75,.5);a.equal(r.target,9);a.equal(r.observed,10.5);a.equal(r.gap,1.5)});
+t('quantile exact and endpoints',()=>{a.equal(C.quantile([4,1,2,3],.5),2.5);a.equal(C.quantile([2,4],0),2);a.equal(C.quantile([2,4],1),4)});
+t('Bayes includes zero denominator',()=>{a.equal(C.bayes(.5,.8,.2).updated,.8);a.equal(C.bayes(.5,0,0).updated,null)});
+t('trailing moving average',()=>{a.deepEqual(C.rolling([1,2,5,8],2),[null,1.5,3.5,6.5]);a.throws(()=>C.rolling([1,2],3))});
+t('trimmed mean resists extreme input',()=>{let r=C.robust([1,1,2,2,3],100,.2);a.equal(r.after[1],2);a.equal(r.after[2],2);a.ok(r.after[0]>18)});
+t('graph duplicate edges and degree',()=>{let r=C.network('A-B,B-A,A-C,B-C,C-D');a.equal(r.edges.length,4);a.equal(r.degree[0].id,'C');a.equal(r.degree[0].standard,1);a.throws(()=>C.network('A-A'));a.throws(()=>C.network('<x>-B'))});
+t('exact BigInt counts and invalid choices',()=>{a.deepEqual(C.counts(8,3),{ordered:'336',unordered:'56',steps:[8,7,6]});a.equal(C.counts(20,20).ordered,'2432902008176640000');a.equal(C.counts(4,0).unordered,'1');a.throws(()=>C.counts(2,3));a.throws(()=>C.nums('NaN,5'))});
