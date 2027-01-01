@@ -9,6 +9,9 @@ on:
       - 'scope-account*'
       - 'scope-fan-competition*'
       - 'tests/scope-account-pilot-sql.cjs'
+      - 'tools/test-scope-account.py'
+      - 'tools/test-community-launch.py'
+      - 'tools/mobile-launch-budget.py'
       - '.github/workflows/invited-account-pilot.yml'
 permissions:
   contents: read
