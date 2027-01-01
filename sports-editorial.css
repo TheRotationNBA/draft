@@ -75,3 +75,82 @@
 #home .fsSpursAllCredits a{color:#a9ffed;text-decoration:underline}
 #home .fsSpursAnnouncer{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:520px){#home .fsSpursControls{gap:6px}#home .fsSpursChoices{order:-1;width:100%;gap:4px}#home .fsSpursControls button{font-size:12px;padding:7px 8px}#home .fsSpursArrow{font-size:22px!important}#home .fsCastlePhoto{height:auto;max-height:300px}#home .fsSpursAllCredits{font-size:10px}}
+
+/* CINEMATIC HOME — preserve the Full Scope Fiesta palette, score/news systems and masthead. */
+html[data-scope-palette] body #home:not(.scopeDedicated) .fsMedia.fsCinematic{
+ --cine-teal:#65f2de;--cine-pink:#f75db8;--cine-orange:#ff9147;--cine-gold:#ffd36a;--cine-green:#a9e879;
+ --cine-ink:#f5f8fc;--cine-mute:#bccbd7;--cine-line:#4a6271;
+ isolation:isolate;background:linear-gradient(145deg,#172837,#101724 66%,#16232a);
+ border:1px solid #506673;border-top:3px solid var(--cine-teal);border-radius:18px;
+ padding:clamp(12px,2vw,23px);box-shadow:0 16px 45px #05090e60;
+}
+html[data-scope-palette] body #home .fsCinematic .fsMediaHead{margin-bottom:12px;gap:5px 10px}
+html[data-scope-palette] body #home .fsCinematic .fsMediaEyebrow{color:var(--cine-teal);font-size:clamp(9px,1vw,12px);letter-spacing:.12em}
+html[data-scope-palette] body #home .fsCinematic .fsMediaHead h2{font:950 italic clamp(24px,3.1vw,43px)/1.04 system-ui,sans-serif;letter-spacing:-.035em}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastGrid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:clamp(10px,1.4vw,17px);align-items:stretch;min-width:0}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastGrid>*{min-width:0;max-width:100%}
+html[data-scope-palette] body #home .fsCinematic .fsFeatured{display:flex;flex-direction:column;align-self:stretch;margin:0;border:1px solid #956a91;border-radius:15px;box-shadow:0 10px 26px #02060b50;background:#201a2c;min-width:0}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedLink{flex:1;display:flex;align-items:center;min-height:clamp(278px,23vw,385px);isolation:isolate;background:radial-gradient(ellipse at top right,#ec5ba035,transparent 65%),linear-gradient(135deg,#382039,#152f3a)}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 30%;z-index:-2}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedLink:after{background:linear-gradient(90deg,#100d20f7 0%,#140e23ec 18%,#17172dc7 40%,#111b29a0 52%,#05202b15 78%),linear-gradient(0deg,#091623b5,transparent 56%);z-index:-1}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy{max-width:69%;padding:clamp(15px,2.3vw,31px);gap:11px}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy small{color:#ffd0ed;letter-spacing:.10em;line-height:1.35;font-weight:900}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy strong{font:900 italic clamp(25px,3.4vw,50px)/1.03 system-ui,sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 8px #000a;overflow-wrap:anywhere}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy span{display:inline-flex;align-items:center;min-height:42px;width:fit-content;max-width:100%;padding:9px 14px;border-radius:8px;color:#081e24;background:var(--cine-teal);font-weight:900}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedControls{margin-top:auto;border-top:1px solid #4d6070;background:linear-gradient(100deg,#201b2c,#142531);padding:8px 10px}
+html[data-scope-palette] body #home .fsCinematic .fsFeaturedControls button{min-height:40px;min-width:40px}
+html[data-scope-palette] body #home .fsCinematic .fsCastleSpotlight{position:relative;margin:0;padding:clamp(10px,1.4vw,17px);border:1px solid #5d958f;border-left:1px solid #5d958f;box-shadow:0 10px 26px #02060b50;background:radial-gradient(ellipse at left top,#25625b90,transparent 64%),linear-gradient(135deg,#1c3840,#12202d 70%);border-radius:15px;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(9px,1.1vw,14px);align-content:start;align-items:center}
+html[data-scope-palette] body #home .fsCinematic .fsCastleSpotlight:before{content:"";position:absolute;left:11px;right:11px;top:0;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--cine-teal) 0 33.33%,var(--cine-pink) 33.33% 66.66%,var(--cine-orange) 66.66%)}
+html[data-scope-palette] body #home .fsCinematic .fsCastleFigure{width:100%;margin:0;min-width:0;align-self:center}
+html[data-scope-palette] body #home .fsCinematic .fsCastlePhoto{width:100%;max-height:clamp(150px,18vw,248px);height:auto;object-fit:contain;object-position:center top;border-radius:11px}
+html[data-scope-palette] body #home .fsCinematic .fsCastleLabel{color:var(--cine-teal);font-size:clamp(10px,.85vw,12px);letter-spacing:.06em}
+html[data-scope-palette] body #home .fsCinematic .fsCastleCopy{gap:5px}
+html[data-scope-palette] body #home .fsCinematic .fsCastleCopy h3{font:950 italic clamp(22px,2.4vw,40px)/1.03 system-ui,sans-serif;letter-spacing:-.035em}
+html[data-scope-palette] body #home .fsCinematic .fsCastleMeta{font-size:clamp(10px,1vw,13px);line-height:1.35}
+html[data-scope-palette] body #home .fsCinematic .fsCastleDesc{font-size:clamp(11px,1vw,14px);line-height:1.4}
+html[data-scope-palette] body #home .fsCinematic .fsCastleActions{gap:5px;margin-top:3px}
+html[data-scope-palette] body #home .fsCinematic .fsCastleActions a{font-size:11px;min-height:39px;padding:7px 9px;width:fit-content}
+html[data-scope-palette] body #home .fsCinematic .fsCastleCredit{font-size:9px;line-height:1.25}
+html[data-scope-palette] body #home .fsCinematic .fsSpursControls{gap:5px;padding-top:7px}
+html[data-scope-palette] body #home .fsCinematic .fsSpursChoices{order:-1;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+html[data-scope-palette] body #home .fsCinematic .fsSpursChoice{display:flex;gap:5px;align-items:center;justify-content:center;min-width:0!important;width:100%;padding:5px 4px!important;line-height:1.15;font-size:clamp(10px,.8vw,13px);overflow-wrap:anywhere}
+html[data-scope-palette] body #home .fsCinematic .fsSpursThumb{display:block;flex:none;width:clamp(19px,2vw,29px);height:clamp(25px,2.6vw,34px);object-fit:cover;object-position:center 18%;border-radius:4px}
+html[data-scope-palette] body #home .fsCinematic .fsSpursThumb[hidden]{display:none}
+html[data-scope-palette] body #home .fsCinematic .fsSpursChoice[aria-pressed="true"]{background:#25483f;color:#d8fff0;border-color:var(--cine-teal)}
+html[data-scope-palette] body #home .fsCinematic .fsSpursControls button:not(.fsSpursChoice){min-height:38px;min-width:42px;padding:5px 8px}
+html[data-scope-palette] body #home .fsCinematic .fsSpursAllCredits{font-size:10px}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastDock{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:0;min-width:0}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile{--tile-accent:var(--cine-teal);display:grid;grid-template-columns:40px minmax(0,1fr) 12px;align-items:center;gap:9px;padding:12px 10px;border:1px solid #4b5a69;border-top:3px solid var(--tile-accent);background:linear-gradient(135deg,#172736,#111926);border-radius:11px;text-decoration:none;color:var(--cine-ink);min-height:78px;min-width:0;transition:transform .18s ease,box-shadow .18s ease}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile[data-theme="nfl"]{--tile-accent:var(--cine-green)}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile[data-theme="gm"]{--tile-accent:var(--cine-pink)}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile[data-theme="compete"]{--tile-accent:var(--cine-orange)}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastIcon{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--tile-accent);border-radius:9px;background:#0e1924;color:var(--tile-accent);font-size:23px;font-weight:850}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTileCopy{display:grid;gap:2px;min-width:0}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTileCopy strong{font-weight:900;line-height:1.2;font-size:clamp(13px,1.25vw,17px);color:#f9fbff;overflow-wrap:anywhere}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTileCopy small{font-size:clamp(10px,.8vw,12px);color:#c6d0dc;font-weight:650;letter-spacing:0;line-height:1.2}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastArrow{color:var(--tile-accent);font-weight:900}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile:hover{transform:translateY(-2px);box-shadow:0 5px 16px #0007}
+html[data-scope-palette] body #home .fsCinematic .fsBroadcastGrid .fsMediaNews,html[data-scope-palette] body #home .fsCinematic .fsHighlightPanel{min-width:0;border:1px solid #435969;border-radius:13px;background:#142333;padding:13px;margin:0}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightHead h3{font-size:clamp(17px,1.6vw,21px);font-weight:850;line-height:1.12;margin:0;color:var(--cine-ink)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightHead small{font-size:9px;letter-spacing:.09em;color:var(--cine-teal)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCard{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:9px;align-items:center;margin:6px 0;padding:7px;text-decoration:none;min-height:68px;border-radius:9px;border:1px solid #5a5369;background:linear-gradient(125deg,#392439,#182a35 78%);color:var(--cine-ink)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCard[data-league="NFL"]{border-color:#47664e;background:linear-gradient(125deg,#20372d,#182633)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightThumb{isolation:isolate;position:relative;display:grid;place-items:center;height:55px;width:65px;overflow:hidden;border-radius:7px;background:linear-gradient(135deg,#3b2442,#253b46)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:.7;z-index:-1}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightPlay{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--cine-pink);color:#fff;background:#151b29db;font-size:13px}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCopy{display:grid;gap:2px;min-width:0}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCopy small{font-size:9px;font-weight:900;letter-spacing:.05em;color:var(--cine-teal)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCopy strong{font-size:clamp(13px,1.15vw,16px);line-height:1.15;color:#fff;overflow-wrap:anywhere}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightCopy>span{font-size:10px;line-height:1.25;color:var(--cine-mute)}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightArrow{color:var(--cine-teal);font-size:17px;font-weight:800}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightMore{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightMore a{color:var(--cine-teal);font-size:11px;font-weight:750}
+html[data-scope-palette] body #home .fsCinematic .fsHighlightNote{font-size:10px;margin:8px 0 0;color:var(--cine-mute);line-height:1.4}
+html[data-scope-palette] body #home .fsCinematic .fsCoverage{margin-top:17px}
+@media(max-width:960px){html[data-scope-palette] body #home .fsCinematic .fsBroadcastGrid{grid-template-columns:minmax(0,1fr)}html[data-scope-palette] body #home .fsCinematic .fsBroadcastDock{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-scope-palette] body #home .fsCinematic .fsFeaturedLink{min-height:clamp(240px,43vw,370px)}html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy{max-width:68%}html[data-scope-palette] body #home .fsCinematic .fsCastleCopy h3{font-size:clamp(25px,5.8vw,42px)}}
+@media(max-width:520px){html[data-scope-palette] body #home .fsMedia.fsCinematic{padding:9px;border-radius:13px}html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy{max-width:78%;padding:13px;gap:8px}html[data-scope-palette] body #home .fsCinematic .fsFeaturedCopy strong{font-size:clamp(23px,6.9vw,33px)}html[data-scope-palette] body #home .fsCinematic .fsFeaturedLink{min-height:220px}html[data-scope-palette] body #home .fsCinematic .fsFeaturedLink:after{background:linear-gradient(90deg,#100d20ed,#140e23c6 35%,#17172d9c 57%,#05202b10 90%),linear-gradient(0deg,#071421aa,transparent 68%)}html[data-scope-palette] body #home .fsCinematic .fsCastleSpotlight{grid-template-columns:minmax(0,.37fr) minmax(0,.63fr);padding:8px;gap:7px}html[data-scope-palette] body #home .fsCinematic .fsCastlePhoto{max-height:170px}html[data-scope-palette] body #home .fsCinematic .fsCastleCopy h3{font-size:clamp(23px,6.5vw,29px)}html[data-scope-palette] body #home .fsCinematic .fsCastleActions a{padding:7px;min-height:38px;font-size:10px}html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile{grid-template-columns:33px minmax(0,1fr);padding:8px 6px;gap:6px;min-height:70px}html[data-scope-palette] body #home .fsCinematic .fsBroadcastIcon{width:33px;height:33px;font-size:19px}html[data-scope-palette] body #home .fsCinematic .fsBroadcastArrow{display:none}html[data-scope-palette] body #home .fsCinematic .fsSpursThumb{width:18px;height:24px}html[data-scope-palette] body #home .fsCinematic .fsSpursChoice{gap:3px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile{transition:none}html[data-scope-palette] body #home .fsCinematic .fsBroadcastTile:hover{transform:none}}
+
+html[data-scope-palette] body #home .fsCinematic nav.fsBroadcastDock a.fsBroadcastTile{width:auto;aspect-ratio:auto;height:auto;max-width:100%;text-align:left;flex-direction:initial;justify-content:initial;position:relative}
+html[data-scope-palette] body #home .fsCinematic nav.fsBroadcastDock a.fsBroadcastTile:after{content:none!important;display:none!important}

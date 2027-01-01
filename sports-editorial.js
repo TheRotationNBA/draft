@@ -27,7 +27,7 @@ const date=x=>Number.isFinite(Date.parse(x))?new Date(x).toLocaleDateString('en-
 const nav=home.querySelector('.scopeTop .links');if(nav&&!nav.querySelector('a[href*="sports-center.html"]'))nav.append(a('Full Scope HQ',url('teams'),'fsMediaNav'));
 const arena=home.querySelector('.arena.scopeHeroFirst')||home.querySelector('.arena');if(!arena)return;
 const panel=E('section','','fsMedia');panel.id='sports-hq';panel.setAttribute('aria-label','The Full Scope HQ');
-const head=put(E('div','','fsMediaHead'),E('div','NBA · NFL','fsMediaEyebrow'),E('h2','The Full Scope HQ'),a('Explore all teams ↗',url('teams'),'fsMediaAction'));panel.append(head);
+const head=put(E('div','','fsMediaHead'),E('div','YOUR ALL-ACCESS SPORTS DESTINATION · NBA · NFL','fsMediaEyebrow'),E('h2','The Full Scope HQ'),a('Explore all teams ↗',url('teams'),'fsMediaAction'));panel.append(head);
 const search=E('input','','fsMediaSearch');search.type='search';search.placeholder='Find an NBA or NFL team';search.setAttribute('aria-label','Find a franchise');const matches=E('div','','fsMediaMatches');matches.hidden=true;
 const quickControls=put(E('div','','fsMediaControls'),b('Top stories',()=>document.getElementById('fs-top-stories')?.scrollIntoView({block:'start'})),b('Season leaders',()=>document.getElementById('fs-season-leaders')?.scrollIntoView({block:'start'})));
 panel.append(put(E('div','','fsMediaUtilities'),quickControls,put(E('div','','fsMediaSearchWrap'),search,matches)));
@@ -61,7 +61,7 @@ const spursPrev=b('‹',()=>moveSpurs(-1,true),'fsMediaButton fsSpursArrow');spu
 const spursNext=b('›',()=>moveSpurs(1,true),'fsMediaButton fsSpursArrow');spursNext.setAttribute('aria-label','Next Spurs spotlight player');
 const spursPlay=b('',()=>{spursPaused=!spursPaused;spursHold=Date.now()+3000;syncSpursPause()},'fsMediaButton fsSpursPause');
 function syncSpursPause(){spursPlay.textContent=spursPaused?'Play':'Pause';spursPlay.setAttribute('aria-label',spursPaused?'Play Spurs spotlight':'Pause Spurs spotlight');spursPlay.setAttribute('aria-pressed',String(spursPaused))}
-const spursButtons=spursPlayers.map((p,i)=>{const t=b(p.short+' #'+p.number,()=>showSpurs(i,true),'fsMediaButton fsSpursChoice');t.setAttribute('aria-label','Show '+p.name);return t});
+const spursButtons=spursPlayers.map((p,i)=>{const t=b(p.short+' #'+p.number,()=>showSpurs(i,true),'fsMediaButton fsSpursChoice');t.setAttribute('aria-label','Show '+p.name);t.prepend(photo(p.image,'','fsSpursThumb'));return t});
 spursChoices.append(...spursButtons);spursControls.append(spursPrev,spursChoices,spursCount,spursNext,spursPlay,spursNotice);
 const spursCredits=E('details','','fsSpursAllCredits');spursCredits.append(E('summary','Spotlight photo credits'));
 for(const p of spursPlayers)spursCredits.append(put(E('p'),E('strong',p.name+' — '),a(p.author,p.source,'',true),E('span',p.change),a(p.license,p.licenseUrl,'',true)));
@@ -133,7 +133,27 @@ function paintNews(){filterButtons.forEach(([l,x])=>x.setAttribute('aria-pressed
 list.replaceChildren();list.style.maxHeight='';list.scrollTop=0;for(let x of selected.slice(0,18)){let link=a('',x.link,'fsMediaStory',true);link.append(E('span',String(x.league).toUpperCase()+' · '+(x.publisher?x.publisher+' · ':'')+date(x.posted)),E('strong',x.title));list.append(link)}if(!list.children.length)list.append(E('p',stories.length?'No matching headlines.':'Headlines feed temporarily unavailable.'),a('Read Nick’s coverage ↗','https://thefullscope.substack.com/archive','',true));
 sizeStoryRail();requestAnimationFrame(sizeStoryRail);
 topics.replaceChildren();let counts=categoryRules.map(([name,re])=>[name,base.filter(x=>re.test(x.title)).length]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(counts.length){topics.append(E('strong','Trending in headlines'));counts.slice(0,4).forEach(([name,n])=>{let x=b(name+' · '+n,()=>{topic=topic===name?'':name;paintNews()},'fsTopicButton');x.setAttribute('aria-pressed',String(topic===name));topics.append(x)});if(topic)topics.append(b('Clear topic',()=>{topic='';paintNews()},'fsTopicButton'))}}
-news.append(newsHead,newsFilters,list,topics);cols.append(feature,news);panel.append(cols);
+news.append(newsHead,newsFilters,list,topics);
+/* Cinematic front page: keep the existing timers, data, cards and controls; reorganize their presentation only. */
+panel.classList.add('fsCinematic');cols.classList.add('fsBroadcastGrid');
+const dock=E('nav','','fsBroadcastDock');dock.setAttribute('aria-label','Quick access to sports and games');
+for(const [theme,label,sub,href,icon] of [
+ ['nba','Basketball','NBA news, teams & GM','./?sport=basketball','◎'],
+ ['nfl','Football','NFL news, teams & GM','./football.html#draft','F'],
+ ['gm','Our GM','Fantasy & franchise building','./football.html?hub=our-gm#home','▦'],
+ ['compete','Compete','Beat Nick & daily games','./football.html?hub=competition#home','◆']
+]){const link=a('',href,'fsBroadcastTile');link.dataset.theme=theme;const mark=E('span',icon,'fsBroadcastIcon');mark.setAttribute('aria-hidden','true');link.append(mark,put(E('span','','fsBroadcastTileCopy'),E('strong',label),E('small',sub)),E('span','↗','fsBroadcastArrow'));dock.append(link)}
+const video=E('section','','fsHighlightPanel');video.id='fs-highlights';video.setAttribute('aria-label','Featured official highlights');
+video.append(put(E('div','','fsHighlightHead'),E('h3','Featured highlights'),E('small','OFFICIAL SOURCES')));
+const videos=[
+ {league:'NBA',title:'Spurs vs. Hornets',note:'Team highlights · Dec 31, 2026 · San Antonio Spurs',url:'https://www.nba.com/spurs/videos/team-highlights-vs-charlotte-hornets-12-31-26',img:'./assets/stephon-castle-2026.png'},
+ {league:'NFL',title:'Patriots vs. Jets',note:'Week 16 · NFL official highlights',url:'https://www.nfl.com/videos/game-highlights-patriots-vs-jets-week-16',img:''},
+ {league:'NBA',title:'Castle, Harper & Johnson',note:'2026 Western Conference Finals · NBA.com',url:'https://www.nba.com/watch/video/castle-harper-and-johhson-come-up-clutch-for-spurs-in-the-4th-quarter',img:'./assets/dylan-harper-2026.jpg'}
+];
+for(const v of videos){const link=a('',v.url,'fsHighlightCard',true);link.dataset.league=v.league;link.setAttribute('aria-label','Watch '+v.title+' — official source');const thumb=E('span','','fsHighlightThumb');if(v.img)thumb.append(photo(v.img,'','fsHighlightPhoto'));const play=E('span','▶','fsHighlightPlay');play.setAttribute('aria-hidden','true');thumb.append(play);link.append(thumb,put(E('span','','fsHighlightCopy'),E('small',v.league+' · OFFICIAL VIDEO'),E('strong',v.title),E('span',v.note)),E('span','↗','fsHighlightArrow'));video.append(link)}
+video.append(put(E('div','','fsHighlightMore'),a('More NBA highlights ↗','https://www.nba.com/watch', '',true),a('More NFL highlights ↗','https://www.nfl.com/videos/channel/game-highlights-vc','',true)));
+video.append(E('p','Watch on the official publisher; videos are not copied, rehosted or autoplayed.','fsHighlightNote'));
+cols.append(feature,castle,dock,news,video);panel.insertBefore(cols,coverage);
 const leadersSection=E('div','','fsLeaders');leadersSection.id='fs-season-leaders';
 const leaderHead=put(E('div','','fsLeaderHeading'),E('h3','Season leaders')),leaderActions=E('div','','fsMediaNewsActions');
 let leadersPaused=reducedStories.matches;

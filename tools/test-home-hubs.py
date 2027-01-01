@@ -52,7 +52,8 @@ def check(browser, root, width):
     assert page.locator('#home .rd-brand-masthead').evaluate("e=>getComputedStyle(e,'::before').content!=='none' && getComputedStyle(e,'::after').content!=='none'")
     if width>=1051:
         assert page.locator('#home .fsCoverage').evaluate("(e)=>new Set([...e.children].map(c=>Math.round(c.getBoundingClientRect().top))).size===1")
-        assert page.locator('#home .fsCoverage').bounding_box()['y']<760
+        assert page.locator('#home .fsBroadcastDock').is_visible()
+        assert page.locator('#home .fsBroadcastDock').bounding_box()['y'] < page.locator('#home .fsCoverage').bounding_box()['y']
         assert page.locator('#home > .rd-brand-masthead').bounding_box()['height']<150
     shortcuts=page.locator('#home .fsMediaQuick a')
     assert shortcuts.count()==4

@@ -37,13 +37,30 @@ try:
             assert wash.evaluate("""e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return s.backgroundImage.includes('stephon-castle-2026.png')&&s.position==='absolute'&&s.pointerEvents==='none'&&s.zIndex==='-1'&&Number(s.opacity)>=.3&&Number(s.opacity)<.4&&['100%','100% auto'].includes(s.backgroundSize)&&s.maskImage!=='none'&&r.width>=75&&r.width<=p.width*.46&&r.height>50&&r.left>=p.left&&r.right<=p.right+1}"""),(width,wash.evaluate("""e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {opacity:s.opacity,backgroundSize:s.backgroundSize,position:s.position,z:s.zIndex,width:r.width,parentWidth:p.width,height:r.height,left:r.left,parentLeft:p.left,right:r.right,parentRight:p.right}}"""))
             assert masthead.locator('.seal').is_visible() and masthead.locator('.tag h1').is_visible()
             if width>=1051:assert masthead.bounding_box()['height']<150
-            assert card.bounding_box()['y'] >= coverage.bounding_box()['y']+coverage.bounding_box()['height']
-            if width>=1051:assert coverage.bounding_box()['y']<760
+            # Approved cinematic stage puts featured story alongside spotlight on desktop, before original coverage.
+            hero=page.locator('#sports-hq .fsFeatured')
+            dock=page.locator('#sports-hq .fsBroadcastDock')
+            highlights=page.locator('#fs-highlights')
+            assert hero.is_visible() and dock.is_visible() and highlights.is_visible()
+            assert hero.locator('.fsFeaturedPhoto').get_attribute('src').endswith('/kyrie-irving.webp')
+            assert dock.locator('a').count()==4
+            assert dock.locator('a').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=100&&e.getBoundingClientRect().height>=44)")
+            assert highlights.locator('.fsHighlightCard').count()==3
+            assert highlights.locator('.fsHighlightCard').evaluate_all("els=>els.every(e=>(e.hostname==='www.nba.com'||e.hostname==='www.nfl.com')&&e.target==='_blank'&&e.rel.includes('noopener'))")
+            assert highlights.locator('iframe,video,audio').count()==0
+            assert card.locator('.fsSpursChoices img').count()==3
+            hb=hero.bounding_box();cb=card.bounding_box()
+            if width>=1051:
+                assert abs(hb['y']-cb['y'])<3 and hb['x']+hb['width']<=cb['x']+1,(width,hb,cb)
+            else:assert hb['y']+hb['height']<=cb['y']+1,(width,hb,cb)
+            assert dock.bounding_box()['y']>=cb['y']+cb['height']-1
+            assert coverage.bounding_box()['y']>=dock.bounding_box()['y']+dock.bounding_box()['height']-1
             card.scroll_into_view_if_needed()
-            img=card.locator('img')
+            img=card.locator('.fsCastlePhoto')
             expect(img).to_be_visible()
-            page.wait_for_function("document.querySelector('#castleSpotlight img').complete && document.querySelector('#castleSpotlight img').naturalWidth===464")
-            assert img.bounding_box()['width']>=180 and img.bounding_box()['height']>=235
+            page.wait_for_function("document.querySelector('#castleSpotlight .fsCastlePhoto').complete && document.querySelector('#castleSpotlight .fsCastlePhoto').naturalWidth===464")
+            min_photo_width=85 if width==320 else 105 if width==390 else 170
+            assert img.bounding_box()['width']>=min_photo_width and img.bounding_box()['height']>=min_photo_width,(width,img.bounding_box())
             expect(card).to_contain_text('Petsbikes / Wikimedia Commons')
             expect(card).to_contain_text('cropped by Wcamp9')
             expect(card.get_by_role('link',name='CC BY-SA 4.0')).to_have_attribute('href','https://creativecommons.org/licenses/by-sa/4.0/')
@@ -62,7 +79,7 @@ try:
                 card.get_by_role('button',name='Next Spurs spotlight player').click()
                 expect(card.get_by_role('heading',name=name,exact=True)).to_be_visible()
                 expect(card.get_by_role('button',name='Show '+name)).to_have_attribute('aria-pressed','true')
-                page.wait_for_function("(src)=>{const i=document.querySelector('#castleSpotlight img');return i.complete&&i.naturalWidth>400&&i.src.endsWith(src)}",arg=filename)
+                page.wait_for_function("(src)=>{const i=document.querySelector('#castleSpotlight .fsCastlePhoto');return i.complete&&i.naturalWidth>400&&i.src.endsWith(src)}",arg=filename)
                 expect(card.locator('figcaption')).to_contain_text(credit)
                 expect(card.locator('figcaption')).to_contain_text(license)
                 other_route=card.locator('.fsCastlePrimary').get_attribute('href')
