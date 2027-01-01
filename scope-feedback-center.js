@@ -36,8 +36,8 @@ function prepare(raw){
 }
 function cleanHistory(rows){if(!Array.isArray(rows))throw Error('History unavailable.');return rows.filter(x=>x&&['Feedback','Bug report'].includes(x.kind)&&typeof x.title==='string'&&count(x.title)<=120&&['New','Reviewed','Resolved'].includes(x.status)).slice(0,20).map(x=>({kind:x.kind,title:x.title,status:x.status,reply:typeof x.reply==='string'?x.reply.slice(0,1600):'',created:typeof x.created==='string'&&Number.isFinite(Date.parse(x.created))?x.created:null}))}
 const E=(d,tag,text='',cls='')=>{const n=d.createElement(tag);if(text!=='')n.textContent=text;if(cls)n.className=cls;return n};
-function select(d,label,items){const wrap=E(d,'label',label),s=E(d,'select');for(const v of items){const o=E(d,'option',v);o.value=v;s.append(o)}wrap.append(s);return [wrap,s]}
-function text(d,label,max,multi=false){const wrap=E(d,'label',label),i=E(d,multi?'textarea':'input');i.maxLength=max;if(multi)i.rows=4;else i.type='text';wrap.append(i);return [wrap,i]}
+function select(d,label,items){const wrap=E(d,'label',label),s=E(d,'select');s.setAttribute('aria-label',label);for(const v of items){const o=E(d,'option',v);o.value=v;s.append(o)}wrap.append(s);return [wrap,s]}
+function text(d,label,max,multi=false){const wrap=E(d,'label',label),i=E(d,multi?'textarea':'input');i.maxLength=max;i.setAttribute('aria-label',label);if(multi)i.rows=4;else i.type='text';wrap.append(i);return [wrap,i]}
 const btn=(d,label,fn,cls='')=>{const b=E(d,'button',label,cls);b.type='button';b.addEventListener('click',fn);return b};
 const link=(d,label,href,external=false)=>{const a=E(d,'a',label,'feedback-link');a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer'}return a};
 function mount(root,{submit,history,isCurrent=()=>true}={}){
@@ -49,13 +49,13 @@ function mount(root,{submit,history,isCurrent=()=>true}={}){
  const [titleLabel,title]=text(d,'Short title (required)',120),[detailsLabel,details]=text(d,'What happened, or what would make it better? (required)',850,true),[stepsLabel,steps]=text(d,'Steps to reproduce (optional)',400,true),[expectedLabel,expected]=text(d,'Expected result / proposed improvement (optional)',250,true);
  title.required=details.required=true;
  const opts=E(d,'div','','feedback-grid');opts.append(tl,cl,fl,dl);form.append(E(d,'h3','1. Describe your report'),opts,titleLabel,detailsLabel,stepsLabel,expectedLabel);
- const replyLabel=E(d,'label','','feedback-check'),reply=E(d,'input');reply.type='checkbox';replyLabel.append(reply,E(d,'span','Request a private reply in this browser (optional). No email address or phone number is collected.'));form.append(replyLabel);
+ const replyLabel=E(d,'label','','feedback-check'),reply=E(d,'input');reply.type='checkbox';reply.setAttribute('aria-label','Request a private reply in this browser (optional).');replyLabel.append(reply,E(d,'span','Request a private reply in this browser (optional). No email address or phone number is collected.'));form.append(replyLabel);
  const privacy=E(d,'p','Do not enter names, email addresses, phone numbers, passwords, private codes, screenshots, or links containing account/query information. This report is always private when sent through the staff inbox; publication consent is never requested.','feedback-note');form.append(privacy);
  const status=E(d,'p','','feedback-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const error=E(d,'p','','feedback-error');error.setAttribute('role','alert');error.hidden=true;
  let prepared=null,busy=false,submitted=false;
  const raw=()=>({type:t.value,category:c.value,feature:f.value,device:dv.value,title:title.value,details:details.value,steps:steps.value,expected:expected.value,reply:reply.checked});
  const previewSection=E(d,'section','','feedback-preview');previewSection.hidden=true;const preview=E(d,'pre','','feedback-report');preview.tabIndex=0;preview.setAttribute('aria-label','Prepared feedback report');const counter=E(d,'p','','feedback-note');
- const ackLabel=E(d,'label','','feedback-check'),ack=E(d,'input');ack.type='checkbox';ackLabel.append(ack,E(d,'span','I reviewed this report and want to send it privately to The Full Scope staff. I understand that a reply, if provided, is visible only through this browser’s existing private inbox.'));
+ const ackLabel=E(d,'label','','feedback-check'),ack=E(d,'input');ack.type='checkbox';ack.setAttribute('aria-label','I reviewed this report and want to send it privately to The Full Scope staff.');ackLabel.append(ack,E(d,'span','I reviewed this report and want to send it privately to The Full Scope staff. I understand that a reply, if provided, is visible only through this browser’s existing private inbox.'));
  const sendError=E(d,'p','','feedback-error');sendError.setAttribute('role','alert');sendError.hidden=true;
  const actions=E(d,'div','','feedback-actions'),send=btn(d,'Send privately to staff',sendReport,'feedback-primary'),copy=btn(d,'Copy report',copyReport),share=btn(d,'Share report…',shareReport);
  actions.append(copy,share);previewSection.append(E(d,'h3','2. Review your report'),counter,preview,actions,ackLabel,send,sendError,status);
@@ -74,7 +74,7 @@ function mount(root,{submit,history,isCurrent=()=>true}={}){
   if(busy||!prepared||!ack.checked||submitted||typeof submit!=='function')return;clearError();busy=true;paint();status.textContent='Sending to the private administrator inbox…';
   const payload=prepared.payload;
   try{const r=await submit(payload);if(r?.ok!==true)throw Error('Submission was not confirmed.');if(!isCurrent())return;submitted=true;ack.checked=false;status.textContent='Private report confirmed by the administrator inbox. A response is not guaranteed. Open your private report history below to check status.';await readHistory()}
-  catch(e){if(!isCurrent())return;const safe=['Daily submission limit','Check your submission'].includes(e?.message)?e.message+'. ':'';sendError.textContent=safe+'Submission was not confirmed. Your report remains here. Check private history before retrying to avoid a duplicate.';sendError.hidden=false;status.textContent='No confirmed send.'}
+  catch(e){if(!isCurrent())return;const safe=['Daily submission limit','Check your submission'].includes(e?.message)?e.message+'. ':'';sendError.textContent=safe+'Submission was not confirmed. Your report remains here. Check private history before retrying to avoid a duplicate.';sendError.hidden=false;ack.checked=false;status.textContent='No confirmed send.'}
   finally{busy=false;if(isCurrent())paint()}
  }
  const historyPanel=E(d,'section','','feedback-history'),historyStatus=E(d,'p','History is private to the existing browser identity. It is not an account-wide ticket system. Clearing browser data or moving devices can remove access.','feedback-note'),historyRows=E(d,'div');historyRows.setAttribute('aria-live','polite');const historyBtn=btn(d,'View / refresh private report history',readHistory);
