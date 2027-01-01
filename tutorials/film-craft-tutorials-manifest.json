@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "c5c65c0721d713dc6e1895cf5327897ed07e5b9e",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "film-craft-frame",
+      "durationSeconds": 32.46,
+      "video": "tutorials/film-craft-frame.mp4",
+      "captions": "tutorials/film-craft-frame.vtt",
+      "poster": "tutorials/film-craft-frame.jpg",
+      "sourceRoute": "film-craft-lab.html?tool=frame",
+      "bytes": 565866,
+      "cues": 8,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "steps": [
+        "Start with a delivery aspect ratio. The pink border shows the intended crop; the teal thirds grid and gold margin are optional planning guides.",
+        "Move the subject horizontally, vertically, or change its scale. Try shifting it to an edge and notice the safe margin warning.",
+        "Bring the subject back within the illustrative margin, or deliberately crop for creative effect. Save your study locally and download the original vector artwork."
+      ],
+      "teaser": "Reframe one original scene for different screens, and see how the crop changes."
+    },
+    {
+      "id": "film-craft-light",
+      "durationSeconds": 34.63,
+      "video": "tutorials/film-craft-light.mp4",
+      "captions": "tutorials/film-craft-light.vtt",
+      "poster": "tutorials/film-craft-light.jpg",
+      "sourceRoute": "film-craft-lab.html?tool=light",
+      "bytes": 549770,
+      "cues": 10,
+      "meanDb": -14.9,
+      "peakDb": -1.4,
+      "steps": [
+        "Adjust key and fill intensity. Start with gentle modeled contrast and watch the original geometric subject respond to the two light controls.",
+        "Raise the key and reduce fill for a stronger shadow. Adjust the key direction to change the highlight side. These are illustrative, not measured exposure values.",
+        "Choose warm amber, cool teal, or neutral. Adjust the background and rim to separate the subject, then save and download your original vector study."
+      ],
+      "teaser": "Change the lighting of one original geometric subject and observe the effect."
+    },
+    {
+      "id": "film-craft-continuity",
+      "durationSeconds": 34.88,
+      "video": "tutorials/film-craft-continuity.mp4",
+      "captions": "tutorials/film-craft-continuity.vtt",
+      "poster": "tutorials/film-craft-continuity.jpg",
+      "sourceRoute": "film-craft-lab.html?tool=continuity",
+      "bytes": 657832,
+      "cues": 8,
+      "meanDb": -14.9,
+      "peakDb": -1.5,
+      "steps": [
+        "Study both original matched illustrations. Compare the lamp, cup, book, clock, chair, and plant. Accessible prop descriptions are available below the pictures.",
+        "Select each prop you think changed, then check your answer. The result separates correct findings, false alarms, and differences that you missed.",
+        "Retry the case and use the evidence to catch all three changes. Save or download your result, then move to a new independent case."
+      ],
+      "teaser": "Can you identify visual continuity changes between two illustrated takes?"
+    },
+    {
+      "id": "film-craft-edit",
+      "durationSeconds": 34.56,
+      "video": "tutorials/film-craft-edit.mp4",
+      "captions": "tutorials/film-craft-edit.vtt",
+      "poster": "tutorials/film-craft-edit.jpg",
+      "sourceRoute": "film-craft-lab.html?tool=edit",
+      "bytes": 622771,
+      "cues": 8,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose clarity or tension as your storytelling goal. Six original shot cards are already available, with descriptions that explain what each shot does.",
+        "Move a shot earlier or later, and check which of the four prompts are met. The prompts explain the selected goal instead of predicting film quality.",
+        "Try a second arrangement, then review the result. More than one order can work for the same goal. Download your numbered sequence and its reasoning."
+      ],
+      "teaser": "Build clarity or tension by arranging original shot cards into an intentional sequence."
+    },
+    {
+      "id": "film-craft-production",
+      "durationSeconds": 36.29,
+      "video": "tutorials/film-craft-production.mp4",
+      "captions": "tutorials/film-craft-production.vtt",
+      "poster": "tutorials/film-craft-production.jpg",
+      "sourceRoute": "film-craft-lab.html?tool=production",
+      "bytes": 638723,
+      "cues": 9,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "steps": [
+        "Choose a fictional scene assignment. A conversation, movement sequence, or prop detail requires different levels of coverage, sound attention, and continuity.",
+        "Select camera, sound, and script supervisor approaches. The model shows how crew time and creative targets change. This plan exceeds the fictional window.",
+        "Revise the choices until the remaining time and practice targets fit your goal. Save or download the fictional plan, not instructions for a real crew."
+      ],
+      "teaser": "Design a fictional shoot plan and balance creative goals within a limited time window."
+    }
+  ]
+}
