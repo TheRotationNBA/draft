@@ -1,0 +1,146 @@
+{
+  "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+  "tutorials": [
+    {
+      "id": "trip-outing-comparison",
+      "title": "Game Outing Cost Comparison",
+      "group": "Game-Day Trip Kit",
+      "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+      "sourceRoute": "scope-game-day-trip.html#outing",
+      "help": "Compare your own ticket and outing estimates with exact group and per-person totals.",
+      "teaser": "Compare your own ticket and outing estimates with exact group and per-person totals.",
+      "steps": [
+        "Start with the outing name and number of attendees. All costs are your own estimates, never current ticket quotes or recommendations.",
+        "Enter ticket, fees and food per person, with travel and other costs for the whole group. Review every input before calculating.",
+        "This hypothetical three-person example totals one hundred fifteen dollars and one cent. The tool distributes leftover cents exactly.",
+        "Add another option, compare each group total and per-person share, then download the worksheet. No tickets or services are purchased."
+      ],
+      "durationSeconds": 32.46,
+      "video": "tutorials/trip-outing-comparison.mp4",
+      "captions": "tutorials/trip-outing-comparison.vtt",
+      "poster": "tutorials/trip-outing-comparison.jpg",
+      "bytes": 301397,
+      "meanAudioDb": -16.4,
+      "representativeFrameMeanDifferences": [
+        2.9,
+        2.79,
+        2.89,
+        2.97
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "trip-expense-sharing",
+      "title": "Group Expense Shares & Settlement",
+      "group": "Game-Day Trip Kit",
+      "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+      "sourceRoute": "scope-game-day-trip.html#split",
+      "help": "Divide paid group expenses using configurable weights, exact cents and a private worksheet.",
+      "teaser": "Divide paid group expenses using configurable weights, exact cents and a private worksheet.",
+      "steps": [
+        "Enter nicknames rather than contact details. This tool divides already paid expenses using your own relative share weights.",
+        "Here, Fan A paid one dollar and three participants have equal share weights. The example uses exact cents.",
+        "The allocated shares are thirty four, thirty three, and thirty three cents. Every cent is assigned with no rounding loss.",
+        "The settlement worksheet shows the arithmetic each participant can review. Download it yourself; no transfer or payment request is made."
+      ],
+      "durationSeconds": 30.33,
+      "video": "tutorials/trip-expense-sharing.mp4",
+      "captions": "tutorials/trip-expense-sharing.vtt",
+      "poster": "tutorials/trip-expense-sharing.jpg",
+      "bytes": 284622,
+      "meanAudioDb": -16.2,
+      "representativeFrameMeanDifferences": [
+        2.62,
+        2.74,
+        3.31,
+        3.29
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "trip-season-budget",
+      "title": "Season Outing Budget & Commitments",
+      "group": "Game-Day Trip Kit",
+      "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+      "sourceRoute": "scope-game-day-trip.html#season",
+      "help": "Track your own paid and planned outing commitments against a personal budget.",
+      "teaser": "Track your own paid and planned outing commitments against a personal budget.",
+      "steps": [
+        "Enter your own season budget as a personal tracking limit. This example is five hundred dollars, not a financial recommendation.",
+        "Add a named outing commitment, date if you have one, amount and planned or paid status. Your entries stay on this device.",
+        "The example has one hundred dollars paid and one hundred twenty dollars fifty cents planned, leaving two hundred seventy nine dollars and fifty cents.",
+        "Mark a commitment paid when it actually changes, edit or delete it, and export the whole ledger. This is arithmetic only."
+      ],
+      "durationSeconds": 32.21,
+      "video": "tutorials/trip-season-budget.mp4",
+      "captions": "tutorials/trip-season-budget.vtt",
+      "poster": "tutorials/trip-season-budget.jpg",
+      "bytes": 293610,
+      "meanAudioDb": -15.6,
+      "representativeFrameMeanDifferences": [
+        2.79,
+        2.77,
+        2.88,
+        2.77
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "trip-access-checklist",
+      "title": "Venue Access & Arrival Checklist",
+      "group": "Game-Day Trip Kit",
+      "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+      "sourceRoute": "scope-game-day-trip.html#access",
+      "help": "Build personal access questions, mark reviewed topics, and download a private checklist.",
+      "teaser": "Build personal access questions, mark reviewed topics, and download a private checklist.",
+      "steps": [
+        "Select practical access topics that matter to your visit. This worksheet creates questions to verify, not venue-specific advice or guarantees.",
+        "This example selects step-free access and arrival. Add an optional private planning note without entering diagnoses or contact details.",
+        "Build the checklist to see concrete questions about entrances, route, and venue door procedures. Verify information directly with official venue resources.",
+        "Mark an item reviewed only after you have checked it yourself. Download the worksheet to keep your remaining questions handy."
+      ],
+      "durationSeconds": 34.75,
+      "video": "tutorials/trip-access-checklist.mp4",
+      "captions": "tutorials/trip-access-checklist.vtt",
+      "poster": "tutorials/trip-access-checklist.jpg",
+      "bytes": 322877,
+      "meanAudioDb": -16.3,
+      "representativeFrameMeanDifferences": [
+        3.14,
+        2.8,
+        3.07,
+        3.09
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    },
+    {
+      "id": "trip-transport-worksheet",
+      "title": "Multi-Leg Transport & Pack Worksheet",
+      "group": "Game-Day Trip Kit",
+      "sourceCommit": "3be3d70f0bd92f663fa37abc44e7e75cbcd40d50",
+      "sourceRoute": "scope-game-day-trip.html#route",
+      "help": "Plan user-entered transport legs, check timing overlaps and organize a pack list.",
+      "teaser": "Plan user-entered transport legs, check timing overlaps and organize a pack list.",
+      "steps": [
+        "Add your own transport leg labels, mode, departure time and estimated duration. This worksheet does not provide live directions or bookings.",
+        "This first hypothetical leg starts at eleven thirty at night and includes thirty travel minutes plus a fifteen minute buffer, after midnight.",
+        "The next departure overlaps the previous estimate by ten minutes. Review and edit the times using your own confirmed information.",
+        "Add and mark items on your private pack list, then download the transport worksheet. Times are user estimates in one local zone."
+      ],
+      "durationSeconds": 33.71,
+      "video": "tutorials/trip-transport-worksheet.mp4",
+      "captions": "tutorials/trip-transport-worksheet.vtt",
+      "poster": "tutorials/trip-transport-worksheet.jpg",
+      "bytes": 289822,
+      "meanAudioDb": -15.9,
+      "representativeFrameMeanDifferences": [
+        2.85,
+        2.52,
+        2.71,
+        2.76
+      ],
+      "narration": "Original Flite slt synthetic spoken tutorial; no music or protected footage."
+    }
+  ],
+  "validation": "Actual isolated browser UI with concrete synthetic input, exact arithmetic/local outcomes, no outbound requests; original Flite slt speech only; H264 AAC 720p decoded, four VTT cues and four representative frames checked each. No purchases, transfers, directions, bookings, wagers or external messages."
+}
