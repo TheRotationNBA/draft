@@ -1,0 +1,33 @@
+name: Weekly recap isolated QA
+on:
+  push:
+    branches: ['chatty/weekly-recap-backend-20270101', 'feature/member-retention-next-2026-12-31', 'main']
+    paths:
+      - 'scope-weekly-recap*'
+      - 'scope-notifications.html'
+      - 'scope-account-api.js'
+      - 'scope-account-config.js'
+      - 'tools/weekly-recap*'
+      - 'tools/staging/weekly-recap.sql'
+      - 'tests/scope-weekly-recap*'
+      - '.github/workflows/weekly-recap-qa.yml'
+permissions:
+  contents: read
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/scope-weekly-recap.test.cjs
+      - run: npm install --no-save --no-package-lock @electric-sql/pglite@0.6.4
+      - run: node --test tests/scope-weekly-recap-sql.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/scope-weekly-recap-browser.py

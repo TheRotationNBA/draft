@@ -4,6 +4,7 @@ window.ScopeAccountConfig=Object.freeze({
  enabled:true,
  fanCompetitionEnabled:false,
  publicSignupEnabled:false,
+ weeklyRecapEnabled:false,
  turnstileSiteKey:'',
  url:'https://ttgtgkurnnfimdwaknsb.supabase.co',
  publishableKey:'sb_publishable_AjIGZqCtPEHAzMN4bxMlQQ_Jm7TIXwh'

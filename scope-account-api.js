@@ -49,5 +49,14 @@ function fanPayload(op,p){
  return false
 }
 async function callFanCompetition(op,payload={}){if(config?.fanCompetitionEnabled!==true)throw Error('Account-ranked competitions are not active yet.');if(!fanPayload(op,payload))throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
-return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition})
+const weeklyRecapEnabled=config?.weeklyRecapEnabled===true;
+async function callWeeklyRecap(op,payload={}){
+ if(!weeklyRecapEnabled||!['status','subscribe','unsubscribe'].includes(op))throw Error('Weekly email management is not active.');
+ if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Invalid preferences.');
+ if(op!=='subscribe'&&Object.keys(payload).length)throw Error('Invalid operation.');
+ if(op==='subscribe'&&(payload.consent!==true||payload.version!=='weekly-recap-v1'||!payload.topics||!Array.isArray(payload.teams)))throw Error('Explicit consent required.');
+ const s=await need();
+ return request('/functions/v1/scope-weekly-recap',{method:'POST',token:s.token,body:{op,payload}});
+}
+return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition,weeklyRecapEnabled,callWeeklyRecap})
 });
