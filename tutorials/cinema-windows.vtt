@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:04.656
+Check manually entered release windows for hypothetical distribution overlaps.
+
+2
+00:00:05.436 --> 00:00:10.975
+Enter a hypothetical channel, start and end dates, and an assumed exclusivity restriction.
+
+3
+00:00:11.095 --> 00:00:14.257
+This does not check real distribution contracts or rights.
+
+4
+00:00:15.037 --> 00:00:17.431
+Add another hypothetical release window.
+
+5
+00:00:17.551 --> 00:00:20.506
+Overlapping dates can trigger a same channel flag
+
+6
+00:00:20.506 --> 00:00:23.461
+or a user assumed exclusive restriction across channels.
+
+7
+00:00:24.241 --> 00:00:27.180
+Adjust the proposed dates and review the updated check.
+
+8
+00:00:27.300 --> 00:00:30.000
+This practice plan has no flagged overlap.
+
+9
+00:00:30.120 --> 00:00:33.402
+Download the private plan; nothing is booked or released.
+

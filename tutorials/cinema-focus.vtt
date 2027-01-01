@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:05.021
+Explore how foreground, middle and background shapes change with relative focus.
+
+2
+00:00:05.801 --> 00:00:09.592
+Observe the original foreground, middle, and background shapes.
+
+3
+00:00:09.712 --> 00:00:12.257
+Each has its own illustrative distance plane.
+
+4
+00:00:12.377 --> 00:00:15.421
+The focus controls change their individual blur.
+
+5
+00:00:16.201 --> 00:00:19.955
+Move the focus distance toward the foreground and narrow the depth range.
+
+6
+00:00:20.075 --> 00:00:23.661
+The background becomes more blurred while the foreground remains sharp.
+
+7
+00:00:24.441 --> 00:00:27.808
+Move the focus toward the background to compare the result.
+
+8
+00:00:27.928 --> 00:00:31.982
+Values are relative illustration units, not measured lens settings.
+
+9
+00:00:32.102 --> 00:00:34.365
+Download the original vector study.
+

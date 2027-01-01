@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:04.372
+Change the color grade of one fixed geometric scene and compare before and after.
+
+2
+00:00:05.152 --> 00:00:09.468
+Begin with a fixed original geometric scene and its unchanged source preview.
+
+3
+00:00:09.588 --> 00:00:13.380
+The second preview responds to post processing color controls.
+
+4
+00:00:14.160 --> 00:00:18.068
+Lower the saturation and change contrast to see the altered scene.
+
+5
+00:00:18.188 --> 00:00:22.412
+This is post processing, not a camera lighting or real footage model.
+
+6
+00:00:23.192 --> 00:00:27.784
+Adjust the warm or cool offset and brightness, then compare with the fixed source again.
+
+7
+00:00:27.904 --> 00:00:31.074
+Save or download the original graded SVG artwork.
+

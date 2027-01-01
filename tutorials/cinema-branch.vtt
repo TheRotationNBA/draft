@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:04.199
+Build an original choice driven story and test more than one ending.
+
+2
+00:00:04.979 --> 00:00:07.601
+Edit an original story node, add scene text,
+
+3
+00:00:07.601 --> 00:00:10.551
+and give each non ending node two labeled choices.
+
+4
+00:00:10.671 --> 00:00:13.379
+Link the choices to existing destinations.
+
+5
+00:00:14.159 --> 00:00:16.222
+Play from the start and make a choice.
+
+6
+00:00:16.342 --> 00:00:19.927
+This original example follows the sunrise path to one ending.
+
+7
+00:00:20.047 --> 00:00:22.436
+Restart to test a different outcome.
+
+8
+00:00:23.216 --> 00:00:26.002
+Take the lantern path and reach another ending.
+
+9
+00:00:26.122 --> 00:00:29.298
+Check the graph for missing choices and reachable
+
+10
+00:00:29.298 --> 00:00:32.474
+endings, then download the valid editable graph JSON.
+

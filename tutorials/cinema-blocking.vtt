@@ -1,0 +1,38 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:04.312
+Build two fictional movement paths and inspect their geometric crossings.
+
+2
+00:00:05.092 --> 00:00:08.257
+Inspect the two fictional character paths from above.
+
+3
+00:00:08.377 --> 00:00:10.759
+Each ordered waypoint is marked with a character
+
+4
+00:00:10.759 --> 00:00:13.439
+and number, and the path is drawn between points.
+
+5
+00:00:14.219 --> 00:00:20.231
+Choose a fictional character, set a horizontal and vertical stage position, and add a waypoint.
+
+6
+00:00:20.351 --> 00:00:23.109
+Edit or reorder points to adjust the path.
+
+7
+00:00:23.889 --> 00:00:27.641
+Compare path lengths and strict interior geometric crossings.
+
+8
+00:00:27.761 --> 00:00:31.432
+Crossings do not predict timed collisions or actual set safety.
+
+9
+00:00:31.552 --> 00:00:34.502
+Save or export the original overhead diagram.
+

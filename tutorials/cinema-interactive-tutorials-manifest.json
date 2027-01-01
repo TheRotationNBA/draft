@@ -1,0 +1,196 @@
+{
+  "sourceCommit": "da45fdac37981e270071401cdfdb98b4788321ac",
+  "narration": "Original synthetic Flite slt speech; no music.",
+  "tutorials": [
+    {
+      "id": "cinema-branch",
+      "durationSeconds": 32.97,
+      "video": "tutorials/cinema-branch.mp4",
+      "captions": "tutorials/cinema-branch.vtt",
+      "poster": "tutorials/cinema-branch.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=branch",
+      "bytes": 522216,
+      "cues": 10,
+      "meanDb": -14.4,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01568,
+      "steps": [
+        "Edit an original story node, add scene text, and give each non ending node two labeled choices. Link the choices to existing destinations.",
+        "Play from the start and make a choice. This original example follows the sunrise path to one ending. Restart to test a different outcome.",
+        "Take the lantern path and reach another ending. Check the graph for missing choices and reachable endings, then download the valid editable graph JSON."
+      ],
+      "teaser": "Build an original choice driven story and test more than one ending."
+    },
+    {
+      "id": "cinema-screenplay",
+      "durationSeconds": 34.13,
+      "video": "tutorials/cinema-screenplay.mp4",
+      "captions": "tutorials/cinema-screenplay.vtt",
+      "poster": "tutorials/cinema-screenplay.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=screenplay",
+      "bytes": 570307,
+      "cues": 8,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.00602,
+      "steps": [
+        "Enter an original title and choose a typed screenplay block, such as scene heading, action, character, dialogue, or transition.",
+        "Add the character and original dialogue. The preview places each block into common Courier style layout conventions. Reorder blocks as the scene develops.",
+        "Review the formatted page, then print or choose Save as PDF in your browser. The page formatter is an approximate layout, not a professional submission guarantee."
+      ],
+      "teaser": "Turn original screenplay blocks into a readable Courier style page."
+    },
+    {
+      "id": "cinema-grade",
+      "durationSeconds": 31.58,
+      "video": "tutorials/cinema-grade.mp4",
+      "captions": "tutorials/cinema-grade.vtt",
+      "poster": "tutorials/cinema-grade.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=grade",
+      "bytes": 524973,
+      "cues": 7,
+      "meanDb": -14.3,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.00932,
+      "steps": [
+        "Begin with a fixed original geometric scene and its unchanged source preview. The second preview responds to post processing color controls.",
+        "Lower the saturation and change contrast to see the altered scene. This is post processing, not a camera lighting or real footage model.",
+        "Adjust the warm or cool offset and brightness, then compare with the fixed source again. Save or download the original graded SVG artwork."
+      ],
+      "teaser": "Change the color grade of one fixed geometric scene and compare before and after."
+    },
+    {
+      "id": "cinema-focus",
+      "durationSeconds": 34.88,
+      "video": "tutorials/cinema-focus.mp4",
+      "captions": "tutorials/cinema-focus.vtt",
+      "poster": "tutorials/cinema-focus.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=focus",
+      "bytes": 570208,
+      "cues": 9,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01001,
+      "steps": [
+        "Observe the original foreground, middle, and background shapes. Each has its own illustrative distance plane. The focus controls change their individual blur.",
+        "Move the focus distance toward the foreground and narrow the depth range. The background becomes more blurred while the foreground remains sharp.",
+        "Move the focus toward the background to compare the result. Values are relative illustration units, not measured lens settings. Download the original vector study."
+      ],
+      "teaser": "Explore how foreground, middle and background shapes change with relative focus."
+    },
+    {
+      "id": "cinema-blocking",
+      "durationSeconds": 35.0,
+      "video": "tutorials/cinema-blocking.mp4",
+      "captions": "tutorials/cinema-blocking.vtt",
+      "poster": "tutorials/cinema-blocking.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=blocking",
+      "bytes": 659848,
+      "cues": 9,
+      "meanDb": -14.7,
+      "peakDb": -1.6,
+      "avGapSeconds": 0.002,
+      "steps": [
+        "Inspect the two fictional character paths from above. Each ordered waypoint is marked with a character and number, and the path is drawn between points.",
+        "Choose a fictional character, set a horizontal and vertical stage position, and add a waypoint. Edit or reorder points to adjust the path.",
+        "Compare path lengths and strict interior geometric crossings. Crossings do not predict timed collisions or actual set safety. Save or export the original overhead diagram."
+      ],
+      "teaser": "Build two fictional movement paths and inspect their geometric crossings."
+    },
+    {
+      "id": "cinema-foley",
+      "durationSeconds": 32.64,
+      "video": "tutorials/cinema-foley.mp4",
+      "captions": "tutorials/cinema-foley.vtt",
+      "poster": "tutorials/cinema-foley.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=foley",
+      "bytes": 536198,
+      "cues": 8,
+      "meanDb": -14.1,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.017,
+      "steps": [
+        "Enter an original sound description, start time, duration and cue layer. This is a text only plan and does not generate or play audio.",
+        "Add another cue and review the time bars. Their overlap is counted, and can be intentional when planning separate sound layers.",
+        "Review the last cue end and overlap count, then save or download the original text cue sheet for later production planning. No music or audio files are created."
+      ],
+      "teaser": "Plan sound cue descriptions on a timeline without generating or playing audio."
+    },
+    {
+      "id": "cinema-location",
+      "durationSeconds": 34.55,
+      "video": "tutorials/cinema-location.mp4",
+      "captions": "tutorials/cinema-location.vtt",
+      "poster": "tutorials/cinema-location.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=location",
+      "bytes": 563542,
+      "cues": 9,
+      "meanDb": -14.2,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.00836,
+      "steps": [
+        "Enter a fictional space label, your own scores from one to five, and manual comparison notes. No real address or location recommendation is used.",
+        "Enter another candidate and change the weight for a criterion that matters to your project. The weighted means are normalized by total weight.",
+        "Compare your manually scored fictional spaces and notes in ranked order. Save or download the worksheet. The scores are subjective, not independently verified recommendations."
+      ],
+      "teaser": "Compare fictional production spaces using the criteria and weights you choose."
+    },
+    {
+      "id": "cinema-coverage",
+      "durationSeconds": 34.12,
+      "video": "tutorials/cinema-coverage.mp4",
+      "captions": "tutorials/cinema-coverage.vtt",
+      "poster": "tutorials/cinema-coverage.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=coverage",
+      "bytes": 580674,
+      "cues": 9,
+      "meanDb": -14.5,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.02101,
+      "steps": [
+        "Enter an original shot label, camera movement, seconds per take, take count and estimated setup minutes. This is a coverage time calculation, not an edit order.",
+        "Add another shot and inspect recording seconds grouped by movement. The calculation multiplies seconds per take by planned take count.",
+        "Review recording seconds plus setup overhead. This practice plan has two hundred sixty estimated seconds. Save or download the numerical coverage plan."
+      ],
+      "teaser": "Estimate planned recording and setup effort from your own shot coverage entries."
+    },
+    {
+      "id": "cinema-credits",
+      "durationSeconds": 34.04,
+      "video": "tutorials/cinema-credits.mp4",
+      "captions": "tutorials/cinema-credits.vtt",
+      "poster": "tutorials/cinema-credits.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=credits",
+      "bytes": 606274,
+      "cues": 8,
+      "meanDb": -14.7,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.00965,
+      "steps": [
+        "Enter an original production title, fictional role and invented credit label. Choose a palette and total roll duration. Never imply an actual person contributed.",
+        "Press Play to preview the silent roll. Pause it or scrub to a new point to check how your credit labels appear.",
+        "Review the closing title and credits at your chosen time. Save privately, export a text credit list, or download a real animated SVG without audio."
+      ],
+      "teaser": "Write original fictional credit labels and preview a silent scrolling vector roll."
+    },
+    {
+      "id": "cinema-windows",
+      "durationSeconds": 33.92,
+      "video": "tutorials/cinema-windows.mp4",
+      "captions": "tutorials/cinema-windows.vtt",
+      "poster": "tutorials/cinema-windows.jpg",
+      "sourceRoute": "cinema-interactive-workshop.html?tool=windows",
+      "bytes": 622585,
+      "cues": 9,
+      "meanDb": -14.8,
+      "peakDb": -1.5,
+      "avGapSeconds": 0.01467,
+      "steps": [
+        "Enter a hypothetical channel, start and end dates, and an assumed exclusivity restriction. This does not check real distribution contracts or rights.",
+        "Add another hypothetical release window. Overlapping dates can trigger a same channel flag or a user assumed exclusive restriction across channels.",
+        "Adjust the proposed dates and review the updated check. This practice plan has no flagged overlap. Download the private plan; nothing is booked or released."
+      ],
+      "teaser": "Check manually entered release windows for hypothetical distribution overlaps."
+    }
+  ]
+}
