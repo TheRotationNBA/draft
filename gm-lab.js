@@ -9,6 +9,15 @@ function path(v,s=sport,d=date){const z=new URLSearchParams({view:v,sport:s});if
 const nav=add(e('nav','','gm-nav'),a('Home','./football.html#home'),a('Daily GM Challenge',path('daily')),a('What If Lab',path('whatif')),a('Sports Studio','./sports-studio.html?view=home&league='+sport),a('NBA',path(view,'NBA')),a('NFL',path(view,'NFL')));
 root.append(nav);if(asked&&!C.allowed(asked,today)&&view==='daily')root.append(p('That date is outside the available 30-day archive; showing today’s Eastern challenge.'));
 function read(){try{const raw=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(raw)?raw.filter(r=>C.allowed(r?.date,C.day())&&C.sports.includes(r?.sport)&&C.stored(r,r.date,r.sport)).slice(0,62):[]}catch{return []}}
+// Keep a durable same-day activity history without counting archive completions as streaks.
+function creditDailyGM(rec){
+ const at=Date.now();if(C.day(at)!==rec.date||!C.stored(rec,rec.date,rec.sport))return;
+ const k='scopeDailyGMV1';try{let rows=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(rows))rows=[];
+ rows=rows.filter(r=>r&&C.sports.includes(r.sport)&&Number.isFinite(r.at)&&r.at>0&&r.at<=8640000000000000&&C.day(r.at)===r.date&&C.stored(r,r.date,r.sport));
+ if(!rows.some(r=>r.date===rec.date&&r.sport===rec.sport))rows.unshift({...rec,at});
+ localStorage.setItem(k,JSON.stringify(rows.sort((a,b)=>b.at-a.at).slice(0,730)));
+ }catch{}
+}
 function save(rec){try{const old=read().filter(x=>x.date!==rec.date||x.sport!==rec.sport);localStorage.setItem(key,JSON.stringify([rec,...old].slice(0,62)));return true}catch{return false}}
 function daily(){
  const c=C.challenge(date,sport),dateInput=e('input'),output=e('div'),selects=[];
@@ -22,7 +31,7 @@ function daily(){
   const share=e('textarea');share.readOnly=true;share.setAttribute('aria-label','Shareable challenge result');share.value='My self-reported Full Scope GM Lab score: '+r.score+'/100 · '+sport+' · '+date+' · '+new URL(path('daily'),location.href).href;
   const friend=e('input');friend.type='number';friend.min='0';friend.max='100';friend.step='1';friend.setAttribute('aria-label','Friend’s self-reported same-day score');const compare=e('p');output.append(add(e('label','Share this result and exact puzzle link'),share),add(e('label','Friend’s self-reported score for this same sport/date'),friend),btn('Compare locally',()=>{const n=Number(friend.value);compare.textContent=friend.value.trim()!==''&&Number.isInteger(n)&&n>=0&&n<=100?'Self-reported comparison: '+(r.score===n?'Tie':r.score>n?'You lead by '+(r.score-n):'Friend leads by '+(n-r.score))+' points. Not a verified ranking.':'Enter an integer from 0 to 100.'}),compare);
  }
- function lock(){try{if(!C.allowed(date,C.day()))throw Error('This date is no longer available.');const old=read().find(x=>x.date===date&&x.sport===sport);if(old){result(old,true);return}const ids=selects.map(s=>s.value),r=C.evaluate(c,ids);if(!r.legal)throw Error('Plan exceeds budget by '+r.over+' credits.');const rec={version:C.version,date,sport,ids,score:r.score};result(rec,save(rec))}catch(x){output.replaceChildren(p(x.message))}}
+ function lock(){try{if(!C.allowed(date,C.day()))throw Error('This date is no longer available.');const old=read().find(x=>x.date===date&&x.sport===sport);if(old){result(old,true);return}const ids=selects.map(s=>s.value),r=C.evaluate(c,ids);if(!r.legal)throw Error('Plan exceeds budget by '+r.over+' credits.');const rec={version:C.version,date,sport,ids,score:r.score};const persisted=save(rec);if(persisted)creditDailyGM(rec);result(rec,persisted)}catch(x){output.replaceChildren(p(x.message))}}
  const old=read().find(x=>x.date===date&&x.sport===sport);if(old)result(old,true);
  root.append(box('Real ranked competition',p('The GM Lab uses transparent fictional model scores and local saves; they cannot enter the separate server-ranked contest. For verified daily score comparison, play the existing Full Scope Daily Challenge with a friend.'),a('Ranked Daily Challenge','./?competition=Daily%20Challenge'),a('Ranked Head-to-Head','./?competition=Head%20to%20Head')));
 }
