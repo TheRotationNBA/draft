@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "fadfd92ccb524c8dba41c39bf40027debcc057cd",
+  "narration": "Original synthetic spoken tutorial narration (Flite slt). No music.",
+  "example": "Actual isolated simulator controls and reversible practice sessions; no real accounts or real league moves.",
+  "tutorials": [
+    {
+      "id": "nba-draft",
+      "title": "NBA Draft Machine",
+      "durationSeconds": 53.9,
+      "video": "tutorials/nba-draft.mp4",
+      "captions": "tutorials/nba-draft.vtt",
+      "poster": "tutorials/nba-draft.jpg",
+      "sourceRoute": "index.html?sport=basketball",
+      "help": "Learn to set up a mock draft, make a pick and save your class.",
+      "steps": [
+        "Choose the franchise, draft length and GM strategy.",
+        "Start the draft; take the current pick or simulate to your team.",
+        "Review available prospects and use Draft to make your selection.",
+        "Review the draft grades and save or export your simulated picks."
+      ],
+      "bytes": 1005820
+    },
+    {
+      "id": "nba-trade",
+      "title": "NBA Trade Machine",
+      "durationSeconds": 47.6,
+      "video": "tutorials/nba-trade.mp4",
+      "captions": "tutorials/nba-trade.vtt",
+      "poster": "tutorials/nba-trade.jpg",
+      "sourceRoute": "index.html?sport=basketball#desk",
+      "help": "Learn to build a proposed trade, review the model and negotiate.",
+      "steps": [
+        "Use Trade finder or choose teams directly in the Trade machine.",
+        "Choose players or picks and set the receiving team for each asset.",
+        "Check trade to review the modeled verdict, cap estimates and grades.",
+        "Revise or negotiate; Submit trade only applies to the simulation."
+      ],
+      "bytes": 857488
+    },
+    {
+      "id": "nfl-draft",
+      "title": "NFL Draft Machine",
+      "durationSeconds": 48.0,
+      "video": "tutorials/nfl-draft.mp4",
+      "captions": "tutorials/nfl-draft.vtt",
+      "poster": "tutorials/nfl-draft.jpg",
+      "sourceRoute": "football.html#draft",
+      "help": "Learn to choose a team, scout prospects, draft and export picks.",
+      "steps": [
+        "Choose your team, draft length and GM strategy.",
+        "Advance to your pick, or run the draft one pick at a time.",
+        "Use search and shortlist, then press Draft on a prospect.",
+        "Review, undo or export your simulated picks."
+      ],
+      "bytes": 792166
+    },
+    {
+      "id": "nfl-trade",
+      "title": "NFL Trade Machine",
+      "durationSeconds": 47.3,
+      "video": "tutorials/nfl-trade.mp4",
+      "captions": "tutorials/nfl-trade.vtt",
+      "poster": "tutorials/nfl-trade.jpg",
+      "sourceRoute": "football.html#trade",
+      "help": "Learn to select teams, build a package and check its modeled result.",
+      "steps": [
+        "Choose trade timing and the teams in the package.",
+        "Select players and draft picks for each side.",
+        "Review modeled value, grades, cap space and any counteroffer.",
+        "Revise or clear assets; deals affect only the simulator."
+      ],
+      "bytes": 789971
+    }
+  ]
+}

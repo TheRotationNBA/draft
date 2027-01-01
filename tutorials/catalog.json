@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "nba-draft",
+      "seconds": 53.9,
+      "steps": [
+        "Choose the franchise, draft length and GM strategy.",
+        "Start the draft; take the current pick or simulate to your team.",
+        "Review available prospects and use Draft to make your selection.",
+        "Review the draft grades and save or export your simulated picks."
+      ]
+    },
+    {
+      "id": "nba-trade",
+      "seconds": 47.6,
+      "steps": [
+        "Use Trade finder or choose teams directly in the Trade machine.",
+        "Choose players or picks and set the receiving team for each asset.",
+        "Check trade to review the modeled verdict, cap estimates and grades.",
+        "Revise or negotiate; Submit trade only applies to the simulation."
+      ]
+    },
+    {
+      "id": "nfl-draft",
+      "seconds": 48,
+      "steps": [
+        "Choose your team, draft length and GM strategy.",
+        "Advance to your pick, or run the draft one pick at a time.",
+        "Use search and shortlist, then press Draft on a prospect.",
+        "Review, undo or export your simulated picks."
+      ]
+    },
+    {
+      "id": "nfl-trade",
+      "seconds": 47.3,
+      "steps": [
+        "Choose trade timing and the teams in the package.",
+        "Select players and draft picks for each side.",
+        "Review modeled value, grades, cap space and any counteroffer.",
+        "Revise or clear assets; deals affect only the simulator."
+      ]
+    },
+    {
+      "id": "fantasy",
+      "seconds": 45.805,
+      "steps": [
+        "Open the NBA or NFL league lobby. Create a league or enter an invitation.",
+        "Set the team count, commissioner format and draft rules.",
+        "Choose the scoring preset or custom points.",
+        "Join with your invite; keep your private manager key safe."
+      ]
+    },
+    {
+      "id": "daily-challenges",
+      "seconds": 49.133333,
+      "steps": [
+        "Choose trivia and answer today's question.",
+        "Build a legal GM puzzle combination and lock your decision.",
+        "Pick scheduled games.",
+        "Review your personal streak and history. Verified community competition is separate."
+      ]
+    },
+    {
+      "id": "dream-cast",
+      "seconds": 47.733333,
+      "steps": [
+        "Choose a movie genre and shuffle the actor choices.",
+        "Search the performer pool.",
+        "Fill distinct roles while staying within the fictional credit budget.",
+        "Review and share your result graphic or link."
+      ]
+    },
+    {
+      "id": "my-scope",
+      "seconds": 55.55,
+      "steps": [
+        "Open optional fan setup in My Full Scope.",
+        "Choose favorite teams and players.",
+        "Select interests, review your choices and save on your device.",
+        "Return home for personalized shortcuts; cloud saving stays separate."
+      ]
+    }
+  ]
+}
