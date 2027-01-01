@@ -17,10 +17,13 @@ with sync_playwright() as p:
   page.goto(base+'/sports-center.html?view=my',wait_until='domcontentloaded')
   heading=page.locator('.sc-hero h1')
   expect(heading).to_have_text('My Full Scope')
+  expect(page.locator('#sc-welcome-top')).to_be_visible()
+  assert page.evaluate("document.querySelector('#sc-welcome-top').getBoundingClientRect().bottom<=document.querySelector('.rotationDesk').getBoundingClientRect().top+2"),width
   page.get_by_role('button',name='Personalize your welcome').click()
   page.get_by_label('What should we call you?').fill('John')
   page.get_by_role('button',name='Save display name').click()
   expect(heading).to_have_text('Welcome, John')
+  expect(page.locator('#sc-welcome-top .sc-top-greeting')).to_have_text('Welcome, John')
   assert page.evaluate("JSON.parse(localStorage.getItem('scopeAccountProfileV1'))")=='John'
   page.reload(wait_until='domcontentloaded')
   expect(heading).to_have_text('Welcome, John')
@@ -42,6 +45,8 @@ with sync_playwright() as p:
   page.goto(base+'/sports-center.html?view=my',wait_until='domcontentloaded')
   expect(page.locator('.sc-hero h1')).to_have_text('Welcome, Taylor')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
+  page.goto(base+'/sports-center.html?view=teams',wait_until='domcontentloaded')
+  assert not page.locator('#sc-welcome-top').is_visible()
   ctx.close()
  browser.close()
 server.shutdown()
