@@ -1,0 +1,44 @@
+name: Editorial cinema tutorial render
+on:
+  push:
+    branches: ['chatty/editorial-cinema-tutorials-20270101']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.62.0 pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Render and validate editorial cinema originals with local mock-only services
+        run: python tools/render-editorial-cinema-tutorials.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-cinema-tutorials-verified
+          path: |
+            tutorials/movie-bracket-battles.*
+            tutorials/movie-rankings.*
+            tutorials/oscar-predictor.*
+            tutorials/script-flip.*
+            tutorials/universe-film-room.*
+            tutorials/interactive-magazine.*
+            tutorials/ask-nick.*
+            tutorials/receipt-check.*
+            tutorials/editorial-cinema-manifest.json
+      - name: Commit verified assets only to isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/chatty/editorial-cinema-tutorials-20270101"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tutorials/movie-bracket-battles.* tutorials/movie-rankings.* tutorials/oscar-predictor.* tutorials/script-flip.* tutorials/universe-film-room.* tutorials/interactive-magazine.* tutorials/ask-nick.* tutorials/receipt-check.* tutorials/editorial-cinema-manifest.json
+          git diff --cached --stat
+          git commit -m "Generate eight verified original editorial and cinema tutorials"
+          git push origin HEAD:refs/heads/chatty/editorial-cinema-tutorials-20270101
