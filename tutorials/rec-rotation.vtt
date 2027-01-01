@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.855
+Open Equal-Time Rotation. Add player aliases and choose the planned game length and how many players can participate simultaneously.
+
+00:00:08.855 --> 00:00:17.890
+The available player-minutes equal game minutes multiplied by simultaneous slots. The tool compares your manually planned minutes against that total.
+
+00:00:17.890 --> 00:00:28.385
+Choose Fill Equal-minute Suggestion. It divides the available minutes as evenly as possible, using whole minutes. You can adjust any individual allocation.
+
+00:00:28.385 --> 00:00:38.385
+Export the minute allocation as text. The plan compares totals only; it is not a substitution timetable or a guarantee of a feasible lineup.
+

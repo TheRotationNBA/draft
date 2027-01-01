@@ -21,9 +21,10 @@ def check(browser,root,width):
     assert page.locator('#hubPanel-competition .scopeHubLinks .fsFeatureMark').count()>=13
     assert page.evaluate('document.documentElement.scrollWidth')<=width
     page.goto(root+'features.html',wait_until='domcontentloaded')
-    expect(page.locator('.featureList .featureCard')).to_have_count(224)
+    expect(page.locator('.featureList .featureCard')).to_have_count(266)
     rows=page.evaluate("window.FullScopeFeatures.map(({id,group,route,image,url})=>({id,group,route,image,url}))")
-    assert len(rows)==226 and len(set(x['id'] for x in rows))==226
+    assert set(["rule-nba-bonus","rule-nba-scoring","rule-nba-footwork","rule-nfl-flags","rule-nfl-goal","festival-program","festival-pairing","festival-review","festival-audience","festival-conflicts","tactics-screen","tactics-spacing","tactics-zone","tactics-assignment","venue-seat-block-sketch","venue-checkin-arithmetic","venue-parallel-rooms","venue-crew-rotation","venue-equipment-loadin","rec-fixtures","rec-rotation","rec-attendance","rec-practice","utility-prompter","utility-readtime","utility-captions","utility-chapters","utility-thumbnail","word-search-maker","word-crossword-builder","word-cryptogram","word-anagram-maker","word-ladder-maker","tv-episode-tracker","tv-spoiler-notes","tv-catchup-plan","tv-character-map","five-arcade-tile-slide","five-arcade-codebreaker","five-arcade-nonogram","five-arcade-pattern-recall","five-arcade-field-maze"]) <= {x['id'] for x in rows}
+    assert len(rows)==268 and len(set(x['id'] for x in rows))==268
     assert {'identity-badge','identity-jersey','identity-sign','identity-bracket','film-craft-frame','film-craft-light','film-craft-continuity','film-craft-edit','film-craft-production','party-quiz','party-pairs','party-tiers','party-score','party-words','career-portfolio','career-interview','career-pitch','career-calendar','career-media-kit','analytics-lineups','analytics-drives','analytics-pace','analytics-scoring','analytics-chart','research-evidence-ledger','research-source-compare','research-chronology','research-citations','research-interview','trip-outing-comparison','trip-expense-sharing','trip-season-budget','trip-access-checklist','trip-transport-worksheet','discovery-market-map','discovery-roster-path','discovery-film-path','discovery-distance'}.issubset({x['id'] for x in rows})
     assert {'scope-weekly-spotlight','video-playbook','fan-night-scheduler','fan-night-replay','fan-night-ready','fan-night-crew','fan-night-draw','fan-night-timer','arcade-roster-relay','arcade-memory','arcade-draft-order','arcade-stat-sprint','arcade-film-lockbox','creator-rundown','creator-match-bingo','creator-taste-map','creator-debate-rehearsal','coach-play-board','coach-shot-map','coach-drive-tracker','coach-film-notebook','daily-take','story-pitch','story-trailer','story-character','story-scene','story-review','journal-sports-outings','journal-film-viewings','journal-moments','journal-year-recap','journal-memorabilia','literacy-nba-clock','literacy-nfl-clock','literacy-nba-box','literacy-nfl-box','literacy-catch'}.issubset({x['id'] for x in rows})
     assert all(x['route'] and x['image'].startswith('data:image/png;base64,') and x['url'].endswith('feature='+x['id']) for x in rows)
@@ -62,7 +63,7 @@ def check(browser,root,width):
     expect(page.locator('.featureFocus p',has_text='Staff use only.')).to_be_visible()
     assert page.locator('.featureFocus a',has_text='Open staff sign-in').get_attribute('href')=='admin.html'
     assert not errors,errors
-    page.close();print('PASS original feature marks, publication CTAs, biography, 151 distinct scan destinations (149 public), responsive guide and staff distinction',width,flush=True)
+    page.close();print('PASS original feature marks, publication CTAs, biography, 268 guide entries (266 public), responsive guide and staff distinction',width,flush=True)
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)

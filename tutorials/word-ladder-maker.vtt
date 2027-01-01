@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.100
+Construct your own one-letter-change puzzle using a bounded list of supplied words.
+
+2
+00:00:06.150 --> 00:00:11.475
+Enter four to sixty different same-length words. Choose a start and goal from your list.
+
+3
+00:00:12.525 --> 00:00:19.395
+The builder checks that the endpoints are linked by valid steps using only your list. It does not claim a dictionary.
+
+4
+00:00:20.445 --> 00:00:27.485
+Write one word per line. Change exactly one letter each move without repeating a word. The example moves from ball to beat.
+
+5
+00:00:28.535 --> 00:00:36.275
+Check the path and compare its move count with the shortest route. Download the allowed words and endpoints, without revealing a solution.
+

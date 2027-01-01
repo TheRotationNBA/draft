@@ -1,0 +1,18 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.900
+Open Crew Rotation Planner. Practice assigning imagined shifts using fictional aliases only. The model is not a staffing, safety, or real workforce recommendation.
+
+2
+00:00:11.250 --> 00:00:19.765
+Enter a fictional alias, role, and shift start and end. Save the assignment, then add other invented assignments for the same example day.
+
+3
+00:00:20.115 --> 00:00:30.145
+The planner flags overlapping assignments for the same alias. The interval summary counts distinct aliases, so someone assigned twice is not counted as two people.
+
+4
+00:00:30.495 --> 00:00:40.520
+Choose your own example coverage target. Changing two to three marks the two-alias interval below target. This is only fictional arithmetic, never a staffing recommendation.
+

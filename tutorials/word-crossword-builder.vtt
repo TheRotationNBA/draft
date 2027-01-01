@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Build a connected puzzle from your own single-word answers and original clues.
+
+2
+00:00:05.550 --> 00:00:11.210
+Type three to eight answer and clue pairs, separated by a vertical bar, one pair per line.
+
+3
+00:00:12.260 --> 00:00:19.355
+The builder fits all words into legal crossings, or tells you when it cannot. Numbered clues correspond to real grid cells.
+
+4
+00:00:20.405 --> 00:00:26.930
+Type into the grid, or use the larger clue fields. Applying an answer fills those same shared crossing cells.
+
+5
+00:00:27.980 --> 00:00:34.405
+Check all the answers to validate the entire grid. Download the numbered blanks and clues without a separate answer key.
+

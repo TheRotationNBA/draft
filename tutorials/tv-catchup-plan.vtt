@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.625
+The calculator uses the episodes you entered and marked unwatched. This example has four remaining episodes.
+
+00:00:06.625 --> 00:00:15.167
+Enter a first date, estimated runtime and minutes you can watch each day. The example allows two forty-five minute episodes per day.
+
+00:00:15.167 --> 00:00:23.125
+The four episodes fit into two days, including the leap day shown here. Episodes are kept whole and no appointment is created.
+
+00:00:23.125 --> 00:00:32.168
+If the daily time cannot fit one episode, the calculator asks for a different limit. Export a valid worksheet before changing your estimates.

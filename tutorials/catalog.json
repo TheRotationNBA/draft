@@ -1190,6 +1190,584 @@
         "Compare distance units",
         "Review entire circuit"
       ]
+    },
+    {
+      "id": "rule-nba-bonus",
+      "seconds": 39.545,
+      "steps": [
+        "Model the team foul tally",
+        "Set a starting game state",
+        "Check the first late foul",
+        "Read the updated tally",
+        "Apply the next foul"
+      ]
+    },
+    {
+      "id": "rule-nba-scoring",
+      "seconds": 40.28,
+      "steps": [
+        "Decide points and restart",
+        "Check takeoff and landing",
+        "Review the shot result",
+        "Consider called interference",
+        "Review a free throw case"
+      ]
+    },
+    {
+      "id": "rule-nba-footwork",
+      "seconds": 37.385,
+      "steps": [
+        "Follow the foot sequence",
+        "Identify the established pivot",
+        "Step through the events",
+        "Choose the ruling and event",
+        "Review the decision"
+      ]
+    },
+    {
+      "id": "rule-nfl-flags",
+      "seconds": 42.315,
+      "steps": [
+        "Model an accepted pre-snap foul",
+        "Enter the prior situation",
+        "Read the original field spot",
+        "Choose the enforcement results",
+        "Explain half-distance enforcement"
+      ]
+    },
+    {
+      "id": "rule-nfl-goal",
+      "seconds": 38.36,
+      "steps": [
+        "Find the dead-ball moment",
+        "Start with an inbounds runner",
+        "Step to the contacted knee",
+        "Watch the later reach",
+        "Check the ruling"
+      ]
+    },
+    {
+      "id": "festival-program",
+      "seconds": 34.17,
+      "steps": [
+        "Start by entering the program start time, available minutes, and intermissions. Use your own film titles and runtime values, not automatically supplied movie data.",
+        "Add two fictional film entries. Their runtimes and the intermission combine to one hundred sixty five minutes. Notice the over window warning and midnight rollover.",
+        "Move a film earlier or later. Revise the planned window until the schedule fits, then review the end time and download your private plan."
+      ]
+    },
+    {
+      "id": "festival-pairing",
+      "seconds": 34.79,
+      "steps": [
+        "Choose the available time, intermission, desired theme and tone relationship. These are your own preferences, not movie ratings or a random draw.",
+        "Add distinct film titles with their runtimes and your personal theme and tone classifications. This demonstration uses made up film titles.",
+        "Review all fitting pairs, the count excluded by runtime, and explained preference matches. Ties use shorter time and then title. Download the pairing result."
+      ]
+    },
+    {
+      "id": "festival-review",
+      "seconds": 44.76,
+      "steps": [
+        "Configure fictional submission runtime capacity and weights for story, craft, and originality. Weights are normalized by their total. No real submissions or awards are involved.",
+        "Enter fictional titles and manual scores from one to five for each category. Review the weighted mean, add your own notes, and choose the shortlist yourself.",
+        "Select items manually and check the combined runtime. This sample exceeds the fictional capacity; remove an item to rebalance. Save or download the review worksheet.",
+        "The revised shortlist fits. Download the private worksheet with the manual scores and selections."
+      ]
+    },
+    {
+      "id": "festival-audience",
+      "seconds": 38.44,
+      "steps": [
+        "Add only anonymous, manually entered responses. Include overall experience, clarity, whether they would recommend, and one improvement topic. There is no name field or public poll.",
+        "Add another fictional practice response, then check the sample count and rating distribution. Every result comes only from the rows you provide.",
+        "Review the mean, recommendation count and improvement topics. This fictional three response sample does not represent a wider audience. Download or print the private summary."
+      ]
+    },
+    {
+      "id": "festival-conflicts",
+      "seconds": 36.71,
+      "steps": [
+        "Enter a screening label, room, start time, duration, manual seating capacity and expected attendance. A shared group label is optional and needs no personal details.",
+        "Review the detected room overlap, shared group clash and estimated seating overcapacity. These are manual plan checks, not real attendance or bookings.",
+        "Edit the conflicting session time and expected attendance. Confirm that the entered plan now has no detected conflicts, then download it. Nothing is booked."
+      ]
+    },
+    {
+      "id": "tactics-screen",
+      "seconds": 34.12,
+      "steps": [
+        "Choose coverage",
+        "Advance four phases",
+        "Compare drop and switch",
+        "Explore hedge and recovery"
+      ]
+    },
+    {
+      "id": "tactics-spacing",
+      "seconds": 32.95,
+      "steps": [
+        "Choose cutter",
+        "Stagger or hold",
+        "Help shift obstructs lane",
+        "Compare corner response"
+      ]
+    },
+    {
+      "id": "tactics-zone",
+      "seconds": 34.7,
+      "steps": [
+        "Pick coverage, route and side",
+        "Advance phases",
+        "Compare Cover 2 and Cover 3",
+        "Try mirrored corner route"
+      ]
+    },
+    {
+      "id": "tactics-assignment",
+      "seconds": 36.55,
+      "steps": [
+        "Choose defenders",
+        "Find duplicate",
+        "Correct assignments",
+        "Compare other valid role"
+      ]
+    },
+    {
+      "id": "venue-seat-block-sketch",
+      "seconds": 37.3,
+      "steps": [
+        "Open grid",
+        "Choose block/count",
+        "Add another block",
+        "Edit and export"
+      ]
+    },
+    {
+      "id": "venue-checkin-arithmetic",
+      "seconds": 40.83,
+      "steps": [
+        "Start toy scenario",
+        "Enter fictional model assumptions",
+        "See calculation",
+        "Review hypothetical result"
+      ]
+    },
+    {
+      "id": "venue-parallel-rooms",
+      "seconds": 36.38,
+      "steps": [
+        "Plan session",
+        "Enter room and time",
+        "See overlap",
+        "Edit to remove overlap"
+      ]
+    },
+    {
+      "id": "venue-crew-rotation",
+      "seconds": 40.87,
+      "steps": [
+        "Start fictional rotation",
+        "Add sample shift",
+        "Review overlaps and distinct counts",
+        "Change fictional target"
+      ]
+    },
+    {
+      "id": "venue-equipment-loadin",
+      "seconds": 37.67,
+      "steps": [
+        "Track quantities",
+        "Enter planned, loaded and returned",
+        "Read differences",
+        "Update and download"
+      ]
+    },
+    {
+      "id": "daily-gm-lab",
+      "seconds": 30,
+      "steps": [
+        "Open the dated GM challenge. Read the budget and the weights for winning now versus building for the future.",
+        "Choose one draft, trade and rebuild option. The visible costs and utility values guide your own fictional decision.",
+        "Check the budget. This example is legal, and the tool shows the remaining fictional credits before you lock the choices.",
+        "Lock the decisions to see your scored utility against the best legal combination. This is a local practice result, never a verified ranking."
+      ]
+    },
+    {
+      "id": "historical-what-if-lab",
+      "seconds": 30.96,
+      "steps": [
+        "Start with the documented draft or trade decision. The primary source link lets you verify the original record.",
+        "Select a hypothetical choice. The lab changes the immediate rights or draft capital, not the outcomes of future games.",
+        "Switch back to the recorded decision to compare what actually happened. Notice which immediate rights or tradeoffs differ.",
+        "Try another original historical scenario. This tool is a transparent counterfactual exercise, not a forecast or claim about alternate careers."
+      ]
+    },
+    {
+      "id": "universe-passport",
+      "seconds": 31.46,
+      "steps": [
+        "The Daily Passport gives three historical questions for each league on the Eastern calendar date. Your first answers count.",
+        "Choose an answer, then use the explanation to learn from the archive. Correct answers and progress are visible immediately.",
+        "Answer the next question. Your score, streak and completed answers stay on this device, separately from public competition.",
+        "Finish all three questions to earn one card for this league’s daily collection. The finished answers stay locked for today."
+      ]
+    },
+    {
+      "id": "universe-ownership",
+      "seconds": 34.08,
+      "steps": [
+        "Choose your own fictional franchise name and home city. This simulation uses modeled credits and fictional results, not actual team finances.",
+        "Explore fictional draft prospects and scouting costs. Draft a prospect within the separate budget to begin your development pipeline.",
+        "Assign a total of one hundred fictional investment credits across roster talent, coaching, scouting and fan experience.",
+        "Simulate the season and review the resulting fictional record, fan support and draft development. Your choices are saved on this device."
+      ]
+    },
+    {
+      "id": "universe-editorial",
+      "seconds": 30.46,
+      "steps": [
+        "Search the curated archive of Nick’s published sports articles. The displayed order is not a claim about popularity.",
+        "Filter the list to NBA articles. Search a title keyword if you already have a particular story in mind.",
+        "Save a published article into your private reading list. The saved status does not sign you up or send information to the publisher.",
+        "Toggle Saved articles to see only the story you saved. The Read article link opens the original publication when you decide to visit."
+      ]
+    },
+    {
+      "id": "nicks-picks-debates",
+      "seconds": 32.46,
+      "steps": [
+        "The debates page links to Nick’s actual published articles. Choose a league and read the linked original story before forming an opinion.",
+        "Choose your personal response on an article. In this example we select the still deciding option rather than assume a position.",
+        "The saved count confirms one personal choice on this browser. It is not a public poll, and no community votes are invented.",
+        "You can clear an individual response or all your responses. Nothing was posted publicly and no account is needed for local choices."
+      ]
+    },
+    {
+      "id": "notification-center",
+      "seconds": 33.38,
+      "steps": [
+        "All alert topics start off. Choose only the alerts you want to check while the notification center is open.",
+        "Choose injuries in this example, then enable local quiet hours. Quiet hours mute announcements while the inbox can still retain selected alerts.",
+        "Save settings and inspect the inbox. This isolated example has no live feed, so no alert is invented. There is no background push or email.",
+        "Turn off all topics and clear the inbox with one control. Your preferences remain device local and you can opt back in when you wish."
+      ]
+    },
+    {
+      "id": "editorial-article-graphics",
+      "seconds": 32.88,
+      "steps": [
+        "The editorial hub lists published NBA and NFL stories. Search or filter to find an original article you want to share.",
+        "Select an article and use Download graphic to generate original Full Scope promotional artwork for that exact published article.",
+        "The download is a square original image with the article title, credit and source address. It stays on your device until you choose to share it.",
+        "Choose a different article and download its distinct artwork. The link and graphic are available, but this tool does not publish anything itself."
+      ]
+    },
+    {
+      "id": "rec-fixtures",
+      "seconds": 34.07,
+      "steps": [
+        "Enter aliases",
+        "Generate rounds and byes",
+        "Enter both scores",
+        "Export schedule and standings"
+      ]
+    },
+    {
+      "id": "rec-rotation",
+      "seconds": 38.43,
+      "steps": [
+        "Enter player count, game length and slots",
+        "Review the equal playing time target",
+        "Inspect the exact minute suggestion",
+        "Export the rotation"
+      ]
+    },
+    {
+      "id": "rec-attendance",
+      "seconds": 33.77,
+      "steps": [
+        "Add aliases and dates",
+        "Check availability statuses",
+        "Review totals",
+        "Download the board"
+      ]
+    },
+    {
+      "id": "rec-practice",
+      "seconds": 32.74,
+      "steps": [
+        "Set a start time",
+        "Enter activities, durations and equipment",
+        "Inspect timeline and checklist",
+        "Export a practice plan"
+      ]
+    },
+    {
+      "id": "utility-prompter",
+      "seconds": 33.96,
+      "steps": [
+        "Enter an original script, then choose the text size and a scrolling speed that works for you. Scrolling never starts automatically.",
+        "Press Start scrolling to move through your practice script. You can pause whenever you need, or manually scroll the display. No microphone or recording is used.",
+        "With the reading display focused, Space toggles scrolling and Escape pauses. Return to the top to rehearse again. Save or download your private text."
+      ]
+    },
+    {
+      "id": "utility-readtime",
+      "seconds": 34.02,
+      "steps": [
+        "Paste your own original script and set the reading pace in words per minute. The tool counts words and estimates each paragraph, without generating speech.",
+        "Add any additional pause seconds and a target duration. Eleven words at sixty words per minute, plus five seconds of pauses, estimates sixteen seconds.",
+        "Adjust the target or pace and observe the difference. This is a planning estimate, not measured delivery time. Download the plan for your next rehearsal."
+      ]
+    },
+    {
+      "id": "utility-captions",
+      "seconds": 37.46,
+      "steps": [
+        "Enter exact cue start and end timestamps in hours, minutes, seconds, and milliseconds, then add original caption text. No automatic transcription or audio upload is involved.",
+        "Add another cue. The editor sorts entries and flags overlapping timing in this single track workflow. The download stays blocked until you resolve the overlap.",
+        "Edit the ending timestamp to remove the overlap and check that both cues validate. Save or download an actual Web V T T subtitle file."
+      ]
+    },
+    {
+      "id": "utility-chapters",
+      "seconds": 36.26,
+      "steps": [
+        "Enter an original chapter title and timestamp using hours, minutes and seconds. Mark meaningful moments in your own recording without uploading it.",
+        "Add out of order chapters. The editor sorts chronologically and blocks export if multiple markers share the same timestamp. Fix the duplicate before continuing.",
+        "Review the sorted timestamps and titles. Save the private list or download a generic chapter text file. It is not automatically posted to any platform."
+      ]
+    },
+    {
+      "id": "utility-thumbnail",
+      "seconds": 36.62,
+      "steps": [
+        "Enter your own original headline and optional subtitle. Choose widescreen, square or vertical, then adjust text alignment, typography, position and colors.",
+        "Move the title toward the edge. The gold sample safe margin flags approximate title bounds that cross it. This guide is illustrative, not an official platform rule.",
+        "Reposition and resize the typography until the preview fits. Choose an original vector palette, then save or download the SVG artwork without editing guides."
+      ]
+    },
+    {
+      "id": "tv-episode-tracker",
+      "seconds": 29.21,
+      "steps": [
+        "Enter a series title to build your own private viewing tracker. This example uses an invented title, not a catalog listing.",
+        "Enter the season number and episode count yourself. The example starts with four episodes, and no official show data is assumed.",
+        "Select each watched episode. The second episode can stay unwatched even if you have already watched the third.",
+        "Review the watched total and next unwatched episode. Download your local episode progress at any time."
+      ]
+    },
+    {
+      "id": "tv-spoiler-notes",
+      "seconds": 31.38,
+      "steps": [
+        "Select an episode from your own tracker. Each note is tied to that season and episode, and concealed by default.",
+        "Write a personal observation and save it. The sample note is now concealed; its text is not displayed in the note list.",
+        "Reveal an unwatched episode note only after confirming it may contain spoilers. Hide it again whenever you wish.",
+        "Filter to watched episodes if you want. Download the note index without any spoiler text. This is private screen protection, not encrypted storage."
+      ]
+    },
+    {
+      "id": "tv-catchup-plan",
+      "seconds": 32.17,
+      "steps": [
+        "The calculator uses the episodes you entered and marked unwatched. This example has four remaining episodes.",
+        "Enter a first date, estimated runtime and minutes you can watch each day. The example allows two forty-five minute episodes per day.",
+        "The four episodes fit into two days, including the leap day shown here. Episodes are kept whole and no appointment is created.",
+        "If the daily time cannot fit one episode, the calculator asks for a different limit. Export a valid worksheet before changing your estimates."
+      ]
+    },
+    {
+      "id": "tv-character-map",
+      "seconds": 33.13,
+      "steps": [
+        "Use your own original fictional labels and descriptions. The relationship board supplies no copyrighted show plot, dialogue or pictures.",
+        "Create characters with short original descriptions. This local board has two invented characters ready to connect.",
+        "Choose two characters and add a relationship label. Open their connections to inspect the linked character and your own description.",
+        "Revise a relationship as your own story notes evolve. Download the original character worksheet. Nothing is sent to other viewers."
+      ]
+    },
+    {
+      "id": "word-search-maker",
+      "seconds": 35.6,
+      "steps": [
+        "Design a word search",
+        "Enter the terms and seed",
+        "Generate your grid",
+        "Find a word",
+        "Finish and export"
+      ]
+    },
+    {
+      "id": "word-crossword-builder",
+      "seconds": 35.5,
+      "steps": [
+        "Create a real crossword",
+        "Enter answer and clue pairs",
+        "Generate a connected grid",
+        "Solve shared cells",
+        "Check and export"
+      ]
+    },
+    {
+      "id": "word-cryptogram",
+      "seconds": 39.97,
+      "steps": [
+        "Make a private cryptogram",
+        "Enter the sentence and seed",
+        "Read the cipher text",
+        "Work out the mappings",
+        "Check and export the cipher"
+      ]
+    },
+    {
+      "id": "word-anagram-maker",
+      "seconds": 39.335,
+      "steps": [
+        "Build your scramble challenge",
+        "Enter distinct terms",
+        "Generate the scrambled words",
+        "Solve each anagram",
+        "Check and export the puzzle"
+      ]
+    },
+    {
+      "id": "word-ladder-maker",
+      "seconds": 37.325,
+      "steps": [
+        "Build a word ladder",
+        "Supply words and endpoints",
+        "Generate a connected ladder",
+        "Enter the route",
+        "Validate and export"
+      ]
+    },
+    {
+      "id": "five-minute-tiles",
+      "seconds": 34.5,
+      "steps": [
+        "Open practice court",
+        "Slide a neighboring tile",
+        "Work toward the target",
+        "Reconstruct the court"
+      ]
+    },
+    {
+      "id": "five-minute-code",
+      "seconds": 35.67,
+      "steps": [
+        "Try a practice pattern",
+        "Build a four-shape guess",
+        "Read positional clues",
+        "Solve the pattern"
+      ]
+    },
+    {
+      "id": "five-minute-nonogram",
+      "seconds": 34.2,
+      "steps": [
+        "Read row and column clues",
+        "Fill indicated squares",
+        "Mark empty squares",
+        "Check all fourteen lines"
+      ]
+    },
+    {
+      "id": "five-minute-sequence",
+      "seconds": 33.8,
+      "steps": [
+        "Study the named sequence",
+        "Hide it when ready",
+        "Reproduce the sequence",
+        "Finish four rounds"
+      ]
+    },
+    {
+      "id": "five-minute-maze",
+      "seconds": 35.52,
+      "steps": [
+        "Open the practice maze",
+        "Choose an open direction",
+        "Follow the passages",
+        "Compare route length"
+      ]
+    },
+    {
+      "id": "nba-rosters-contracts-cap",
+      "seconds": 38.95,
+      "steps": [
+        "Open team contracts",
+        "Choose a franchise",
+        "Inspect contract years",
+        "Search for a player",
+        "Return to the team view"
+      ]
+    },
+    {
+      "id": "nicks-rebuild",
+      "seconds": 34.925,
+      "steps": [
+        "Choose your franchise",
+        "Open your front office",
+        "Propose a hypothetical swap",
+        "Choose two draft targets",
+        "Reveal your rebuild plan"
+      ]
+    },
+    {
+      "id": "draft-stock-watch",
+      "seconds": 36.305,
+      "steps": [
+        "Open Stock Watch",
+        "Find rising prospects",
+        "Switch to football",
+        "Review falling prospects",
+        "Explore the full snapshot"
+      ]
+    },
+    {
+      "id": "franchise-takeover",
+      "seconds": 38.355,
+      "steps": [
+        "Select your franchise",
+        "Review the modeled outlook",
+        "Use available draft rights",
+        "Check position coverage",
+        "Simulate and advance"
+      ]
+    },
+    {
+      "id": "trade-deadline-frenzy",
+      "seconds": 36.36,
+      "steps": [
+        "Choose a team",
+        "Review the trade desk",
+        "Preview a legal model trade",
+        "Execute the modeled swap",
+        "End and review your deadline"
+      ]
+    },
+    {
+      "id": "coaching-simulator",
+      "seconds": 36.55,
+      "steps": [
+        "Choose a team and scheme",
+        "Set a strategic approach",
+        "Select your players",
+        "Review the coaching report",
+        "Experiment with opponent focus"
+      ]
+    },
+    {
+      "id": "courtside-confessions",
+      "seconds": 34.583,
+      "steps": [
+        "Choose original clues",
+        "Reveal an optional hint",
+        "Select the correct player",
+        "Complete the round",
+        "Review your score and stats"
+      ]
     }
   ]
 }
