@@ -1,14 +1,14 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:08.315
+00:00:00.000 --> 00:00:09.184
 Open Off-Ball Spacing. Choose a cutter movement and the defensive response. The line represents a straight pass to the cutter endpoint.
 
-00:00:08.315 --> 00:00:15.910
+00:00:09.184 --> 00:00:17.856
 Select Staggered Cut and hold defense position. The nearest defender is more than twenty-two diagram units from the pass segment.
 
-00:00:15.910 --> 00:00:24.305
+00:00:17.856 --> 00:00:27.083
 Choose Shift to Help. The closest defender is now within twenty-two units, so the simple geometry model flags the lane as obstructed.
 
-00:00:24.305 --> 00:00:32.910
+00:00:27.083 --> 00:00:36.395
 Choose Close Corner and watch the lane change again. The check uses point-to-segment distance, not a real-world pass success prediction.
 

@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.425
+00:00:00.000 --> 00:00:08.181
 The football salary explorer displays the loaded roster and contract snapshot. Values can be incomplete or projected.
 
 2
-00:00:08.475 --> 00:00:15.495
+00:00:08.831 --> 00:00:15.925
 Choose a franchise, such as Dallas, from the roster selector. The cap summary follows the selected team.
 
 3
-00:00:16.545 --> 00:00:21.200
+00:00:16.575 --> 00:00:21.599
 Change the contract year to explore the available future-season projections.
 
 4
-00:00:22.250 --> 00:00:28.500
+00:00:22.249 --> 00:00:28.766
 Switch the salary sort to compare base salary and cap hit. They describe different contract quantities.
 
 5
-00:00:29.550 --> 00:00:35.365
+00:00:29.416 --> 00:00:36.893
 Search for a player to narrow the table. Check the source date and treat unconfirmed future values as estimates.
 

@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.085
+00:00:00.000 --> 00:00:07.819
 Both fictional teams have fixed success rates in home and away practice. The Comets have a higher rate within both contexts.
 
 2
-00:00:07.435 --> 00:00:16.105
+00:00:08.169 --> 00:00:17.310
 The groups have different numbers of attempts. Pool the actual successes and denominators: Harbor can lead overall even while trailing in both groups.
 
 3
-00:00:16.455 --> 00:00:24.045
+00:00:17.660 --> 00:00:25.287
 Choose equal sample weights. Neither team's separate context success rate changes, but each context contributes equally.
 
 4
-00:00:24.395 --> 00:00:31.460
+00:00:25.637 --> 00:00:33.797
 The pooled ranking now agrees with the within-context comparisons. This is an arithmetic reversal, not a causal conclusion.
 
 5
-00:00:31.810 --> 00:00:39.540
+00:00:34.147 --> 00:00:42.307
 Return to the reversal example or enter your own groups of ten attempts. Recalculate to see how the overall result changes.
 

@@ -1,14 +1,14 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.990
+00:00:00.000 --> 00:00:07.797
 Open Text Contrast and choose a foreground and background color. Your sample updates along with the numeric contrast ratio.
 
-00:00:07.990 --> 00:00:16.445
+00:00:07.797 --> 00:00:16.811
 This example pairs gray text with white. The ratio is four point four seven eight to one, below the normal text minimum of four point five.
 
-00:00:16.445 --> 00:00:24.865
+00:00:16.811 --> 00:00:24.629
 Change the foreground to black. Black and white produce a twenty-one to one ratio, meeting the displayed text contrast thresholds.
 
-00:00:24.865 --> 00:00:34.940
+00:00:24.629 --> 00:00:34.517
 Download the contrast comparison as text. These WCAG thresholds check a solid color pair only; they do not certify an entire interface.
 

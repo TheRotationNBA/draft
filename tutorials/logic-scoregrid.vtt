@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.475
+00:00:00.000 --> 00:00:08.437
 The Scoreboard Sum Grid is an original three-by-three number puzzle. Each row total is on the right and each column total is below.
 
 2
-00:00:07.825 --> 00:00:13.425
+00:00:08.787 --> 00:00:14.601
 Locked numbers are your starting clues. Select a blank square and choose a digit from one through nine.
 
 3
-00:00:13.775 --> 00:00:19.035
+00:00:14.951 --> 00:00:20.700
 Each digit must appear exactly once. Check your row and column totals as you fill the grid.
 
 4
-00:00:19.385 --> 00:00:25.865
+00:00:21.050 --> 00:00:28.549
 Tap Check Totals for feedback if the grid is incomplete or a sum is wrong. You can undo an entry and choose another digit.
 
 5
-00:00:26.215 --> 00:00:34.300
+00:00:28.899 --> 00:00:37.571
 When all nine digits are used once and all six totals match, the puzzle is solved. Daily boards are generated with exactly one solution.
 

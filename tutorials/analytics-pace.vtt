@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.665
+00:00:00.000 --> 00:00:05.429
 Explore how different possession counts affect scoring, using the same game-time interval.
 
 2
-00:00:06.715 --> 00:00:14.295
+00:00:06.079 --> 00:00:13.066
 Use actual elapsed game minutes, then enter the two teams' counted possessions and points. Our example is fictional.
 
 3
-00:00:15.345 --> 00:00:22.190
+00:00:13.716 --> 00:00:20.468
 Both team pace results are scaled to forty eight minutes. Ratings express points per one hundred possessions.
 
 4
-00:00:23.240 --> 00:00:29.195
+00:00:21.118 --> 00:00:26.782
 Enter a different sample, calculate again, and observe how the mean pace and net rating change.
 
 5
-00:00:30.245 --> 00:00:38.190
+00:00:27.432 --> 00:00:35.848
 Check the transparent formulas and official NBA definitions. Small samples are noisy and this is not an official tracking feed.
 

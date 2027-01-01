@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:08.615
+00:00:00.000 --> 00:00:09.077
 Open Parallel Room Run-of-Show. Enter invented room sessions and handoff notes for one imagined day. This tool does not make room bookings.
 
 2
-00:00:08.965 --> 00:00:17.715
+00:00:09.427 --> 00:00:17.374
 Create the fictional session label, room name, start time, end time, and handoff note. Save your example to the local workspace.
 
 3
-00:00:18.065 --> 00:00:27.010
+00:00:17.724 --> 00:00:27.441
 Add a second fictional session in the same room whose time overlaps the first. The planner flags one overlapping pair; different rooms can run in parallel.
 
 4
-00:00:27.360 --> 00:00:36.020
+00:00:27.791 --> 00:00:37.615
 Change the second session so it begins when the first ends. The pair count becomes zero. These are schedule arithmetic flags, not a real venue plan.
 

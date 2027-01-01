@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.215
+00:00:00.000 --> 00:00:08.245
 This isolated private-league fixture demonstrates the intended shared draft interface. Public account activation is inactive.
 
 2
-00:00:08.265 --> 00:00:14.515
+00:00:08.895 --> 00:00:15.669
 A commissioner creates a private room and shares only its invite code. Keep the private recovery key secret.
 
 3
-00:00:15.565 --> 00:00:22.520
+00:00:16.319 --> 00:00:23.689
 A second fictional manager joins from an independent test browser. Confirm all teams are present before drafting.
 
 4
-00:00:23.570 --> 00:00:29.785
+00:00:24.339 --> 00:00:30.430
 The commissioner starts the snake draft in the fixture. The on-clock manager sees the selection controls.
 
 5
-00:00:30.835 --> 00:00:39.370
+00:00:31.080 --> 00:00:39.731
 Select a fictional player; the next manager moves on the clock. Real shared leagues require authorized access and device validation.
 

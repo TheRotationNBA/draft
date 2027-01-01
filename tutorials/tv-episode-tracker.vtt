@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:08.083
+00:00:00.000 --> 00:00:07.947
 Enter a series title to build your own private viewing tracker. This example uses an invented title, not a catalog listing.
 
-00:00:08.083 --> 00:00:15.917
+00:00:07.947 --> 00:00:16.085
 Enter the season number and episode count yourself. The example starts with four episodes, and no official show data is assumed.
 
-00:00:15.917 --> 00:00:22.542
+00:00:16.085 --> 00:00:22.859
 Select each watched episode. The second episode can stay unwatched even if you have already watched the third.
 
-00:00:22.542 --> 00:00:29.209
+00:00:22.859 --> 00:00:29.483
 Review the watched total and next unwatched episode. Download your local episode progress at any time.

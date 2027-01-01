@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.115
+00:00:00.000 --> 00:00:11.083
 Comparison Lab lets you compare franchises or active players using season statistics. In this example we will compare two basketball teams using the published snapshot.
 
 2
-00:00:10.465 --> 00:00:18.990
+00:00:11.433 --> 00:00:20.958
 Select the San Antonio Spurs as the first team and Boston as the second team. Then choose Compare teams to see the available category statistics.
 
 3
-00:00:19.340 --> 00:00:27.455
+00:00:21.308 --> 00:00:30.193
 Compare each team's values and league ranks alongside the visual bars. Where a category is missing, the lab does not invent a statistic.
 
 4
-00:00:27.805 --> 00:00:36.840
+00:00:30.543 --> 00:00:39.962
 The matchup read counts statistical advantages in the reported categories. Use it as a starting point for analysis, not a prediction of a game result.
 

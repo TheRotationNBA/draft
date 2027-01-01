@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.455
+00:00:00.000 --> 00:00:06.944
 Open Sports Distance Explorer and select two franchise market anchors from basketball or football.
 
 2
-00:00:06.805 --> 00:00:14.125
+00:00:07.294 --> 00:00:15.219
 The map and table calculate approximate great-circle distance. These are geographic market anchors, not stadiums.
 
 3
-00:00:14.475 --> 00:00:21.125
+00:00:15.569 --> 00:00:23.409
 Use Add Stop to create a theoretical circuit of up to four teams. Each leg shows its own approximate distance.
 
 4
-00:00:21.475 --> 00:00:27.710
+00:00:23.759 --> 00:00:30.639
 Switch between miles and kilometers. Teams that share a market anchor can have zero reference distance.
 
 5
-00:00:28.060 --> 00:00:36.290
+00:00:30.989 --> 00:00:40.067
 Compare the total and each market leg. This is a geography explorer, not road mileage, an itinerary, or a flight schedule.
 

@@ -1,18 +1,18 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.800
+00:00:00.000 --> 00:00:10.955
 Open Check-in Arithmetic Sandbox. This exercise models made-up service counts, not actual queues, crowd capacity, waiting times, or staffing recommendations.
 
 2
-00:00:11.150 --> 00:00:20.000
+00:00:11.305 --> 00:00:19.977
 Invent a scenario label and a total number of entries. Choose an identical desk count, fixed entries per desk per minute, and model interval.
 
 3
-00:00:20.350 --> 00:00:29.465
+00:00:20.327 --> 00:00:29.596
 Save the scenario to see its arithmetic. In our fictional example, two desks times three entries per minute times ten minutes gives sixty model units.
 
 4
-00:00:29.815 --> 00:00:40.480
+00:00:29.946 --> 00:00:41.221
 Of eighty pretend entries, sixty are processed and twenty remain in this arithmetic exercise. It does not account for real-world arrivals, breaks, waiting times, or safety.
 

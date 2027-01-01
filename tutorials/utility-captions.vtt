@@ -1,38 +1,38 @@
 WEBVTT
 
 1
-00:00:00.280 --> 00:00:05.755
+00:00:00.280 --> 00:00:06.221
 Write original caption cues and fix timing conflicts before exporting a real subtitle track.
 
 2
-00:00:06.535 --> 00:00:10.735
+00:00:06.871 --> 00:00:10.999
 Enter exact cue start and end timestamps in hours, minutes, seconds,
 
 3
-00:00:10.735 --> 00:00:13.407
+00:00:10.999 --> 00:00:13.890
 and milliseconds, then add original caption text.
 
 4
-00:00:13.527 --> 00:00:16.893
+00:00:14.010 --> 00:00:17.733
 No automatic transcription or audio upload is involved.
 
 5
-00:00:17.673 --> 00:00:19.087
+00:00:18.383 --> 00:00:19.503
 Add another cue.
 
 6
-00:00:19.207 --> 00:00:24.067
+00:00:19.623 --> 00:00:24.711
 The editor sorts entries and flags overlapping timing in this single track workflow.
 
 7
-00:00:24.187 --> 00:00:27.680
+00:00:24.831 --> 00:00:28.148
 The download stays blocked until you resolve the overlap.
 
 8
-00:00:28.460 --> 00:00:33.296
+00:00:28.798 --> 00:00:34.014
 Edit the ending timestamp to remove the overlap and check that both cues validate.
 
 9
-00:00:33.416 --> 00:00:36.948
+00:00:34.134 --> 00:00:38.091
 Save or download an actual Web V T T subtitle file.
 

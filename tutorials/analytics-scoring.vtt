@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.115
+00:00:00.000 --> 00:00:05.515
 Experiment with two fictional basketball stat lines under your own scoring rules.
 
 2
-00:00:06.165 --> 00:00:12.835
+00:00:06.165 --> 00:00:13.493
 Each scoring category has a sample A stat, sample B stat, and a weight. Negative weights deduct points.
 
 3
-00:00:13.885 --> 00:00:19.460
+00:00:14.143 --> 00:00:20.191
 The initial scoring settings produce totals of thirty eight and forty points for the two samples.
 
 4
-00:00:20.510 --> 00:00:24.840
+00:00:20.841 --> 00:00:25.929
 Raise the points weight from one to two without changing either player's stat line.
 
 5
-00:00:25.890 --> 00:00:33.090
+00:00:26.579 --> 00:00:34.909
 Calculate again and compare each category's weighted contribution. This is a scoring worksheet, not a league or prediction.
 

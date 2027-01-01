@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.855
+00:00:00.000 --> 00:00:08.117
 Open Player Comparison Lab. Its pool includes players in the published regular-season leader snapshot, not every player in the league.
 
 2
-00:00:08.205 --> 00:00:15.205
+00:00:08.467 --> 00:00:15.838
 Choose two different names in the player selectors. The tool compares available statistics from the same season snapshot.
 
 3
-00:00:15.555 --> 00:00:23.565
+00:00:16.188 --> 00:00:23.943
 The comparison shows reported leader figures and category ranks where available. The bars use a shared scale for each category.
 
 4
-00:00:23.915 --> 00:00:30.925
+00:00:24.293 --> 00:00:31.706
 A missing metric means that a player is not reported in the published leader list for that category; it does not mean zero.
 
 5
-00:00:31.275 --> 00:00:40.620
+00:00:32.056 --> 00:00:42.563
 The career panel attempts to retrieve compatible source statistics. In this isolated demo the external feed is unavailable, and no career values are invented.
 

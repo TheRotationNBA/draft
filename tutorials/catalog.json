@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "nba-draft",
-      "seconds": 53.9,
+      "seconds": 59.32,
       "steps": [
         "Choose the franchise, draft length and GM strategy.",
         "Start the draft; take the current pick or simulate to your team.",
@@ -13,7 +13,7 @@
     },
     {
       "id": "nba-trade",
-      "seconds": 47.6,
+      "seconds": 45.84,
       "steps": [
         "Use Trade finder or choose teams directly in the Trade machine.",
         "Choose players or picks and set the receiving team for each asset.",
@@ -23,7 +23,7 @@
     },
     {
       "id": "nfl-draft",
-      "seconds": 48,
+      "seconds": 46.47,
       "steps": [
         "Choose your team, draft length and GM strategy.",
         "Advance to your pick, or run the draft one pick at a time.",
@@ -33,7 +33,7 @@
     },
     {
       "id": "nfl-trade",
-      "seconds": 47.3,
+      "seconds": 46.5,
       "steps": [
         "Choose trade timing and the teams in the package.",
         "Select players and draft picks for each side.",
@@ -43,7 +43,7 @@
     },
     {
       "id": "fantasy",
-      "seconds": 45.805,
+      "seconds": 45.32,
       "steps": [
         "Open the NBA or NFL league lobby. Create a league or enter an invitation.",
         "Set the team count, commissioner format and draft rules.",
@@ -53,7 +53,7 @@
     },
     {
       "id": "daily-challenges",
-      "seconds": 49.133333,
+      "seconds": 49.15,
       "steps": [
         "Choose trivia and answer today's question.",
         "Build a legal GM puzzle combination and lock your decision.",
@@ -63,7 +63,7 @@
     },
     {
       "id": "dream-cast",
-      "seconds": 47.733333,
+      "seconds": 53.24,
       "steps": [
         "Choose a movie genre and shuffle the actor choices.",
         "Search the performer pool.",
@@ -73,7 +73,7 @@
     },
     {
       "id": "my-scope",
-      "seconds": 55.55,
+      "seconds": 58.2,
       "steps": [
         "Open optional fan setup in My Full Scope.",
         "Choose favorite teams and players.",
@@ -83,7 +83,7 @@
     },
     {
       "id": "story-pitch",
-      "seconds": 27.79,
+      "seconds": 26.09,
       "steps": [
         "Start with an original working title, a protagonist, and a goal. Describe the action your character needs to take.",
         "Add an obstacle, what could be lost, and a distinctive hook. The preview updates as you write.",
@@ -92,7 +92,7 @@
     },
     {
       "id": "story-trailer",
-      "seconds": 30.1,
+      "seconds": 34.97,
       "steps": [
         "Give the trailer a title. Enter a duration in seconds, an original visual description, and optional sound or on screen text notes.",
         "Use Move earlier or Move later to reorder tiles. Add or remove shots to plan your sequence. Timing is recalculated automatically.",
@@ -101,7 +101,7 @@
     },
     {
       "id": "story-character",
-      "seconds": 28.33,
+      "seconds": 28.43,
       "steps": [
         "Name your original character and give them a role. Separate their external goal from the internal change they need.",
         "Describe the starting belief, a strength, and a contradiction. Add an event that will force a meaningful choice.",
@@ -110,7 +110,7 @@
     },
     {
       "id": "story-scene",
-      "seconds": 29.38,
+      "seconds": 27.47,
       "steps": [
         "Choose a project format. Enter a beat label, location, action, conflict, and the transition to the next scene.",
         "Add story beats and reorder them as the structure develops. Each beat keeps its own purpose, conflict, and transition.",
@@ -119,7 +119,7 @@
     },
     {
       "id": "story-review",
-      "seconds": 33.76,
+      "seconds": 37.36,
       "steps": [
         "Use your own original words. Write a spoiler safe take, observations about the performances and craft, and who might enjoy the film.",
         "Keep private spoiler notes in their separate field. Rate the five categories from one to five. The displayed average is your personal rubric.",
@@ -128,7 +128,7 @@
     },
     {
       "id": "daily-take",
-      "seconds": 29.4,
+      "seconds": 28.39,
       "steps": [
         "Choose the NBA, NFL or movie poll.",
         "Tap your choice to record today's take.",
@@ -137,7 +137,7 @@
     },
     {
       "id": "beat-nick",
-      "seconds": 28.65,
+      "seconds": 31.51,
       "steps": [
         "Expand Beat Nick in the Our GM lobby.",
         "Choose five eligible players for the selected week.",
@@ -146,7 +146,7 @@
     },
     {
       "id": "private-draft-duel",
-      "seconds": 29.85,
+      "seconds": 32.47,
       "steps": [
         "Choose the sport and create a private room.",
         "Invite a friend using the room invitation.",
@@ -155,7 +155,7 @@
     },
     {
       "id": "fan-passport",
-      "seconds": 29.22,
+      "seconds": 28.07,
       "steps": [
         "Open your Passport and pick a listed achievement.",
         "Try Movie Matchups and finish your choices.",
@@ -164,7 +164,7 @@
     },
     {
       "id": "arcade-roster-relay",
-      "seconds": 35.145,
+      "seconds": 37.92,
       "steps": [
         "Choose the game.",
         "Read the player card.",
@@ -175,7 +175,7 @@
     },
     {
       "id": "arcade-memory",
-      "seconds": 36.19,
+      "seconds": 37.34,
       "steps": [
         "Choose your league.",
         "Reveal two cards.",
@@ -186,7 +186,7 @@
     },
     {
       "id": "arcade-draft-order",
-      "seconds": 37.185,
+      "seconds": 38.65,
       "steps": [
         "Open the draft challenge.",
         "Read the draft year.",
@@ -197,7 +197,7 @@
     },
     {
       "id": "arcade-stat-sprint",
-      "seconds": 36.45,
+      "seconds": 42.11,
       "steps": [
         "Choose Stat Sprint.",
         "Read the metric.",
@@ -208,7 +208,7 @@
     },
     {
       "id": "arcade-film-lockbox",
-      "seconds": 38.895,
+      "seconds": 40.59,
       "steps": [
         "Open Film Lockbox.",
         "Read the four rules.",
@@ -219,7 +219,7 @@
     },
     {
       "id": "nba-lottery",
-      "seconds": 37.17,
+      "seconds": 38.7,
       "steps": [
         "Set reveal speed.",
         "Draw a hypothetical order.",
@@ -229,7 +229,7 @@
     },
     {
       "id": "nba-big-board",
-      "seconds": 41.34,
+      "seconds": 41.27,
       "steps": [
         "Explore the five-board average.",
         "Filter by position.",
@@ -239,7 +239,7 @@
     },
     {
       "id": "historical-redraft",
-      "seconds": 39.38,
+      "seconds": 40.59,
       "steps": [
         "Choose a draft class.",
         "Start and browse the player pool.",
@@ -249,7 +249,7 @@
     },
     {
       "id": "expansion-draft",
-      "seconds": 39.34,
+      "seconds": 45.05,
       "steps": [
         "Create a fictional franchise.",
         "Scout an existing team.",
@@ -259,7 +259,7 @@
     },
     {
       "id": "greatest-team-ever",
-      "seconds": 42.26,
+      "seconds": 44.47,
       "steps": [
         "Start an all-time lineup.",
         "Choose from the legend pool.",
@@ -269,7 +269,7 @@
     },
     {
       "id": "creator-rundown",
-      "seconds": 28.03,
+      "seconds": 25.35,
       "steps": [
         "Plan a show",
         "Set the title and budget",
@@ -280,7 +280,7 @@
     },
     {
       "id": "creator-match-bingo",
-      "seconds": 29.1,
+      "seconds": 28.5,
       "steps": [
         "Notice the game differently",
         "Pick a theme",
@@ -291,7 +291,7 @@
     },
     {
       "id": "creator-taste-map",
-      "seconds": 32.935,
+      "seconds": 30.25,
       "steps": [
         "Discover your fan style",
         "Answer honestly",
@@ -302,7 +302,7 @@
     },
     {
       "id": "creator-debate-rehearsal",
-      "seconds": 27.81,
+      "seconds": 25.55,
       "steps": [
         "Practice a better debate",
         "Pick the topic",
@@ -313,7 +313,7 @@
     },
     {
       "id": "literacy-nba-clock",
-      "seconds": 31.545,
+      "seconds": 31.31,
       "steps": [
         "Operate the NBA clock",
         "Read the scoreboard",
@@ -324,7 +324,7 @@
     },
     {
       "id": "literacy-nfl-clock",
-      "seconds": 32.16,
+      "seconds": 28.88,
       "steps": [
         "Manage the football clock",
         "Read a fictional situation",
@@ -335,7 +335,7 @@
     },
     {
       "id": "literacy-nba-box",
-      "seconds": 32.59,
+      "seconds": 30.27,
       "steps": [
         "Read shooting beyond points",
         "Customize two shooters",
@@ -346,7 +346,7 @@
     },
     {
       "id": "literacy-nfl-box",
-      "seconds": 34.435,
+      "seconds": 35.09,
       "steps": [
         "Read passing statistics",
         "Edit fictional passer lines",
@@ -357,7 +357,7 @@
     },
     {
       "id": "literacy-catch",
-      "seconds": 34.375,
+      "seconds": 33.51,
       "steps": [
         "Look for catch evidence",
         "Read the exact scenario",
@@ -368,7 +368,7 @@
     },
     {
       "id": "fan-night-scheduler",
-      "seconds": 29.75,
+      "seconds": 31.49,
       "steps": [
         "Start with your own watch party title, date, and viewing place. This is a private plan, not an official event schedule.",
         "Enter the start time, time zone, and duration. When clocks repeat, select the earlier or later occurrence.",
@@ -378,7 +378,7 @@
     },
     {
       "id": "fan-night-replay",
-      "seconds": 27,
+      "seconds": 25.35,
       "steps": [
         "The spoiler free queue is for games you want to watch later. No scores or live headlines are loaded.",
         "Enter your own replay label, choose the sport, and optionally add a personal watch date.",
@@ -388,7 +388,7 @@
     },
     {
       "id": "fan-night-ready",
-      "seconds": 29.71,
+      "seconds": 29.36,
       "steps": [
         "Use the readiness checklist before your game or film night. It helps you confirm viewing setup without guessing availability.",
         "Check the legal viewing provider and start time. Tick each item only after you have actually confirmed it.",
@@ -398,7 +398,7 @@
     },
     {
       "id": "fan-night-crew",
-      "seconds": 31.58,
+      "seconds": 33.22,
       "steps": [
         "Enter anonymous counts rather than guest names. Here there are eight invited, five confirmed, and two maybes.",
         "Decide whether to include maybes. Set portions, drinks, and your estimated budget per guest using your own numbers.",
@@ -408,7 +408,7 @@
     },
     {
       "id": "fan-night-draw",
-      "seconds": 29.21,
+      "seconds": 28.2,
       "steps": [
         "Enter two to forty different movie titles, one per line. Use your own shortlist and verify viewing availability separately.",
         "Draw a title at random. The chosen film is added to this round’s history so it cannot immediately repeat.",
@@ -418,7 +418,7 @@
     },
     {
       "id": "fan-night-timer",
-      "seconds": 28.42,
+      "seconds": 28.69,
       "steps": [
         "Use the break timer for halftime, intermission, or a quick snack run. Choose a preset or your own duration.",
         "This example uses one minute. Reset applies the selected duration, so you can begin with the exact break you want.",
@@ -428,7 +428,7 @@
     },
     {
       "id": "journal-sports-outings",
-      "seconds": 28.54,
+      "seconds": 27.69,
       "steps": [
         "The sports diary records games and outings you actually experienced. Enter your own title and real past date.",
         "Choose the sport and how you experienced it. Add a result note, a personal memory, and optional tags.",
@@ -438,7 +438,7 @@
     },
     {
       "id": "journal-film-viewings",
-      "seconds": 28.29,
+      "seconds": 28.63,
       "steps": [
         "The film diary records each viewing, rather than simply marking a movie watched. Start with a title and watched date.",
         "Choose how you watched and add an optional personal rating. These ratings belong to individual viewings, not public rankings.",
@@ -448,7 +448,7 @@
     },
     {
       "id": "journal-moments",
-      "seconds": 32.92,
+      "seconds": 35.69,
       "steps": [
         "Favorite sports and film entries appear together in one private timeline. This example combines memories saved from both diaries.",
         "Choose a year, tag, or search phrase to narrow the timeline. Here the family tag keeps two matching memories.",
@@ -458,7 +458,7 @@
     },
     {
       "id": "journal-year-recap",
-      "seconds": 30.71,
+      "seconds": 31.25,
       "steps": [
         "The personal year recap uses only the diary and collection entries you saved. It does not invent attendance or official scores.",
         "This example has one sports entry, two film viewings, and a three out of five average from two rated viewings.",
@@ -468,7 +468,7 @@
     },
     {
       "id": "journal-memorabilia",
-      "seconds": 33.5,
+      "seconds": 32.68,
       "steps": [
         "Track keepsakes you actually own. This organizer is for physical memorabilia, not virtual cards or market price estimates.",
         "Choose the category, quantity, and your own condition assessment. Add an acquisition date and private storage location if useful.",
@@ -478,7 +478,7 @@
     },
     {
       "id": "coach-play-board",
-      "seconds": 30.505,
+      "seconds": 32.47,
       "steps": [
         "Draw your own play",
         "Choose a sport and name",
@@ -489,7 +489,7 @@
     },
     {
       "id": "coach-shot-map",
-      "seconds": 33.485,
+      "seconds": 30.31,
       "steps": [
         "Chart a practice session",
         "Choose make or miss",
@@ -500,7 +500,7 @@
     },
     {
       "id": "coach-drive-tracker",
-      "seconds": 34.11,
+      "seconds": 32.12,
       "steps": [
         "Track a football drive",
         "Set the starting yard",
@@ -511,7 +511,7 @@
     },
     {
       "id": "coach-film-notebook",
-      "seconds": 34.855,
+      "seconds": 35.28,
       "steps": [
         "Take useful film notes",
         "Describe the moment",
@@ -522,7 +522,7 @@
     },
     {
       "id": "scope-weekly-spotlight",
-      "seconds": 33.09,
+      "seconds": 32.1,
       "steps": [
         "Explore the latest highlights",
         "Filter What’s New",
@@ -533,7 +533,7 @@
     },
     {
       "id": "feedback-bug-reports",
-      "seconds": 42.435,
+      "seconds": 40.85,
       "steps": [
         "Report a problem responsibly",
         "Describe the issue",
@@ -544,7 +544,7 @@
     },
     {
       "id": "gm-report-card",
-      "seconds": 36.075,
+      "seconds": 37.8,
       "steps": [
         "Review your GM career",
         "Start your franchise",
@@ -555,7 +555,7 @@
     },
     {
       "id": "film-craft-frame",
-      "seconds": 32.46,
+      "seconds": 38.14,
       "steps": [
         "Start with a delivery aspect ratio. The pink border shows the intended crop; the teal thirds grid and gold margin are optional planning guides.",
         "Move the subject horizontally, vertically, or change its scale. Try shifting it to an edge and notice the safe margin warning.",
@@ -564,7 +564,7 @@
     },
     {
       "id": "film-craft-light",
-      "seconds": 34.63,
+      "seconds": 35.93,
       "steps": [
         "Adjust key and fill intensity. Start with gentle modeled contrast and watch the original geometric subject respond to the two light controls.",
         "Raise the key and reduce fill for a stronger shadow. Adjust the key direction to change the highlight side. These are illustrative, not measured exposure values.",
@@ -573,7 +573,7 @@
     },
     {
       "id": "film-craft-continuity",
-      "seconds": 34.88,
+      "seconds": 33.27,
       "steps": [
         "Study both original matched illustrations. Compare the lamp, cup, book, clock, chair, and plant. Accessible prop descriptions are available below the pictures.",
         "Select each prop you think changed, then check your answer. The result separates correct findings, false alarms, and differences that you missed.",
@@ -582,7 +582,7 @@
     },
     {
       "id": "film-craft-edit",
-      "seconds": 34.56,
+      "seconds": 38.57,
       "steps": [
         "Choose clarity or tension as your storytelling goal. Six original shot cards are already available, with descriptions that explain what each shot does.",
         "Move a shot earlier or later, and check which of the four prompts are met. The prompts explain the selected goal instead of predicting film quality.",
@@ -591,7 +591,7 @@
     },
     {
       "id": "film-craft-production",
-      "seconds": 36.29,
+      "seconds": 36.01,
       "steps": [
         "Choose a fictional scene assignment. A conversation, movement sequence, or prop detail requires different levels of coverage, sound attention, and continuity.",
         "Select camera, sound, and script supervisor approaches. The model shows how crew time and creative targets change. This plan exceeds the fictional window.",
@@ -600,7 +600,7 @@
     },
     {
       "id": "movie-bracket-battles",
-      "seconds": 30.46,
+      "seconds": 32.45,
       "steps": [
         "Open Movie Bracket Battles and select your personal tournament. This is a free favorite film exercise, not a wager or prize competition.",
         "Select a genre or all films from the existing film collection. Start a local eight film bracket with three rounds.",
@@ -610,7 +610,7 @@
     },
     {
       "id": "movie-rankings",
-      "seconds": 31.13,
+      "seconds": 31.98,
       "steps": [
         "Movie Rankings lets you search real film titles, organize a private watchlist, and choose personal ratings. This tutorial uses a mock service.",
         "Search for a title and add it to your watchlist. This local action keeps a film ready for later review.",
@@ -620,7 +620,7 @@
     },
     {
       "id": "oscar-predictor",
-      "seconds": 34.21,
+      "seconds": 34.65,
       "steps": [
         "Oscar Predictor is a free personal opinion activity. Official ballots depend on published nominees and staff resolution; this tutorial uses no live ballot.",
         "Write preliminary choices in the private draft area. These example names are fictional and are not official nominees or odds.",
@@ -630,7 +630,7 @@
     },
     {
       "id": "script-flip",
-      "seconds": 32.88,
+      "seconds": 36.76,
       "steps": [
         "In Script Flip, select the Original scene clues collection. This tutorial uses original context descriptions only, with no movie dialogue or footage.",
         "Read the scene description and choose a hint if you need help. Hints reduce the available practice points by twenty five.",
@@ -640,7 +640,7 @@
     },
     {
       "id": "universe-film-room",
-      "seconds": 34.96,
+      "seconds": 33.79,
       "steps": [
         "The Film Room includes a fictional film studio. Create your own original project using a fixed entertainment model, not a real movie budget.",
         "Give your fictional project an original title and choose a genre. The model uses one hundred simulated credits.",
@@ -650,7 +650,7 @@
     },
     {
       "id": "interactive-magazine",
-      "seconds": 33,
+      "seconds": 39.23,
       "steps": [
         "The interactive magazine connects Rotation editions and articles with related reader activities. This tutorial uses a clearly labeled local example card.",
         "Use the Rotation editions link for actual published issues, or the Full Scope archive to find original articles and commentary.",
@@ -660,7 +660,7 @@
     },
     {
       "id": "ask-nick",
-      "seconds": 33.96,
+      "seconds": 37.91,
       "steps": [
         "Ask Nick is an editorial question form. Use it to suggest a sports or film topic, without including personal data or recovery codes.",
         "Write a clear title and useful details. This sample question is fictional and is not being sent to Nick or staff.",
@@ -670,7 +670,7 @@
     },
     {
       "id": "receipt-check",
-      "seconds": 36.67,
+      "seconds": 42.13,
       "steps": [
         "Receipt Check revisits published predictions after staff records an outcome. The visible record in this walkthrough is a synthetic local test fixture.",
         "A resolved prediction card marks the outcome next to the choices. The example does not represent Nick’s opinion or real participant totals.",
@@ -680,7 +680,7 @@
     },
     {
       "id": "identity-badge",
-      "seconds": 29.31,
+      "seconds": 28.84,
       "steps": [
         "Enter fictional name",
         "Choose badge shape and emblem",
@@ -690,7 +690,7 @@
     },
     {
       "id": "identity-jersey",
-      "seconds": 30.3,
+      "seconds": 33.77,
       "steps": [
         "Enter name and number",
         "Choose stripes",
@@ -700,7 +700,7 @@
     },
     {
       "id": "identity-sign",
-      "seconds": 30.56,
+      "seconds": 29.87,
       "steps": [
         "Write headline",
         "Add message",
@@ -710,7 +710,7 @@
     },
     {
       "id": "identity-bracket",
-      "seconds": 31.58,
+      "seconds": 31.27,
       "steps": [
         "Choose 4 or 8 slots",
         "Enter participant names",
@@ -720,7 +720,7 @@
     },
     {
       "id": "hq-teams",
-      "seconds": 35.79,
+      "seconds": 37.23,
       "steps": [
         "Explore directory",
         "Search team",
@@ -730,7 +730,7 @@
     },
     {
       "id": "hq-players",
-      "seconds": 37.62,
+      "seconds": 41.48,
       "steps": [
         "Open directory",
         "Find player",
@@ -740,7 +740,7 @@
     },
     {
       "id": "hq-history",
-      "seconds": 38.83,
+      "seconds": 41.73,
       "steps": [
         "Discover archive",
         "Filter champions and find team",
@@ -750,7 +750,7 @@
     },
     {
       "id": "hq-comparison-lab",
-      "seconds": 37.19,
+      "seconds": 40.33,
       "steps": [
         "Open stats lab",
         "Choose two teams",
@@ -760,7 +760,7 @@
     },
     {
       "id": "hq-game-day",
-      "seconds": 35,
+      "seconds": 42.67,
       "steps": [
         "Visit team game day",
         "Select franchise",
@@ -770,7 +770,7 @@
     },
     {
       "id": "hq-prospects",
-      "seconds": 36.8,
+      "seconds": 37.77,
       "steps": [
         "Open tracker",
         "Search",
@@ -780,7 +780,7 @@
     },
     {
       "id": "hq-rankings",
-      "seconds": 35.67,
+      "seconds": 36.9,
       "steps": [
         "Open rankings",
         "Review starting order",
@@ -790,7 +790,7 @@
     },
     {
       "id": "hq-news-moves",
-      "seconds": 37.95,
+      "seconds": 43.16,
       "steps": [
         "Open news desk",
         "Browse reported headlines",
@@ -800,7 +800,7 @@
     },
     {
       "id": "start-bench-cut",
-      "seconds": 40.735,
+      "seconds": 46.0,
       "steps": [
         "Select matchup",
         "Choose start",
@@ -811,7 +811,7 @@
     },
     {
       "id": "blind-player-rankings",
-      "seconds": 39.645,
+      "seconds": 41.12,
       "steps": [
         "Deal five",
         "Place first player",
@@ -822,7 +822,7 @@
     },
     {
       "id": "15-dream-team",
-      "seconds": 40.82,
+      "seconds": 43.33,
       "steps": [
         "Choose league",
         "Add affordable legends",
@@ -833,7 +833,7 @@
     },
     {
       "id": "sports-connections",
-      "seconds": 43.458,
+      "seconds": 45.07,
       "steps": [
         "Scan sixteen names",
         "Select four linked players",
@@ -844,7 +844,7 @@
     },
     {
       "id": "cinema-connections",
-      "seconds": 40.49,
+      "seconds": 45.42,
       "steps": [
         "Scan titles",
         "Identify shared film link",
@@ -855,7 +855,7 @@
     },
     {
       "id": "guess-the-movie",
-      "seconds": 40.43,
+      "seconds": 42.94,
       "steps": [
         "Select genre",
         "Read original clue",
@@ -866,7 +866,7 @@
     },
     {
       "id": "nba-sports-trivia",
-      "seconds": 45.292,
+      "seconds": 48.87,
       "steps": [
         "Open round",
         "Read category",
@@ -877,7 +877,7 @@
     },
     {
       "id": "nfl-sports-trivia",
-      "seconds": 42.405,
+      "seconds": 42.93,
       "steps": [
         "Open round",
         "Select answer",
@@ -888,7 +888,7 @@
     },
     {
       "id": "movie-trivia",
-      "seconds": 41.98,
+      "seconds": 44.6,
       "steps": [
         "Choose Play Movie Trivia",
         "Read factual question",
@@ -899,7 +899,7 @@
     },
     {
       "id": "career-portfolio",
-      "seconds": 30.12,
+      "seconds": 31.67,
       "steps": [
         "Add a project title, format, and the actual contribution you made. A valid optional work reference stays private and is never fetched.",
         "Add another project and filter by its format. Edit an entry if your contribution or sample reference needs to be corrected.",
@@ -908,7 +908,7 @@
     },
     {
       "id": "career-interview",
-      "seconds": 33.38,
+      "seconds": 32.31,
       "steps": [
         "Select an original interviewer role and practice duration. Read the question and helpful prompt before starting. There is no microphone or recording.",
         "Start the countdown and practice an answer out loud, on your own. Pause if you need to think, or finish when your response is complete.",
@@ -917,7 +917,7 @@
     },
     {
       "id": "career-pitch",
-      "seconds": 36.88,
+      "seconds": 41.42,
       "steps": [
         "Start with a clear subject, original editorial angle, intended audience, and a reason the idea matters now. This is a draft for a hypothetical editor.",
         "Include a research and verification plan, publication format, proposed scope, delivery timing, and relevant work samples. Avoid unsupported claims.",
@@ -926,7 +926,7 @@
     },
     {
       "id": "career-calendar",
-      "seconds": 33.67,
+      "seconds": 33.59,
       "steps": [
         "Add a project title, format, release deadline, current workflow status, and next action. This calendar is a private production plan.",
         "Add more projects and filter upcoming or past deadlines. Edit the workflow status and next action when a project progresses.",
@@ -935,7 +935,7 @@
     },
     {
       "id": "career-media-kit",
-      "seconds": 35.88,
+      "seconds": 36.25,
       "steps": [
         "Enter your actual creator name, focus, bio, skills, and role credits. This demonstration uses fictional sample entries.",
         "Audience details are excluded unless you provide a metric, observed value, source, and valid measurement date. Never invent numbers or infer audience size.",
@@ -944,7 +944,7 @@
     },
     {
       "id": "analytics-lineups",
-      "seconds": 37.965,
+      "seconds": 39.34,
       "steps": [
         "Track lineup changes",
         "Enter a completed stint",
@@ -955,7 +955,7 @@
     },
     {
       "id": "analytics-drives",
-      "seconds": 37.355,
+      "seconds": 36.45,
       "steps": [
         "Analyze completed drives",
         "Enter the drive result",
@@ -966,7 +966,7 @@
     },
     {
       "id": "analytics-pace",
-      "seconds": 39.24,
+      "seconds": 36.5,
       "steps": [
         "Compare scoring pace",
         "Enter the counted possessions",
@@ -977,7 +977,7 @@
     },
     {
       "id": "analytics-scoring",
-      "seconds": 34.14,
+      "seconds": 35.56,
       "steps": [
         "Understand scoring weights",
         "Enter sample statistics",
@@ -988,7 +988,7 @@
     },
     {
       "id": "analytics-chart",
-      "seconds": 35.715,
+      "seconds": 34.0,
       "steps": [
         "Build an original chart",
         "Name your chart and labels",
@@ -999,7 +999,7 @@
     },
     {
       "id": "trip-outing-comparison",
-      "seconds": 32.46,
+      "seconds": 33.34,
       "steps": [
         "Start with the outing name and number of attendees. All costs are your own estimates, never current ticket quotes or recommendations.",
         "Enter ticket, fees and food per person, with travel and other costs for the whole group. Review every input before calculating.",
@@ -1009,7 +1009,7 @@
     },
     {
       "id": "trip-expense-sharing",
-      "seconds": 30.33,
+      "seconds": 30.61,
       "steps": [
         "Enter nicknames rather than contact details. This tool divides already paid expenses using your own relative share weights.",
         "Here, Fan A paid one dollar and three participants have equal share weights. The example uses exact cents.",
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "trip-season-budget",
-      "seconds": 32.21,
+      "seconds": 35.33,
       "steps": [
         "Enter your own season budget as a personal tracking limit. This example is five hundred dollars, not a financial recommendation.",
         "Add a named outing commitment, date if you have one, amount and planned or paid status. Your entries stay on this device.",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "trip-access-checklist",
-      "seconds": 34.75,
+      "seconds": 35.54,
       "steps": [
         "Select practical access topics that matter to your visit. This worksheet creates questions to verify, not venue-specific advice or guarantees.",
         "This example selects step-free access and arrival. Add an optional private planning note without entering diagnoses or contact details.",
@@ -1039,7 +1039,7 @@
     },
     {
       "id": "trip-transport-worksheet",
-      "seconds": 33.71,
+      "seconds": 33.86,
       "steps": [
         "Add your own transport leg labels, mode, departure time and estimated duration. This worksheet does not provide live directions or bookings.",
         "This first hypothetical leg starts at eleven thirty at night and includes thirty travel minutes plus a fifteen minute buffer, after midnight.",
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "party-quiz",
-      "seconds": 32.82,
+      "seconds": 29.61,
       "steps": [
         "Create original prompt and options",
         "Mark correct answer",
@@ -1059,7 +1059,7 @@
     },
     {
       "id": "party-pairs",
-      "seconds": 30.64,
+      "seconds": 32.68,
       "steps": [
         "Write original pairs",
         "Start shuffled board",
@@ -1069,7 +1069,7 @@
     },
     {
       "id": "party-tiers",
-      "seconds": 31.47,
+      "seconds": 30.89,
       "steps": [
         "Enter your own entries",
         "Choose tier selectors",
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "party-score",
-      "seconds": 30.04,
+      "seconds": 30.0,
       "steps": [
         "Choose teams",
         "Manually enter round scores",
@@ -1089,7 +1089,7 @@
     },
     {
       "id": "party-words",
-      "seconds": 29.79,
+      "seconds": 32.98,
       "steps": [
         "Enter target and three taboo words",
         "Reveal to clue-giver",
@@ -1099,7 +1099,7 @@
     },
     {
       "id": "research-evidence-ledger",
-      "seconds": 41.62,
+      "seconds": 44.11,
       "steps": [
         "Start with checkable claim",
         "Record source's actual account",
@@ -1109,7 +1109,7 @@
     },
     {
       "id": "research-source-compare",
-      "seconds": 36.88,
+      "seconds": 42.7,
       "steps": [
         "Choose shared topic",
         "Describe first source",
@@ -1119,7 +1119,7 @@
     },
     {
       "id": "research-chronology",
-      "seconds": 36.29,
+      "seconds": 38.11,
       "steps": [
         "Open source-linked timeline",
         "Record referenced event",
@@ -1129,7 +1129,7 @@
     },
     {
       "id": "research-citations",
-      "seconds": 37.25,
+      "seconds": 40.55,
       "steps": [
         "Start reading list",
         "Enter source info",
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "research-interview",
-      "seconds": 42.17,
+      "seconds": 47.42,
       "steps": [
         "Choose interview topic",
         "Record public background",
@@ -1149,7 +1149,7 @@
     },
     {
       "id": "discovery-market-map",
-      "seconds": 35.83,
+      "seconds": 39.33,
       "steps": [
         "Choose a league",
         "Locate the franchise market",
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "discovery-roster-path",
-      "seconds": 30.705,
+      "seconds": 31.48,
       "steps": [
         "Open roster graph",
         "Choose your players",
@@ -1171,7 +1171,7 @@
     },
     {
       "id": "discovery-film-path",
-      "seconds": 35.965,
+      "seconds": 36.72,
       "steps": [
         "Open film graph",
         "Pick two performers",
@@ -1182,7 +1182,7 @@
     },
     {
       "id": "discovery-distance",
-      "seconds": 36.64,
+      "seconds": 40.4,
       "steps": [
         "Choose two franchise markets",
         "Compare first distance",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "rule-nba-bonus",
-      "seconds": 39.545,
+      "seconds": 41.36,
       "steps": [
         "Model the team foul tally",
         "Set a starting game state",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "rule-nba-scoring",
-      "seconds": 40.28,
+      "seconds": 40.81,
       "steps": [
         "Decide points and restart",
         "Check takeoff and landing",
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "rule-nba-footwork",
-      "seconds": 37.385,
+      "seconds": 40.06,
       "steps": [
         "Follow the foot sequence",
         "Identify the established pivot",
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "rule-nfl-flags",
-      "seconds": 42.315,
+      "seconds": 39.89,
       "steps": [
         "Model an accepted pre-snap foul",
         "Enter the prior situation",
@@ -1237,7 +1237,7 @@
     },
     {
       "id": "rule-nfl-goal",
-      "seconds": 38.36,
+      "seconds": 39.42,
       "steps": [
         "Find the dead-ball moment",
         "Start with an inbounds runner",
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "festival-program",
-      "seconds": 34.17,
+      "seconds": 40.11,
       "steps": [
         "Start by entering the program start time, available minutes, and intermissions. Use your own film titles and runtime values, not automatically supplied movie data.",
         "Add two fictional film entries. Their runtimes and the intermission combine to one hundred sixty five minutes. Notice the over window warning and midnight rollover.",
@@ -1257,7 +1257,7 @@
     },
     {
       "id": "festival-pairing",
-      "seconds": 34.79,
+      "seconds": 35.17,
       "steps": [
         "Choose the available time, intermission, desired theme and tone relationship. These are your own preferences, not movie ratings or a random draw.",
         "Add distinct film titles with their runtimes and your personal theme and tone classifications. This demonstration uses made up film titles.",
@@ -1266,7 +1266,7 @@
     },
     {
       "id": "festival-review",
-      "seconds": 44.76,
+      "seconds": 44.33,
       "steps": [
         "Configure fictional submission runtime capacity and weights for story, craft, and originality. Weights are normalized by their total. No real submissions or awards are involved.",
         "Enter fictional titles and manual scores from one to five for each category. Review the weighted mean, add your own notes, and choose the shortlist yourself.",
@@ -1276,7 +1276,7 @@
     },
     {
       "id": "festival-audience",
-      "seconds": 38.44,
+      "seconds": 42.85,
       "steps": [
         "Add only anonymous, manually entered responses. Include overall experience, clarity, whether they would recommend, and one improvement topic. There is no name field or public poll.",
         "Add another fictional practice response, then check the sample count and rating distribution. Every result comes only from the rows you provide.",
@@ -1285,7 +1285,7 @@
     },
     {
       "id": "festival-conflicts",
-      "seconds": 36.71,
+      "seconds": 38.55,
       "steps": [
         "Enter a screening label, room, start time, duration, manual seating capacity and expected attendance. A shared group label is optional and needs no personal details.",
         "Review the detected room overlap, shared group clash and estimated seating overcapacity. These are manual plan checks, not real attendance or bookings.",
@@ -1294,7 +1294,7 @@
     },
     {
       "id": "tactics-screen",
-      "seconds": 34.12,
+      "seconds": 34.03,
       "steps": [
         "Choose coverage",
         "Advance four phases",
@@ -1304,7 +1304,7 @@
     },
     {
       "id": "tactics-spacing",
-      "seconds": 32.95,
+      "seconds": 36.4,
       "steps": [
         "Choose cutter",
         "Stagger or hold",
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "tactics-zone",
-      "seconds": 34.7,
+      "seconds": 33.41,
       "steps": [
         "Pick coverage, route and side",
         "Advance phases",
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "tactics-assignment",
-      "seconds": 36.55,
+      "seconds": 34.86,
       "steps": [
         "Choose defenders",
         "Find duplicate",
@@ -1334,7 +1334,7 @@
     },
     {
       "id": "venue-seat-block-sketch",
-      "seconds": 37.3,
+      "seconds": 43.95,
       "steps": [
         "Open grid",
         "Choose block/count",
@@ -1344,7 +1344,7 @@
     },
     {
       "id": "venue-checkin-arithmetic",
-      "seconds": 40.83,
+      "seconds": 41.57,
       "steps": [
         "Start toy scenario",
         "Enter fictional model assumptions",
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "venue-parallel-rooms",
-      "seconds": 36.38,
+      "seconds": 37.97,
       "steps": [
         "Plan session",
         "Enter room and time",
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "venue-crew-rotation",
-      "seconds": 40.87,
+      "seconds": 47.15,
       "steps": [
         "Start fictional rotation",
         "Add sample shift",
@@ -1374,7 +1374,7 @@
     },
     {
       "id": "venue-equipment-loadin",
-      "seconds": 37.67,
+      "seconds": 41.97,
       "steps": [
         "Track quantities",
         "Enter planned, loaded and returned",
@@ -1384,7 +1384,7 @@
     },
     {
       "id": "daily-gm-lab",
-      "seconds": 30,
+      "seconds": 33.09,
       "steps": [
         "Open the dated GM challenge. Read the budget and the weights for winning now versus building for the future.",
         "Choose one draft, trade and rebuild option. The visible costs and utility values guide your own fictional decision.",
@@ -1394,7 +1394,7 @@
     },
     {
       "id": "historical-what-if-lab",
-      "seconds": 30.96,
+      "seconds": 31.77,
       "steps": [
         "Start with the documented draft or trade decision. The primary source link lets you verify the original record.",
         "Select a hypothetical choice. The lab changes the immediate rights or draft capital, not the outcomes of future games.",
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "universe-passport",
-      "seconds": 31.46,
+      "seconds": 29.72,
       "steps": [
         "The Daily Passport gives three historical questions for each league on the Eastern calendar date. Your first answers count.",
         "Choose an answer, then use the explanation to learn from the archive. Correct answers and progress are visible immediately.",
@@ -1414,7 +1414,7 @@
     },
     {
       "id": "universe-ownership",
-      "seconds": 34.08,
+      "seconds": 33.64,
       "steps": [
         "Choose your own fictional franchise name and home city. This simulation uses modeled credits and fictional results, not actual team finances.",
         "Explore fictional draft prospects and scouting costs. Draft a prospect within the separate budget to begin your development pipeline.",
@@ -1424,7 +1424,7 @@
     },
     {
       "id": "universe-editorial",
-      "seconds": 30.46,
+      "seconds": 33.45,
       "steps": [
         "Search the curated archive of Nick’s published sports articles. The displayed order is not a claim about popularity.",
         "Filter the list to NBA articles. Search a title keyword if you already have a particular story in mind.",
@@ -1434,7 +1434,7 @@
     },
     {
       "id": "nicks-picks-debates",
-      "seconds": 32.46,
+      "seconds": 36.12,
       "steps": [
         "The debates page links to Nick’s actual published articles. Choose a league and read the linked original story before forming an opinion.",
         "Choose your personal response on an article. In this example we select the still deciding option rather than assume a position.",
@@ -1444,7 +1444,7 @@
     },
     {
       "id": "notification-center",
-      "seconds": 33.38,
+      "seconds": 34.03,
       "steps": [
         "All alert topics start off. Choose only the alerts you want to check while the notification center is open.",
         "Choose injuries in this example, then enable local quiet hours. Quiet hours mute announcements while the inbox can still retain selected alerts.",
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "editorial-article-graphics",
-      "seconds": 32.88,
+      "seconds": 34.07,
       "steps": [
         "The editorial hub lists published NBA and NFL stories. Search or filter to find an original article you want to share.",
         "Select an article and use Download graphic to generate original Full Scope promotional artwork for that exact published article.",
@@ -1464,7 +1464,7 @@
     },
     {
       "id": "rec-fixtures",
-      "seconds": 34.07,
+      "seconds": 34.26,
       "steps": [
         "Enter aliases",
         "Generate rounds and byes",
@@ -1474,7 +1474,7 @@
     },
     {
       "id": "rec-rotation",
-      "seconds": 38.43,
+      "seconds": 41.98,
       "steps": [
         "Enter player count, game length and slots",
         "Review the equal playing time target",
@@ -1484,7 +1484,7 @@
     },
     {
       "id": "rec-attendance",
-      "seconds": 33.77,
+      "seconds": 34.18,
       "steps": [
         "Add aliases and dates",
         "Check availability statuses",
@@ -1494,7 +1494,7 @@
     },
     {
       "id": "rec-practice",
-      "seconds": 32.74,
+      "seconds": 33.47,
       "steps": [
         "Set a start time",
         "Enter activities, durations and equipment",
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "utility-prompter",
-      "seconds": 33.96,
+      "seconds": 37.14,
       "steps": [
         "Enter an original script, then choose the text size and a scrolling speed that works for you. Scrolling never starts automatically.",
         "Press Start scrolling to move through your practice script. You can pause whenever you need, or manually scroll the display. No microphone or recording is used.",
@@ -1513,7 +1513,7 @@
     },
     {
       "id": "utility-readtime",
-      "seconds": 34.02,
+      "seconds": 34.32,
       "steps": [
         "Paste your own original script and set the reading pace in words per minute. The tool counts words and estimates each paragraph, without generating speech.",
         "Add any additional pause seconds and a target duration. Eleven words at sixty words per minute, plus five seconds of pauses, estimates sixteen seconds.",
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "utility-captions",
-      "seconds": 37.46,
+      "seconds": 38.6,
       "steps": [
         "Enter exact cue start and end timestamps in hours, minutes, seconds, and milliseconds, then add original caption text. No automatic transcription or audio upload is involved.",
         "Add another cue. The editor sorts entries and flags overlapping timing in this single track workflow. The download stays blocked until you resolve the overlap.",
@@ -1531,7 +1531,7 @@
     },
     {
       "id": "utility-chapters",
-      "seconds": 36.26,
+      "seconds": 41.06,
       "steps": [
         "Enter an original chapter title and timestamp using hours, minutes and seconds. Mark meaningful moments in your own recording without uploading it.",
         "Add out of order chapters. The editor sorts chronologically and blocks export if multiple markers share the same timestamp. Fix the duplicate before continuing.",
@@ -1540,7 +1540,7 @@
     },
     {
       "id": "utility-thumbnail",
-      "seconds": 36.62,
+      "seconds": 37.91,
       "steps": [
         "Enter your own original headline and optional subtitle. Choose widescreen, square or vertical, then adjust text alignment, typography, position and colors.",
         "Move the title toward the edge. The gold sample safe margin flags approximate title bounds that cross it. This guide is illustrative, not an official platform rule.",
@@ -1549,7 +1549,7 @@
     },
     {
       "id": "tv-episode-tracker",
-      "seconds": 29.21,
+      "seconds": 29.48,
       "steps": [
         "Enter a series title to build your own private viewing tracker. This example uses an invented title, not a catalog listing.",
         "Enter the season number and episode count yourself. The example starts with four episodes, and no official show data is assumed.",
@@ -1559,7 +1559,7 @@
     },
     {
       "id": "tv-spoiler-notes",
-      "seconds": 31.38,
+      "seconds": 31.83,
       "steps": [
         "Select an episode from your own tracker. Each note is tied to that season and episode, and concealed by default.",
         "Write a personal observation and save it. The sample note is now concealed; its text is not displayed in the note list.",
@@ -1569,7 +1569,7 @@
     },
     {
       "id": "tv-catchup-plan",
-      "seconds": 32.17,
+      "seconds": 36.1,
       "steps": [
         "The calculator uses the episodes you entered and marked unwatched. This example has four remaining episodes.",
         "Enter a first date, estimated runtime and minutes you can watch each day. The example allows two forty-five minute episodes per day.",
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "tv-character-map",
-      "seconds": 33.13,
+      "seconds": 32.26,
       "steps": [
         "Use your own original fictional labels and descriptions. The relationship board supplies no copyrighted show plot, dialogue or pictures.",
         "Create characters with short original descriptions. This local board has two invented characters ready to connect.",
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "word-search-maker",
-      "seconds": 35.6,
+      "seconds": 34.3,
       "steps": [
         "Design a word search",
         "Enter the terms and seed",
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "word-crossword-builder",
-      "seconds": 35.5,
+      "seconds": 38.97,
       "steps": [
         "Create a real crossword",
         "Enter answer and clue pairs",
@@ -1611,7 +1611,7 @@
     },
     {
       "id": "word-cryptogram",
-      "seconds": 39.97,
+      "seconds": 38.2,
       "steps": [
         "Make a private cryptogram",
         "Enter the sentence and seed",
@@ -1622,7 +1622,7 @@
     },
     {
       "id": "word-anagram-maker",
-      "seconds": 39.335,
+      "seconds": 37.8,
       "steps": [
         "Build your scramble challenge",
         "Enter distinct terms",
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "word-ladder-maker",
-      "seconds": 37.325,
+      "seconds": 40.21,
       "steps": [
         "Build a word ladder",
         "Supply words and endpoints",
@@ -1644,7 +1644,7 @@
     },
     {
       "id": "five-minute-tiles",
-      "seconds": 34.5,
+      "seconds": 37.94,
       "steps": [
         "Open practice court",
         "Slide a neighboring tile",
@@ -1654,7 +1654,7 @@
     },
     {
       "id": "five-minute-code",
-      "seconds": 35.67,
+      "seconds": 40.94,
       "steps": [
         "Try a practice pattern",
         "Build a four-shape guess",
@@ -1664,7 +1664,7 @@
     },
     {
       "id": "five-minute-nonogram",
-      "seconds": 34.2,
+      "seconds": 37.37,
       "steps": [
         "Read row and column clues",
         "Fill indicated squares",
@@ -1674,7 +1674,7 @@
     },
     {
       "id": "five-minute-sequence",
-      "seconds": 33.8,
+      "seconds": 35.64,
       "steps": [
         "Study the named sequence",
         "Hide it when ready",
@@ -1684,7 +1684,7 @@
     },
     {
       "id": "five-minute-maze",
-      "seconds": 35.52,
+      "seconds": 42.58,
       "steps": [
         "Open the practice maze",
         "Choose an open direction",
@@ -1694,7 +1694,7 @@
     },
     {
       "id": "nba-rosters-contracts-cap",
-      "seconds": 38.95,
+      "seconds": 45.12,
       "steps": [
         "Open team contracts",
         "Choose a franchise",
@@ -1705,7 +1705,7 @@
     },
     {
       "id": "nicks-rebuild",
-      "seconds": 34.925,
+      "seconds": 36.35,
       "steps": [
         "Choose your franchise",
         "Open your front office",
@@ -1716,7 +1716,7 @@
     },
     {
       "id": "draft-stock-watch",
-      "seconds": 36.305,
+      "seconds": 37.01,
       "steps": [
         "Open Stock Watch",
         "Find rising prospects",
@@ -1727,7 +1727,7 @@
     },
     {
       "id": "franchise-takeover",
-      "seconds": 38.355,
+      "seconds": 46.45,
       "steps": [
         "Select your franchise",
         "Review the modeled outlook",
@@ -1738,7 +1738,7 @@
     },
     {
       "id": "trade-deadline-frenzy",
-      "seconds": 36.36,
+      "seconds": 38.53,
       "steps": [
         "Choose a team",
         "Review the trade desk",
@@ -1749,7 +1749,7 @@
     },
     {
       "id": "coaching-simulator",
-      "seconds": 36.55,
+      "seconds": 37.25,
       "steps": [
         "Choose a team and scheme",
         "Set a strategic approach",
@@ -1760,7 +1760,7 @@
     },
     {
       "id": "courtside-confessions",
-      "seconds": 34.583,
+      "seconds": 35.47,
       "steps": [
         "Choose original clues",
         "Reveal an optional hint",
@@ -1771,7 +1771,7 @@
     },
     {
       "id": "logic-equipment",
-      "seconds": 33.83,
+      "seconds": 35.53,
       "steps": [
         "Find the two storage bays",
         "Move the operator",
@@ -1782,7 +1782,7 @@
     },
     {
       "id": "logic-circuit",
-      "seconds": 34.875,
+      "seconds": 35.77,
       "steps": [
         "Compare your two boards",
         "Flip a tile and its neighbors",
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "logic-routes",
-      "seconds": 33.58,
+      "seconds": 39.52,
       "steps": [
         "Find the matching entrances",
         "Trace your first route",
@@ -1804,7 +1804,7 @@
     },
     {
       "id": "logic-scoregrid",
-      "seconds": 34.65,
+      "seconds": 37.94,
       "steps": [
         "Read the arithmetic clues",
         "Use the given digits",
@@ -1815,7 +1815,7 @@
     },
     {
       "id": "scorebook-basketball",
-      "seconds": 35.54,
+      "seconds": 33.71,
       "steps": [
         "Enter fictional team and player aliases",
         "Record made and missed shots",
@@ -1825,7 +1825,7 @@
     },
     {
       "id": "scorebook-football",
-      "seconds": 37.08,
+      "seconds": 39.0,
       "steps": [
         "Enter aliases",
         "Record pass yards and receiver",
@@ -1835,7 +1835,7 @@
     },
     {
       "id": "scorebook-scouting",
-      "seconds": 33.15,
+      "seconds": 34.07,
       "steps": [
         "Select criteria",
         "Choose weights and ratings",
@@ -1845,7 +1845,7 @@
     },
     {
       "id": "scorebook-recap",
-      "seconds": 39.54,
+      "seconds": 36.18,
       "steps": [
         "Select local sport log",
         "Enter headline",
@@ -1855,7 +1855,7 @@
     },
     {
       "id": "scorebook-calls",
-      "seconds": 34.59,
+      "seconds": 37.31,
       "steps": [
         "Choose sport, period, clock and call",
         "Record the call",
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "physics-ball-arc",
-      "seconds": 42.25,
+      "seconds": 41.66,
       "steps": [
         "Explore a gentle ball toss",
         "Set the sample inputs",
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "physics-wall-reflection",
-      "seconds": 39.35,
+      "seconds": 41.06,
       "steps": [
         "Explore a mirrored ball path",
         "Choose wall and angle",
@@ -1887,7 +1887,7 @@
     },
     {
       "id": "physics-spin-visualizer",
-      "seconds": 34.95,
+      "seconds": 37.78,
       "steps": [
         "Follow an illustrated ball seam",
         "Set angle, rate and time",
@@ -1898,7 +1898,7 @@
     },
     {
       "id": "physics-court-geometry",
-      "seconds": 39.65,
+      "seconds": 39.42,
       "steps": [
         "Measure the space between points",
         "Choose two coordinate positions",
@@ -1909,7 +1909,7 @@
     },
     {
       "id": "physics-visual-response",
-      "seconds": 44.62,
+      "seconds": 44.31,
       "steps": [
         "Try a private visual timing activity",
         "Understand device latency",
@@ -1920,7 +1920,7 @@
     },
     {
       "id": "illustration-card",
-      "seconds": 34.89,
+      "seconds": 42.14,
       "steps": [
         "Enter a fictional alias, role, and number. Choose an original geometric avatar instead of a real player photo or likeness.",
         "Select a palette and change the invented design attributes. These numbers are fictional artistic choices, not actual player statistics or collectible values.",
@@ -1929,7 +1929,7 @@
     },
     {
       "id": "illustration-comic",
-      "seconds": 31.04,
+      "seconds": 32.21,
       "steps": [
         "Choose an illustrated setting, original geometric character, and action. Write your own original short dialogue and a title for the comic.",
         "Add panels and give each one its own scene and action. Move panels earlier or later until the sequence tells your original story.",
@@ -1938,7 +1938,7 @@
     },
     {
       "id": "illustration-stickers",
-      "seconds": 33.54,
+      "seconds": 34.55,
       "steps": [
         "Choose an original geometric sticker shape and color palette. Add an optional short original label; no protected team logo or purchased artwork is used.",
         "Add independent sticker designs, change their colors or shapes, and move them earlier or later. The grid adjusts to fit your working sheet.",
@@ -1947,7 +1947,7 @@
     },
     {
       "id": "illustration-animation",
-      "seconds": 38.54,
+      "seconds": 44.48,
       "steps": [
         "Select an original geometric shape and palette. Change the horizontal position, vertical position, rotation, and transition duration of your keyframes.",
         "Press Play to preview the interpolated movement. Scrub the timeline to inspect any moment, pause, or return to the first keyframe. Motion starts only on request.",
@@ -1956,7 +1956,7 @@
     },
     {
       "id": "collection-shelf-grid",
-      "seconds": 32.92,
+      "seconds": 33.56,
       "steps": [
         "Set the shelf width, height and a consistent unit. This is only a two-dimensional rectangle, not an actual shelf safety or capacity check.",
         "Add an item using its measured width, height and left and top positions. The grid shows its planned rectangle at the entered scale.",
@@ -1966,7 +1966,7 @@
     },
     {
       "id": "collection-wishlist-priorities",
-      "seconds": 33.46,
+      "seconds": 34.11,
       "steps": [
         "Use a personal item label, then rate meaning, collection fit and display readiness from zero to five. No market prices are involved.",
         "This example rates meaning five, fit four, and readiness two. The visible fixed weights are five, three and two respectively.",
@@ -1976,7 +1976,7 @@
     },
     {
       "id": "collection-condition-log",
-      "seconds": 34.75,
+      "seconds": 39.21,
       "steps": [
         "Use one item label and the date you personally observed it. Five observation areas help structure your own notes, without calculating a grade.",
         "Choose an observation label for each area and save a dated record. The example uses fictional observations, not an appraisal.",
@@ -1986,7 +1986,7 @@
     },
     {
       "id": "collection-provenance-record",
-      "seconds": 35.17,
+      "seconds": 35.31,
       "steps": [
         "Use your own item label, source date, source type and claim topic. Enter a short original claim summary, rather than supplying an authentication.",
         "Save the source and its personal review status. This fictional source is unreviewed, which is distinct from verified evidence.",
@@ -1996,7 +1996,7 @@
     },
     {
       "id": "hq-war-room",
-      "seconds": 40.79,
+      "seconds": 42.03,
       "steps": [
         "Choose a franchise and strategy",
         "Enter private notes",
@@ -2006,7 +2006,7 @@
     },
     {
       "id": "hq-daily-scope",
-      "seconds": 39.45,
+      "seconds": 40.72,
       "steps": [
         "Open the daily briefing",
         "Review dated sample headlines and leaders",
@@ -2016,7 +2016,7 @@
     },
     {
       "id": "hq-ask",
-      "seconds": 39.45,
+      "seconds": 44.84,
       "steps": [
         "Open Ask The Scope",
         "Ask a team question",
@@ -2026,7 +2026,7 @@
     },
     {
       "id": "studio-playoff",
-      "seconds": 42.45,
+      "seconds": 49.62,
       "steps": [
         "Open a dated scenario",
         "Choose a future fixture",
@@ -2036,7 +2036,7 @@
     },
     {
       "id": "studio-rivalry",
-      "seconds": 41.83,
+      "seconds": 49.99,
       "steps": [
         "Choose the first team",
         "Choose the second team",
@@ -2046,7 +2046,7 @@
     },
     {
       "id": "studio-franchise",
-      "seconds": 41.01,
+      "seconds": 44.27,
       "steps": [
         "Choose a franchise",
         "Set your seeded strategy",
@@ -2056,7 +2056,7 @@
     },
     {
       "id": "studio-whatif",
-      "seconds": 38.91,
+      "seconds": 46.42,
       "steps": [
         "Choose a season",
         "Inspect the published actual outcome",
@@ -2066,7 +2066,7 @@
     },
     {
       "id": "studio-cards",
-      "seconds": 40.83,
+      "seconds": 47.31,
       "steps": [
         "Choose two teams",
         "Enter custom title",
@@ -2076,7 +2076,7 @@
     },
     {
       "id": "detective-axis",
-      "seconds": 36.95,
+      "seconds": 39.83,
       "steps": [
         "Compare two charts",
         "Inspect Chart A's scale",
@@ -2087,7 +2087,7 @@
     },
     {
       "id": "detective-denominator",
-      "seconds": 39.405,
+      "seconds": 43.39,
       "steps": [
         "Read the fictional survey",
         "Find the first denominator",
@@ -2098,7 +2098,7 @@
     },
     {
       "id": "detective-missing",
-      "seconds": 37.205,
+      "seconds": 39.44,
       "steps": [
         "Inspect the reported values",
         "Identify the unknown",
@@ -2109,7 +2109,7 @@
     },
     {
       "id": "detective-simpson",
-      "seconds": 39.89,
+      "seconds": 42.48,
       "steps": [
         "Explore two contexts",
         "Read the pooled reversal",
@@ -2120,7 +2120,7 @@
     },
     {
       "id": "detective-schedule",
-      "seconds": 40.56,
+      "seconds": 48.38,
       "steps": [
         "Enter hypothetical opponents",
         "Read both averages",
@@ -2131,7 +2131,7 @@
     },
     {
       "id": "access-contrast",
-      "seconds": 34.98,
+      "seconds": 34.52,
       "steps": [
         "Choose foreground and background",
         "Compare numeric ratio thresholds",
@@ -2141,7 +2141,7 @@
     },
     {
       "id": "access-chart",
-      "seconds": 37.89,
+      "seconds": 38.72,
       "steps": [
         "Enter synthetic data",
         "Select palette and patterns",
@@ -2151,7 +2151,7 @@
     },
     {
       "id": "access-alt",
-      "seconds": 35.56,
+      "seconds": 38.23,
       "steps": [
         "Describe the text context",
         "Compare alternatives",
@@ -2161,7 +2161,7 @@
     },
     {
       "id": "access-focus",
-      "seconds": 33.56,
+      "seconds": 34.45,
       "steps": [
         "Edit controls",
         "Reorder and disable controls",
@@ -2171,7 +2171,7 @@
     },
     {
       "id": "news-wire",
-      "seconds": 30.67,
+      "seconds": 34.33,
       "steps": [
         "The news wire rotates links from available sources. This isolated example uses clearly labeled fictional sample headlines, never live news.",
         "Advance to another headline, or use the play and pause control to manage the ticker at your own pace.",
@@ -2181,7 +2181,7 @@
     },
     {
       "id": "scoreboard-game-calendar",
-      "seconds": 35.21,
+      "seconds": 34.75,
       "steps": [
         "The scoreboard is organized by Eastern dates. This tutorial uses fictional matchups and scores to demonstrate controls, not today’s actual schedule.",
         "Go back a day and open All games. The fictional previous-day matchup is final, with its sample score and box-score link.",
@@ -2191,7 +2191,7 @@
     },
     {
       "id": "box-scores-game-center",
-      "seconds": 33.75,
+      "seconds": 35.5,
       "steps": [
         "Open a box score from a game result or the daily leader list. This instructional feed uses invented players and totals, not actual game records.",
         "The example opens the quarter scores and team totals. The display marks a missing figure with a dash rather than assume zero.",
@@ -2201,7 +2201,7 @@
     },
     {
       "id": "nba-nfl-standings",
-      "seconds": 31.38,
+      "seconds": 35.92,
       "steps": [
         "The Stats Center shows league standings. This isolated example contains invented franchise labels and records, not current NBA or NFL results.",
         "Search for a team by name or abbreviation. Here the table narrows to one example team and its sample record.",
@@ -2211,7 +2211,7 @@
     },
     {
       "id": "daily-player-leaders",
-      "seconds": 33.71,
+      "seconds": 35.26,
       "steps": [
         "Select Daily Leaders and a game date. This isolated illustrative feed has invented athlete names and values, not actual current statistics.",
         "The points table ranks the available sample values. The date and source coverage distinguish the games that actually loaded.",
@@ -2221,7 +2221,7 @@
     },
     {
       "id": "team-game-logs",
-      "seconds": 31.46,
+      "seconds": 32.6,
       "steps": [
         "Choose Team Game Log to see completed results and upcoming games for an individual team. All examples shown here are fictional.",
         "A completed sample matchup shows the result from this example team’s perspective. A box-score link is available for reported games.",
@@ -2231,7 +2231,7 @@
     },
     {
       "id": "head-to-head-team-comparisons",
-      "seconds": 32.71,
+      "seconds": 37.65,
       "steps": [
         "The team comparison view compares two sets of reported standings values. This isolated feed uses only invented example teams.",
         "Read the side-by-side wins and losses, with labeled bars. These values reflect a sample record, never a predicted winner.",
@@ -2241,7 +2241,7 @@
     },
     {
       "id": "nba-draft-order-lottery-projection",
-      "seconds": 34.42,
+      "seconds": 35.28,
       "steps": [
         "This page displays a published NBA order snapshot from the exact archived tutorial source. Check its dated label; it is not a live refresh.",
         "Choose a team to highlight its listed pick ownership and incoming or outgoing selections. Projected rights are estimates until officially confirmed.",
@@ -2251,7 +2251,7 @@
     },
     {
       "id": "my-gm-saves-recovery",
-      "seconds": 37.84,
+      "seconds": 44.63,
       "steps": [
         "Open local saves",
         "Start a practice draft",
@@ -2261,7 +2261,7 @@
     },
     {
       "id": "weekly-performance",
-      "seconds": 39.04,
+      "seconds": 42.79,
       "steps": [
         "Open weekly report",
         "Opt into local game activity",
@@ -2271,7 +2271,7 @@
     },
     {
       "id": "shareable-graphics",
-      "seconds": 38.71,
+      "seconds": 44.47,
       "steps": [
         "Open the result maker",
         "Select your saved result",
@@ -2281,7 +2281,7 @@
     },
     {
       "id": "universe-legends",
-      "seconds": 39.33,
+      "seconds": 45.44,
       "steps": [
         "Open the legends collection",
         "Explore a lineup",
@@ -2291,7 +2291,7 @@
     },
     {
       "id": "free-fan-predictions",
-      "seconds": 40.7,
+      "seconds": 47.1,
       "steps": [
         "Open the sample non-wagering pick",
         "Choose an upcoming fixture",
@@ -2301,7 +2301,7 @@
     },
     {
       "id": "movie-cast-director-challenge",
-      "seconds": 38.48,
+      "seconds": 39.54,
       "steps": [
         "Find Cast and Director Challenge",
         "Choose a category and start",
@@ -2311,7 +2311,7 @@
     },
     {
       "id": "personalized-home",
-      "seconds": 44.05,
+      "seconds": 50.47,
       "steps": [
         "Open the personal area",
         "Choose a favorite team",
@@ -2321,7 +2321,7 @@
     },
     {
       "id": "home-sports-gateways",
-      "seconds": 35.37,
+      "seconds": 35.39,
       "steps": [
         "Start on the home page. The Full Scope organizes sports coverage, front-office simulations, fan games and original editorial links in one place.",
         "The shared scoreboard and headline strip sit near the top. Availability depends on reported sources; this isolated walkthrough does not load live feeds.",
@@ -2331,7 +2331,7 @@
     },
     {
       "id": "meet-nick-torrey",
-      "seconds": 35.79,
+      "seconds": 35.9,
       "steps": [
         "The About destination introduces Nick Torrey, founder and writer of The Full Scope. It links his editorial coverage to the site experiences.",
         "Read the published author introduction and the sports interests described directly on the site. This walkthrough makes no outside outreach.",
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "subscribe-to-the-full-scope",
-      "seconds": 36.75,
+      "seconds": 40.11,
       "steps": [
         "The home page offers an invitation to Nick’s sports publication. The subscription itself is handled externally by Substack.",
         "The Subscribe free link points to the Full Scope publication subscription page on Substack. No external page or registration is opened here.",
@@ -2351,7 +2351,7 @@
     },
     {
       "id": "the-rotation-magazine",
-      "seconds": 35.79,
+      "seconds": 36.61,
       "steps": [
         "The Rotation destination collects Nick’s sports magazine editions and associated articles. The issues are published through the external Substack service.",
         "Browse the dated issue cards on the shelf. The guide does not publish or reproduce the contents of the linked magazine editions.",
@@ -2361,7 +2361,7 @@
     },
     {
       "id": "latest-articles",
-      "seconds": 36.96,
+      "seconds": 37.76,
       "steps": [
         "On the magazine and article destination, browse Nick’s published article titles. These are links to his original writing, not copies of complete articles.",
         "Open the full archive through its actual Substack link when you choose. The external publication controls the article access. We do not open it here.",
@@ -2371,7 +2371,7 @@
     },
     {
       "id": "end-credit-takes",
-      "seconds": 34.33,
+      "seconds": 37.87,
       "steps": [
         "End Credit Takes is Nick’s movie and television destination. It organizes his published commentary and links to the site’s cinema features.",
         "The article carousel lists dated published story titles. Images are omitted in this walkthrough; the actual story links remain available.",
@@ -2381,7 +2381,7 @@
     },
     {
       "id": "subscribe-to-end-credit-takes",
-      "seconds": 34.62,
+      "seconds": 34.52,
       "steps": [
         "End Credit Takes has its own external Substack publication and subscription page, separate from Nick’s sports publication.",
         "The cinema subscription link points to the End Credit Takes Substack page. In this walkthrough no subscription, contact or sign-in occurs.",
@@ -2391,7 +2391,7 @@
     },
     {
       "id": "my-scope-account",
-      "seconds": 35.04,
+      "seconds": 35.18,
       "steps": [
         "My Full Scope account sign-in is available only to separately approved accounts. Public registration and password reset are not available in this build.",
         "The local fan experience is still usable without an account. Onboarding lets you choose teams, players and interests for the device.",
@@ -2401,7 +2401,7 @@
     },
     {
       "id": "public-fan-competition",
-      "seconds": 37.25,
+      "seconds": 39.36,
       "steps": [
         "The account-ranked competition experience is staged and currently not accepting entries. No verified public ranks or poll votes are being represented here.",
         "The page links to separate browser practice experiences. These routes do not activate the account-ranked competition or transfer local results to it.",
@@ -2411,7 +2411,7 @@
     },
     {
       "id": "start-here",
-      "seconds": 34.67,
+      "seconds": 40.77,
       "steps": [
         "Start Here is a welcome guide. Choose a sports or cinema trivia path if you want an activity that is easy to begin.",
         "Choose the front-office path to discover the NBA or NFL simulator or the fictional Daily GM Lab. The guide itself is not a separate simulation.",
@@ -2421,7 +2421,7 @@
     },
     {
       "id": "video-playbook",
-      "seconds": 34.08,
+      "seconds": 34.26,
       "steps": [
         "The Video Playbook lists individual narrated tutorials with English captions. It is a help guide, and nothing plays automatically.",
         "Search a feature name or category to narrow the tutorial catalog. This example looks for the NBA Draft tutorial.",
@@ -2431,7 +2431,7 @@
     },
     {
       "id": "gm-universe",
-      "seconds": 35.07,
+      "seconds": 33.85,
       "steps": [
         "Open the GM Universe destination",
         "Choose a front-office activity",
@@ -2442,7 +2442,7 @@
     },
     {
       "id": "nba-future-draft-lab",
-      "seconds": 37.95,
+      "seconds": 39.14,
       "steps": [
         "Open the future draft room",
         "Choose the draft class",
@@ -2453,7 +2453,7 @@
     },
     {
       "id": "nba-trade-finder-cpu-negotiations",
-      "seconds": 39.315,
+      "seconds": 38.57,
       "steps": [
         "Open the trade finder",
         "Set the franchise and priorities",
@@ -2464,7 +2464,7 @@
     },
     {
       "id": "nfl-prospect-big-board",
-      "seconds": 36.35,
+      "seconds": 34.66,
       "steps": [
         "Open the NFL Big Board",
         "Filter by quarterback",
@@ -2475,7 +2475,7 @@
     },
     {
       "id": "nfl-rosters-cap",
-      "seconds": 36.415,
+      "seconds": 37.54,
       "steps": [
         "Open rosters and salaries",
         "Select a franchise",
@@ -2486,7 +2486,7 @@
     },
     {
       "id": "gm-war-room",
-      "seconds": 37,
+      "seconds": 40.62,
       "steps": [
         "Open the War Room",
         "Review basketball tools",
@@ -2497,7 +2497,7 @@
     },
     {
       "id": "gm-legacy-mode",
-      "seconds": 39.25,
+      "seconds": 37.33,
       "steps": [
         "Choose a franchise",
         "Review simulated franchise metrics",
@@ -2508,7 +2508,7 @@
     },
     {
       "id": "nba-fantasy-leagues",
-      "seconds": 40.37,
+      "seconds": 41.47,
       "steps": [
         "Open Our GM Basketball",
         "Preview the league setup",
@@ -2519,7 +2519,7 @@
     },
     {
       "id": "nfl-fantasy-leagues",
-      "seconds": 39.16,
+      "seconds": 43.33,
       "steps": [
         "Open Our GM Football",
         "Preview the league setup",
@@ -2530,7 +2530,7 @@
     },
     {
       "id": "live-shared-fantasy-draft",
-      "seconds": 40.42,
+      "seconds": 40.38,
       "steps": [
         "Open the fantasy lobby",
         "Review a mock invite room",
@@ -2541,7 +2541,7 @@
     },
     {
       "id": "commissioner-controls-custom-scoring",
-      "seconds": 42.6,
+      "seconds": 41.45,
       "steps": [
         "Open league setup",
         "Review roster and schedule rules",
@@ -2552,7 +2552,7 @@
     },
     {
       "id": "lineups-matchups",
-      "seconds": 39.25,
+      "seconds": 43.75,
       "steps": [
         "View the mock matchup",
         "Find the opponent schedule",
@@ -2563,7 +2563,7 @@
     },
     {
       "id": "fantasy-trades-waivers",
-      "seconds": 38.1,
+      "seconds": 38.78,
       "steps": [
         "Open the mock trade center",
         "Choose send and receive players",
@@ -2574,7 +2574,7 @@
     },
     {
       "id": "fantasy-scores-standings-injury-management",
-      "seconds": 42.05,
+      "seconds": 42.9,
       "steps": [
         "View the fictional matchup score",
         "Inspect mock standings",
@@ -2585,7 +2585,7 @@
     },
     {
       "id": "community-hub",
-      "seconds": 33.83,
+      "seconds": 35.63,
       "steps": [
         "Open the Community hub and find Members and challenges. The hub links to your dashboard, personalized news, profiles, and other fan tools.",
         "Find Draft with friends for private one versus one and multiplayer draft routes. Real participation depends on the relevant access and active room.",
@@ -2594,7 +2594,7 @@
     },
     {
       "id": "fan-forum-share-results",
-      "seconds": 35.72,
+      "seconds": 36.84,
       "steps": [
         "Open the NBA community forum. Anyone may read available discussion threads, but publishing and commenting depend on GitHub sign in. This preview is not signed in.",
         "Review the community rules before participating. Posts and comments are public. Do not share private information or recovery codes.",
@@ -2603,7 +2603,7 @@
     },
     {
       "id": "my-dashboard",
-      "seconds": 36.89,
+      "seconds": 38.94,
       "steps": [
         "My Dashboard displays your public GM code, points, ranked entries and best score when available. This isolated preview has no real profile or ranked data.",
         "Review saved local game results separately from ranked challenges. Favorites and achievements can also appear; zero values here are preview placeholders, not actual activity.",
@@ -2612,7 +2612,7 @@
     },
     {
       "id": "public-profiles",
-      "seconds": 37.71,
+      "seconds": 38.52,
       "steps": [
         "Public visibility is off until you opt in. The code shown here is a nonfunctional preview placeholder, not a real GM identity.",
         "A public profile uses a nickname, never a real name, contact information or private recovery key. Choose favorite teams if desired, and review the explicit visibility option.",
@@ -2621,7 +2621,7 @@
     },
     {
       "id": "nicks-hot-takes",
-      "seconds": 34.97,
+      "seconds": 37.38,
       "steps": [
         "Open Nick’s Hot Takes in the Competition Center. Only genuine staff published predictions belong here, and this isolated tutorial does not invent a take.",
         "A real published take has a closing time and allows eligible yes or no voting before it closes. Staff record actual outcomes afterward. No vote is made here.",
@@ -2630,7 +2630,7 @@
     },
     {
       "id": "personalized-news",
-      "seconds": 33.44,
+      "seconds": 35.28,
       "steps": [
         "Personalized Team News lets you select basketball and football favorites. The filter uses available source headlines rather than inventing stories.",
         "This isolated browser selects two favorite teams and saves local preferences only. The app attempts to refresh matching available headlines.",
@@ -2639,7 +2639,7 @@
     },
     {
       "id": "referral-competition",
-      "seconds": 37.93,
+      "seconds": 40.66,
       "steps": [
         "Referral Competition starts with an opted in public profile. The empty isolated preview shows a placeholder code, no actual participants, and no real referrals.",
         "An eligible profile can copy a referral link or share an invitation. These controls are displayed with a fictional read only fixture; no link is copied or invitation sent.",
@@ -2648,7 +2648,7 @@
     },
     {
       "id": "friends-challenges",
-      "seconds": 35.72,
+      "seconds": 43.47,
       "steps": [
         "Friends and private challenges use opted in nicknames and public GM codes. You can open the public profile page to review your visibility choices.",
         "A friend request uses a public GM code only. Do not share private access or recovery codes. The example code is a placeholder and no request is sent.",
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "agree-or-disagree",
-      "seconds": 34.14,
+      "seconds": 35.39,
       "steps": [
         "Agree or Disagree displays genuine interactive article questions when staff publish them. This isolated empty preview does not claim any current question.",
         "This read only fictional example shows how options and counts would appear. It is not a published article question or a live result.",
@@ -2666,7 +2666,7 @@
     },
     {
       "id": "the-rotation-awards",
-      "seconds": 32.68,
+      "seconds": 32.81,
       "steps": [
         "The Rotation Awards are fan choice ballots, not official league awards. An empty editorial preview does not imply a live round or winner.",
         "The fictional practice ballot shows where published category options and vote counts would appear. No award, nomination, vote or winner is claimed.",
@@ -2675,7 +2675,7 @@
     },
     {
       "id": "reader-mailbag",
-      "seconds": 34.21,
+      "seconds": 35.38,
       "steps": [
         "Reader Mailbag lets you prepare a question for Nick. Staff review submissions privately, and users should never enter private contact or recovery information.",
         "Write a clear title and details. The public consideration checkbox is optional and off by default. This fictional practice draft is not submitted.",
@@ -2684,7 +2684,7 @@
     },
     {
       "id": "player-of-the-week",
-      "seconds": 32.71,
+      "seconds": 33.91,
       "steps": [
         "Player of the Week uses a shortlist published by Nick or staff. This isolated empty preview does not claim a current selection or a winner.",
         "This clearly fictional example shows the layout for options and counts. The example labels are not real athletes, editorial picks or fan votes.",
@@ -2693,7 +2693,7 @@
     },
     {
       "id": "competition-center",
-      "seconds": 35.76,
+      "seconds": 34.84,
       "steps": [
         "Open the competition hub",
         "Browse rankings and challenges",
@@ -2703,7 +2703,7 @@
     },
     {
       "id": "leaderboard",
-      "seconds": 31.64,
+      "seconds": 35.67,
       "steps": [
         "Choose the period",
         "Choose the category",
@@ -2713,7 +2713,7 @@
     },
     {
       "id": "achievements",
-      "seconds": 33.04,
+      "seconds": 31.89,
       "steps": [
         "Open achievements",
         "Review badge requirements",
@@ -2723,7 +2723,7 @@
     },
     {
       "id": "full-scope-championship",
-      "seconds": 32.28,
+      "seconds": 35.88,
       "steps": [
         "Choose current month",
         "Inspect prior month",
@@ -2733,7 +2733,7 @@
     },
     {
       "id": "weekly-fan-poll",
-      "seconds": 34.72,
+      "seconds": 34.28,
       "steps": [
         "Inspect a sample question",
         "Review choices",
@@ -2743,7 +2743,7 @@
     },
     {
       "id": "head-to-head-challenge",
-      "seconds": 32.96,
+      "seconds": 32.75,
       "steps": [
         "Review public GM code format",
         "Find comparison controls",
@@ -2753,7 +2753,7 @@
     },
     {
       "id": "full-scope-tournament",
-      "seconds": 31.56,
+      "seconds": 32.51,
       "steps": [
         "Open the current tournament",
         "Inspect bracket status",
@@ -2763,7 +2763,7 @@
     },
     {
       "id": "predict-the-season",
-      "seconds": 35.24,
+      "seconds": 36.05,
       "steps": [
         "Check whether a ballot is posted",
         "Inspect a clearly fictional example",
@@ -2773,7 +2773,7 @@
     },
     {
       "id": "survivor-challenge",
-      "seconds": 35,
+      "seconds": 38.31,
       "steps": [
         "Open the awaiting state",
         "Review a sample round",
@@ -2783,7 +2783,7 @@
     },
     {
       "id": "featured-challenge",
-      "seconds": 32.72,
+      "seconds": 32.43,
       "steps": [
         "Find the daily challenge link",
         "Inspect the sample staff spotlight",
@@ -2793,7 +2793,7 @@
     },
     {
       "id": "gridiron-unfiltered",
-      "seconds": 31.4,
+      "seconds": 34.11,
       "steps": [
         "Open original football clues",
         "Use a hint",
@@ -2803,7 +2803,7 @@
     },
     {
       "id": "beat-nick-hub",
-      "seconds": 37.64,
+      "seconds": 38.57,
       "steps": [
         "Open the Beat Nick hub",
         "Check posted score status",
@@ -2813,7 +2813,7 @@
     },
     {
       "id": "hq-explore",
-      "seconds": 38.792,
+      "seconds": 39.68,
       "steps": [
         "Open the Sports HQ directory",
         "Browse the available experiences",
@@ -2823,7 +2823,7 @@
     },
     {
       "id": "hq-nick-corner",
-      "seconds": 38.625,
+      "seconds": 43.59,
       "steps": [
         "Open Nick's editorial corner",
         "Browse the featured articles",
@@ -2833,7 +2833,7 @@
     },
     {
       "id": "hq-vault",
-      "seconds": 39.5,
+      "seconds": 45.16,
       "steps": [
         "Open the historical archive",
         "Search a championship year",
@@ -2843,7 +2843,7 @@
     },
     {
       "id": "hq-sync",
-      "seconds": 44.083,
+      "seconds": 46.11,
       "steps": [
         "Open optional sports preference sync",
         "Understand the private code",
@@ -2853,7 +2853,7 @@
     },
     {
       "id": "hq-media-studio",
-      "seconds": 41.795,
+      "seconds": 48.45,
       "steps": [
         "Open Nick's media directory",
         "Explore the public reader links",
@@ -2863,7 +2863,7 @@
     },
     {
       "id": "universe-cloud",
-      "seconds": 40.625,
+      "seconds": 43.18,
       "steps": [
         "Open the optional Universe backup",
         "Understand the separate private code",
@@ -2873,7 +2873,7 @@
     },
     {
       "id": "hq-analysis",
-      "seconds": 39.125,
+      "seconds": 44.58,
       "steps": [
         "Open the statistical analysis desk",
         "Review the statistical briefing",
@@ -2883,7 +2883,7 @@
     },
     {
       "id": "hq-scope-360",
-      "seconds": 38.208,
+      "seconds": 40.16,
       "steps": [
         "Open the date-based scoreboard",
         "Choose the scoreboard date",
@@ -2893,7 +2893,7 @@
     },
     {
       "id": "hq-awards",
-      "seconds": 41.208,
+      "seconds": 45.93,
       "steps": [
         "Open the awards overview",
         "Review available ballot choices",
@@ -2903,7 +2903,7 @@
     },
     {
       "id": "hq-fan-community",
-      "seconds": 45.125,
+      "seconds": 45.09,
       "steps": [
         "Open the fan community directory",
         "Choose a visitor experience",
@@ -2913,7 +2913,7 @@
     },
     {
       "id": "universe-home",
-      "seconds": 40.875,
+      "seconds": 40.92,
       "steps": [
         "Open the Universe directory",
         "Choose an experience",
@@ -2923,7 +2923,7 @@
     },
     {
       "id": "studio-home",
-      "seconds": 40.667,
+      "seconds": 41.03,
       "steps": [
         "Open the Studio overview",
         "Browse the experience tiles",
@@ -2934,7 +2934,7 @@
     },
     {
       "id": "studio-prime",
-      "seconds": 40.68,
+      "seconds": 42.84,
       "steps": [
         "Choose a game date",
         "Select a reported matchup",
@@ -2945,7 +2945,7 @@
     },
     {
       "id": "studio-draft",
-      "seconds": 38.265,
+      "seconds": 39.1,
       "steps": [
         "Enter Draft Headquarters",
         "Filter rising prospects",
@@ -2956,7 +2956,7 @@
     },
     {
       "id": "studio-trades",
-      "seconds": 37.265,
+      "seconds": 40.1,
       "steps": [
         "Open the transaction tracker",
         "Read each transaction entry",
@@ -2967,7 +2967,7 @@
     },
     {
       "id": "studio-picks",
-      "seconds": 42.31,
+      "seconds": 44.66,
       "steps": [
         "Open the local tracker",
         "Find an eligible game",
@@ -2978,7 +2978,7 @@
     },
     {
       "id": "studio-media",
-      "seconds": 41.958,
+      "seconds": 44.11,
       "steps": [
         "Open the editorial directory",
         "Browse published stories",
@@ -2989,7 +2989,7 @@
     },
     {
       "id": "studio-fan",
-      "seconds": 40.083,
+      "seconds": 41.57,
       "steps": [
         "Open the Fan Universe",
         "Select a franchise",
@@ -3000,7 +3000,7 @@
     },
     {
       "id": "studio-personal",
-      "seconds": 40.085,
+      "seconds": 41.08,
       "steps": [
         "Open homepage preferences",
         "Find your team",
@@ -3011,7 +3011,7 @@
     },
     {
       "id": "player-comparison-lab",
-      "seconds": 40.97,
+      "seconds": 42.9,
       "steps": [
         "Choose two players",
         "Select distinct players",
@@ -3022,7 +3022,7 @@
     },
     {
       "id": "mini-basketball",
-      "seconds": 30.92,
+      "seconds": 30.72,
       "steps": [
         "Step or start the marker",
         "Release in the green zone",
@@ -3032,7 +3032,7 @@
     },
     {
       "id": "mini-formation",
-      "seconds": 36.6,
+      "seconds": 40.9,
       "steps": [
         "Choose the marked slots",
         "Check duplicates and clue feedback",
@@ -3042,7 +3042,7 @@
     },
     {
       "id": "cinema-branch",
-      "seconds": 35.68,
+      "seconds": 36.93,
       "steps": [
         "Edit an original story node, add scene text, and give each non ending node two labeled choices. Link the choices to existing destinations.",
         "Play from the start and make a choice. This original example follows the sunrise path to one ending. Restart to test a different outcome.",

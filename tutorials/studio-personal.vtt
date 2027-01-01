@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:08.950
+00:00:00.000 --> 00:00:09.909
 The Studio's My Homepage destination lets you choose your favorite franchises. It uses the same browser-local preferences as the existing team pages.
 
 2
-00:00:09.300 --> 00:00:15.320
+00:00:10.259 --> 00:00:16.691
 Locate a franchise in the team grid. The Follow button indicates that the current browser has not saved it.
 
 3
-00:00:15.670 --> 00:00:23.645
+00:00:17.041 --> 00:00:24.945
 Select Follow to store the preference. The control changes to Following, without sending a public profile or creating an account.
 
 4
-00:00:23.995 --> 00:00:29.855
+00:00:25.295 --> 00:00:31.173
 Reload the page and the Following state remains on this device. You can remove it whenever you want.
 
 5
-00:00:30.205 --> 00:00:39.735
+00:00:31.523 --> 00:00:40.728
 The panel links to your dashboard, daily briefing, followed-team games, and saved predictions. Encrypted sync remains a separate optional workflow.
 

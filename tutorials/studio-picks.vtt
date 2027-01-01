@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:08.420
+00:00:00.000 --> 00:00:08.651
 Prediction Tracker saves free personal game picks, with no stakes or prizes. This demo uses a fictional sample schedule and outcome.
 
 2
-00:00:08.770 --> 00:00:14.535
+00:00:09.001 --> 00:00:15.113
 Choose a game date and load upcoming matches. Picks are allowed only before the reported start time.
 
 3
-00:00:14.885 --> 00:00:22.155
+00:00:15.463 --> 00:00:23.132
 Choose a team to save your prediction on your device. The history remains pending before a matching final result is available.
 
 4
-00:00:22.505 --> 00:00:32.715
+00:00:23.482 --> 00:00:34.053
 When a corresponding final report exists, select Verify Saved Predictions. In this demonstration, the synthetic feed explicitly supplies a sample final.
 
 5
-00:00:33.065 --> 00:00:41.960
+00:00:34.403 --> 00:00:44.333
 The example is graded correct against that sample result. No genuine public score or prediction accuracy is claimed; your saved picks remain private.
 

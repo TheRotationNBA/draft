@@ -1,14 +1,14 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.745
+00:00:00.000 --> 00:00:07.712
 Open Matching Pairs to make a memory game with your own associated words. Start with at least two unique pairs.
 
-00:00:06.745 --> 00:00:16.478
+00:00:07.712 --> 00:00:17.088
 Enter each first card and matching card. Every card needs a different label. In this example we use flower and petal, and tree and leaf.
 
-00:00:16.478 --> 00:00:23.448
+00:00:17.088 --> 00:00:24.480
 Start the game to see the hidden shuffled cards. Select two cards to reveal them and see whether they belong together.
 
-00:00:23.448 --> 00:00:30.593
+00:00:24.480 --> 00:00:32.683
 Find all the pairs. The game records the number of turns locally. Export your deck as JSON to replay it later.
 

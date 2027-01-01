@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.975
+00:00:00.000 --> 00:00:08.181
 Turn your own short original sentence into a substitution puzzle. Do not enter copyrighted quotes, lyrics, or private details.
 
 2
-00:00:09.025 --> 00:00:15.055
+00:00:08.831 --> 00:00:14.709
 Write an original sentence with simple punctuation, then select a seed for repeatable encryption.
 
 3
-00:00:16.105 --> 00:00:22.695
+00:00:15.359 --> 00:00:22.367
 Every plain letter maps to a different cipher letter. Spaces and punctuation remain in their original places.
 
 4
-00:00:23.745 --> 00:00:30.185
+00:00:23.017 --> 00:00:29.022
 Enter one plain letter for each cipher symbol. A plain letter cannot be assigned to two different symbols.
 
 5
-00:00:31.235 --> 00:00:38.920
+00:00:29.672 --> 00:00:37.555
 Validate the decoded sentence once all letters are mapped. Export just the playable encrypted puzzle, not the original text.
 

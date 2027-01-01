@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.750
+00:00:00.000 --> 00:00:06.560
 All alert topics start off. Choose only the alerts you want to check while the notification center is open.
 
-00:00:06.750 --> 00:00:15.917
+00:00:06.560 --> 00:00:16.085
 Choose injuries in this example, then enable local quiet hours. Quiet hours mute announcements while the inbox can still retain selected alerts.
 
-00:00:15.917 --> 00:00:25.292
+00:00:16.085 --> 00:00:25.867
 Save settings and inspect the inbox. This isolated example has no live feed, so no alert is invented. There is no background push or email.
 
-00:00:25.292 --> 00:00:33.376
+00:00:25.867 --> 00:00:34.027
 Turn off all topics and clear the inbox with one control. Your preferences remain device local and you can opt back in when you wish.

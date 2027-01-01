@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.833
+00:00:00.000 --> 00:00:07.840
 Enter two to forty different movie titles, one per line. Use your own shortlist and verify viewing availability separately.
 
-00:00:07.833 --> 00:00:14.458
+00:00:07.840 --> 00:00:14.421
 Draw a title at random. The chosen film is added to this round’s history so it cannot immediately repeat.
 
-00:00:14.458 --> 00:00:21.542
+00:00:14.421 --> 00:00:21.152
 Draw again to select from the remaining titles. The history shows which films have already been chosen in this round.
 
-00:00:21.542 --> 00:00:29.209
+00:00:21.152 --> 00:00:28.203
 When the shortlist is exhausted, start a new round with reset history. Your selections remain local to this browser.
