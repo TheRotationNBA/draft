@@ -49,6 +49,16 @@ function fanPayload(op,p){
  return false
 }
 async function callFanCompetition(op,payload={}){if(config?.fanCompetitionEnabled!==true)throw Error('Account-ranked competitions are not active yet.');if(!fanPayload(op,payload))throw Error('Unsupported fan action.');const s=await need();return request('/rest/v1/rpc/scope_fan_competition_v1',{method:'POST',token:s.token,body:{op,p:payload}})}
+function dailyPollPayload(op,p){
+ if(!p||typeof p!=='object'||Array.isArray(p)||!['NBA','NFL','MOVIES'].includes(p.category)||typeof p.date!=='string'||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(p.date))return false;
+ if(op==='mine')return keys(p,['date','category']);
+ return op==='vote'&&keys(p,['date','category','poll_id','choice'])&&typeof p.poll_id==='string'&&new RegExp('^'+p.category.toLowerCase()+'-(0[1-9]|[12][0-9]|30)-v1$').test(p.poll_id)&&Number.isInteger(p.choice)&&p.choice>=0&&p.choice<=3;
+}
+async function callFanPolls(op,payload={}){
+ if(config?.fanCompetitionEnabled!==true)throw Error('Account-ranked competitions are not active yet.');
+ if(!dailyPollPayload(op,payload))throw Error('Unsupported daily poll action.');
+ const s=await need();return request('/rest/v1/rpc/scope_daily_fan_poll_account_v1',{method:'POST',token:s.token,body:{op,p:payload}});
+}
 const weeklyRecapEnabled=config?.weeklyRecapEnabled===true;
 async function callWeeklyRecap(op,payload={}){
  if(!weeklyRecapEnabled||!['status','subscribe','unsubscribe'].includes(op))throw Error('Weekly email management is not active.');
@@ -58,5 +68,5 @@ async function callWeeklyRecap(op,payload={}){
  const s=await need();
  return request('/functions/v1/scope-weekly-recap',{method:'POST',token:s.token,body:{op,payload}});
 }
-return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition,weeklyRecapEnabled,callWeeklyRecap})
+return Object.freeze({enabled,getSession,signIn,signOut,readPreferences,savePreferences,callFanCompetition,callFanPolls,weeklyRecapEnabled,callWeeklyRecap})
 });
