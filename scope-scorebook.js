@@ -1,0 +1,55 @@
+(()=>{'use strict';
+const C=window.ScopeScorebook,root=document.querySelector('#book-app'),tabs=document.querySelector('#book-tabs'),status=document.querySelector('#book-status'),labels={basketball:'Basketball Scorebook',football:'Football Stat Log',scouting:'Scouting Rubric',recap:'Recap Builder',calls:'Officiating Call Log'},desc={basketball:'Manually record individual basketball events and calculate local team/player box scores.',football:'Record fictional football events over the game, including attempts, completions, yards, tackles and explicit scoring events.',scouting:'Define a hypothetical observation rubric with weighted criteria and supporting notes. No actual player grades or comparisons.',recap:'Build a recap from your own scorebook records and clearly labeled editor observations. Do not infer unrecorded events.',calls:'Record and review your own fictional officiating notes. This is not an official ruling, rules engine or complaint filing tool.'};
+const E=(t,txt='',cl='')=>{const n=document.createElement(t);n.textContent=txt;if(cl)n.className=cl;return n},put=(p,...c)=>{p.append(...c);return p},btn=(txt,fn,cl='')=>{const b=E('button',txt,cl);b.type='button';b.onclick=fn;return b};
+let state=C.defaults(),active='basketball';try{state=C.clean(JSON.parse(localStorage.getItem(C.KEY)||'null'))}catch{}
+const q=new URLSearchParams(location.search);if(C.tools.includes(q.get('tool')))active=q.get('tool');
+const game=()=>state[active];let draft={team:0,player:0,type:'2 made',receiver:'',yards:0,period:1},callDraft={period:1,clock:'',call:'',status:'Recorded',review:''};
+function save(){state=C.clean(state);try{localStorage.setItem(C.KEY,JSON.stringify(state));status.textContent='Saved locally in this browser.'}catch{status.textContent='Storage unavailable. Current session only.'}}
+function edit(fn,rebuild=false){fn(game());save();if(rebuild)draw();else output()}
+function field(label,val,max,fn,type='text'){const i=E('input');i.type=type;i.maxLength=max;i.value=val;i.setAttribute('aria-label',label);i.oninput=()=>fn(i.value);return put(E('label',label),i)}
+function area(label,val,max,fn){const i=E('textarea');i.maxLength=max;i.value=val;i.setAttribute('aria-label',label);i.oninput=()=>fn(i.value);return put(E('label',label),i)}
+function choose(label,val,opts,fn){const s=E('select');s.setAttribute('aria-label',label);for(const [v,t] of opts){const o=E('option',t);o.value=v;s.append(o)}s.value=val;s.onchange=()=>fn(s.value);return put(E('label',label),s)}
+function num(label,val,min,max,fn){return choose(label,val,Array.from({length:max-min+1},(_,i)=>[i+min,i+min]),s=>fn(Number(s)))}
+function table(head,rows){const t=E('table');t.append(put(E('thead'),put(E('tr'),...head.map(h=>E('th',h)))));const body=E('tbody');for(const r of rows)body.append(put(E('tr'),...r.map(v=>E('td',String(v)))));t.append(body);return put(E('div','','tablewrap'),t)}
+function exportTxt(){const url=URL.createObjectURL(new Blob([C.exportText(active,state)],{type:'text/plain;charset=utf-8'})),a=E('a');a.href=url;a.download='full-scope-scorebook-'+active+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Local text file downloaded.'}
+function defaultsDraft(){draft={team:0,player:0,type:active==='football'?'Complete pass':'2 made',receiver:'',yards:0,period:1}}
+function editor(c){const g=game();
+ if(active==='basketball'||active==='football'){
+  c.append(field('Game title',g.title,50,v=>edit(x=>x.title=v)));
+  for(let i=0;i<2;i++){c.append(field('Team '+(i+1)+' alias',g.teams[i],28,v=>edit(x=>x.teams[i]=v)));for(let j=0;j<5;j++)c.append(field('Team '+(i+1)+' player '+(j+1)+' alias',g.players[i][j],24,v=>edit(x=>x.players[i][j]=v)))}
+  c.append(E('p','Five editable recording aliases per side; not a roster eligibility rule. Use the event entry form by the score panel.','quiet'));
+ }else if(active==='scouting'){
+  c.append(field('Observation title',g.title,50,v=>edit(x=>x.title=v)));
+  g.criteria.forEach((v,i)=>c.append(put(E('div','','item'),field('Criterion '+(i+1),v.name,45,s=>edit(x=>x.criteria[i].name=s)),num('Criterion '+(i+1)+' weight',v.weight,1,5,s=>edit(x=>x.criteria[i].weight=s)),num('Criterion '+(i+1)+' rating',v.rating,1,5,s=>edit(x=>x.criteria[i].rating=s)),area('Criterion '+(i+1)+' evidence',v.note,180,s=>edit(x=>x.criteria[i].note=s)),btn('Remove criterion '+(i+1),()=>{if(g.criteria.length<=1)return;edit(x=>x.criteria.splice(i,1),true)}))));
+  c.append(btn('Add criterion',()=>{if(g.criteria.length>=8)return status.textContent='Maximum eight criteria.';edit(x=>x.criteria.push({name:'New criterion',weight:1,rating:3,note:''}),true)}));
+ }else if(active==='recap'){
+  c.append(choose('Scorebook source',g.sport,[['basketball','Basketball'],['football','Football']],v=>edit(x=>x.sport=v)),field('Recap headline',g.headline,70,v=>edit(x=>x.headline=v)),area('Writer context',g.context,240,v=>edit(x=>x.context=v)),area('Writer observations',g.observations,400,v=>edit(x=>x.observations=v)),area('Next look',g.next,240,v=>edit(x=>x.next=v)),E('p','Imported lines are arithmetic from your current local scorebook; your prose is clearly marked as writer notes. No verified match outcomes.','quiet'));
+ }else{
+  c.append(field('Notebook title',g.title,50,v=>edit(x=>x.title=v)),choose('Sport',g.sport,[['basketball','Basketball'],['football','Football']],v=>edit(x=>x.sport=v)),num('Call period',callDraft.period,1,8,v=>callDraft.period=v),field('Clock (MM:SS)',callDraft.clock,5,v=>callDraft.clock=v),field('Observed call',callDraft.call,90,v=>callDraft.call=v),btn('Record call',()=>{if(!callDraft.call.trim())return status.textContent='Enter a fictional observed call.';if(callDraft.clock&&!/^\d{1,2}:[0-5]\d$/.test(callDraft.clock))return status.textContent='Enter a valid clock such as 7:30.';if(g.entries.length>=100)return status.textContent='Maximum 100 calls.';edit(x=>x.entries.push({...callDraft}),true);callDraft={period:1,clock:'',call:'',status:'Recorded',review:''};draw()},'primary'));
+ }
+ c.append(put(E('div','','actions'),btn('Download text',exportTxt,'primary'),btn('Reset this tool',()=>{if(confirm('Reset only this tool?')){state[active]=C.defaults()[active];save();defaultsDraft();draw()}})))
+}
+function eventEntry(p){const g=game(),basket=active==='basketball',opts=basket?C.bball:C.football;if(!opts.includes(draft.type))defaultsDraft();
+ const box=put(E('div','','item controls'),E('h3','Record an event'),choose('Event type',draft.type,opts.map(v=>[v,v]),v=>{draft.type=v;output()}),num('Event period',draft.period,1,8,v=>draft.period=v),choose('Event team',draft.team,g.teams.map((t,i)=>[i,t]),v=>{draft.team=Number(v);draft.receiver='';output()}),choose('Event player',draft.player,g.players[draft.team].map((t,i)=>[i,t]),v=>{draft.player=Number(v);if(draft.receiver===v)draft.receiver='';output()}));
+ if(!basket&&['Complete pass','Rush'].includes(draft.type))box.append(field('Recorded yards',draft.yards,3,v=>draft.yards=Math.max(-99,Math.min(99,Math.trunc(Number(v)||0))),'number'));
+ if(!basket&&draft.type==='Complete pass')box.append(choose('Receiver (optional)',draft.receiver,[['','Not recorded'],...g.players[draft.team].map((t,i)=>[i,t]).filter(([i])=>i!==draft.player)],v=>draft.receiver=v));
+ box.append(btn('Add event',()=>{if(g.events.length>=150)return status.textContent='Maximum 150 events.';edit(x=>x.events.push({...draft,receiver:draft.receiver===''?null:Number(draft.receiver)}));status.textContent='Event recorded in this browser.'},'primary'));
+ p.append(box)
+}
+function output(){const p=root.querySelector('#book-output');if(!p)return;const g=game();p.replaceChildren(E('h2',active==='recap'?'Editable recap preview':g.title||labels[active]),E('p',desc[active],'quiet'));
+ if(active==='basketball'||active==='football'){
+  const basket=active==='basketball',s=C.stats(g,active);p.append(put(E('div','','score'),...g.teams.map((n,i)=>put(E('span',n),E('b',String(s.teams[i].pts))))),E('p',g.events.length+' manually recorded events. '+(basket?'Made shots add points automatically.':'Use explicit scoring events for points. Passing/rushing yards never imply a touchdown. A reception is recorded only if the receiver is selected.'),'quiet'));eventEntry(p);
+  const head=basket?['Alias','Pts','FG','3PT','FT','REB','AST','STL','BLK','TO','Foul']:['Alias','Pts','C/A','PassY','INT','Rush','RushY','Rec','RecY','Sacks','Tkl','TD','FG','XP','2pt','Saf'],row=(n,v)=>basket?[n,v.pts,v.fgm+'/'+v.fga,v.threem+'/'+v.threea,v.ftm+'/'+v.fta,v.reb,v.ast,v.stl,v.blk,v.to,v.foul]:[n,v.pts,v.comp+'/'+v.att,v.passyd,v.ints,v.rushes,v.rushyd,v.rec,v.recyd,v.sacks,v.tackles,v.td,v.fg,v.xp,v.two,v.safety];
+  for(let i=0;i<2;i++)p.append(E('h3',g.teams[i]+' box score'),table(head,[row('Team totals',s.teams[i]),...s.players[i].map((v,j)=>row(g.players[i][j],v))]));
+  p.append(E('h3','Recorded events'));g.events.forEach((e,i)=>p.append(put(E('div','','logrow'),E('span','P'+e.period+' · '+g.teams[e.team]+' · '+g.players[e.team][e.player]+' · '+e.type+(!basket&&['Complete pass','Rush'].includes(e.type)?' · '+e.yards+' yd':'')),btn('Remove event '+(i+1),()=>edit(x=>x.events.splice(i,1))))));
+ }else if(active==='scouting'){
+  const r=C.rubric(g);p.append(put(E('div','','summary'),E('strong','Weighted exercise result: '+r.average.toFixed(2)+' / 5'),E('p',r.weighted+' weighted rating points ÷ '+r.total+' total weight. '+r.notes+'/'+g.criteria.length+' criteria have an evidence note. This is your hypothetical rubric, not a real player grade.')),table(['Criterion','Weight','Rating','Evidence'],g.criteria.map(c=>[c.name,c.weight,c.rating,c.note||'No note entered'])));
+ }else if(active==='recap')p.append(E('div',C.recap(g,state),'sheet'));
+ else{
+  const counts=C.callCounts(g);p.append(put(E('div','','summary'),E('strong',g.entries.length+' recorded calls'),E('p',C.callStates.map(k=>k+': '+counts[k]).join(' · '))));
+  g.entries.forEach((e,i)=>p.append(put(E('div','','item controls'),E('strong','P'+e.period+' · '+(e.clock||'Clock not entered')+' · '+e.call),choose('Call '+(i+1)+' review status',e.status,C.callStates.map(v=>[v,v]),v=>edit(x=>x.entries[i].status=v)),area('Call '+(i+1)+' review notes',e.review,180,v=>{game().entries[i].review=v;save()}),btn('Remove call '+(i+1),()=>edit(x=>x.entries.splice(i,1))))));
+ }}
+function draw(){for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.tool===active));const c=E('div','','controls'),left=put(E('section','','panel'),E('h2',labels[active]+' editor'),E('p',desc[active],'quiet'),c),right=E('section','','panel');left.id='book-editor';right.id='book-output';const quick=put(E('div','','actions quick'),btn('Jump to workspace',()=>right.scrollIntoView({block:'start'}),'primary'),btn('Jump to editor',()=>left.scrollIntoView({block:'start'})));root.replaceChildren(quick,put(E('div','','editor'),left,right));editor(c);output()}
+for(const id of C.tools){const b=btn(labels[id],()=>{active=id;defaultsDraft();const u=new URL(location.href);u.search='?tool='+id;history.replaceState(null,'',u);draw()});b.dataset.tool=id;tabs.append(b)}
+defaultsDraft();draw();
+})();
