@@ -101,6 +101,7 @@ def update():
   except Exception as e:
    print('::warning::No complete verified NBA order yet',str(e))
    if date>='2027-06-01':raise
- data=dict(date=old['date'] if rows is old.get('teams') else date,teams=rows,projected=projection,seed=seed,official=verified,source=official if verified else None)
+ data=dict(date=old['date'] if rows == old.get('teams') else date,teams=rows,projected=projection,seed=seed,official=verified,source=official if verified else None)
+ if data==old:return
  path.write_text(json.dumps(data,indent=1,ensure_ascii=False)+'\n')
 if __name__=='__main__':update()
