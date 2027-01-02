@@ -50,7 +50,7 @@ test('Eligibility dates, consent, bonus, poison pill and frozen firsts',()=>run(
 const player=name=>s.roster.find(p=>p.name===name)
 for(const name of eligibility.keys())assert(player(name),name)
 assert.equal([...eligibility.values()].filter(r=>r.b).length,40)
-assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,129)
+assert.equal([...eligibility.values()].filter(r=>r.d||r.c||r.g).length,128)
 for(const id of frozenPicks)assert(conditions(s.future.find(p=>p.id===id)).length)
 assert(conditions(player('Victor Wembanyama'))[0].includes('Poison'))
 assert.equal(bonus(player('Jayson Tatum')),15)
@@ -392,6 +392,11 @@ $('cap').value=164.961;$('ap1').value=209.015;$('ap2').value=221.686
 const byName=n=>s.roster.find(x=>x.name===n)
 const wing=byName('AJ Dybantsa'),guard=byName('Darryn Peterson')
 // Recreate the pre-Dec 31 depth chart for this specific fit scenario.
+clubs.WAS[3][0]=clubs.WAS[4] // no waived salaries in historical fixture
+for(const [name,salary,years] of [["Anthony Gill",2449421,1],["Tristan Vukčević",3000000,2]]){
+ infoByName.set(name,["WAS",name,"F","",String(salary),years===2?"T3000000":"UFA"])
+ s.roster.push({owner:"WAS",name,salary,years,id:name,rating:Math.round(60+salary/165000)})
+}
 for(const p of s.roster){if(p.name==="Anthony Davis")p.owner="WAS";if(["Draymond Green","Kristaps Porziņģis","Moses Moody"].includes(p.name))p.owner="GSW"}
 const original=JSON.stringify(s)
 assert(peerFit([wing],[guard]).includes('WAS adds guard'))
@@ -521,7 +526,7 @@ assert.match(refusal([pair[0],s.picks[10]],[s.picks[9]]),/multiple team options/
 test('Weekly draw reconciles both rounds and current cap sheets',()=>run(`
 const order=projection.slice(0,30).map(p=>p[1])
 assert.deepEqual(projectedRights(order),projection)
-assert.equal(new Set(s.roster.map(p=>p.name)).size,525)
+assert.equal(new Set(s.roster.map(p=>p.name)).size,523)
 assert.equal(new Set(s.future.map(p=>p.id)).size,s.future.length)
 for(const t of T)assert.equal(teamTotal(t),clubs[t][3][0])
 for(const p of s.roster){assert.equal(sheet(p)[0],p.owner);assert.equal(amount(sheet(p)[4]),p.salary)}
@@ -561,7 +566,10 @@ test('Denver reflects reported DeRozan release without losing the retained cap c
 assert.equal(s.roster.some(p=>p.name==='DeMar DeRozan'),false)
 assert.equal(s.roster.filter(p=>p.owner==='DEN').length,17)
 assert.equal(clubs.DEN[4],205727377)
-assert.equal(teamTotal('DEN'),210176798)
-assert.equal(clubs.DEN[3][0]-clubs.DEN[4],4449421)
+assert.equal(teamTotal('DEN'),209331458)
+assert.equal(clubs.DEN[3][0]-clubs.DEN[4],3604081)
+assert.equal(teamTotal('WAS'),195035099)
+assert.equal(clubs.WAS[3][0]-clubs.WAS[4],4300000)
+assert(!s.roster.some(p=>['Anthony Gill','Tristan Vukčević'].includes(p.name)))
 assert.equal(clubs.DEN[3][0]+clubs.DEN[3][1],164961000)
 `))
