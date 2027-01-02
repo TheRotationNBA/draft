@@ -241,16 +241,6 @@
    "last": "8-2",
    "streak": "W5"
   },
-  "DAL": {
-   "name": "Dallas Mavericks",
-   "conference": "West",
-   "rank": 4,
-   "w": 20,
-   "l": 11,
-   "gb": "8",
-   "last": "8-2",
-   "streak": "W5"
-  },
   "MIN": {
    "name": "Minnesota Timberwolves",
    "conference": "West",
@@ -271,15 +261,25 @@
    "last": "6-4",
    "streak": "L2"
   },
+  "DAL": {
+   "name": "Dallas Mavericks",
+   "conference": "West",
+   "rank": 3,
+   "w": 21,
+   "l": 11,
+   "gb": "7.5",
+   "last": "9-1",
+   "streak": "W6"
+  },
   "HOU": {
    "name": "Houston Rockets",
    "conference": "West",
-   "rank": 3,
+   "rank": 4,
    "w": 22,
-   "l": 11,
-   "gb": "7",
-   "last": "4-6",
-   "streak": "L3"
+   "l": 12,
+   "gb": "7.5",
+   "last": "3-7",
+   "streak": "L4"
   },
   "LAL": {
    "name": "Los Angeles Lakers",
@@ -400,16 +400,16 @@
    "MIN"
   ],
   [
+   "BKN",
+   "HOU"
+  ],
+  [
    "CHA",
    "DAL"
   ],
   [
    "PHI",
    "PHI"
-  ],
-  [
-   "BKN",
-   "HOU"
   ],
   [
    "BOS",
@@ -520,16 +520,16 @@
    "MIN"
   ],
   [
+   "SAS",
+   "HOU"
+  ],
+  [
    "MIL",
    "DAL"
   ],
   [
    "PHI",
    "PHI"
-  ],
-  [
-   "SAS",
-   "HOU"
   ],
   [
    "PHX",
